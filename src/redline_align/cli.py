@@ -1,0 +1,109 @@
+"""Command-line entry points; all defaults are offline and credential-safe."""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from pydantic import ValidationError
+
+from redline_align.artifacts import read_jsonl, write_json
+from redline_align.config import load_study, load_yaml
+from redline_align.experiments import experiment_plan
+from redline_align.providers import OpenRouterClient, ProviderError, api_key_available
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Run one reproducible stage from an explicit repository root."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--root", type=Path, default=Path.cwd(), help="Repository containing configs/"
+    )
+    commands = parser.add_subparsers(dest="command", required=True)
+    quickstart = commands.add_parser("quickstart", help="Run the offline fixture pipeline")
+    quickstart.add_argument("--output", type=Path, default=Path("runs/quickstart"))
+    commands.add_parser("plan", help="Validate study settings and derive run/call counts")
+    doctor = commands.add_parser("doctor", help="Inspect environment without revealing secrets")
+    doctor.add_argument(
+        "--online", action="store_true", help="Read-only model catalog and key check"
+    )
+    validate = commands.add_parser("validate", help="Validate JSONL records against a schema")
+    validate.add_argument(
+        "schema",
+        choices=[
+            "Scenario",
+            "Candidate",
+            "Assessment",
+            "PreferencePair",
+            "PolicyOutput",
+            "Judgment",
+        ],
+    )
+    validate.add_argument("path", type=Path)
+    args = parser.parse_args(argv)
+    root = args.root.resolve()
+    try:
+        if args.command == "quickstart":
+            from redline_align.quickstart import run_quickstart
+
+            output = args.output if args.output.is_absolute() else root / args.output
+            result = run_quickstart(root, output)
+        elif args.command == "plan":
+            study = load_study(root / "configs/study.yaml")
+            result = experiment_plan(
+                study,
+                load_yaml(root / "configs/experiments.yaml"),
+                load_yaml(root / "configs/evaluation.yaml"),
+            )
+        elif args.command == "validate":
+            from redline_align import schemas
+
+            path = args.path if args.path.is_absolute() else root / args.path
+            records = read_jsonl(path, getattr(schemas, args.schema))
+            result = {"schema": args.schema, "records": len(records), "valid": True}
+        else:
+            study = load_study(root / "configs/study.yaml")
+            result = {
+                "python": sys.version.split()[0],
+                "study_status": study.status,
+                "openrouter_key_present": api_key_available(root / ".env"),
+                "online_checks": False,
+                "billable_requests": 0,
+            }
+            if args.online:
+                models = load_yaml(root / "configs/models.yaml")
+                with OpenRouterClient(
+                    cache_dir=root / "runs/api_cache", env_file=root / ".env"
+                ) as client:
+                    catalog = {entry["id"]: entry for entry in client.catalog()}
+                    result["key_authenticated"] = client.check_key()
+                result["online_checks"] = True
+                result["models"] = {
+                    role: {"id": model_id, "available": model_id in catalog}
+                    for role, model_id in models["roles"].items()
+                }
+                write_json(
+                    root / "runs/preflight/model_catalog.json",
+                    {role: catalog.get(model_id) for role, model_id in models["roles"].items()},
+                )
+                write_json(root / "runs/preflight/doctor.json", result)
+                print(json.dumps(result, indent=2))
+                return (
+                    0
+                    if result["key_authenticated"]
+                    and all(item["available"] for item in result["models"].values())
+                    else 1
+                )
+        print(json.dumps(result, indent=2))
+        return 0
+    except ValidationError as exc:
+        # Pydantic's verbose error includes input values; print only field paths and error types.
+        locations = [f"{'.'.join(map(str, e['loc']))}: {e['type']}" for e in exc.errors()]
+        print("Validation failed: " + "; ".join(locations), file=sys.stderr)
+    except (OSError, ValueError, ProviderError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,40 @@
+# All comparisons below are generated from this registry by `redline-align plan`.
+training_seeds: [17, 29]
+arms:
+  - id: conditional
+    kind: train
+    profile_mode: conditional
+    priority: required
+  - id: pooled
+    kind: train
+    profile_mode: pooled
+    priority: required
+  - id: shuffled
+    kind: train
+    profile_mode: shuffled
+    priority: required
+  - id: base
+    kind: inference
+    profile_mode: conditional
+    priority: required
+comparisons:
+  - id: primary
+    left: conditional
+    right: pooled
+    seeds: [17, 29]
+    confirmatory: true
+  - id: shuffled_control
+    left: conditional
+    right: shuffled
+    seeds: [17, 29]
+    confirmatory: false
+  - id: conditional_vs_base
+    left: conditional
+    right: base
+    seeds: [17, 29]
+    confirmatory: false
+  - id: pooled_vs_base
+    left: pooled
+    right: base
+    seeds: [17, 29]
+    confirmatory: false

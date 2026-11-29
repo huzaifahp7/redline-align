@@ -218,3 +218,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local credentials and generated research artifacts
+.env.*
+!.env.example
+runs/
+data/raw/
+data/processed/
+results/generated/
+*.safetensors
+*.pt
+*.pth
+*.ckpt

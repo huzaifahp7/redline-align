@@ -1,2 +1,136 @@
-# redline-align
-Redline-Align - Stanford CS329H Final Project
+# RedlineAlign
+
+Codebase for preference-conditioned contract redlining. The study compares conditional DPO, profile-omitted pooled DPO, a shuffled-profile control, and the unchanged base model.
+
+**Status:** working offline foundation and draft protocol. The quickstart uses
+designed fixtures and simulated judgments. It does not train a model or produce
+research findings. Real data orchestration and GPU training are next.
+
+## Setup
+
+Use Python 3.12 and [uv](https://docs.astral.sh/uv/). From the repository root:
+
+```bash
+uv sync --locked
+uv run --locked redline-align doctor
+make check
+make quickstart
+```
+
+`uv.lock` records exact resolved versions. `requirements.txt` exports runtime
+dependencies. For pip, in a Python 3.12 virtual environment:
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip install --no-deps -e .
+redline-align quickstart
+```
+
+Development checks require the uv development group. Run commands from this
+directory or use `redline-align --root /path/to/redline-align ...`.
+
+## OpenRouter
+
+Keep the existing `.env`. On a fresh checkout, create it from `.env.example` and
+set `OPENROUTER_API_KEY`. Exported environment variables take precedence over the
+file. Secrets and generated API artifacts are ignored by Git.
+
+```bash
+# Local key-presence check; no key output or network request.
+uv run --locked redline-align doctor
+
+# Read-only authentication and model-catalog checks; no paid inference.
+uv run --locked redline-align doctor --online
+```
+
+The online check saves selected model metadata in `runs/preflight/` and fails if
+authentication fails or a configured model is absent. Catalog presence alone does
+not establish account access, endpoint parameter support, or snapshot stability.
+Resolve those in a small pilot before freezing production settings.
+
+The Python `OpenRouterClient.complete_json` method supports actual, billable JSON
+completions, bounded retries, raw attempt logs, and caching. There is no bulk
+generation CLI yet. Every intentional judge repeat requires a different `request_id`;
+reusing the same request replays its cache. Malformed responses fail explicitly.
+
+## Offline quickstart
+
+```bash
+uv run --locked redline-align quickstart --output runs/quickstart
+uv run --locked redline-align plan
+uv run --locked redline-align validate PreferencePair runs/quickstart/pairs.jsonl
+```
+
+The demo splits 12 fictional scenarios, constructs preferences from assigned grades,
+exports matched datasets, simulates blinded judgments, and calculates a transaction
+bootstrap interval. Its outputs are:
+
+```text
+runs/quickstart/
+├── manifest.json                   # Code/config/input hashes and environment
+├── splits.json
+├── pairs.jsonl
+├── exclusions.jsonl
+├── datasets/                       # Three arms, two seeds
+├── policy_outputs.jsonl             # Simulated
+├── judgments.jsonl                  # Simulated
+├── evaluation_grid.json
+└── report/
+    ├── summary.json
+    ├── comparison.csv
+    ├── comparison.png
+    └── comparison.pdf
+```
+
+This is a small CPU-only run; initial font setup may add overhead. No API key,
+GPU, or model download is needed. Outputs explicitly identify themselves as
+demonstrations and must never enter study data or findings.
+
+## Organization
+
+| Path | Responsibility |
+| --- | --- |
+| `configs/` | Study, model roles, training, evaluation, experiment registry |
+| `prompts/` | Versioned generation, scoring, policy, comparison templates |
+| `src/redline_align/schemas.py` | Validated records and cross-field invariants |
+| `src/redline_align/artifacts.py` | Serialization, hashes, and manifests |
+| `src/redline_align/providers.py` | OpenRouter transport, authentication, cache, retries |
+| `src/redline_align/data/` | Splits, duplicate screening, weighting, calibration, pairs |
+| `src/redline_align/training/` | Matched dataset views and shared length filtering |
+| `src/redline_align/evaluation/` | Blinding, validity precedence, statistics |
+| `src/redline_align/analysis/` | Tables and figures from computed statistics |
+| `data/fixtures/` | Committed fictional integration examples |
+| `tests/` | Offline tests of scientific and operational failure modes |
+| `docs/` | Protocol, decisions, data dictionary, reproduction, backlog |
+| `runs/` | Ignored generated artifacts and raw provider responses |
+
+## Protocol and reproduction
+
+Read the [pre-analysis plan](docs/pre_analysis_plan.md) before collecting labels.
+It specifies one primary comparison, six required training runs, two matched
+seeds, fixed hyperparameters, calibration, blinding, and failure handling.
+`redline-align plan` derives counts from the experiment registry.
+
+The plan remains a draft until pilot settings, model revisions, data partitions,
+calibration, and previous experimentation are recorded. See the
+[decision log](docs/decisions.md), [implementation backlog](docs/tasks.md),
+[data dictionary](docs/data_dictionary.md), and [reproduction guide](docs/reproduction.md).
+
+```bash
+make check          # Ruff, format check, offline tests
+make requirements   # Regenerate the exact runtime dependency export
+```
+
+CI installs the locked environment, runs checks and quickstart, and verifies the
+dependency export. Heavy GPU dependencies await a tested Linux/CUDA environment.
+`configs/training.yaml` contains protocol settings, not a verified training implementation.
+
+## Attribution and release
+
+The intended trainer is [TRL](https://huggingface.co/docs/trl/dpo_trainer) with
+[Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507).
+External rubric checks will use [RedlineBench](https://github.com/crosbylegal/redline-bench).
+Transport follows the [OpenRouter API reference](https://openrouter.ai/docs/api/reference/overview).
+No benchmark data or model weights are bundled. Select repository and artifact
+licenses before public distribution; a third-party license does not automatically
+apply to this code.
