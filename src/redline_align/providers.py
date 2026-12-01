@@ -167,7 +167,9 @@ class OpenRouterClient:
                     log["status"] = "received"
                     write_json(directory / f"attempt-{attempt}.json", log)
                     if self.budget is not None:
-                        self.budget.reconcile(attempt_id, raw, status=f"http_{response.status_code}")
+                        self.budget.reconcile(
+                            attempt_id, raw, status=f"http_{response.status_code}"
+                        )
                     if response.status_code == 200:
                         write_json(response_path, raw)
                         return self._parse_response(raw, request_hash, False)

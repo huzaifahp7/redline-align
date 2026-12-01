@@ -32,6 +32,8 @@ def build_training_views(
     """
     if split not in {"train", "validation"}:
         raise ValueError("Test data cannot be exported as a training/validation dataset")
+    if any(pair.scenario_id.startswith("pilot-") for pair in pairs):
+        raise ValueError("Pilot records are excluded from study training and validation exports")
     validate_partitions(scenarios, assignments)
     if len({p.id for p in pairs}) != len(pairs):
         raise ValueError("Duplicate pair IDs")

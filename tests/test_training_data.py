@@ -75,3 +75,19 @@ def test_candidate_prompt_exposes_only_context_and_variation(corpus, study, root
         assert profile.description not in text
     assert "fixture-01" not in text
     assert corpus[0][0].original_clause in text
+
+
+def test_pilot_pairs_are_excluded_even_if_assigned_to_training(corpus, study, root):
+    scenarios, candidates, _ = corpus
+    pairs, _ = build_pairs(*corpus, study, 0.1)
+    pairs[0] = pairs[0].model_copy(update={"scenario_id": "pilot-v2-scenario"})
+    with pytest.raises(ValueError, match="Pilot records are excluded"):
+        build_training_views(
+            scenarios,
+            candidates,
+            pairs,
+            {s.id: "train" for s in scenarios},
+            study,
+            root / "prompts",
+            seed=17,
+        )

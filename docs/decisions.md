@@ -21,7 +21,12 @@ unfrozen pending pilot and data checks.
 
 | Version | Date | Change | Available outcome information |
 | --- | --- | --- | --- |
+| Pilot v3 | 2026-12-01 | Adopt scope/precedence checks and dimension anchors; select fresh blinded review before scoring; retain weights and thresholds | All v2 pilot data, Huzaifa's selected reviews, and Alex's agreement reported by Huzaifa; no v3 outcomes at amendment time |
+| Author review 01 | 2026-12-01 | Preserve Huzaifa's labels and R2 clarification separately; document AI comparison and proposed rubric changes | Three selected pilot review items from one author; no policy or study-test outputs |
+| Pilot v2 review | 2026-11-29 | Record completed pilot diagnostics and author review priorities; lecture extensions remain proposals | 12 pilot scenarios, 48 candidates, 96 assessments; no trained-policy or study-test outputs |
+| Pilot v2 | 2026-11-29 | Add scenario coherence/scope audit after initial pilot inspection; preserve first run | Initial fictional scenarios only; no candidate labels or policy outputs |
 | 0.2 draft | 2026-11-25 | Repository foundation and tightened protocol | Designed offline fixtures only here; prior work elsewhere unconfirmed |
 
-No study labeling, model training, or substantive test evaluation was performed
-as part of this setup. Record any work outside this repository before freeze.
+Pilot data collection is separate from study labeling. No policy training or
+substantive test evaluation has been performed here. Record any work outside this
+repository before freeze.

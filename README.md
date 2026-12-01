@@ -2,9 +2,9 @@
 
 Codebase for preference-conditioned contract redlining. The study compares conditional DPO, profile-omitted pooled DPO, a shuffled-profile control, and the unchanged base model.
 
-**Status:** working offline foundation and draft protocol. The quickstart uses
-designed fixtures and simulated judgments. It does not train a model or produce
-research findings. Real data orchestration and GPU training are next.
+**Status:** working offline foundation, a resumable live data pilot, and a draft
+protocol. The quickstart uses designed fixtures and simulated judgments. The pilot
+collects separate diagnostic data; neither command trains a policy model.
 
 ## Setup
 
@@ -49,9 +49,39 @@ not establish account access, endpoint parameter support, or snapshot stability.
 Resolve those in a small pilot before freezing production settings.
 
 The Python `OpenRouterClient.complete_json` method supports actual, billable JSON
-completions, bounded retries, raw attempt logs, and caching. There is no bulk
-generation CLI yet. Every intentional judge repeat requires a different `request_id`;
-reusing the same request replays its cache. Malformed responses fail explicitly.
+completions, bounded retries, raw attempt logs, and caching. Every intentional judge
+repeat requires a different `request_id`; reusing the same request replays its cache.
+Malformed responses fail explicitly. The pilot command adds a durable run budget.
+
+## Live pilot
+
+```bash
+# Offline plan: 12 scenarios + audits, 48 revisions, 96 assessments; $3.90 run budget.
+uv run --locked redline-align pilot --dry-run
+
+# Generate scenarios, then inspect runs/pilot-v3/scenarios.jsonl.
+uv run --locked redline-align pilot --stop-after scenarios
+
+# Continue the same run; completed requests are reused.
+uv run --locked redline-align pilot
+```
+
+These live commands incur OpenRouter charges. `configs/pilot_v3.yaml` caps the current run at
+$3.90 in reported charges plus conservative reservations and 180 HTTP attempts,
+including retries. Provider token-price ceilings are sent on every request. Missing
+cost information retains its reservation. The report distinguishes reported costs
+from unsettled amounts; provider billing remains authoritative.
+
+Inspect `runs/pilot-v3/report.md`, `report.json`, and `blinded_review/packet.md`. The report
+covers schema failures, constraint validity, profile reversals, pair yield, and
+repeat-label agreement with transaction-bootstrap intervals. Pilot data are excluded
+from study training exports and cannot freeze the study's calibration margin.
+See [pilot operation and recovery](docs/pilot.md).
+
+Pilot v2 has completed. The [v3 amendment](docs/pilot_v3_plan.md) records the
+revised scoring anchors and fresh coverage before new outcomes. Read the [v2 results](docs/pilot_results.md) and
+[author review priorities](docs/review_plan.md) before scaling: candidate validity
+and preference-pair coverage are currently insufficient for study calibration.
 
 ## Offline quickstart
 
@@ -95,6 +125,10 @@ demonstrations and must never enter study data or findings.
 | `src/redline_align/schemas.py` | Validated records and cross-field invariants |
 | `src/redline_align/artifacts.py` | Serialization, hashes, and manifests |
 | `src/redline_align/providers.py` | OpenRouter transport, authentication, cache, retries |
+| `src/redline_align/pilot.py` | Isolated, resumable live data orchestration |
+| `src/redline_align/budget.py` | Durable cost reservations and request limits |
+| `src/redline_align/pilot_report.py` | Pilot validity, reversal, and repeatability diagnostics |
+| `src/redline_align/pilot_review.py` | Score-blind review sampling before assessments |
 | `src/redline_align/data/` | Splits, duplicate screening, weighting, calibration, pairs |
 | `src/redline_align/training/` | Matched dataset views and shared length filtering |
 | `src/redline_align/evaluation/` | Blinding, validity precedence, statistics |

@@ -108,6 +108,8 @@ def calibrate_margin(
     margin; the agreement target concerns direction, not repeated selection.
     """
     repeats = {a.candidate_id: a for a in repeat}
+    if {a.provenance.request_id for a in first} & {a.provenance.request_id for a in repeat}:
+        raise ValueError("Calibration passes must use independent request IDs")
     if len(repeats) != len(repeat) or set(repeats) != {c.id for c in candidates}:
         raise ValueError("Repeat scoring must cover every candidate exactly once")
     # Validate the repeated pass against all context constraints as well.

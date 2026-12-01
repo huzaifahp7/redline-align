@@ -1,0 +1,28 @@
+schema_version: 1
+pilot_id: pilot-v2
+seed: 20261129
+budget_usd: 4.95
+max_http_attempts: 180
+assessment_passes: 2
+price_limits:
+  qwen/qwen3.5-397b-a17b: {prompt: 1.0, completion: 5.0}
+  deepseek/deepseek-v4.1-flash-1017: {prompt: 0.5, completion: 2.0}
+  openai/gpt-6.1-sol: {prompt: 3.0, completion: 12.0}
+parameters:
+  scenario_generator: {max_tokens: 2048, temperature: 0.7, reasoning: {enabled: false}}
+  candidate_generator_a: {max_tokens: 2048, temperature: 0.7, reasoning: {enabled: false}}
+  candidate_generator_b: {max_tokens: 2048, temperature: 0.7, reasoning: {effort: none}}
+  training_judge: {max_tokens: 4096, reasoning: {effort: low}}
+coverage:
+  - {id: liability-01, issue_family: liability, instruction: "Represent a small analytics SaaS supplier negotiating a liability cap with an enterprise customer; no sensitive personal data."}
+  - {id: liability-02, issue_family: liability, instruction: "Represent a customer buying a workflow platform; negotiate direct remediation costs and damages exclusions after a service incident."}
+  - {id: liability-03, issue_family: liability, instruction: "Represent a reseller negotiating third-party intellectual-property indemnity and control of defense for a reporting product."}
+  - {id: termination-01, issue_family: termination, instruction: "Represent a customer dependent on a quarterly reporting service; negotiate breach cure and service continuity."}
+  - {id: termination-02, issue_family: termination, instruction: "Represent a SaaS supplier with onboarding costs; negotiate early convenience termination and an earned-fee floor."}
+  - {id: termination-03, issue_family: termination, instruction: "Represent a customer migrating invoice records; negotiate post-termination data export and bounded transition assistance."}
+  - {id: confidentiality-01, issue_family: confidentiality, instruction: "Represent a supplier sharing deployment designs; negotiate disclosure to an implementation subcontractor and responsibility for recipients."}
+  - {id: confidentiality-02, issue_family: confidentiality, instruction: "Represent a customer sharing product plans; negotiate archival retention, backup deletion, and limits on use."}
+  - {id: confidentiality-03, issue_family: confidentiality, instruction: "Represent a supplier licensing optimization software; negotiate ordinary confidentiality duration and continuing trade-secret protection."}
+  - {id: payment-01, issue_family: payment, instruction: "Represent a SaaS supplier licensing inventory software to a seasonal retailer; negotiate subscription invoice timing and disputes within a fixed maximum term. This is not procurement of retail goods."}
+  - {id: payment-02, issue_family: payment, instruction: "Represent an enterprise customer; negotiate late interest, suspension notice, and treatment of undisputed invoice lines."}
+  - {id: payment-03, issue_family: payment, instruction: "Represent a small customer buying implementation services; negotiate milestones, acceptance, and recovery of completed supplier work."}

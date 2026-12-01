@@ -84,10 +84,25 @@ def test_duplicates_are_based_on_clause_not_rationale(corpus, study):
 
 
 def test_calibration_does_not_pass_on_too_little_evidence(corpus, study):
-    report = calibrate_margin(*corpus, corpus[2], study)
+    repeated = [
+        a.model_copy(
+            update={
+                "provenance": a.provenance.model_copy(
+                    update={"request_id": a.provenance.request_id + "-repeat"}
+                )
+            }
+        )
+        for a in corpus[2]
+    ]
+    report = calibrate_margin(*corpus, repeated, study)
     assert report["reliability_met"] is False
     assert report["selected_margin"] == 0.20
     assert report["interpretation"] == "exploratory_only"
+
+
+def test_calibration_rejects_cached_first_pass_as_independent_repeat(corpus, study):
+    with pytest.raises(ValueError, match="independent request IDs"):
+        calibrate_margin(*corpus, corpus[2], study)
 
 
 def test_pair_cap_is_deterministic_and_audited(corpus, study):

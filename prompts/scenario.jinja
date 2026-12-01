@@ -1,7 +1,30 @@
-Construct one original FICTIONAL B2B contract negotiation brief in the issue family
+Construct one original FICTIONAL B2B SOFTWARE OR SAAS contract negotiation brief in the issue family
 {{ issue_family }}. Coverage instruction: {{ coverage_instruction }}.
 Include represented_party, original_clause, counterparty_edit, deal_facts, history,
 negotiation_stage, and two to four hard_constraints (each with id and text).
 At least two substantively different revisions must be feasible under the same
 hard constraints. Do not supply a preferred answer, priority profile, or preference
 label. Use no real parties and copy no benchmark text. Return JSON only.
+
+Before answering, check that business facts, represented-party instructions, and
+hard constraints are jointly satisfiable. Do not create a business policy that
+contradicts a hard constraint. Clearly state precedence of liability caps and
+carve-outs. Do not simultaneously require signed acceptance for payment and make
+deemed acceptance trigger the same payment. If a constraint sets a deadline,
+specify its trigger and units. Keep at least two commercially realistic choices
+open within the guardrails. Do not prescribe every negotiable term as mandatory.
+Stay within software licensing, SaaS, or related software implementation services.
+
+Separate mandatory boundaries from negotiable objectives. Describe both the
+represented party's exposure and the costs or reciprocal duties it would assume;
+do not assume that a longer, broader, or more restrictive term always helps it.
+Give concrete business facts on which the parties could make different permissible
+trade-offs, without specifying how any priority profile should rank those choices.
+
+For every apparent exception to an absolute rule, either state that it is an
+explicit exception or state that the absolute rule takes precedence. Distinguish
+payment due dates from dispute resolution/escalation dates and specify whether
+payment is required while a dispute remains open. Distinguish minimum guarantees
+from maximum allowances; an upper bound is not a guaranteed entitlement. Check that
+these relationships are explicit in both the facts and constraints, rather than
+relying on the reader to invent a priority order.

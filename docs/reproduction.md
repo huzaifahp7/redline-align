@@ -45,6 +45,13 @@ disabled provider fallback. Endpoint-specific decoding/reasoning settings must b
 verified in the pilot. The client validates transport JSON; callers must validate
 the stage-specific response schema and attach provenance locally.
 
+## Live pilot
+
+The `pilot` command now implements real scenario, candidate, and assessment
+orchestration with a persistent run budget and unchanged-input resume. See
+`docs/pilot.md` for commands, accounting, diagnostics, and recovery. These outputs
+are excluded from study partitions; pilot findings are data-quality diagnostics.
+
 ## GPU work and actual research results
 
 GPU training has not been implemented or validated. Do not interpret the fixture
@@ -59,8 +66,8 @@ in `docs/tasks.md`. Production commands must verify expected input hashes, rejec
 fixture/pilot IDs, preserve immutable raw artifacts, and fail if the protocol is
 unfrozen or required model parameters are unresolved.
 
-No substantive findings can currently be reproduced because none have been
-generated. After experiments, publish redistributable data/checkpoints or download
+No policy-comparison findings have been generated. After experiments, publish
+redistributable data/checkpoints or download
 instructions with checksums, measured runtime, and commands mapping every reported
 table and figure to its input manifest. The quickstart report code is the initial
 example of that mapping.

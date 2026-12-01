@@ -17,6 +17,30 @@ and passes the relevant checks.
 - [x] Blinding maps, validity precedence, context bootstrap, missingness bounds.
 - [x] Registry-derived generation and audit counts.
 - [x] Offline pipeline, CSV/JSON reports, plots, tests, CI, documentation.
+- [x] Typed live pilot orchestration with two independent scoring passes.
+- [x] Durable per-run cost/request allowances and provider price ceilings.
+- [x] Pilot input snapshots, unchanged-input resume, and study-export exclusion.
+- [x] Pilot pair yield, profile reversals, validity, and agreement intervals.
+- [x] Complete pilot v2: 12 contexts, 48 candidates, 96 assessments; archive diagnostics.
+- [x] Verify frozen-snapshot report replay with all network calls blocked.
+
+## Immediate review gate
+
+- [x] Record Huzaifa's three diagnostic reviews and explicit R2 clarification (2026-12-01).
+- [x] Record Alex's agreement as reported by Huzaifa; distinguish it from independent labels.
+- [ ] Collect separate author responses on the fresh blinded v3 packet.
+- [ ] Review all pilot scenarios for coherent constraints and feasible alternatives.
+- [x] Implement explicit validity checks and grading anchors in the dated v3 amendment.
+- [ ] Evaluate v3 data quality and fresh human annotations before production scaling.
+- [ ] Decide which lecture-inspired diagnostics to adopt from `docs/review_plan.md`.
+
+See `docs/pilot_results.md`: 17/48 candidates pass automated validity, only seven
+pairs are strictly ranked under both profiles, and none reverse. The pilot does
+not meet calibration evidence requirements. Study generation/training is pending.
+
+Huzaifa identifies a Protect/Close reversal in R3 that both AI passes miss; see
+`docs/annotation_review_01.md`. This selected human diagnostic does not replace
+the original AI-derived counts or establish population-level agreement.
 
 ## Before study data collection
 
@@ -25,12 +49,11 @@ and passes the relevant checks.
    Amend sample size before outcome inspection if necessary.
 3. Pilot model/provider support, reasoning/decoding settings, exact base revision,
    token usage, and cost. Freeze versions and disable silent fallback.
-4. Implement typed orchestration for scenario, candidate, and assessment generation.
-   Attach IDs/provenance locally and validate returned payloads.
-5. Add per-stage request manifests and enforceable spend/request limits. Current
-   retry limits bound individual requests, not the total study budget.
-6. Add pilot/production separation, immutable run directories, and a freeze manifest
-   enforced by production commands.
+4. Extend the implemented pilot orchestration to production stages after pilot review.
+   Preserve local IDs/provenance and typed response validation.
+5. Reconcile live pilot cost/reservations with provider records; set production budgets.
+6. Extend pilot input snapshots and isolation to a study freeze manifest enforced
+   by every production command.
 7. Finalize scenario coverage and human review forms. Log duplicate adjudication
    and replacement generation before splitting.
 

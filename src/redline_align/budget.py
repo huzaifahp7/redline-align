@@ -1,6 +1,5 @@
 """Durable request reservations, including ambiguous and retried provider calls."""
 
-import json
 import math
 import sqlite3
 from pathlib import Path
@@ -34,8 +33,10 @@ class RequestBudget:
         settings = canonical_json({"limit": limit_usd, "attempts": max_attempts, "prices": prices})
         with self._connect() as db:
             db.execute("CREATE TABLE IF NOT EXISTS settings (id INTEGER PRIMARY KEY, value TEXT)")
-            db.execute("CREATE TABLE IF NOT EXISTS attempts "
-                       "(id TEXT PRIMARY KEY, reserved REAL, actual REAL, status TEXT)")
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS attempts "
+                "(id TEXT PRIMARY KEY, reserved REAL, actual REAL, status TEXT)"
+            )
             db.execute("INSERT OR IGNORE INTO settings VALUES (1, ?)", (settings,))
             if db.execute("SELECT value FROM settings WHERE id=1").fetchone()[0] != settings:
                 raise ValueError("Budget settings changed; resume with the original configuration")
@@ -59,7 +60,9 @@ class RequestBudget:
         with self._connect() as db:
             db.execute("BEGIN IMMEDIATE")
             if db.execute("SELECT 1 FROM attempts WHERE id=?", (attempt_id,)).fetchone():
-                raise BudgetExceeded("Attempt already reserved; reconcile interrupted request first")
+                raise BudgetExceeded(
+                    "Attempt already reserved; reconcile interrupted request first"
+                )
             count, charged = db.execute(
                 "SELECT COUNT(*), COALESCE(SUM(COALESCE(actual, reserved)), 0) FROM attempts"
             ).fetchone()
@@ -69,7 +72,8 @@ class RequestBudget:
 
     def reconcile(self, attempt_id: str, raw: dict | None, *, status: str) -> None:
         """Use provider-reported cost when available, otherwise keep the reservation."""
-        value = (raw or {}).get("usage", {}).get("cost")
+        usage = raw.get("usage") if isinstance(raw, dict) else None
+        value = usage.get("cost") if isinstance(usage, dict) else None
         actual = None
         if isinstance(value, (int, float)) and not isinstance(value, bool):
             if math.isfinite(value) and value >= 0:
