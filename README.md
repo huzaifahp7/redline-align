@@ -6,9 +6,10 @@ Codebase for preference-conditioned contract redlining. The study compares condi
 protocol. The quickstart uses designed fixtures and simulated judgments. The pilot
 collects separate diagnostic data; neither command trains a policy model.
 
-As of 2026-12-01, v3 generated 12 scenarios but its audit requests were blocked by
-the OpenRouter key allowance (HTTP 402). See the [handoff](docs/handoff_2026-12-01.md)
-before resuming; recorded failures are preserved and are not automatically retried.
+As of 2026-12-01, v3 resumed after credit recovery and finished eligible processing:
+3/12 scenarios passed the audit, 11 schema-valid candidates received 22 assessments,
+and retained preferences were unstable on repeat. Read the [v3 results](docs/pilot_v3_results.md)
+before scaling. The study remains draft and no policy has been trained.
 
 ## Setup
 
@@ -76,16 +77,19 @@ including retries. Provider token-price ceilings are sent on every request. Miss
 cost information retains its reservation. The report distinguishes reported costs
 from unsettled amounts; provider billing remains authoritative.
 
-Inspect `runs/pilot-v3/report.md`, `report.json`, and `blinded_review/packet.md`. The report
+Inspect `runs/pilot-v3/report.md` and `report.json`. The report
 covers schema failures, constraint validity, profile reversals, pair yield, and
 repeat-label agreement with transaction-bootstrap intervals. Pilot data are excluded
 from study training exports and cannot freeze the study's calibration margin.
 See [pilot operation and recovery](docs/pilot.md).
 
-Pilot v2 has completed. The [v3 amendment](docs/pilot_v3_plan.md) records the
-revised scoring anchors and fresh coverage before new outcomes. Read the [v2 results](docs/pilot_results.md) and
-[author review priorities](docs/review_plan.md) before scaling: candidate validity
-and preference-pair coverage are currently insufficient for study calibration.
+V3's planned pair-review packet could not be created because two issue families
+lack a complete candidate set; `blinded_review/selection_status.json` records why.
+Start author review with `runs/pilot-v3/scenario_review/packet.md`, which presents
+all 12 scenarios without AI verdicts. The [v3 results](docs/pilot_v3_results.md)
+and [review priorities](docs/review_plan.md) explain the remaining measurement work.
+The [v3 amendment](docs/pilot_v3_plan.md) preserves the prospective changes, and
+the [v2 results](docs/pilot_results.md) preserve the preceding diagnostic outcomes.
 
 ## Offline quickstart
 

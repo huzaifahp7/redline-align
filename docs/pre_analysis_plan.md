@@ -279,6 +279,23 @@ Archive configurations, raw responses, processed data, adapters, outputs, judgme
 and scripts for every reported result. Publish only redistributable artifacts with
 data/model cards and appropriate attribution.
 
+## Pilot-informed amendments before study collection
+
+On 2026-12-01, v3 retained the declared profile weights and dimensions while adding
+explicit grading anchors, reciprocal-obligation evidence, and scope/precedence
+checks. The amendment followed v2 outcomes and author development feedback and
+was written before v3 generation. Credit-rejected audit requests were subsequently
+recovered with unchanged inference inputs and archived attempts.
+
+V3's scenario coverage and repeated preference directions are insufficient for
+calibration. All v3 examples remain development data. See `docs/pilot_v3_plan.md`,
+`docs/pilot_v3_recovery.md`, and `docs/pilot_v3_results.md` for the exact observation
+history. No main-study margin, sample size, weight, endpoint, or checkpoint rule
+has been selected from these pilot outcomes. Structured scenario construction
+and human adjudication are the next development steps, before another prospective
+amendment or study freeze. Cross-pilot comparisons are descriptive because both
+contexts and measurement rules differ.
+
 ## Sources
 
 - [TRL DPO trainer](https://huggingface.co/docs/trl/dpo_trainer)

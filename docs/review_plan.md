@@ -2,7 +2,8 @@
 
 Prepared 2026-11-29 after inspection of pilot v2. These are review priorities and
 proposed amendments, not adopted changes to the primary endpoint or frozen rules.
-No new paid requests, training, commits, or pushes are part of this status review.
+That original status review did not include new paid requests, training, commits,
+or pushes; later authorized pilot work is recorded below.
 
 Update 2026-12-01: Huzaifa's batch-01 labels and R2 clarification are recorded.
 See `docs/annotation_review_01.md` for the comparison with both AI passes and
@@ -10,11 +11,19 @@ proposed follow-up. Huzaifa subsequently reported Alex's agreement and authorize
 the v3 amendment (`docs/pilot_v3_plan.md`). Separately submitted independent Alex
 labels remain unavailable; the reported agreement does not establish reliability.
 
+Later on 2026-12-01, v3 resumed after credit recovery and completed eligible
+processing. Only 3/12 scenarios passed the automated audit, and none of seven
+retained profile pairs at margin 0.05 retained their preference direction on
+repeat (two reversed, three tied, two failed repeat validity). See
+`docs/pilot_v3_results.md`. All 12 v3 scenarios are now available for development
+review, with AI verdicts omitted. No fresh human labels have been received.
+
 ## Review order
 
-1. **Data coherence and validity.** Start with the three-item diagnostic batch in
-   `runs/pilot-v2/review_batch_01/packet.md`. Then review all 12 pilot scenarios,
-   especially whether guardrails can hold simultaneously and permit alternatives.
+1. **Data coherence and validity.** Start with all 12 scenarios in
+   `runs/pilot-v3/scenario_review/packet.md`. Submit separate author labels before
+   consulting the private AI mapping; the v2 three-item review is already recorded.
+   Check whether guardrails can hold simultaneously and permit alternatives.
    Distinguish a problematic current clause (allowed) from contradictory mandatory
    constraints (not allowed). Check candidates against explicit inputs, including
    the scope of exceptions, deadlines, survival provisions, and invented facts.
@@ -23,7 +32,9 @@ labels remain unavailable; the reported agreement does not establish reliability
    represented party. Identify observable distinctions among commercial alignment,
    negotiation quality, acceptability, and closure. Grading currently compresses
    into the middle category. Request examples at each grade and counterexamples;
-   do not request guaranteed profile reversals.
+   do not request guaranteed profile reversals. After scenario review, adjudicate
+   the repeat validity/direction changes recorded in
+   `runs/pilot-v3/repeat_disagreement_diagnostics.json` against exact candidate text.
 3. **The research claim and pre-analysis plan.** Review
    `docs/pre_analysis_plan.md` and `docs/decisions.md`: confirm the conditional versus
    pooled primary comparison, profile-exposure caveat, shuffled control, six matched
