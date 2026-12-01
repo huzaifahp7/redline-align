@@ -6,6 +6,10 @@ Codebase for preference-conditioned contract redlining. The study compares condi
 protocol. The quickstart uses designed fixtures and simulated judgments. The pilot
 collects separate diagnostic data; neither command trains a policy model.
 
+As of 2026-12-01, v3 generated 12 scenarios but its audit requests were blocked by
+the OpenRouter key allowance (HTTP 402). See the [handoff](docs/handoff_2026-12-01.md)
+before resuming; recorded failures are preserved and are not automatically retried.
+
 ## Setup
 
 Use Python 3.12 and [uv](https://docs.astral.sh/uv/). From the repository root:

@@ -32,6 +32,8 @@ and passes the relevant checks.
 - [ ] Review all pilot scenarios for coherent constraints and feasible alternatives.
 - [x] Implement explicit validity checks and grading anchors in the dated v3 amendment.
 - [ ] Evaluate v3 data quality and fresh human annotations before production scaling.
+- [ ] Resolve v3's OpenRouter allowance failure and design an explicit recorded retry;
+  see `docs/handoff_2026-12-01.md`. Twelve scenarios exist; audit calls returned HTTP 402.
 - [ ] Decide which lecture-inspired diagnostics to adopt from `docs/review_plan.md`.
 
 See `docs/pilot_results.md`: 17/48 candidates pass automated validity, only seven
