@@ -21,6 +21,7 @@ unfrozen pending pilot and data checks.
 
 | Version | Date | Change | Available outcome information |
 | --- | --- | --- | --- |
+| Pilot v3 recovery | 2026-12-01 | After user-confirmed top-up, requeue only verified HTTP 402 failures with archived state and unchanged inference inputs/budgets | Twelve generated v3 scenarios; no v3 audit judgments or candidate assessments at recovery authorization |
 | Pilot v3 stopped | 2026-12-01 | Preserve 12 generated scenarios and 12 HTTP 402 audit failures; stop at user's request | No v3 audit judgments, candidates, or assessments; no new scientific conclusions |
 | Pilot v3 | 2026-12-01 | Adopt scope/precedence checks and dimension anchors; select fresh blinded review before scoring; retain weights and thresholds | All v2 pilot data, Huzaifa's selected reviews, and Alex's agreement reported by Huzaifa; no v3 outcomes at amendment time |
 | Author review 01 | 2026-12-01 | Preserve Huzaifa's labels and R2 clarification separately; document AI comparison and proposed rubric changes | Three selected pilot review items from one author; no policy or study-test outputs |

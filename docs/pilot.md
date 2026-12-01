@@ -64,6 +64,11 @@ request failures remain failures; content is not repeatedly regenerated until it
 looks desirable. Missing parents produce explicitly skipped downstream tasks.
 The command returns a nonzero exit status if requests are incomplete.
 
+For explicitly authorized recovery after a credit top-up, use the narrowly scoped
+[HTTP 402 recovery procedure](pilot_v3_recovery.md). It archives failures and the
+budget before requeuing verified credit rejections, retaining all previous attempts
+and reservations. Ordinary resume still does not retry stored failures.
+
 Changed source/config/prompt inputs are rejected for the same output directory.
 Create an explicit new pilot ID/config and output directory for a changed design;
 retain the previous run and document the change. A new pilot also has a new budget,
