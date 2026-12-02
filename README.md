@@ -15,12 +15,15 @@ Start the [L4 smoke test](docs/gpu_training.md) before study training.
 Both authors' [12-scenario reviews](docs/annotation_review_03.md) are now recorded.
 They match on 9/12 coherence labels and 9/12 feasibility labels. Five scenarios
 need author adjudication; three others share a coherent label from both authors
-but were flagged by the automated audit. Candidate-ranking review remains pending.
+but were flagged by the automated audit. Those v3 adjudications remain pending.
 
-Both authors' [v4-R2 candidate reviews](docs/annotation_review_04.md) are recorded:
-scenario coherent, A valid, B uncertain, and both profile rankings skipped.
-The predicted reversal after clarifying B remains a hypothesis. Three v4 packet
-items and the main-study human audits remain pending.
+Both authors' [complete v4 candidate reviews](docs/annotation_review_05.md) are
+recorded. R1 favors A for both profiles; R2 remains unranked; R3 and R4 show
+matching profile reversals from both authors. The AI grades tie on R3 and exclude
+B on R4, identifying grading and validity-interpretation issues to investigate.
+The [original R2 reviews](docs/annotation_review_04.md) remain separate from
+Huzaifa's informed revision and Alex's carry-over. These are four development
+cases; the main-study human audits and six DPO jobs remain pending.
 
 ## Setup
 

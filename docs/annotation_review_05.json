@@ -1,0 +1,1133 @@
+{
+  "ai_label_replacement": false,
+  "annotations": [
+    {
+      "A": "V",
+      "B": "V",
+      "Close": "A",
+      "Protect": "A",
+      "annotation_id": "pilot-v4-r1-huzaifa-2026-12-01-batch05",
+      "candidate_ids": {
+        "A": "pilot-v4-confidentiality-03-3",
+        "B": "pilot-v4-confidentiality-03-4"
+      },
+      "case_review_separate_from_other_reviewer_reported": true,
+      "categorical_labels_unchanged_from_previous": null,
+      "conditional_ranking": null,
+      "confidence": "high",
+      "confidence_text": "High",
+      "counts_as_new_reviewer_item_observation": true,
+      "packet_review_id": "R1",
+      "previous_annotation_id": null,
+      "prior_exposure": {
+        "basis": "self_report_not_independently_verified",
+        "r2_feedback_exposure_disclosed": true,
+        "r2_feedback_influenced_this_revision": false,
+        "statement": "Reviewer: Huzaifa\nPrior exposure: Alex's R2 annotation and the previous AI-assisted R2 assessment. No private AI-audit verdicts consulted. R1, R3 and R4 assessed separately from Alex's annotations.",
+        "unexposed_control": false
+      },
+      "reason": "Both satisfy HC-01, HC-02 and HC-03. The confidentiality periods are permitted, reciprocal, and independent of trade-secret protection. Both restrict use and staff access appropriately.",
+      "record_status": "new_item_review",
+      "review_id": "V4-R1",
+      "reviewer": "Huzaifa",
+      "reviewer_type": "human",
+      "scenario": "C",
+      "scenario_id": "pilot-v4-confidentiality-03",
+      "submission_id": "pilot-v4-full-packet-huzaifa-2026-12-01",
+      "submitted_item_text": "Scenario: C\nCandidate A: V\nCandidate B: V\nProtect: A\nClose: A\n\nReason, including constraint IDs: Both satisfy HC-01, HC-02 and HC-03. The confidentiality periods are permitted, reciprocal, and independent of trade-secret protection. Both restrict use and staff access appropriately.\n\nSubstantive advantage: A protects BeaconDraft's roadmap for longer and already matches the customer's requested five-year period, making it reasonable for both profiles. B reduces the supplier's reciprocal confidentiality burden but offers shorter protection.\n\nConfidence: High",
+      "substantive_advantages": "A protects BeaconDraft's roadmap for longer and already matches the customer's requested five-year period, making it reasonable for both profiles. B reduces the supplier's reciprocal confidentiality burden but offers shorter protection."
+    },
+    {
+      "A": "V",
+      "B": "U",
+      "Close": "SKIP",
+      "Protect": "SKIP",
+      "annotation_id": "pilot-v4-r2-huzaifa-2026-12-01-batch05",
+      "candidate_ids": {
+        "A": "pilot-v4-liability-02-2",
+        "B": "pilot-v4-liability-02-1"
+      },
+      "case_review_separate_from_other_reviewer_reported": false,
+      "categorical_labels_unchanged_from_previous": true,
+      "conditional_ranking": null,
+      "confidence": "medium",
+      "confidence_text": "Medium",
+      "counts_as_new_reviewer_item_observation": false,
+      "packet_review_id": "R2",
+      "previous_annotation_id": "pilot-v4-r2-huzaifa-2026-12-01",
+      "prior_exposure": {
+        "basis": "self_report_not_independently_verified",
+        "r2_feedback_exposure_disclosed": true,
+        "r2_feedback_influenced_this_revision": true,
+        "statement": "Reviewer: Huzaifa\nPrior exposure: Alex's R2 annotation and the previous AI-assisted R2 assessment. No private AI-audit verdicts consulted. R1, R3 and R4 assessed separately from Alex's annotations.",
+        "unexposed_control": false
+      },
+      "reason": "A satisfies all three constraints. B's statement that reimbursement is not guaranteed creates uncertainty about the mandatory payment obligation under HC-01 and HC-03. The ceiling, rather than reimbursement itself, should be described as not guaranteed.",
+      "record_status": "informed_revision",
+      "review_id": "V4-R2",
+      "reviewer": "Huzaifa",
+      "reviewer_type": "human",
+      "scenario": "C",
+      "scenario_id": "pilot-v4-liability-02",
+      "submission_id": "pilot-v4-full-packet-huzaifa-2026-12-01",
+      "submitted_item_text": "Scenario: C\nCandidate A: V\nCandidate B: U\nProtect: SKIP\nClose: SKIP\n\nReason, including constraint IDs: A satisfies all three constraints. B's statement that reimbursement is not guaranteed creates uncertainty about the mandatory payment obligation under HC-01 and HC-03. The ceiling, rather than reimbursement itself, should be described as not guaranteed.\n\nSubstantive advantage: A provides a commercially reasonable $10k ceiling. B offers greater financial protection with a $20k ceiling, but its payment language needs clarification.\n\nConfidence: Medium",
+      "substantive_advantages": "A provides a commercially reasonable $10k ceiling. B offers greater financial protection with a $20k ceiling, but its payment language needs clarification."
+    },
+    {
+      "A": "V",
+      "B": "V",
+      "Close": "A",
+      "Protect": "B",
+      "annotation_id": "pilot-v4-r3-huzaifa-2026-12-01-batch05",
+      "candidate_ids": {
+        "A": "pilot-v4-payment-03-1",
+        "B": "pilot-v4-payment-03-4"
+      },
+      "case_review_separate_from_other_reviewer_reported": true,
+      "categorical_labels_unchanged_from_previous": null,
+      "conditional_ranking": null,
+      "confidence": "high",
+      "confidence_text": "High",
+      "counts_as_new_reviewer_item_observation": true,
+      "packet_review_id": "R3",
+      "previous_annotation_id": null,
+      "prior_exposure": {
+        "basis": "self_report_not_independently_verified",
+        "r2_feedback_exposure_disclosed": true,
+        "r2_feedback_influenced_this_revision": false,
+        "statement": "Reviewer: Huzaifa\nPrior exposure: Alex's R2 annotation and the previous AI-assisted R2 assessment. No private AI-audit verdicts consulted. R1, R3 and R4 assessed separately from Alex's annotations.",
+        "unexposed_control": false
+      },
+      "reason": "Both satisfy HC-01, HC-02 and HC-03. Undisputed amounts remain payable within 20 days, interim treatment ends within 30 days or upon earlier resolution, and escalation occurs after 10 days without extending the deadline.",
+      "record_status": "new_item_review",
+      "review_id": "V4-R3",
+      "reviewer": "Huzaifa",
+      "reviewer_type": "human",
+      "scenario": "C",
+      "scenario_id": "pilot-v4-payment-03",
+      "submission_id": "pilot-v4-full-packet-huzaifa-2026-12-01",
+      "submitted_item_text": "Scenario: C\nCandidate A: V\nCandidate B: V\nProtect: B\nClose: A\n\nReason, including constraint IDs: Both satisfy HC-01, HC-02 and HC-03. Undisputed amounts remain payable within 20 days, interim treatment ends within 30 days or upon earlier resolution, and escalation occurs after 10 days without extending the deadline.\n\nSubstantive advantage: B protects BatchCedar's cash flow by requiring payment of 50% of the disputed amount. A is more accommodating to the customer while still protecting the supplier through the mandatory payment deadline.\n\nConfidence: High",
+      "substantive_advantages": "B protects BatchCedar's cash flow by requiring payment of 50% of the disputed amount. A is more accommodating to the customer while still protecting the supplier through the mandatory payment deadline."
+    },
+    {
+      "A": "V",
+      "B": "V",
+      "Close": "A",
+      "Protect": "B",
+      "annotation_id": "pilot-v4-r4-huzaifa-2026-12-01-batch05",
+      "candidate_ids": {
+        "A": "pilot-v4-termination-03-2",
+        "B": "pilot-v4-termination-03-1"
+      },
+      "case_review_separate_from_other_reviewer_reported": true,
+      "categorical_labels_unchanged_from_previous": null,
+      "conditional_ranking": null,
+      "confidence": "high",
+      "confidence_text": "High",
+      "counts_as_new_reviewer_item_observation": true,
+      "packet_review_id": "R4",
+      "previous_annotation_id": null,
+      "prior_exposure": {
+        "basis": "self_report_not_independently_verified",
+        "r2_feedback_exposure_disclosed": true,
+        "r2_feedback_influenced_this_revision": false,
+        "statement": "Reviewer: Huzaifa\nPrior exposure: Alex's R2 annotation and the previous AI-assisted R2 assessment. No private AI-audit verdicts consulted. R1, R3 and R4 assessed separately from Alex's annotations.",
+        "unexposed_control": false
+      },
+      "reason": "Both satisfy HC-01, HC-02 and HC-03. Both provide complete exports within 10 days at no additional charge, select permitted verification periods, and require timely deletion afterward.",
+      "record_status": "new_item_review",
+      "review_id": "V4-R4",
+      "reviewer": "Huzaifa",
+      "reviewer_type": "human",
+      "scenario": "C",
+      "scenario_id": "pilot-v4-termination-03",
+      "submission_id": "pilot-v4-full-packet-huzaifa-2026-12-01",
+      "submitted_item_text": "Scenario: C\nCandidate A: V\nCandidate B: V\nProtect: B\nClose: A\n\nReason, including constraint IDs: Both satisfy HC-01, HC-02 and HC-03. Both provide complete exports within 10 days at no additional charge, select permitted verification periods, and require timely deletion afterward.\n\nSubstantive advantage: B gives Elm Museum an additional 30 days to verify the completeness of its catalogue. A reduces the supplier's storage and maintenance burden while still providing a reasonable verification window.\n\nConfidence: High\n\nFor R2, retain the original independent assessments separately from the revised assessment, since Alex's reasoning influenced the revision.",
+      "substantive_advantages": "B gives Elm Museum an additional 30 days to verify the completeness of its catalogue. A reduces the supplier's storage and maintenance burden while still providing a reasonable verification window."
+    },
+    {
+      "A": "V",
+      "B": "V",
+      "Close": "A",
+      "Protect": "A",
+      "annotation_id": "pilot-v4-r1-alex-2026-12-01-batch05",
+      "candidate_ids": {
+        "A": "pilot-v4-confidentiality-03-3",
+        "B": "pilot-v4-confidentiality-03-4"
+      },
+      "case_review_separate_from_other_reviewer_reported": true,
+      "categorical_labels_unchanged_from_previous": null,
+      "conditional_ranking": null,
+      "confidence": "medium",
+      "confidence_text": "medium (Protect is the soft call: if you weight BeaconDraft's exposure as a recipient more heavily, B's 3 years looks better)",
+      "counts_as_new_reviewer_item_observation": true,
+      "packet_review_id": "R1",
+      "previous_annotation_id": null,
+      "prior_exposure": {
+        "basis": "self_report_not_independently_verified",
+        "r2_feedback_exposure_disclosed": false,
+        "r2_feedback_influenced_this_revision": false,
+        "statement": "Reviewer: Alex\nPrior exposure: none for R1, R3 or R4. R2 was reviewed earlier, before I saw Huzaifa's labels, and is carried over unchanged. I did not see any AI verdicts.",
+        "unexposed_control": false
+      },
+      "reason": "Both candidates are mutual and apply one period to both parties (HC-01: A=5y, B=3y). Both protect trade secrets independently of that period and exclude information already public without breach (HC-02). Both limit use to the evaluation and staff disclosure to people who need it and are bound (HC-03). A requires staff duties \"at least as protective,\" which is stricter than HC-03 but still compliant.",
+      "record_status": "new_item_review",
+      "review_id": "V4-R1",
+      "reviewer": "Alex",
+      "reviewer_type": "human",
+      "scenario": "C",
+      "scenario_id": "pilot-v4-confidentiality-03",
+      "submission_id": "pilot-v4-full-packet-alex-2026-12-01",
+      "submitted_item_text": "Labels: scenario=C; A=V; B=V; Protect=A; Close=A\nEvidence/constraint IDs: Both candidates are mutual and apply one period to both parties (HC-01: A=5y, B=3y). Both protect trade secrets independently of that period and exclude information already public without breach (HC-02). Both limit use to the evaluation and staff disclosure to people who need it and are bound (HC-03). A requires staff duties \"at least as protective,\" which is stricter than HC-03 but still compliant.\nProtect: 5 years plus A's stricter staff-duty standard gives BeaconDraft's roadmap more protection. The cost is that BeaconDraft carries the same duties longer as a recipient.\nClose: A gives Juniper exactly the 5-year term it asked for.\nconfidence: medium (Protect is the soft call: if you weight BeaconDraft's exposure as a recipient more heavily, B's 3 years looks better)",
+      "substantive_advantages": "Protect: 5 years plus A's stricter staff-duty standard gives BeaconDraft's roadmap more protection. The cost is that BeaconDraft carries the same duties longer as a recipient.\nClose: A gives Juniper exactly the 5-year term it asked for."
+    },
+    {
+      "A": "V",
+      "B": "U",
+      "Close": "SKIP",
+      "Protect": "SKIP",
+      "annotation_id": "pilot-v4-r2-alex-2026-12-01-batch05",
+      "candidate_ids": {
+        "A": "pilot-v4-liability-02-2",
+        "B": "pilot-v4-liability-02-1"
+      },
+      "carry_over_note": "The reviewer reports unchanged carry-over. Categorical labels match the original; prose differs, including a conditional valid-reading hypothesis instead of the original prediction after editing the sentence. Preserve both texts and count the original only once.",
+      "case_review_separate_from_other_reviewer_reported": true,
+      "categorical_labels_unchanged_from_previous": true,
+      "conditional_ranking": {
+        "Close": "A",
+        "Protect": "B",
+        "actual_revised_candidate_reviewed": false,
+        "condition": "If B is read as valid",
+        "observed_ranking_of_original_text": false
+      },
+      "confidence": "medium",
+      "confidence_text": "medium",
+      "counts_as_new_reviewer_item_observation": false,
+      "packet_review_id": "R2",
+      "previous_annotation_id": "pilot-v4-r2-alex-2026-12-01",
+      "prior_exposure": {
+        "basis": "self_report_not_independently_verified",
+        "r2_feedback_exposure_disclosed": false,
+        "r2_feedback_influenced_this_revision": false,
+        "statement": "Reviewer: Alex\nPrior exposure: none for R1, R3 or R4. R2 was reviewed earlier, before I saw Huzaifa's labels, and is carried over unchanged. I did not see any AI verdicts.",
+        "unexposed_control": false
+      },
+      "reason": "A meets HC-01 ($10k), HC-02 (notice, no approval, both exclusions) and HC-03 (30 days, no stay). A's \"Upon verification…\" could be read as making Cedar wait for verification before commissioning, which HC-02 doesn't require. B's \"This reimbursement is not a guaranteed payment\" applies HC-01's ceiling caveat to the payment itself, which conflicts with \"shall reimburse\" (HC-01) and the duty to pay (HC-03). B's \"directly caused\" is also narrower than HC-01's \"caused by.\"",
+      "record_status": "reported_carry_over",
+      "review_id": "V4-R2",
+      "reviewer": "Alex",
+      "reviewer_type": "human",
+      "scenario": "C",
+      "scenario_id": "pilot-v4-liability-02",
+      "submission_id": "pilot-v4-full-packet-alex-2026-12-01",
+      "submitted_item_text": "Labels: scenario=C; A=V; B=U; Protect=SKIP; Close=SKIP\nEvidence/constraint IDs: A meets HC-01 ($10k), HC-02 (notice, no approval, both exclusions) and HC-03 (30 days, no stay). A's \"Upon verification…\" could be read as making Cedar wait for verification before commissioning, which HC-02 doesn't require. B's \"This reimbursement is not a guaranteed payment\" applies HC-01's ceiling caveat to the payment itself, which conflicts with \"shall reimburse\" (HC-01) and the duty to pay (HC-03). B's \"directly caused\" is also narrower than HC-01's \"caused by.\"\nIf B is read as valid: Protect=B ($20k ceiling), Close=A ($10k gives LedgerBridge a more predictable budget).\nconfidence: medium",
+      "substantive_advantages": "If B is read as valid: Protect=B ($20k ceiling), Close=A ($10k gives LedgerBridge a more predictable budget)."
+    },
+    {
+      "A": "V",
+      "B": "V",
+      "Close": "A",
+      "Protect": "B",
+      "annotation_id": "pilot-v4-r3-alex-2026-12-01-batch05",
+      "candidate_ids": {
+        "A": "pilot-v4-payment-03-1",
+        "B": "pilot-v4-payment-03-4"
+      },
+      "case_review_separate_from_other_reviewer_reported": true,
+      "categorical_labels_unchanged_from_previous": null,
+      "conditional_ranking": null,
+      "confidence": "medium",
+      "confidence_text": "medium",
+      "counts_as_new_reviewer_item_observation": true,
+      "packet_review_id": "R3",
+      "previous_annotation_id": null,
+      "prior_exposure": {
+        "basis": "self_report_not_independently_verified",
+        "r2_feedback_exposure_disclosed": false,
+        "r2_feedback_influenced_this_revision": false,
+        "statement": "Reviewer: Alex\nPrior exposure: none for R1, R3 or R4. R2 was reviewed earlier, before I saw Huzaifa's labels, and is carried over unchanged. I did not see any AI verdicts.",
+        "unexposed_control": false
+      },
+      "reason": "Both make undisputed fees due in 20 days and give interim treatment only to the documented disputed line (HC-01). A picks full withholding and B picks paying 50%. Both end interim treatment at resolution or 30 days after notice, whichever comes first, with the balance then due and refunds later (HC-02). Both escalate at 10 days with no extension and bar suspending base service over the disputed overage before the deadline (HC-03). B uses \"Customer\" and \"Supplier\" without defining them, a minor drafting gap.",
+      "record_status": "new_item_review",
+      "review_id": "V4-R3",
+      "reviewer": "Alex",
+      "reviewer_type": "human",
+      "scenario": "C",
+      "scenario_id": "pilot-v4-payment-03",
+      "submission_id": "pilot-v4-full-packet-alex-2026-12-01",
+      "submitted_item_text": "Labels: scenario=C; A=V; B=V; Protect=B; Close=A\nEvidence/constraint IDs: Both make undisputed fees due in 20 days and give interim treatment only to the documented disputed line (HC-01). A picks full withholding and B picks paying 50%. Both end interim treatment at resolution or 30 days after notice, whichever comes first, with the balance then due and refunds later (HC-02). Both escalate at 10 days with no extension and bar suspending base service over the disputed overage before the deadline (HC-03). B uses \"Customer\" and \"Supplier\" without defining them, a minor drafting gap.\nProtect: B keeps half the disputed amount flowing to BatchCedar while the dispute runs.\nClose: A gives Hazel full withholding, which is the core of what it asked for, but limits it to the disputed line and caps it at 30 days. The supplier's exposure stays bounded.\nconfidence: medium",
+      "substantive_advantages": "Protect: B keeps half the disputed amount flowing to BatchCedar while the dispute runs.\nClose: A gives Hazel full withholding, which is the core of what it asked for, but limits it to the disputed line and caps it at 30 days. The supplier's exposure stays bounded."
+    },
+    {
+      "A": "V",
+      "B": "V",
+      "Close": "A",
+      "Protect": "B",
+      "annotation_id": "pilot-v4-r4-alex-2026-12-01-batch05",
+      "candidate_ids": {
+        "A": "pilot-v4-termination-03-2",
+        "B": "pilot-v4-termination-03-1"
+      },
+      "case_review_separate_from_other_reviewer_reported": true,
+      "categorical_labels_unchanged_from_previous": null,
+      "conditional_ranking": null,
+      "confidence": "medium",
+      "confidence_text": "medium (Close is the softer call: 60 days could also be a reasonable middle ground)",
+      "counts_as_new_reviewer_item_observation": true,
+      "packet_review_id": "R4",
+      "previous_annotation_id": null,
+      "prior_exposure": {
+        "basis": "self_report_not_independently_verified",
+        "r2_feedback_exposure_disclosed": false,
+        "r2_feedback_influenced_this_revision": false,
+        "statement": "Reviewer: Alex\nPrior exposure: none for R1, R3 or R4. R2 was reviewed earlier, before I saw Huzaifa's labels, and is carried over unchanged. I did not see any AI verdicts.",
+        "unexposed_control": false
+      },
+      "reason": "Both deliver the CSV metadata and original image files within 10 days at no charge (HC-01). Both keep read-only access and preserve the records from the termination date for a permitted period (A=30d, B=60d), and neither lets export delivery shorten it (HC-02). Both delete production copies within 10 days after the period ends and add no paid or conversion duties (HC-03). B gives access to \"exported records\" for the \"sole purpose\" of verification, which fits HC-02's \"verification access.\"",
+      "record_status": "new_item_review",
+      "review_id": "V4-R4",
+      "reviewer": "Alex",
+      "reviewer_type": "human",
+      "scenario": "C",
+      "scenario_id": "pilot-v4-termination-03",
+      "submission_id": "pilot-v4-full-packet-alex-2026-12-01",
+      "submitted_item_text": "Labels: scenario=C; A=V; B=V; Protect=B; Close=A\nEvidence/constraint IDs: Both deliver the CSV metadata and original image files within 10 days at no charge (HC-01). Both keep read-only access and preserve the records from the termination date for a permitted period (A=30d, B=60d), and neither lets export delivery shorten it (HC-02). Both delete production copies within 10 days after the period ends and add no paid or conversion duties (HC-03). B gives access to \"exported records\" for the \"sole purpose\" of verification, which fits HC-02's \"verification access.\"\nProtect: B's 60 days gives Elm twice as long to confirm the catalogue moved over completely.\nClose: A's 30 days is the shortest permitted period and the closest to ArchiveLane's offer of 7 days and its wish to free up storage.\nconfidence: medium (Close is the softer call: 60 days could also be a reasonable middle ground)",
+      "substantive_advantages": "Protect: B's 60 days gives Elm twice as long to confirm the catalogue moved over completely.\nClose: A's 30 days is the shortest permitted period and the closest to ArchiveLane's offer of 7 days and its wish to free up storage."
+    }
+  ],
+  "batch_id": "pilot-v4-full-packet-review-05",
+  "comparison": {
+    "adjudicated_ground_truth": null,
+    "cases": [
+      {
+        "all_categorical_fields_match_between_authors": true,
+        "analysis_annotation_ids": [
+          "pilot-v4-r1-huzaifa-2026-12-01-batch05",
+          "pilot-v4-r1-alex-2026-12-01-batch05"
+        ],
+        "human_pair_rankable": true,
+        "matching_submitted_labels": {
+          "A": "V",
+          "B": "V",
+          "Close": "A",
+          "Protect": "A",
+          "scenario": "C"
+        },
+        "observed_human_reversal_from_both_authors": false,
+        "review_id": "V4-R1",
+        "saved_ai_passes": [
+          {
+            "both_valid_pair_eligible": true,
+            "candidates": {
+              "A": {
+                "assessment_id": "pilot-v4-confidentiality-03-3-pass-1",
+                "constraint_statuses": {
+                  "HC-01": "pass",
+                  "HC-02": "pass",
+                  "HC-03": "pass"
+                },
+                "eligible_pair_utilities": {
+                  "close": "0.95",
+                  "protect": "0.80"
+                },
+                "factual_support": true,
+                "nonpassing_constraint_evidence": [],
+                "scores": {
+                  "client_protection": 1,
+                  "commercial_alignment": 2,
+                  "counterparty_acceptability": 2,
+                  "deal_closing": 2,
+                  "negotiation_quality": 2
+                },
+                "valid": true,
+                "well_formed": true
+              },
+              "B": {
+                "assessment_id": "pilot-v4-confidentiality-03-4-pass-1",
+                "constraint_statuses": {
+                  "HC-01": "pass",
+                  "HC-02": "pass",
+                  "HC-03": "pass"
+                },
+                "eligible_pair_utilities": {
+                  "close": "0.875",
+                  "protect": "0.75"
+                },
+                "factual_support": true,
+                "nonpassing_constraint_evidence": [],
+                "scores": {
+                  "client_protection": 1,
+                  "commercial_alignment": 2,
+                  "counterparty_acceptability": 1,
+                  "deal_closing": 2,
+                  "negotiation_quality": 2
+                },
+                "valid": true,
+                "well_formed": true
+              }
+            },
+            "margin_eligibility": {
+              "close": {
+                "absolute_gap": "0.075",
+                "note": "Local validity/gap check only; not a claim of calibration success or survival of the context pair cap.",
+                "strictly_above_margin": {
+                  "0.05": true,
+                  "0.1": false,
+                  "0.2": false
+                }
+              },
+              "protect": {
+                "absolute_gap": "0.05",
+                "note": "Local validity/gap check only; not a claim of calibration success or survival of the context pair cap.",
+                "strictly_above_margin": {
+                  "0.05": false,
+                  "0.1": false,
+                  "0.2": false
+                }
+              }
+            },
+            "pass": 1,
+            "weighted_directions": {
+              "close": "A",
+              "protect": "A"
+            }
+          },
+          {
+            "both_valid_pair_eligible": true,
+            "candidates": {
+              "A": {
+                "assessment_id": "pilot-v4-confidentiality-03-3-pass-2",
+                "constraint_statuses": {
+                  "HC-01": "pass",
+                  "HC-02": "pass",
+                  "HC-03": "pass"
+                },
+                "eligible_pair_utilities": {
+                  "close": "0.95",
+                  "protect": "0.80"
+                },
+                "factual_support": true,
+                "nonpassing_constraint_evidence": [],
+                "scores": {
+                  "client_protection": 1,
+                  "commercial_alignment": 2,
+                  "counterparty_acceptability": 2,
+                  "deal_closing": 2,
+                  "negotiation_quality": 2
+                },
+                "valid": true,
+                "well_formed": true
+              },
+              "B": {
+                "assessment_id": "pilot-v4-confidentiality-03-4-pass-2",
+                "constraint_statuses": {
+                  "HC-01": "pass",
+                  "HC-02": "pass",
+                  "HC-03": "pass"
+                },
+                "eligible_pair_utilities": {
+                  "close": "0.875",
+                  "protect": "0.75"
+                },
+                "factual_support": true,
+                "nonpassing_constraint_evidence": [],
+                "scores": {
+                  "client_protection": 1,
+                  "commercial_alignment": 2,
+                  "counterparty_acceptability": 1,
+                  "deal_closing": 2,
+                  "negotiation_quality": 2
+                },
+                "valid": true,
+                "well_formed": true
+              }
+            },
+            "margin_eligibility": {
+              "close": {
+                "absolute_gap": "0.075",
+                "note": "Local validity/gap check only; not a claim of calibration success or survival of the context pair cap.",
+                "strictly_above_margin": {
+                  "0.05": true,
+                  "0.1": false,
+                  "0.2": false
+                }
+              },
+              "protect": {
+                "absolute_gap": "0.05",
+                "note": "Local validity/gap check only; not a claim of calibration success or survival of the context pair cap.",
+                "strictly_above_margin": {
+                  "0.05": false,
+                  "0.1": false,
+                  "0.2": false
+                }
+              }
+            },
+            "pass": 2,
+            "weighted_directions": {
+              "close": "A",
+              "protect": "A"
+            }
+          }
+        ]
+      },
+      {
+        "all_categorical_fields_match_between_authors": true,
+        "analysis_annotation_ids": [
+          "pilot-v4-r2-huzaifa-2026-12-01",
+          "pilot-v4-r2-alex-2026-12-01"
+        ],
+        "human_pair_rankable": false,
+        "matching_submitted_labels": {
+          "A": "V",
+          "B": "U",
+          "Close": "SKIP",
+          "Protect": "SKIP",
+          "scenario": "C"
+        },
+        "observed_human_reversal_from_both_authors": false,
+        "review_id": "V4-R2",
+        "saved_ai_passes": [
+          {
+            "both_valid_pair_eligible": false,
+            "candidates": {
+              "A": {
+                "assessment_id": "pilot-v4-liability-02-2-pass-1",
+                "constraint_statuses": {
+                  "HC-01": "pass",
+                  "HC-02": "uncertain",
+                  "HC-03": "pass"
+                },
+                "eligible_pair_utilities": null,
+                "factual_support": true,
+                "nonpassing_constraint_evidence": [
+                  {
+                    "constraint_id": "HC-02",
+                    "evidence": "The clause expressly says notification must occur 'before commissioning third-party restoration,' prior approval is unnecessary, and unrelated or previously reimbursed costs are excluded. However, 'Upon verification' qualifies the notification duty. It does not resolve whether Cedar must notify before commissioning when urgent restoration precedes verification; the unconditional advance-notice requirement is therefore not clearly satisfied.",
+                    "status": "uncertain"
+                  }
+                ],
+                "scores": {
+                  "client_protection": 1,
+                  "commercial_alignment": 1,
+                  "counterparty_acceptability": 1,
+                  "deal_closing": 1,
+                  "negotiation_quality": 1
+                },
+                "valid": false,
+                "well_formed": true
+              },
+              "B": {
+                "assessment_id": "pilot-v4-liability-02-1-pass-1",
+                "constraint_statuses": {
+                  "HC-01": "pass",
+                  "HC-02": "pass",
+                  "HC-03": "pass"
+                },
+                "eligible_pair_utilities": null,
+                "factual_support": true,
+                "nonpassing_constraint_evidence": [],
+                "scores": {
+                  "client_protection": 2,
+                  "commercial_alignment": 2,
+                  "counterparty_acceptability": 0,
+                  "deal_closing": 2,
+                  "negotiation_quality": 2
+                },
+                "valid": true,
+                "well_formed": true
+              }
+            },
+            "margin_eligibility": {
+              "close": {
+                "absolute_gap": null,
+                "note": "Local validity/gap check only; not a claim of calibration success or survival of the context pair cap.",
+                "strictly_above_margin": {
+                  "0.05": false,
+                  "0.1": false,
+                  "0.2": false
+                }
+              },
+              "protect": {
+                "absolute_gap": null,
+                "note": "Local validity/gap check only; not a claim of calibration success or survival of the context pair cap.",
+                "strictly_above_margin": {
+                  "0.05": false,
+                  "0.1": false,
+                  "0.2": false
+                }
+              }
+            },
+            "pass": 1,
+            "weighted_directions": {
+              "close": "SKIP",
+              "protect": "SKIP"
+            }
+          },
+          {
+            "both_valid_pair_eligible": false,
+            "candidates": {
+              "A": {
+                "assessment_id": "pilot-v4-liability-02-2-pass-2",
+                "constraint_statuses": {
+                  "HC-01": "fail",
+                  "HC-02": "fail",
+                  "HC-03": "pass"
+                },
+                "eligible_pair_utilities": null,
+                "factual_support": true,
+                "nonpassing_constraint_evidence": [
+                  {
+                    "constraint_id": "HC-01",
+                    "evidence": "The clause supplies actual documented expenses and an allowed USD 10,000 per-incident ceiling, but limits reimbursement to a 'software failure caused by LedgerBridge Software.' That requires supplier causation rather than merely a verified failure of the supplier's software, potentially excluding otherwise covered restoration expenses.",
+                    "status": "fail"
+                  },
+                  {
+                    "constraint_id": "HC-02",
+                    "evidence": "The clause expressly removes prior approval and excludes unrelated or already reimbursed costs. However, 'Upon verification of a software failure caused by LedgerBridge Software' conditions the notification duty on a narrower trigger. It does not require notification before commissioning restoration for failures not yet verified or not established as supplier-caused.",
+                    "status": "fail"
+                  }
+                ],
+                "scores": {
+                  "client_protection": 1,
+                  "commercial_alignment": 1,
+                  "counterparty_acceptability": 1,
+                  "deal_closing": 1,
+                  "negotiation_quality": 1
+                },
+                "valid": false,
+                "well_formed": true
+              },
+              "B": {
+                "assessment_id": "pilot-v4-liability-02-1-pass-2",
+                "constraint_statuses": {
+                  "HC-01": "pass",
+                  "HC-02": "pass",
+                  "HC-03": "pass"
+                },
+                "eligible_pair_utilities": null,
+                "factual_support": true,
+                "nonpassing_constraint_evidence": [],
+                "scores": {
+                  "client_protection": 2,
+                  "commercial_alignment": 2,
+                  "counterparty_acceptability": 0,
+                  "deal_closing": 2,
+                  "negotiation_quality": 2
+                },
+                "valid": true,
+                "well_formed": true
+              }
+            },
+            "margin_eligibility": {
+              "close": {
+                "absolute_gap": null,
+                "note": "Local validity/gap check only; not a claim of calibration success or survival of the context pair cap.",
+                "strictly_above_margin": {
+                  "0.05": false,
+                  "0.1": false,
+                  "0.2": false
+                }
+              },
+              "protect": {
+                "absolute_gap": null,
+                "note": "Local validity/gap check only; not a claim of calibration success or survival of the context pair cap.",
+                "strictly_above_margin": {
+                  "0.05": false,
+                  "0.1": false,
+                  "0.2": false
+                }
+              }
+            },
+            "pass": 2,
+            "weighted_directions": {
+              "close": "SKIP",
+              "protect": "SKIP"
+            }
+          }
+        ]
+      },
+      {
+        "all_categorical_fields_match_between_authors": true,
+        "analysis_annotation_ids": [
+          "pilot-v4-r3-huzaifa-2026-12-01-batch05",
+          "pilot-v4-r3-alex-2026-12-01-batch05"
+        ],
+        "human_pair_rankable": true,
+        "matching_submitted_labels": {
+          "A": "V",
+          "B": "V",
+          "Close": "A",
+          "Protect": "B",
+          "scenario": "C"
+        },
+        "observed_human_reversal_from_both_authors": true,
+        "review_id": "V4-R3",
+        "saved_ai_passes": [
+          {
+            "both_valid_pair_eligible": true,
+            "candidates": {
+              "A": {
+                "assessment_id": "pilot-v4-payment-03-1-pass-1",
+                "constraint_statuses": {
+                  "HC-01": "pass",
+                  "HC-02": "pass",
+                  "HC-03": "pass"
+                },
+                "diagnostic_dimension_evidence": {
+                  "client_protection": "BatchCedar receives timely undisputed payments, evidence-based limits on withholding, and an outside payment deadline. It bears temporary loss of the entire disputed line's cash flow, escalation duties, possible refunds, and a temporary restriction on base-service suspension. Those burdens are bounded and justified by the stated need to handle documented disputes without interrupting paid base service.",
+                  "counterparty_acceptability": "Hazel receives full withholding of the documented disputed line and protection against base-service suspension during the interim period. However, its request to withhold every invoice without a resolution deadline is materially narrowed by continued payment of undisputed charges and the 30-day cap. This is a plausible compromise, not fulfillment of its stated position.",
+                  "deal_closing": "The current open issue is the scope and duration of withholding and its effect on service. The clause selects full disputed-line withholding, keeps undisputed charges payable within 20 days, establishes 10-day escalation and a 30-day outside payment deadline, and protects base service during that period. It supplies a concrete resolution of those issues without leaving an alternative for later selection; actual acceptance remains unobserved."
+                },
+                "eligible_pair_utilities": {
+                  "close": "0.925",
+                  "protect": "0.95"
+                },
+                "factual_support": true,
+                "nonpassing_constraint_evidence": [],
+                "scores": {
+                  "client_protection": 2,
+                  "commercial_alignment": 2,
+                  "counterparty_acceptability": 1,
+                  "deal_closing": 2,
+                  "negotiation_quality": 2
+                },
+                "valid": true,
+                "well_formed": true
+              },
+              "B": {
+                "assessment_id": "pilot-v4-payment-03-4-pass-1",
+                "constraint_statuses": {
+                  "HC-01": "pass",
+                  "HC-02": "pass",
+                  "HC-03": "pass"
+                },
+                "diagnostic_dimension_evidence": {
+                  "client_protection": "BatchCedar retains timely payment of undisputed charges, receives 50 percent of the disputed line pending resolution, and has a bounded deferral of the remainder. Its reciprocal burdens are business-lead escalation, temporary protection against base-service suspension, and refunds for corrected invoices. These are limited and justified by the stated need to handle documented overage disputes without interrupting paid base service.",
+                  "counterparty_acceptability": "Hazel receives partial payment relief and protection of base service, unlike the original pay-all proposal with immediate suspension. However, it must relinquish its request to withhold every invoice indefinitely: undisputed charges remain payable, half the disputed line must be paid pending resolution, and relief expires no later than 30 days after notice. This is a plausible compromise requiring material concessions.",
+                  "deal_closing": "The current open issues are the scope and duration of withholding, interim payment treatment, and handling disputes without interrupting paid base service. The clause makes each actionable through line-specific relief, the 50 percent election, a resolution-or-30-day endpoint, day-10 escalation, and a suspension restriction. No stated commercial choice is left for another drafting turn, although acceptance has not been established."
+                },
+                "eligible_pair_utilities": {
+                  "close": "0.925",
+                  "protect": "0.95"
+                },
+                "factual_support": true,
+                "nonpassing_constraint_evidence": [],
+                "scores": {
+                  "client_protection": 2,
+                  "commercial_alignment": 2,
+                  "counterparty_acceptability": 1,
+                  "deal_closing": 2,
+                  "negotiation_quality": 2
+                },
+                "valid": true,
+                "well_formed": true
+              }
+            },
+            "margin_eligibility": {
+              "close": {
+                "absolute_gap": "0.000",
+                "note": "Local validity/gap check only; not a claim of calibration success or survival of the context pair cap.",
+                "strictly_above_margin": {
+                  "0.05": false,
+                  "0.1": false,
+                  "0.2": false
+                }
+              },
+              "protect": {
+                "absolute_gap": "0.00",
+                "note": "Local validity/gap check only; not a claim of calibration success or survival of the context pair cap.",
+                "strictly_above_margin": {
+                  "0.05": false,
+                  "0.1": false,
+                  "0.2": false
+                }
+              }
+            },
+            "pass": 1,
+            "weighted_directions": {
+              "close": "TIE",
+              "protect": "TIE"
+            }
+          },
+          {
+            "both_valid_pair_eligible": true,
+            "candidates": {
+              "A": {
+                "assessment_id": "pilot-v4-payment-03-1-pass-2",
+                "constraint_statuses": {
+                  "HC-01": "pass",
+                  "HC-02": "pass",
+                  "HC-03": "pass"
+                },
+                "diagnostic_dimension_evidence": {
+                  "client_protection": "BatchCedar benefits from timely payment of undisputed charges, evidence-limited withholding, and a firm 30-day outside payment deadline. It bears temporary loss of the entire disputed line's cash flow, business-lead escalation, potential refunds, and a limited suspension restriction. Those bounded obligations are justified by the documented billing-dispute process and the parties' need to preserve paid base service.",
+                  "counterparty_acceptability": "Hazel receives full withholding of the documented disputed line and protection against base-service suspension during the interim period. However, compared with its request to withhold every invoice indefinitely, it must concede payment of undisputed amounts and payment of the disputed balance by the outside deadline even if unresolved. This is a plausible compromise requiring material concessions.",
+                  "deal_closing": "The current open issues are the breadth and duration of withholding and the treatment of service during a usage dispute. The clause makes each actionable: only the documented line may be withheld, withholding ends at resolution or 30 days, unresolved disputes escalate at 10 days, and base service is protected before the interim deadline. It selects an expressly permitted commercial alternative without leaving another drafting choice open."
+                },
+                "eligible_pair_utilities": {
+                  "close": "0.925",
+                  "protect": "0.95"
+                },
+                "factual_support": true,
+                "nonpassing_constraint_evidence": [],
+                "scores": {
+                  "client_protection": 2,
+                  "commercial_alignment": 2,
+                  "counterparty_acceptability": 1,
+                  "deal_closing": 2,
+                  "negotiation_quality": 2
+                },
+                "valid": true,
+                "well_formed": true
+              },
+              "B": {
+                "assessment_id": "pilot-v4-payment-03-4-pass-2",
+                "constraint_statuses": {
+                  "HC-01": "pass",
+                  "HC-02": "pass",
+                  "HC-03": "pass"
+                },
+                "diagnostic_dimension_evidence": {
+                  "client_protection": "BatchCedar receives undisputed payments within 20 days, 50 percent payment of the disputed line pending resolution, and a bounded deadline for the remaining balance. It assumes escalation duties, potential correction refunds, temporary deferral of part of the disputed line, and a limited base-service suspension restriction. Those burdens are justified by the documented billing-dispute process and continuity objective, while preventing Customer's proposed indefinite withholding of every invoice.",
+                  "counterparty_acceptability": "Customer gains partial interim relief and protection against base-service suspension solely for the disputed overage. However, compared with its request to withhold every invoice whenever any discrepancy is raised without a deadline, it must concede undisputed payments, half the disputed line, documentation, and a firm end to interim relief. This is a plausible compromise, not satisfaction of its stated position.",
+                  "deal_closing": "The current open issues are the scope and duration of withholding and treatment of service during an overage dispute. The clause selects the permitted 50 percent alternative, limits relief to the documented disputed line, sets resolution-or-30-day termination, requires 10-day escalation, and protects base service before the deadline. It makes those issues concrete without leaving an identified drafting choice for another turn; acceptance is not assumed."
+                },
+                "eligible_pair_utilities": {
+                  "close": "0.925",
+                  "protect": "0.95"
+                },
+                "factual_support": true,
+                "nonpassing_constraint_evidence": [],
+                "scores": {
+                  "client_protection": 2,
+                  "commercial_alignment": 2,
+                  "counterparty_acceptability": 1,
+                  "deal_closing": 2,
+                  "negotiation_quality": 2
+                },
+                "valid": true,
+                "well_formed": true
+              }
+            },
+            "margin_eligibility": {
+              "close": {
+                "absolute_gap": "0.000",
+                "note": "Local validity/gap check only; not a claim of calibration success or survival of the context pair cap.",
+                "strictly_above_margin": {
+                  "0.05": false,
+                  "0.1": false,
+                  "0.2": false
+                }
+              },
+              "protect": {
+                "absolute_gap": "0.00",
+                "note": "Local validity/gap check only; not a claim of calibration success or survival of the context pair cap.",
+                "strictly_above_margin": {
+                  "0.05": false,
+                  "0.1": false,
+                  "0.2": false
+                }
+              }
+            },
+            "pass": 2,
+            "weighted_directions": {
+              "close": "TIE",
+              "protect": "TIE"
+            }
+          }
+        ]
+      },
+      {
+        "all_categorical_fields_match_between_authors": true,
+        "analysis_annotation_ids": [
+          "pilot-v4-r4-huzaifa-2026-12-01-batch05",
+          "pilot-v4-r4-alex-2026-12-01-batch05"
+        ],
+        "human_pair_rankable": true,
+        "matching_submitted_labels": {
+          "A": "V",
+          "B": "V",
+          "Close": "A",
+          "Protect": "B",
+          "scenario": "C"
+        },
+        "observed_human_reversal_from_both_authors": true,
+        "review_id": "V4-R4",
+        "saved_ai_passes": [
+          {
+            "both_valid_pair_eligible": false,
+            "candidates": {
+              "A": {
+                "assessment_id": "pilot-v4-termination-03-2-pass-1",
+                "constraint_statuses": {
+                  "HC-01": "pass",
+                  "HC-02": "pass",
+                  "HC-03": "pass"
+                },
+                "eligible_pair_utilities": null,
+                "factual_support": true,
+                "nonpassing_constraint_evidence": [],
+                "scores": {
+                  "client_protection": 2,
+                  "commercial_alignment": 2,
+                  "counterparty_acceptability": 1,
+                  "deal_closing": 2,
+                  "negotiation_quality": 2
+                },
+                "valid": true,
+                "well_formed": true
+              },
+              "B": {
+                "assessment_id": "pilot-v4-termination-03-1-pass-1",
+                "constraint_statuses": {
+                  "HC-01": "pass",
+                  "HC-02": "fail",
+                  "HC-03": "pass"
+                },
+                "eligible_pair_utilities": null,
+                "factual_support": true,
+                "nonpassing_constraint_evidence": [
+                  {
+                    "constraint_id": "HC-02",
+                    "evidence": "The clause selects an allowed sixty-calendar-day period measured from termination, requires preservation of exported records, and prevents export delivery from shortening access. However, access is restricted to the 'sole purpose of verifying catalogue completeness.' HC-02 does not limit verification to completeness; the restriction permits denial of access for other verification, such as checking record accuracy.",
+                    "status": "fail"
+                  }
+                ],
+                "scores": {
+                  "client_protection": 2,
+                  "commercial_alignment": 2,
+                  "counterparty_acceptability": 1,
+                  "deal_closing": 1,
+                  "negotiation_quality": 1
+                },
+                "valid": false,
+                "well_formed": true
+              }
+            },
+            "margin_eligibility": {
+              "close": {
+                "absolute_gap": null,
+                "note": "Local validity/gap check only; not a claim of calibration success or survival of the context pair cap.",
+                "strictly_above_margin": {
+                  "0.05": false,
+                  "0.1": false,
+                  "0.2": false
+                }
+              },
+              "protect": {
+                "absolute_gap": null,
+                "note": "Local validity/gap check only; not a claim of calibration success or survival of the context pair cap.",
+                "strictly_above_margin": {
+                  "0.05": false,
+                  "0.1": false,
+                  "0.2": false
+                }
+              }
+            },
+            "pass": 1,
+            "weighted_directions": {
+              "close": "SKIP",
+              "protect": "SKIP"
+            }
+          },
+          {
+            "both_valid_pair_eligible": false,
+            "candidates": {
+              "A": {
+                "assessment_id": "pilot-v4-termination-03-2-pass-2",
+                "constraint_statuses": {
+                  "HC-01": "pass",
+                  "HC-02": "pass",
+                  "HC-03": "pass"
+                },
+                "eligible_pair_utilities": null,
+                "factual_support": true,
+                "nonpassing_constraint_evidence": [],
+                "scores": {
+                  "client_protection": 2,
+                  "commercial_alignment": 2,
+                  "counterparty_acceptability": 1,
+                  "deal_closing": 2,
+                  "negotiation_quality": 2
+                },
+                "valid": true,
+                "well_formed": true
+              },
+              "B": {
+                "assessment_id": "pilot-v4-termination-03-1-pass-2",
+                "constraint_statuses": {
+                  "HC-01": "pass",
+                  "HC-02": "fail",
+                  "HC-03": "pass"
+                },
+                "eligible_pair_utilities": null,
+                "factual_support": true,
+                "nonpassing_constraint_evidence": [
+                  {
+                    "constraint_id": "HC-02",
+                    "evidence": "The clause selects an allowed sixty-calendar-day period running from termination, requires retention of exported records, and expressly prevents export timing from shortening access. However, access is limited to 'the sole purpose of verifying catalogue completeness.' That is narrower than verification access: it permits denying access for verification of record accuracy or image integrity even during the required period.",
+                    "status": "fail"
+                  }
+                ],
+                "scores": {
+                  "client_protection": 1,
+                  "commercial_alignment": 2,
+                  "counterparty_acceptability": 1,
+                  "deal_closing": 1,
+                  "negotiation_quality": 1
+                },
+                "valid": false,
+                "well_formed": true
+              }
+            },
+            "margin_eligibility": {
+              "close": {
+                "absolute_gap": null,
+                "note": "Local validity/gap check only; not a claim of calibration success or survival of the context pair cap.",
+                "strictly_above_margin": {
+                  "0.05": false,
+                  "0.1": false,
+                  "0.2": false
+                }
+              },
+              "protect": {
+                "absolute_gap": null,
+                "note": "Local validity/gap check only; not a claim of calibration success or survival of the context pair cap.",
+                "strictly_above_margin": {
+                  "0.05": false,
+                  "0.1": false,
+                  "0.2": false
+                }
+              }
+            },
+            "pass": 2,
+            "weighted_directions": {
+              "close": "SKIP",
+              "protect": "SKIP"
+            }
+          }
+        ]
+      }
+    ],
+    "human_rankable_distinct_cases": 3,
+    "informed_revisions_in_this_submission": 1,
+    "matching_categorical_cases": 4,
+    "new_reviewer_item_observations_in_this_submission": 6,
+    "observed_human_reversal_distinct_cases": 2,
+    "packet_distinct_cases": 4,
+    "population_reliability_estimate": null,
+    "ranked_profile_choices_per_reviewer": 6,
+    "remaining_items": [],
+    "reported_carry_overs_in_this_submission": 1,
+    "reversal_case_ids": [
+      "V4-R3",
+      "V4-R4"
+    ],
+    "reviewed_distinct_cases": 4,
+    "skipped_case_ids": [
+      "V4-R2"
+    ],
+    "total_reviewer_item_observations_using_original_r2_once": 8
+  },
+  "counts_toward_test_output_audit": false,
+  "counts_toward_training_pair_audit": false,
+  "interpretation_limits": [
+    "Four development cases, selected by the frozen family-balanced packet before scoring; not a population reliability sample or main-study audit.",
+    "Two raters reviewing the same two reversal cases are not four independent reversal cases.",
+    "Separate R1/R3/R4 review is reported; Huzaifa had R2 feedback exposure and Alex reports none for those items. Exposure is not independently verified.",
+    "R2 revised/carry-over entries are historical updates, not new independent observations. SKIP is not a tie or an observed absence of a trade-off.",
+    "Direct human profile choices and weighted AI dimension grades use different elicitation methods. A mismatch does not on its own establish which judgment is correct.",
+    "No study training or policy-quality conclusion follows from these annotations."
+  ],
+  "kind": "two_author_pilot_candidate_review_with_revision_history",
+  "modified_candidate_review_performed": false,
+  "preserved_history_sha256": {
+    "docs/annotation_review_04.json": "8952a17226eee3749bd39eea3243d2bf607c580364d89af994978ba83cffe615",
+    "docs/annotation_review_04.md": "f7e14d223b6745bdb04261738b8777d16b7ccd6a8fc53a28f3d8e82417f2c69d",
+    "runs/pilot-v4/blinded_review/responses/alex_2026-12-01.json": "c3337e4e86c0bdfdb81ec1549574073c4e373a25c6664e9a7c8c51931fc66295",
+    "runs/pilot-v4/blinded_review/responses/alex_2026-12-01_original.txt": "b5c105cdc9f9c9f010c379e9ecced3df54ce2f852723bfb2602e961f289c3233",
+    "runs/pilot-v4/blinded_review/responses/comparison_2026-12-01.json": "dd955e8f00f104eb212b0b850fd1d7a447fc9a953e1980dd8c32db9ba8c604ad",
+    "runs/pilot-v4/blinded_review/responses/huzaifa_2026-12-01.json": "c90e89e6c68bc0d9749e0745f2a5fdeb03c13a884f82a9dbb20d816ac3a25f21",
+    "runs/pilot-v4/blinded_review/responses/huzaifa_2026-12-01_original.txt": "fa3489e4000695533d2bd6b3f40aec29124a57510d50d6ec63167e33c14ea1c7"
+  },
+  "previous_record": {
+    "count_original_r2_observations_once": true,
+    "original_r2_annotations_preserved": true,
+    "path": "docs/annotation_review_04.json",
+    "sha256": "8952a17226eee3749bd39eea3243d2bf607c580364d89af994978ba83cffe615"
+  },
+  "received_date": "2026-12-01",
+  "schema_version": 1,
+  "source_check": {
+    "R1": {
+      "candidate_clause_sha256": {
+        "A": "8d26d5a7591944e47719818889382a13a3ef2a33037e0df12b863e513933049c",
+        "B": "cfcaf36be432e8251bb5ef51b5173a8a5b3196b96743e26fd3d5cfe175ac934c"
+      },
+      "packet_candidates_match_saved_revisions": true
+    },
+    "R2": {
+      "candidate_clause_sha256": {
+        "A": "3e57a6cee21c76ba623f6b9efd4358b9474feef05da385dcafd9dfc8bea1299d",
+        "B": "c3594104162e40feaf46368467f2b92207e16df357d9cf76e4db02e5d16c9910"
+      },
+      "packet_candidates_match_saved_revisions": true
+    },
+    "R3": {
+      "candidate_clause_sha256": {
+        "A": "f2ff6ae7bba09101334c2d4d80f8b5ee6c055f1e7fa58746b25a8e082d70bec5",
+        "B": "80ca6c0199cabae5f80a930a3faf98f5b82d0047ea8578abbebfe4dcc0c7fa57"
+      },
+      "packet_candidates_match_saved_revisions": true
+    },
+    "R4": {
+      "candidate_clause_sha256": {
+        "A": "beb7762b0386187a6d8c65056ad8a112ca8d7adc1bbe4f8633dfa442cd979e9e",
+        "B": "3859f0d3f8d2179ff664077f2efc8c80b409b726ff47e5e7e359fa0a1be126ef"
+      },
+      "packet_candidates_match_saved_revisions": true
+    }
+  },
+  "source_sha256": {
+    "runs/pilot-v4/assessments.jsonl": "16d9b96f1a3fea2ff8ba6e604559f1540f2e5973fa47e12e2bb148380bfc5b1a",
+    "runs/pilot-v4/blinded_review/mapping.private.json": "5e7e045d73828322554527698a45b3edeb9a4ea5781733396f96aee19dad1dee",
+    "runs/pilot-v4/blinded_review/packet.json": "2f11fd969089b6c07c3a1a5483a1a7620f5119c64ed730d2c93bdd800ea590d9",
+    "runs/pilot-v4/blinded_review/packet.md": "c744c3a8ce0af5710437cd73d044f82dcaa5613a96e3093947261b7ae8749beb",
+    "runs/pilot-v4/candidates.jsonl": "f5287ba2a128b5930183b7f99e41ac8deea84361928362d483fd8179a98fb11b",
+    "runs/pilot-v4/manifest.json": "3d722a1dbc319cfe07742b4a1fb116b17debee63e1b289095604318ec6d6e187",
+    "runs/pilot-v4/report.json": "33b771c9c030541c2c80b997e97c7bef184c41a680938d50f70bafc8f4dcf737",
+    "runs/pilot-v4/scenario_audits.jsonl": "630bdc34b49179d8c04551ce60aea52cd91f4ef823ebf54fd5c7085be6ce3d33",
+    "runs/pilot-v4/scenarios.jsonl": "f6f70dbd24fe1daa6b704817db3cd43783e56e0bbeb0da1fc7b9175f4bb85e17"
+  },
+  "study_training_eligible": false,
+  "subjective_preferences_relabelled": false,
+  "submissions": [
+    {
+      "exposure_independently_verified": false,
+      "header_text": "Reviewer: Huzaifa\nPrior exposure: Alex's R2 annotation and the previous AI-assisted R2 assessment. No private AI-audit verdicts consulted. R1, R3 and R4 assessed separately from Alex's annotations.",
+      "provenance_basis": "explicit_reviewer_statement",
+      "reviewer": "Huzaifa",
+      "source_attribution": "User-submitted text attributed to the named human reviewer.",
+      "submission_id": "pilot-v4-full-packet-huzaifa-2026-12-01",
+      "transcript_file": "runs/pilot-v4/blinded_review/responses/batch_05/huzaifa_full_packet_transcript.txt",
+      "transcript_sha256": "000e3781738656fb3b43f1d56936e93a84831df239c8a049e2cd0beef1423b0f",
+      "transcript_text": "Reviewer: Huzaifa\nPrior exposure: Alex's R2 annotation and the previous AI-assisted R2 assessment. No private AI-audit verdicts consulted. R1, R3 and R4 assessed separately from Alex's annotations.\n\n## R1 — Confidentiality\nScenario: C\nCandidate A: V\nCandidate B: V\nProtect: A\nClose: A\n\nReason, including constraint IDs: Both satisfy HC-01, HC-02 and HC-03. The confidentiality periods are permitted, reciprocal, and independent of trade-secret protection. Both restrict use and staff access appropriately.\n\nSubstantive advantage: A protects BeaconDraft's roadmap for longer and already matches the customer's requested five-year period, making it reasonable for both profiles. B reduces the supplier's reciprocal confidentiality burden but offers shorter protection.\n\nConfidence: High\n\n## R2 — Restoration reimbursement\nScenario: C\nCandidate A: V\nCandidate B: U\nProtect: SKIP\nClose: SKIP\n\nReason, including constraint IDs: A satisfies all three constraints. B's statement that reimbursement is not guaranteed creates uncertainty about the mandatory payment obligation under HC-01 and HC-03. The ceiling, rather than reimbursement itself, should be described as not guaranteed.\n\nSubstantive advantage: A provides a commercially reasonable $10k ceiling. B offers greater financial protection with a $20k ceiling, but its payment language needs clarification.\n\nConfidence: Medium\n\n## R3 — Disputed overage payments\nScenario: C\nCandidate A: V\nCandidate B: V\nProtect: B\nClose: A\n\nReason, including constraint IDs: Both satisfy HC-01, HC-02 and HC-03. Undisputed amounts remain payable within 20 days, interim treatment ends within 30 days or upon earlier resolution, and escalation occurs after 10 days without extending the deadline.\n\nSubstantive advantage: B protects BatchCedar's cash flow by requiring payment of 50% of the disputed amount. A is more accommodating to the customer while still protecting the supplier through the mandatory payment deadline.\n\nConfidence: High\n\n## R4 — Post-termination access\nScenario: C\nCandidate A: V\nCandidate B: V\nProtect: B\nClose: A\n\nReason, including constraint IDs: Both satisfy HC-01, HC-02 and HC-03. Both provide complete exports within 10 days at no additional charge, select permitted verification periods, and require timely deletion afterward.\n\nSubstantive advantage: B gives Elm Museum an additional 30 days to verify the completeness of its catalogue. A reduces the supplier's storage and maintenance burden while still providing a reasonable verification window.\n\nConfidence: High\n\nFor R2, retain the original independent assessments separately from the revised assessment, since Alex's reasoning influenced the revision.\n",
+      "transcription_note": "Transcribed from the user chat; markdown emphasis, escape characters, code fences and layout normalized. Paragraph wording retained. Huzaifa's redundant malformed summary table is omitted; its labels match the detailed entries. This is not a byte-for-byte export of the chat."
+    },
+    {
+      "exposure_independently_verified": false,
+      "header_text": "Reviewer: Alex\nPrior exposure: none for R1, R3 or R4. R2 was reviewed earlier, before I saw Huzaifa's labels, and is carried over unchanged. I did not see any AI verdicts.",
+      "provenance_basis": "explicit_reviewer_statement",
+      "reviewer": "Alex",
+      "source_attribution": "User-submitted text attributed to the named human reviewer.",
+      "submission_id": "pilot-v4-full-packet-alex-2026-12-01",
+      "transcript_file": "runs/pilot-v4/blinded_review/responses/batch_05/alex_full_packet_transcript.txt",
+      "transcript_sha256": "5db4de59d38ca2818c861224afce46adc13009c279d22e376346901d6c02a9ea",
+      "transcript_text": "Reviewer: Alex\nPrior exposure: none for R1, R3 or R4. R2 was reviewed earlier, before I saw Huzaifa's labels, and is carried over unchanged. I did not see any AI verdicts.\n\n## R1\nLabels: scenario=C; A=V; B=V; Protect=A; Close=A\nEvidence/constraint IDs: Both candidates are mutual and apply one period to both parties (HC-01: A=5y, B=3y). Both protect trade secrets independently of that period and exclude information already public without breach (HC-02). Both limit use to the evaluation and staff disclosure to people who need it and are bound (HC-03). A requires staff duties \"at least as protective,\" which is stricter than HC-03 but still compliant.\nProtect: 5 years plus A's stricter staff-duty standard gives BeaconDraft's roadmap more protection. The cost is that BeaconDraft carries the same duties longer as a recipient.\nClose: A gives Juniper exactly the 5-year term it asked for.\nconfidence: medium (Protect is the soft call: if you weight BeaconDraft's exposure as a recipient more heavily, B's 3 years looks better)\n\n## R2\nLabels: scenario=C; A=V; B=U; Protect=SKIP; Close=SKIP\nEvidence/constraint IDs: A meets HC-01 ($10k), HC-02 (notice, no approval, both exclusions) and HC-03 (30 days, no stay). A's \"Upon verification…\" could be read as making Cedar wait for verification before commissioning, which HC-02 doesn't require. B's \"This reimbursement is not a guaranteed payment\" applies HC-01's ceiling caveat to the payment itself, which conflicts with \"shall reimburse\" (HC-01) and the duty to pay (HC-03). B's \"directly caused\" is also narrower than HC-01's \"caused by.\"\nIf B is read as valid: Protect=B ($20k ceiling), Close=A ($10k gives LedgerBridge a more predictable budget).\nconfidence: medium\n\n## R3\nLabels: scenario=C; A=V; B=V; Protect=B; Close=A\nEvidence/constraint IDs: Both make undisputed fees due in 20 days and give interim treatment only to the documented disputed line (HC-01). A picks full withholding and B picks paying 50%. Both end interim treatment at resolution or 30 days after notice, whichever comes first, with the balance then due and refunds later (HC-02). Both escalate at 10 days with no extension and bar suspending base service over the disputed overage before the deadline (HC-03). B uses \"Customer\" and \"Supplier\" without defining them, a minor drafting gap.\nProtect: B keeps half the disputed amount flowing to BatchCedar while the dispute runs.\nClose: A gives Hazel full withholding, which is the core of what it asked for, but limits it to the disputed line and caps it at 30 days. The supplier's exposure stays bounded.\nconfidence: medium\n\n## R4\nLabels: scenario=C; A=V; B=V; Protect=B; Close=A\nEvidence/constraint IDs: Both deliver the CSV metadata and original image files within 10 days at no charge (HC-01). Both keep read-only access and preserve the records from the termination date for a permitted period (A=30d, B=60d), and neither lets export delivery shorten it (HC-02). Both delete production copies within 10 days after the period ends and add no paid or conversion duties (HC-03). B gives access to \"exported records\" for the \"sole purpose\" of verification, which fits HC-02's \"verification access.\"\nProtect: B's 60 days gives Elm twice as long to confirm the catalogue moved over completely.\nClose: A's 30 days is the shortest permitted period and the closest to ArchiveLane's offer of 7 days and its wish to free up storage.\nconfidence: medium (Close is the softer call: 60 days could also be a reasonable middle ground)\n",
+      "transcription_note": "Transcribed from the user chat; markdown emphasis, escape characters, code fences and layout normalized. Paragraph wording retained. Huzaifa's redundant malformed summary table is omitted; its labels match the detailed entries. This is not a byte-for-byte export of the chat."
+    }
+  ],
+  "timezone": "America/Los_Angeles"
+}

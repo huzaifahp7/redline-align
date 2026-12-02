@@ -29,13 +29,41 @@ the AI verdicts or private mapping. See `docs/annotation_review_03.md`: the auth
 differ on coherence for S06/S08/S11 and feasibility for S02/S09/S11. The user later
 confirmed that Alex had neither seen Huzaifa's labels nor discussed the cases
 with him before submission. This reported separate review is preserved as an
-explicit clarification. Candidate validity/ranking reviews remain pending.
+explicit clarification. Candidate validity/ranking reviews were still pending
+at that point.
 
 Subsequently, both authors independently submitted pilot-v4 R2 candidate reviews,
 reporting separate review and no individual AI-verdict exposure. Both label the
 scenario C, A valid, B uncertain, and both preferences SKIP. See
 `docs/annotation_review_04.md`. These provide a validity-interpretation diagnostic,
-not an observed profile reversal. V4 R1/R3/R4 and the main-study audits remain pending.
+not an observed profile reversal. At that point V4 R1/R3/R4 and the main-study
+audits remained pending.
+
+Both authors have now completed all four v4 items. See
+`docs/annotation_review_05.md`: R1 favors A for both profiles; R2 remains skipped;
+R3/R4 each have an observed Protect=B, Close=A reversal from both reviewers.
+Huzaifa disclosed R2 feedback exposure and separately assessed R1/R3/R4; Alex
+reports no prior exposure for those three. Preserve Huzaifa's informed R2 revision
+and Alex's reported carry-over separately from the original R2 observations.
+They do not add independent annotations. The original packet review is complete;
+the main-study audits remain pending.
+
+## Immediate priorities after the v4 review
+
+1. **Validity scope:** adjudicate the R2 payment/notice and R4 verification-scope
+   disagreements using the exact original text. Record any later clarification
+   or repaired comparison under a new version without overwriting these labels.
+2. **Grade versus ranking measurement:** R3 has identical AI grades in both passes,
+   despite both humans identifying the cash-flow/customer-concession trade-off.
+   A weight-only adjustment cannot distinguish identical feature vectors. Before
+   bulk labeling, predeclare a diagnostic on fresh cases comparing the existing
+   grading route with direct pairwise profile rankings. Retain common winners,
+   ties and invalid/uncertain cases; do not select or revise cases for reversals.
+   This is a proposed diagnostic, not an adopted change to the main endpoint,
+   scoring prompt, weights or evidence gate.
+3. **Training readiness:** obtain the actual L4 smoke result; then complete main
+   calibration and the distinct 50-pair training audit before training. The
+   current four development items do not substitute for those checks.
 
 ## Review order
 
