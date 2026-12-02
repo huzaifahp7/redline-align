@@ -3,6 +3,25 @@
 Work in this order. A task is complete when it produces a reproducible artifact
 and passes the relevant checks.
 
+## Current execution status — 2026-12-02
+
+The detailed early-pilot checklist below is retained as development history.
+The active collection and gate rules are in `docs/study_collection_plan.md`.
+
+- [x] Complete the v4 author packet and the predeclared fresh measurement diagnostic.
+- [x] Pass the actual T4 FP16 engineering smoke with reference, frozen-state and reload checks.
+- [x] Implement verified-snapshot collection, blind author packets and offline calibration reports.
+- [x] Verify pinned-tokenizer bundle export and matched inputs across all six jobs.
+- [ ] Finish the bounded 200-slot scenario construction and record all shortfalls.
+- [ ] Resolve the scenario screen and any pre-label sample-size amendment.
+- [ ] Collect training/validation candidates, repeated calibration and remaining labels.
+- [ ] Obtain both independent 50-pair training audits and adjudicate objective findings.
+- [ ] Freeze matched data and qualify actual completion lengths and shared precision.
+- [ ] Run six DPO jobs, followed by the fixed policy-evaluation and human-audit grids.
+
+Manuscript work is paused at the user's request. Prior pilot labels do not replace
+the main-study audits, and a passing engineering smoke is not a policy result.
+
 ## Completed foundation
 
 - [x] Create `feat-setup` from `main`.

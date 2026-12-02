@@ -54,17 +54,20 @@ are excluded from study partitions; pilot findings are data-quality diagnostics.
 
 ## GPU work and actual research results
 
-GPU training has not been implemented or validated. Do not interpret the fixture
-dataset exports as token-checked training inputs. Pin a compatible Linux/CUDA
-environment with TRL, Transformers, PEFT, bitsandbytes, PyTorch, datasets, and
-Accelerate after a smoke test. Record all effective arguments, exact model revision,
-chat template, hardware, and throughput. Keep those heavy dependencies in a
-separate tested training lock/environment.
+The pinned Linux/CUDA trainer and separate training lock are implemented. The
+T4 FP16 engineering smoke passed all checks on 2026-12-02; its report, source
+hashes, timings and limits are recorded in `docs/gpu_training.md`. This does not
+turn fixture exports into study data or amend the BF16 study precision. Full runs
+still require the reviewed freeze, actual token-length checks and one qualified
+shared training configuration.
 
-Before real runs, implement the production stages and freeze manifest checks listed
-in `docs/tasks.md`. Production commands must verify expected input hashes, reject
-fixture/pilot IDs, preserve immutable raw artifacts, and fail if the protocol is
-unfrozen or required model parameters are unresolved.
+The main collector resumes verified input snapshots with a durable budget. Author
+audit and offline calibration commands are in `docs/study_review.md`. The bundle
+exporter verifies frozen source and protocol hashes, loads the tokenizer at the
+immutable base revision, records tokenizer/template content hashes, and emits six
+matched jobs with common length exclusions. It rejects an unreviewed freeze and
+fixture/pilot IDs. Required review and GPU qualification cannot be skipped by
+invoking the export command.
 
 No policy-comparison findings have been generated. After experiments, publish
 redistributable data/checkpoints or download

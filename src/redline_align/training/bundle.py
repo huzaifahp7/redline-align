@@ -15,12 +15,16 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def export_bundle(root: Path, source: Path, output: Path, tokenizer) -> dict:
+def export_bundle(root: Path, source: Path, output: Path) -> dict:
     """Export only a reviewed study freeze; demonstration and pilot data are forbidden."""
     study = load_study(source / "study.yaml")
     freeze = json.loads((source / "freeze.json").read_text())
     if study.status != "frozen" or freeze.get("status") != "reviewed":
         raise ValueError("Complete the study freeze and author training-pair audit first")
+    for name, expected in freeze["protocol_inputs_sha256"].items():
+        path = (root / name).resolve()
+        if not path.is_relative_to(root.resolve()) or sha256(path) != expected:
+            raise ValueError(f"Protocol changed after study freeze: {name}")
     required = {"study.yaml", "scenarios.jsonl", "candidates.jsonl", "pairs.jsonl", "splits.json"}
     if not required <= set(freeze["files_sha256"]):
         raise ValueError("Study freeze omits required source artifacts")
@@ -37,8 +41,16 @@ def export_bundle(root: Path, source: Path, output: Path, tokenizer) -> dict:
     pairs = read_jsonl(source / "pairs.jsonl", PreferencePair)
     assignments = json.loads((source / "splits.json").read_text())
     settings = load_yaml(root / "configs/training.yaml")
-    if tokenizer.init_kwargs.get("_commit_hash") != settings["base_revision"]:
-        raise ValueError("Tokenizer revision differs from the pinned base revision")
+    from transformers import AutoTokenizer
+
+    revision = settings["base_revision"]
+    if not isinstance(revision, str) or len(revision) != 40:
+        raise ValueError("Pin the tokenizer to the immutable model revision")
+    # Fast tokenizers do not retain _commit_hash in init_kwargs. Load the exact
+    # revision here and record the actual tokenizer/template content instead.
+    tokenizer = AutoTokenizer.from_pretrained(
+        settings["base_model"], revision=revision, trust_remote_code=False
+    )
     output.mkdir(parents=True, exist_ok=True)
     jobs, exclusions, expected_retained = [], {}, None
     for split in ("train", "validation"):
@@ -93,9 +105,25 @@ def export_bundle(root: Path, source: Path, output: Path, tokenizer) -> dict:
         "base_revision": settings["base_revision"],
         "study_interpretation": freeze["interpretation"],
         "policy_prompt_sha256": sha256(root / "prompts/policy.jinja"),
+        "tokenizer_sha256": hashlib.sha256(
+            tokenizer.backend_tokenizer.to_str().encode()
+        ).hexdigest(),
+        "chat_template_sha256": hashlib.sha256(tokenizer.chat_template.encode()).hexdigest(),
     }
     write_json(output / "manifest.json", manifest)
     return manifest
+
+
+def main():
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=Path.cwd())
+    parser.add_argument("--source", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    manifest = export_bundle(args.root.resolve(), args.source.resolve(), args.output.resolve())
+    print({"jobs": len(manifest["jobs"]), "rows_per_job": manifest["jobs"][0]["rows"]})
 
 
 def load_bundle(bundle: Path) -> dict:
@@ -107,3 +135,7 @@ def load_bundle(bundle: Path) -> dict:
         if not path.is_relative_to(bundle.resolve()) or sha256(path) != expected:
             raise ValueError(f"Training bundle changed: {name}")
     return manifest
+
+
+if __name__ == "__main__":
+    main()
