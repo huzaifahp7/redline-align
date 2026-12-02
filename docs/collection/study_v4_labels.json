@@ -1,0 +1,270 @@
+{
+  "accepted_scenarios": 200,
+  "assessment_constraint_coverage_failures": 3,
+  "assessment_schema_failures": 3,
+  "calibration": {
+    "interpretation": "exploratory_only",
+    "reliability_met": false,
+    "selected_margin": 0.2,
+    "thresholds": [
+      {
+        "agreement": 0.9130434782608695,
+        "contexts": 7,
+        "distinct_pairs": 19,
+        "margin": 0.05,
+        "profile_pairs": 23,
+        "qualifies": false
+      },
+      {
+        "agreement": 0.9230769230769231,
+        "contexts": 5,
+        "distinct_pairs": 11,
+        "margin": 0.1,
+        "profile_pairs": 13,
+        "qualifies": false
+      },
+      {
+        "agreement": 1.0,
+        "contexts": 2,
+        "distinct_pairs": 4,
+        "margin": 0.2,
+        "profile_pairs": 4,
+        "qualifies": false
+      }
+    ]
+  },
+  "calibration_margin_diagnostics": [
+    {
+      "agreement_confidence_interval": [
+        0.76,
+        1.0
+      ],
+      "bootstrap_unit": "transaction",
+      "by_profile": {
+        "close": 13,
+        "protect": 10
+      },
+      "contexts_with_pairs": 7,
+      "cross_profile_reversals_before_cap": 1,
+      "exclusion_reasons": {
+        "gap_not_above_margin": 52,
+        "invalid_or_uncertain": 16,
+        "pair_cap": 3
+      },
+      "jointly_eligible_unordered_pairs_before_cap": 5,
+      "margin": 0.05,
+      "repeat_direction_agreement": 0.9130434782608695,
+      "retained_profile_pairs": 23,
+      "reversal_fraction": 0.2
+    },
+    {
+      "agreement_confidence_interval": [
+        0.7050000000000018,
+        1.0
+      ],
+      "bootstrap_unit": "transaction",
+      "by_profile": {
+        "close": 5,
+        "protect": 8
+      },
+      "contexts_with_pairs": 5,
+      "cross_profile_reversals_before_cap": 0,
+      "exclusion_reasons": {
+        "gap_not_above_margin": 64,
+        "invalid_or_uncertain": 16,
+        "pair_cap": 1
+      },
+      "jointly_eligible_unordered_pairs_before_cap": 2,
+      "margin": 0.1,
+      "repeat_direction_agreement": 0.9230769230769231,
+      "retained_profile_pairs": 13,
+      "reversal_fraction": 0.0
+    },
+    {
+      "agreement_confidence_interval": [
+        1.0,
+        1.0
+      ],
+      "bootstrap_unit": "transaction",
+      "by_profile": {
+        "close": 2,
+        "protect": 2
+      },
+      "contexts_with_pairs": 2,
+      "cross_profile_reversals_before_cap": 0,
+      "exclusion_reasons": {
+        "gap_not_above_margin": 74,
+        "invalid_or_uncertain": 16
+      },
+      "jointly_eligible_unordered_pairs_before_cap": 0,
+      "margin": 0.2,
+      "repeat_direction_agreement": 1.0,
+      "retained_profile_pairs": 4,
+      "reversal_fraction": null
+    }
+  ],
+  "candidate_schema_failures": 1,
+  "costs": {
+    "by_run": {
+      "study-v1": {
+        "accounted_cost_usd": 0.350412,
+        "http_attempts": 12,
+        "limit_usd": 25.0,
+        "max_http_attempts": 8000,
+        "reported_cost_usd": 0,
+        "unsettled_attempts": 12,
+        "unsettled_reservations_usd": 0.350412
+      },
+      "study-v2": {
+        "accounted_cost_usd": 0.09665195,
+        "http_attempts": 21,
+        "limit_usd": 24.64,
+        "max_http_attempts": 8000,
+        "reported_cost_usd": 0.09665195,
+        "unsettled_attempts": 0,
+        "unsettled_reservations_usd": 0
+      },
+      "study-v3": {
+        "accounted_cost_usd": 0.07699207,
+        "http_attempts": 18,
+        "limit_usd": 24.55,
+        "max_http_attempts": 8000,
+        "reported_cost_usd": 0.07699207,
+        "unsettled_attempts": 0,
+        "unsettled_reservations_usd": 0
+      },
+      "study-v4": {
+        "accounted_cost_usd": 4.2050231,
+        "http_attempts": 461,
+        "limit_usd": 24.47,
+        "max_http_attempts": 8000,
+        "reported_cost_usd": 4.2050231,
+        "unsettled_attempts": 0,
+        "unsettled_reservations_usd": 0
+      },
+      "study-v4-recovery": {
+        "accounted_cost_usd": 7.249699,
+        "http_attempts": 584,
+        "limit_usd": 8.0,
+        "max_http_attempts": 8000,
+        "reported_cost_usd": 7.249699,
+        "unsettled_attempts": 0,
+        "unsettled_reservations_usd": 0
+      },
+      "study-v4-refill": {
+        "accounted_cost_usd": 20.211444672,
+        "http_attempts": 1031,
+        "limit_usd": 20.26,
+        "max_http_attempts": 8000,
+        "reported_cost_usd": 2.043417672,
+        "unsettled_attempts": 192,
+        "unsettled_reservations_usd": 18.168027
+      }
+    },
+    "scope": "Study-data collection, including retired construction runs. Separate pilot, measurement, GPU and evaluation allocations are excluded.",
+    "study_data_limit_usd": 33,
+    "totals": {
+      "accounted_cost_usd": 32.190222792,
+      "reported_cost_usd": 13.671783792,
+      "unsettled_reservations_usd": 18.518438999999997
+    },
+    "unknown_reservations_released": false
+  },
+  "first_assessments": 673,
+  "human_audit": {
+    "distinct_contexts": 32,
+    "distinct_unordered_pairs": 49,
+    "items": 50,
+    "packet_sha256": "1913803c8c28ad853862404cf4b7d249164b9fb4b894864a114c715a9634bad7",
+    "profiles": {
+      "close": 31,
+      "protect": 19
+    },
+    "public_zip": "dist/redline-align-training-audit-1913803c8c28.zip",
+    "public_zip_sha256": "7e90d2c7c26f28a8a2f4ae7aa23692072948d864146a94d92e5cfd996c743600",
+    "received_reviews": 0
+  },
+  "interpretation": "Exploratory only: calibration evidence requirements were not met. No opposing profile labels survive jointly in retained training supervision. Raw grade reversals are not human-verified trade-offs.",
+  "kind": "main_pretraining_collection_summary",
+  "parsed_candidates": 679,
+  "policy_outcomes_observed": false,
+  "pre_margin_directions_by_split": {
+    "train": {
+      "contexts_with_eligible_pairs": 120,
+      "contexts_with_strict_pairs": 80,
+      "opposite_winners": 43,
+      "reversal_contexts": 25,
+      "reversal_fraction_among_strict_pairs": 0.23497267759562843,
+      "same_winner": 140,
+      "strict_under_both_profiles": 183,
+      "tie_under_at_least_one_profile": 191,
+      "valid_distinct_unordered_pairs": 374
+    },
+    "validation": {
+      "contexts_with_eligible_pairs": 26,
+      "contexts_with_strict_pairs": 16,
+      "opposite_winners": 12,
+      "reversal_contexts": 7,
+      "reversal_fraction_among_strict_pairs": 0.23529411764705882,
+      "same_winner": 39,
+      "strict_under_both_profiles": 51,
+      "tie_under_at_least_one_profile": 45,
+      "valid_distinct_unordered_pairs": 96
+    }
+  },
+  "recorded_date": "2026-12-02",
+  "repeat_assessments": 48,
+  "requested_candidates": 680,
+  "source_sha256": {
+    "budget_summary.json": "1687c0c4f403c6d32dfa79c5983536d06445aa2601862aec797b4011304f43a7",
+    "label_summary.json": "25b4e6ca12ad96b26d20f069da4158ce4ba742743a5b440282859836fbb6ad4f",
+    "manifest.json": "f9140fd530d211da07fa58f87b7b8788e63c6c6ffb8d1ecb2609a1054b052a5d",
+    "pretraining-diagnostics.json": "4618cf7b193c697ee39afdbe606952f8c3022a6193664c116907f3fc24352ea1",
+    "recovery.json": "553a84de6ab869ba87a23680613315d30c946f7ef489ddbfffe23cba47b7ac4f"
+  },
+  "split_counts": {
+    "test": 30,
+    "train": 140,
+    "validation": 30
+  },
+  "supervision_by_split": {
+    "train": {
+      "assessed_candidates": 553,
+      "contexts": 140,
+      "contexts_with_pairs": 40,
+      "contexts_without_pairs": 100,
+      "distinct_unordered_pairs": 74,
+      "generated_candidates": 559,
+      "opposite_winners_under_both_profiles": 0,
+      "pairs_by_profile": {
+        "close": 50,
+        "protect": 26
+      },
+      "retained_profile_pairs": 76,
+      "reversal_contexts": 0,
+      "reversal_fraction_among_both_retained": 0.0,
+      "unordered_pairs_retained_under_both_profiles": 2,
+      "valid_candidates": 380,
+      "valid_fraction_of_assessed": 0.6871609403254972
+    },
+    "validation": {
+      "assessed_candidates": 120,
+      "contexts": 30,
+      "contexts_with_pairs": 7,
+      "contexts_without_pairs": 23,
+      "distinct_unordered_pairs": 19,
+      "generated_candidates": 120,
+      "opposite_winners_under_both_profiles": 0,
+      "pairs_by_profile": {
+        "close": 15,
+        "protect": 4
+      },
+      "retained_profile_pairs": 19,
+      "reversal_contexts": 0,
+      "reversal_fraction_among_both_retained": null,
+      "unordered_pairs_retained_under_both_profiles": 0,
+      "valid_candidates": 86,
+      "valid_fraction_of_assessed": 0.7166666666666667
+    }
+  }
+}

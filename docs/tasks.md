@@ -16,7 +16,8 @@ The active collection and gate rules are in `docs/study_collection_plan.md`.
 - [x] Preserve 200 cases with the approved bounded clock-direction refill; pass the combined screen.
 - [x] Collect 680 candidate requests and preserve 679 parsed outputs plus one schema failure.
 - [x] Complete all 96 calibration assessments; retain the 0.20 exploratory fallback.
-- [ ] Finish remaining first-pass labels in the bounded transport recovery.
+- [x] Finish remaining first-pass labels in the bounded transport recovery; preserve all six unusable assessments.
+- [x] Reproduce calibration/pair selection and prepare the blinded 50-pair packet.
 - [x] Predeclare the 420 policy outputs, 864 judge calls, eight-transaction audit and 30-output human sample.
 - [x] Measure all candidate/profile token lengths and prepare matching workload smoke notebooks.
 - [x] Implement readable blind-review batches and original-review summaries with explicit denominators.
@@ -38,6 +39,11 @@ resumes in `runs/study-v4-recovery`. The infrastructure amendment retains every
 received response and unknown-charge reservation, adds a bounded USD 8 allowance
 inside the authorized USD 100 total, and stops dispatch on transport interruption.
 Neither the calibration margin nor candidate content is changed by this recovery.
+Recovery completed all 584 requests for USD 7.249699 with no new transport failures.
+The [final collection results](study_v4_results.md) record 76 training pairs from
+40 contexts, 19 validation pairs, and no opposing profile labels surviving jointly
+in the training set. The 50-pair audit covers 32 contexts; no main-study human
+reviews have been received yet.
 
 ## Completed foundation
 

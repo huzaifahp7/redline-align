@@ -1,0 +1,102 @@
+# Main collection results — 2026-12-02
+
+Collection and synthetic scoring are complete. The study remains exploratory and
+unfrozen pending human review and GPU qualification. No study policy has been
+trained or evaluated. Manuscript work remains paused.
+
+## What was collected
+
+The original bounded construction accepted 192 cases. The separately documented
+clock-direction refill supplied the remaining eight while preserving the accepted
+records. All 200 passed the automated construction and duplicate screens, with
+50 per issue family and the declared 140/30/30 split. This is automated screening,
+not a human certification of every brief's coherence.
+
+There were 680 candidate requests for the 170 training/validation contexts. One
+response failed schema validation, leaving 679 parsed candidates. Of their first
+assessments, 673 were usable: three responses failed schema validation and three
+did not cover exactly the required constraint IDs. All failures and raw responses
+remain preserved. All 48 calibration candidates have both assessments, for the
+complete 96-response calibration grid. Test candidates were not generated.
+
+## Calibration and actual supervision
+
+| Margin | Repeat direction agreement | Distinct pairs | Contexts | Qualifies |
+| --- | --- | --- | --- | --- |
+| 0.05 | 21/23 (91.3%) | 19 | 7 | No |
+| 0.10 | 12/13 (92.3%) | 11 | 5 | No |
+| 0.20 | 4/4 (100%) | 4 | 2 | No |
+
+No threshold meets the predeclared minimum of 30 distinct pairs across eight
+contexts. The saved fallback is therefore 0.20, with **exploratory-only** status.
+The transaction-bootstrap intervals are [0.76, 1.00], [0.705, 1.00], and [1.00, 1.00].
+The last interval is degenerate because every observed repeat agrees in a tiny
+selected set; it does not establish certainty or repair the evidence shortfall.
+
+| Split | Assessed candidates | AI-valid candidates | Retained profile-pairs | Contexts with pairs |
+| --- | --- | --- | --- | --- |
+| Train | 553 | 380 (68.7%) | 76: 26 Protect, 50 Close | 40/140 |
+| Validation | 120 | 86 (71.7%) | 19: 4 Protect, 15 Close | 7/30 |
+
+The 100 training and 23 validation contexts yielding no pairs remain reported.
+The 76 training rows are not 76 independent contexts. Human review and the shared
+tokenizer filter have not yet finalized the six matched training datasets.
+
+## What the trade-off measurements show
+
+Before the margin and cap, the training set has 374 valid, distinct unordered
+candidate pairs. Of these, 183 have strict directions under both profiles; 43
+reverse direction (23.5%), across 25 contexts. The other 191 pairs tie under at
+least one profile. Validation has 12 reversals among 51 strictly ranked pairs.
+
+After the fixed margin and cap, only two training unordered pairs survive under
+both profiles, and both retain the same winner. **No opposing profile labels
+survive jointly in training.** Thus the pooled arm currently contains no directly
+opposed labels for the same candidate pair. This limits a claim that conditional
+DPO learns to resolve conflicting pairwise supervision. It does not prove that
+human trade-offs are absent or predict the eventual policy-comparison result.
+The six planned runs remain an exploratory comparison; no threshold or label has
+been changed to manufacture reversals.
+
+## Review and GPU handoff
+
+The fixed 50-profile-pair audit is prepared in
+`runs/study-v4-recovery/author-audit/`. It covers 32 contexts and 49 distinct
+unordered pairs, with 19 Protect and 31 Close items. The public ZIP is
+`dist/redline-align-training-audit-1913803c8c28.zip`; it contains the full packet,
+five ten-item reading batches and a blank response template. It contains no private
+mapping or individual AI verdicts. Both authors review the same packet separately.
+No main-study human reviews have been received. See `study_review.md` for labels,
+original-submission preservation and objective-adjudication requirements.
+
+The actual candidate/profile views all fit 3,072 tokens. Their maximum prompt is
+1,496 tokens and maximum completion is 480. The new synthetic workload has measured
+prompt/chosen/rejected lengths 1,539/518/513. Its GPU pass is still pending. Matching
+T4 FP16 and L4 BF16 notebooks and ZIPs are available; see `gpu_training.md`.
+The study config remains BF16 until one shared precision is recorded before training.
+
+Next: obtain the two reviews and workload report; adjudicate objective findings;
+freeze and export matched data; run all six jobs. Complete the live generation and
+judging orchestration for the already-fixed 420 outputs, 864 judge calls and
+30-output human audit. No test-output selection may depend on observed outcomes.
+
+## Recovery, cost and reproducibility
+
+The recovery reused all 839 retained task files byte-for-byte, including every
+received candidate and calibration result. Scenarios, splits, screen, candidate
+file, calibration and evaluation design are unchanged. All 584 new HTTP requests
+returned successfully for USD 7.249699; malformed/incomplete assessments remain
+failures. There were no new transport failures or unsettled recovery reservations.
+
+Across study-data runs v1–v4 and the refill/recovery, reported charges total
+USD 13.671783792. Historical unknown-charge reservations total USD 18.518439 and
+have not been released. Conservative accounted spend is USD 32.190222792 of the
+USD 33 data allocation, inside the user's overall USD 100 plan. Separate pilot,
+measurement, GPU and policy-evaluation allocations are not included in these
+data-only totals. Reservations are not asserted to be actual provider charges.
+
+The aggregate record and source hashes are in `collection/study_v4_labels.json`.
+The private reproducible diagnostics are in
+`runs/study-v4-recovery/pretraining-diagnostics.json`. Replay commands and the
+construction/infrastructure amendments are documented in `study_review.md` and
+`study_collection_plan.md`. Original source snapshots and budgets remain intact.

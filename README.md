@@ -5,9 +5,11 @@ Codebase for preference-conditioned contract redlining. The study compares condi
 **Status (2026-12-02):** all 200 main-study scenarios are constructed and screened,
 with the declared 140/30/30 split. Candidate collection returned 679 parsed outputs
 from 680 requests. Calibration is complete but lacks the required pair/context
-coverage; the fixed 0.20 fallback and exploratory interpretation apply. Remaining
-scoring is running from a verified recovery snapshot after a laptop interruption.
-The six actual DPO jobs have not run.
+coverage; the fixed 0.20 fallback and exploratory interpretation apply. Scoring is
+complete: 76 training pairs from 40 contexts and 19 validation pairs. No opposing
+profile labels survive jointly in the retained training set. See the
+[main collection results](docs/study_v4_results.md). The six actual DPO jobs have
+not run.
 
 The T4 FP16 engineering smoke passed. A separate [workload check](docs/gpu_training.md)
 now covers the observed longer completions and still needs its GPU result. Both
