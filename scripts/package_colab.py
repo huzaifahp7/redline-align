@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import subprocess
 import zipfile
 from pathlib import Path
 
@@ -245,7 +246,7 @@ No study dataset is included in this upload.
             content = content.replace(f"{gpu.lower()}-smoke-", f"{gpu.lower()}-workload-smoke-")
             content = content.replace(
                 '"--output", str(RUN)',
-                f'"--output", str(RUN), "--prompt-tokens", "{args.prompt_tokens}", '
+                f'"--output", str(RUN),\n           "--prompt-tokens", "{args.prompt_tokens}", '
                 f'"--completion-tokens", "{args.completion_tokens}"',
             )
             content = content.replace(
@@ -269,6 +270,13 @@ No study dataset is included in this upload.
     path = root / "notebooks" / notebook_name
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(notebook, indent=2) + "\n")
+    subprocess.run(
+        ["uv", "run", "--locked", "ruff", "format", str(path)],
+        cwd=root,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
     (output / f"{stem}.sha256").write_text(checksum + "  " + source.name + "\n")
     # Distinct download names make old local copies distinguishable from this packet.
     versioned_source = output / f"{stem}-{checksum[:12]}.zip"
@@ -276,10 +284,9 @@ No study dataset is included in this upload.
     variant = f"_p{args.prompt_tokens}_c{args.completion_tokens}" if workload else ""
     versioned_notebook = output / f"{path.stem}{variant}_{checksum[:12]}.ipynb"
     versioned_notebook.write_text(
-        json.dumps(notebook, indent=2)
+        path.read_text()
         .replace(source.name, versioned_source.name)
         .replace(notebook_name, versioned_notebook.name)
-        + "\n"
     )
     print(
         json.dumps(
