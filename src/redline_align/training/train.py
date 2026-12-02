@@ -12,6 +12,7 @@ from redline_align.training.bundle import load_bundle, sha256
 from redline_align.training.runtime import (
     adapter_digest,
     check_environment,
+    compute_dtype_name,
     file_hashes,
     load_base,
     make_trainer,
@@ -37,7 +38,7 @@ def train_job(
         raise ValueError("Run ID is not declared in the frozen bundle")
     job = jobs[run_id]
     settings = json.loads((bundle / "training.json").read_text())
-    environment = check_environment(cuda=True)
+    environment = check_environment(cuda=True, compute_dtype=compute_dtype_name(settings))
     smoke = json.loads(smoke_report.read_text())
     if (
         smoke.get("status") != "passed"

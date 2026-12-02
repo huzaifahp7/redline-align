@@ -1,11 +1,12 @@
 """Precision guards must reject emulated BF16 and keep the T4 trial explicit."""
 
+import json
 import sys
 from types import SimpleNamespace
 
 import pytest
 
-from redline_align.training import runtime
+from redline_align.training import runtime, train
 
 
 def test_t4_requires_explicit_float16(monkeypatch):
@@ -70,3 +71,22 @@ def test_model_and_quantization_use_same_precision(monkeypatch, dtype):
     expected = {"bfloat16": "bf16", "float16": "fp16"}[dtype]
     assert model_args["dtype"] == expected
     assert model_args["quantization_config"]["bnb_4bit_compute_dtype"] == expected
+
+
+@pytest.mark.parametrize("dtype", ["bfloat16", "float16"])
+def test_study_gpu_guard_uses_frozen_precision_and_still_requires_smoke(
+    tmp_path, monkeypatch, dtype
+):
+    settings = {"quantization": {"compute_dtype": dtype}}
+    (tmp_path / "training.json").write_text(json.dumps(settings))
+    report = tmp_path / "failed-smoke.json"
+    report.write_text(json.dumps({"status": "failed"}))
+    monkeypatch.setitem(sys.modules, "torch", SimpleNamespace())
+    monkeypatch.setitem(sys.modules, "transformers", SimpleNamespace(set_seed=lambda _: None))
+    monkeypatch.setattr(train, "load_bundle", lambda _: {"jobs": [{"run_id": "fixture-job"}]})
+    observed = []
+    monkeypatch.setattr(train, "check_environment", lambda **kw: observed.append(kw) or {})
+    with pytest.raises(ValueError, match="successful GPU smoke"):
+        train.train_job(tmp_path, tmp_path, "fixture-job", tmp_path / "output", report)
+    assert observed == [{"cuda": True, "compute_dtype": dtype}]
+    assert not (tmp_path / "output").exists()
