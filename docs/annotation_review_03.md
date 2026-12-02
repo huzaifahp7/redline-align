@@ -3,15 +3,21 @@
 Received 2026-12-01 (America/Los_Angeles), as a chat submission attributed to Alex.
 All 12 items include a scenario label, feasibility, confidence, reason, and suggested
 clarification. Alex reports seeing neither the AI verdicts nor the private mapping.
-Exposure to Huzaifa's labels or prior case discussion was not specified in the
-submission; it is recorded as unknown rather than inferred from the AI-exposure
-statement. These are development reviews of one 12-scenario packet.
+Exposure to Huzaifa's labels or prior case discussion was initially unspecified.
+The user subsequently confirmed, "No—Alex reviewed separately", in response to
+the explicit question about both. Record this as reported separate review before
+submission, alongside the original no-AI/private-map exposure statement. These
+are development reviews of one 12-scenario packet.
 
 The exact chat text, normalized labels, computed comparison, and source check are
 archived under `runs/pilot-v3/scenario_review/responses/alex_2026-12-01*`. The tracked
 [structured record](annotation_review_03.json) preserves labels, rationales,
 clarifications, and source hashes. Huzaifa's first submission and all original
-pilot observations remain unchanged. No consensus label has been assigned.
+pilot observations remain unchanged. The separate exposure clarification is
+archived as `alex_2026-12-01_exposure_clarification.json`; the tracked record adds
+effective provenance while preserving the original submission-time snapshots.
+No labels, comparison counts, or adjudication status changed with this clarification.
+No consensus label has been assigned.
 
 ## Recorded labels
 

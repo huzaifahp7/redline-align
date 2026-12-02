@@ -26,9 +26,10 @@ disagreements and two feasibility uncertainties initially required adjudication.
 
 Alex subsequently supplied his own complete v3 labels, reporting no exposure to
 the AI verdicts or private mapping. See `docs/annotation_review_03.md`: the authors
-differ on coherence for S06/S08/S11 and feasibility for S02/S09/S11. Alex's exposure
-to Huzaifa's labels or prior discussion was not specified. Candidate validity/ranking
-reviews remain pending.
+differ on coherence for S06/S08/S11 and feasibility for S02/S09/S11. The user later
+confirmed that Alex had neither seen Huzaifa's labels nor discussed the cases
+with him before submission. This reported separate review is preserved as an
+explicit clarification. Candidate validity/ranking reviews remain pending.
 
 ## Review order
 

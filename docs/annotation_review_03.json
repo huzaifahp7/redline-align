@@ -498,6 +498,31 @@
     "runs/pilot-v3/scenario_review/responses/alex_2026-12-01.json": "27e9e9a77e57bbd35c9891bf6fe51acf2878ede6f121a3701044a431247f23ee",
     "runs/pilot-v3/scenario_review/responses/alex_2026-12-01_comparison.json": "fcbf5f0118d5dfd6343122919d6fb14eec9849356e748767c799f3d7d57e84ed",
     "runs/pilot-v3/scenario_review/responses/alex_2026-12-01_original.txt": "5e814797bec0193e8c13d22949153c399ff1824ded0e65c15f51c0dec7c06562",
-    "runs/pilot-v3/scenario_review/responses/alex_2026-12-01_source_check.json": "51892ee7fcce85e0184249930b4f4d6093dad2dfe138017f89528fa8cf60d339"
-  }
+    "runs/pilot-v3/scenario_review/responses/alex_2026-12-01_source_check.json": "51892ee7fcce85e0184249930b4f4d6093dad2dfe138017f89528fa8cf60d339",
+    "runs/pilot-v3/scenario_review/responses/alex_2026-12-01_exposure_clarification.json": "451ae6552e5167c3786bbb47a22723acaa7e0600cae259e9ea001714fad9f374"
+  },
+  "reviewer_exposure_clarification": {
+    "schema_version": 1,
+    "reviewer": "Alex",
+    "received_date": "2026-12-01",
+    "timezone": "America/Los_Angeles",
+    "source": "Explicit user reply to clarification question in this chat",
+    "question": "Before submitting these annotations, had Alex seen Huzaifa’s labels or discussed the cases with him? Alex’s stated lack of exposure to the AI verdicts is already recorded.",
+    "answer": "No—Alex reviewed separately",
+    "resolved_fields": {
+      "prior_other_author_label_exposure": "reported_no",
+      "prior_other_author_case_discussion": "reported_no",
+      "independent_annotation_from_other_author": "reported_yes_by_user_clarification"
+    },
+    "interpretation": "Alex reviewed separately before submitting. This resolves previously unspecified exposure; it does not change labels, confidence, comparison counts, or adjudication status."
+  },
+  "effective_reviewer_exposure": {
+    "prior_ai_verdict_exposure": "reported_no",
+    "prior_private_mapping_exposure": "reported_no",
+    "prior_other_author_label_exposure": "reported_no",
+    "prior_other_author_case_discussion": "reported_no",
+    "independent_annotation_from_other_author": "reported_yes_by_user_clarification",
+    "basis": "Original submission plus explicit subsequent user clarification."
+  },
+  "provenance_snapshot_note": "The annotation and comparison blocks retain the original submission-time provenance. Previously unspecified author exposure is resolved by reviewer_exposure_clarification and effective_reviewer_exposure; original archived files remain unchanged."
 }
