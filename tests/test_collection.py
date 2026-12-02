@@ -14,7 +14,7 @@ from redline_align.collection import (
 from redline_align.config import load_yaml
 from redline_align.data.scenario_specs import load_specifications
 from redline_align.data.splits import assign_splits
-from redline_align.providers import ProviderError, ProviderHTTPError
+from redline_align.providers import ProviderError, ProviderHTTPError, ProviderTransportError
 from redline_align.schemas import Provenance, Revision
 
 
@@ -129,6 +129,14 @@ def test_initial_batch_is_resumable_and_does_not_label(root, tmp_path):
                 "content": {"coherent": True, "in_scope": True, "feasible": True, "concerns": []}
             }
 
+    run_collection(
+        repo,
+        output,
+        repo / "configs/collection.yaml",
+        initialize_only=True,
+        client_factory=lambda **kwargs: pytest.fail("Initialization must remain offline"),
+    )
+    assert not (output / "scenario_slots").exists()
     run_collection(repo, output, repo / "configs/collection.yaml", limit=4, client_factory=Fake)
     assert len(calls) == 8
     assert not (output / "candidates.jsonl").exists()
@@ -203,5 +211,27 @@ def test_permanent_request_error_stops_new_scenario_attempts(tmp_path):
         store.request("two", "generator", Revision, "prompt", {}, 18)
     fresh = RequestStore(tmp_path, client, models, config)
     with pytest.raises(ProviderHTTPError):
+        fresh.request("one", "generator", Revision, "prompt", {}, 17)
+    assert client.calls == 1
+
+
+def test_transport_interruption_stops_followup_dispatch_and_plain_resume(tmp_path):
+    class Client:
+        calls = 0
+
+        def complete_json(self, **kwargs):
+            self.calls += 1
+            raise ProviderTransportError("connection interrupted")
+
+    client = Client()
+    models = {"roles": {"generator": "fixture/model"}}
+    config = {"parameters": {"generator": {"max_tokens": 64}}}
+    store = RequestStore(tmp_path, client, models, config)
+    with pytest.raises(ProviderTransportError):
+        store.request("one", "generator", Revision, "prompt", {}, 17)
+    with pytest.raises(ProviderError, match="halted"):
+        store.request("two", "generator", Revision, "prompt", {}, 18)
+    fresh = RequestStore(tmp_path, client, models, config)
+    with pytest.raises(ProviderTransportError, match="requires recovery"):
         fresh.request("one", "generator", Revision, "prompt", {}, 17)
     assert client.calls == 1

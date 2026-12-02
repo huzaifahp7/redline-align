@@ -3,7 +3,8 @@ import json
 import httpx
 import pytest
 
-from redline_align.providers import OpenRouterClient, ProviderError
+from redline_align.budget import RequestBudget
+from redline_align.providers import OpenRouterClient, ProviderError, ProviderTransportError
 
 
 def response(content='{"ok":true}'):
@@ -96,3 +97,39 @@ def test_public_catalog_does_not_send_credentials(tmp_path, monkeypatch):
         cache_dir=tmp_path, env_file=tmp_path / "absent", transport=httpx.MockTransport(handler)
     ) as client:
         assert client.catalog() == [{"id": "fixture"}]
+
+
+def test_fail_fast_transport_preserves_unknown_charge_and_sanitized_cause(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "fixture-secret")
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        raise httpx.ConnectError("do-not-log-sensitive-message", request=request)
+
+    budget = RequestBudget(
+        tmp_path / "budget.sqlite3",
+        limit_usd=1,
+        max_attempts=10,
+        prices={"fixture/model": {"prompt": 1, "completion": 1}},
+    )
+    with OpenRouterClient(
+        cache_dir=tmp_path / "cache",
+        env_file=tmp_path / "absent",
+        transport=httpx.MockTransport(handler),
+        budget=budget,
+        halt_on_transport_error=True,
+    ) as client:
+        with pytest.raises(ProviderTransportError):
+            client.complete_json(
+                model="fixture/model",
+                messages=[{"role": "user", "content": "test"}],
+                request_id="one",
+                parameters={"max_tokens": 10},
+            )
+    assert len(calls) == budget.summary()["http_attempts"] == 1
+    assert budget.summary()["unsettled_reservations_usd"] > 0
+    log = next((tmp_path / "cache").rglob("attempt-1.json"))
+    assert json.loads(log.read_text())["error_type"] == "ConnectError"
+    assert "do-not-log-sensitive-message" not in log.read_text()
+    assert "fixture-secret" not in log.read_text()

@@ -5,12 +5,13 @@ scope: Remaining work after the user's USD 100 authorization; earlier pilot spen
 total_limit_usd: 100
 allocations_usd:
   structured_pilot: 5
-  study_data: 25
+  study_data: 33
   policy_evaluation: 30
-  gpu: 30
+  gpu: 22
   measurement_diagnostic: 5
   reserve: 5
 notes:
+  - On 2026-12-02, USD 8 of the unused GPU allowance was reassigned to bounded infrastructure recovery; all original unknown-charge reservations remain accounted and the total stays USD 100.
   - Each paid stage must have a durable ledger and explicit request/cost ceilings.
   - Allocations are ceilings, not spending targets; their sum must not exceed the total.
   - GPU access and charges require a supplied runtime; no rental has been started here.

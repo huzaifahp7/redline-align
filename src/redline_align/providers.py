@@ -27,6 +27,10 @@ class ProviderHTTPError(ProviderError):
         super().__init__(f"OpenRouter returned HTTP {status_code}")
 
 
+class ProviderTransportError(ProviderError):
+    """A transport interruption requiring a batch stop with billing left unsettled."""
+
+
 def api_key_available(env_file: Path) -> bool:
     """Load only the requested dotenv file and report presence, never its value."""
     load_dotenv(env_file, override=False)
@@ -49,6 +53,7 @@ class OpenRouterClient:
         timeout_seconds: float = 120,
         transport: httpx.BaseTransport | None = None,
         budget: RequestBudget | None = None,
+        halt_on_transport_error: bool = False,
     ) -> None:
         if max_attempts < 1 or max_attempts > 3:
             raise ValueError("max_attempts must be between one and three")
@@ -57,6 +62,7 @@ class OpenRouterClient:
         self.cache_dir = cache_dir
         self.max_attempts = max_attempts
         self.budget = budget
+        self.halt_on_transport_error = halt_on_transport_error
         self._http = httpx.Client(
             base_url=API_BASE,
             timeout=timeout_seconds,
@@ -160,11 +166,17 @@ class OpenRouterClient:
                         json=payload,
                         headers={"Authorization": f"Bearer {self._key}"},
                     )
-                except httpx.TransportError:
+                except httpx.TransportError as exc:
                     log["status"] = "transport_failure"
+                    log["error_type"] = type(exc).__name__
+                    log["cause_type"] = type(exc.__cause__).__name__ if exc.__cause__ else None
                     write_json(directory / f"attempt-{attempt}.json", log)
                     if self.budget is not None:
                         self.budget.reconcile(attempt_id, None, status="transport_failure")
+                    if self.halt_on_transport_error:
+                        raise ProviderTransportError(
+                            "Transport interrupted; preserve reservation and stop dispatch"
+                        ) from exc
                 else:
                     log["http_status"] = response.status_code
                     try:

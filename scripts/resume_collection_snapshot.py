@@ -24,6 +24,12 @@ def main():
     manifest = json.loads((run / "manifest.json").read_text())
     if manifest.get("kind") != "study_collection":
         raise ValueError("Expected a study-collection snapshot")
+    if (
+        manifest.get("recovery")
+        and hashlib.sha256((run / "recovery.json").read_bytes()).hexdigest()
+        != manifest["recovery"]["record_sha256"]
+    ):
+        raise ValueError("Recovery provenance changed")
     for relative, expected in manifest["inputs"].items():
         path = (snapshot / relative).resolve()
         if not path.is_relative_to(snapshot.resolve()):

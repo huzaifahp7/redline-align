@@ -268,3 +268,47 @@ For an alternate source root, the CLI loads the working directory's `.env` into
 the process (or the explicitly supplied `--env-file`). Credentials are never copied
 into either source snapshot. Offline import screening does not authenticate or
 make model requests.
+
+## Laptop-sleep transport recovery — 2026-12-02
+
+The original and bounded-refill construction completed all 200 cases. Candidate
+generation returned 679 schema-valid responses and one schema failure. Calibration
+completed all 96 assessments: its evidence-count requirements were unmet, so the
+declared 0.20 fallback and exploratory-only interpretation were saved. Those
+candidate and calibration outputs are fixed and are not retried by this recovery.
+
+During subsequent first-pass scoring, 188 transport attempts failed without a
+response. The user then reported closing the laptop and explicitly requested
+resumption. The conservative cost guard stopped the run. Its ledger reports
+USD 2.043417672 in charges and USD 18.168027 in unsettled reservations, including
+four earlier HTTP 429 attempts. None of those reservations is erased or assumed
+free. Read-only public and authenticated checks subsequently succeeded.
+
+Prepare a separate execution, `runs/study-v4-recovery`, preserving the original
+`study-v4-refill` snapshot, ledger, tasks and caches. Reuse every received output,
+including the schema failure, with identical request IDs, model parameters,
+prompts and seeds. Only first-pass assessment requests with exclusively unreturned
+transport attempts can be requeued: 61 exhausted three attempts, two had two
+attempts, and one had one attempt. This explicitly permits **one** additional HTTP
+attempt for each of those 64 requests. Previously undispatched scoring requests
+also have a one-attempt limit in this recovery. It is an infrastructure amendment
+after observing calibration, not a content-based retry or a new calibration run.
+
+The new client stops batch dispatch on the first transport interruption and
+records sanitized exception types. A few already-active calls may still finish.
+The old execution is marked superseded to prevent ordinary accidental resumption;
+its received data remain part of the study. The recovery helper disallows recursive
+recovery and checks both the original snapshot and the cumulative cost allocation.
+
+Move USD 8 from the unused GPU allocation to data: study data becomes USD 33 and
+GPU becomes USD 22, with the user-authorized total still USD 100. The new ledger
+is capped at USD 8; all prior reported charges and unknown reservations remain
+accounted. No model requests are made while preparing the recovery.
+
+```bash
+uv run --locked python -m redline_align.data.transport_recovery \
+  --parent runs/study-v4-refill --source runs/study-v4-recovery-source \
+  --output runs/study-v4-recovery
+uv run --locked python scripts/resume_collection_snapshot.py \
+  --run runs/study-v4-recovery --stage labels --workers 4
+```

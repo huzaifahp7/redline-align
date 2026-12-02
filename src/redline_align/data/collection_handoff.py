@@ -66,7 +66,13 @@ def load_precollected_scenarios(
         expected_study["split_counts"]["train"] = len(scenarios) - 60
     if study.model_dump() != expected_study:
         raise ValueError("Handoff may change only training size; all other study rules stay fixed")
-    omitted = {"collection_id", "budget_usd", "precollected_scenarios", "construction_refill"}
+    omitted = {
+        "collection_id",
+        "budget_usd",
+        "precollected_scenarios",
+        "construction_refill",
+        "http_attempts_per_request",
+    }
     if {k: v for k, v in config.items() if k not in omitted} != {
         k: v for k, v in original["configuration"].items() if k not in omitted
     }:

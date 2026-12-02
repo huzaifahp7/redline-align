@@ -27,7 +27,12 @@ from redline_align.data.scenario_specs import ScenarioSpec
 from redline_align.data.splits import assign_splits, find_near_duplicates, scenario_fingerprint
 from redline_align.pilot import ScenarioAudit
 from redline_align.prompts import context_payload, render_prompt
-from redline_align.providers import OpenRouterClient, ProviderError, ProviderHTTPError
+from redline_align.providers import (
+    OpenRouterClient,
+    ProviderError,
+    ProviderHTTPError,
+    ProviderTransportError,
+)
 from redline_align.schemas import Assessment, Candidate, Revision
 
 TOPICS = {
@@ -108,7 +113,7 @@ class RequestStore:
         self, request_id: str, role: str, schema, prompt: str, local: dict, seed: int
     ) -> dict:
         if self.halted.is_set():
-            raise ProviderError("Collection halted after a permanent request error")
+            raise ProviderError("Collection halted after an infrastructure error")
         wire = schema.model_json_schema()
         supplied = {**local}
         if "provenance" in schema.model_fields:
@@ -146,6 +151,9 @@ class RequestStore:
             if saved.get("permanent_http_error"):
                 self.halted.set()
                 raise ProviderHTTPError(saved["permanent_http_error"])
+            if saved.get("transport_interruption"):
+                self.halted.set()
+                raise ProviderTransportError("Preserved transport interruption requires recovery")
             return saved
         item = {"request_id": request_id, "input_hash": identity, "provenance": provenance}
         try:
@@ -173,6 +181,11 @@ class RequestStore:
             item.update(
                 status="failed", error_type=type(exc).__name__, permanent_http_error=exc.status_code
             )
+            write_json(path, item)
+            self.halted.set()
+            raise
+        except ProviderTransportError as exc:
+            item.update(status="failed", error_type=type(exc).__name__, transport_interruption=True)
             write_json(path, item)
             self.halted.set()
             raise
@@ -445,12 +458,16 @@ def run_collection(
     workers=3,
     limit=None,
     client_factory=OpenRouterClient,
+    initialize_only=False,
 ):
     if stage not in {"scenarios", "labels"} or not 1 <= workers <= 4:
         raise ValueError("Unknown collection stage or worker count")
     if limit is not None and (stage != "scenarios" or not 1 <= limit <= 200):
         raise ValueError("A bounded initial batch is available only for scenario generation")
     config = load_yaml(config_path)
+    http_attempts = config.get("http_attempts_per_request", 3)
+    if type(http_attempts) is not int or not 1 <= http_attempts <= 3:
+        raise ValueError("Use one to three HTTP attempts per logical request")
     if config["budget_usd"] > 25 or config["max_scenario_attempts_per_slot"] not in {1, 2, 3}:
         raise ValueError("Collection exceeds the authorized allocation or scenario-attempt cap")
     model_path = (root / config.get("models_config", "configs/models.yaml")).resolve()
@@ -513,6 +530,9 @@ def run_collection(
             max_attempts=config["max_http_attempts"],
             prices=config["price_limits"],
         )
+        if initialize_only:
+            write_json(output / "budget_summary.json", budget.summary())
+            return
         if imported is not None and stage == "scenarios":
             # Import screening is entirely offline; catalog/auth checks belong to labeling.
             write_jsonl(output / "scenarios.jsonl", imported)
@@ -523,7 +543,8 @@ def run_collection(
             cache_dir=output / "api_cache",
             env_file=root / ".env",
             budget=budget,
-            max_attempts=3,
+            max_attempts=http_attempts,
+            halt_on_transport_error=True,
             timeout_seconds=models["transport"]["timeout_seconds"],
         ) as client:
             if not (output / "catalog.json").exists():
@@ -578,6 +599,7 @@ def main():
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--limit", type=int)
     parser.add_argument("--env-file", type=Path, default=Path(".env"))
+    parser.add_argument("--initialize-only", action="store_true")
     args = parser.parse_args()
     load_dotenv(args.env_file, override=False)
     root = args.root.resolve()
@@ -588,6 +610,7 @@ def main():
         stage=args.stage,
         workers=args.workers,
         limit=args.limit,
+        initialize_only=args.initialize_only,
     )
 
 
