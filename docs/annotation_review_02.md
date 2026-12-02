@@ -1,5 +1,8 @@
 # Pilot v3 scenario review: Huzaifa's annotations
 
+Later update: Alex's v3 response is now recorded in [review 03](annotation_review_03.md).
+Statements below about his pending response describe the earlier reporting point.
+
 Received 2026-12-01 (America/Los_Angeles). Huzaifa supplied labels, confidence,
 and evidence for all 12 fictional scenarios in the v3 development packet.
 Every scenario text matches the original packet after trimming only surrounding

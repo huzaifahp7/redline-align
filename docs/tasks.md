@@ -29,12 +29,14 @@ and passes the relevant checks.
 - [x] Record Huzaifa's three diagnostic reviews and explicit R2 clarification (2026-12-01).
 - [x] Record Alex's agreement as reported by Huzaifa; distinguish it from independent labels.
 - [x] Record Huzaifa's 12 v3 scenario labels, explicit reviewer correction, and source hashes.
-- [ ] Collect Alex's separate response on `runs/pilot-v3/scenario_review/packet.md`.
+- [x] Record Alex's full v3 scenario response and reported lack of AI-verdict/private-map exposure.
+- [x] Compare both authors' original labels and trace S11's punctuation to the raw response.
 - [ ] Review all pilot scenarios for coherent constraints and feasible alternatives.
 - [x] Implement explicit validity checks and grading anchors in the dated v3 amendment.
 - [x] Resolve v3's allowance failure using verified HTTP 402 recovery with preserved attempts.
 - [x] Complete eligible v3 processing and report data quality/repeatability diagnostics.
-- [ ] Adjudicate S05/S07/S08/S10 coherence and S09/S11 feasibility; preserve original labels.
+- [ ] Adjudicate author differences on S02/S06/S08/S09/S11 using the prepared worksheet.
+- [ ] Resolve shared-human-versus-AI coherence differences on S05/S07/S10; preserve all first labels.
 - [ ] Collect and adjudicate candidate validity/profile-ranking reviews; scenario labels do not resolve scoring disagreements.
 - [ ] Implement a structured scenario specification before another prospectively amended pilot.
 - [ ] Decide which lecture-inspired diagnostics to adopt from `docs/review_plan.md`.
@@ -56,6 +58,11 @@ Huzaifa's complete v3 scenario review records 7 coherent, 4 ambiguous, and 1
 contradictory case. Binary coherence agrees with the saved audit on 8/12; feasibility
 has ten definite matches and two uncertainties. See `docs/annotation_review_02.md`.
 These are descriptive development comparisons, not adjudicated accuracy estimates.
+
+Alex's v3 review is now recorded. The authors match on 9/12 scenario labels and
+9/12 feasibility labels; both fields match on 7/12. See `docs/annotation_review_03.md`
+and `runs/pilot-v3/scenario_review/adjudication/packet.md`. No consensus decisions
+have yet been supplied, and neither scenario review resolves candidate rankings.
 
 ## Before study data collection
 

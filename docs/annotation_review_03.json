@@ -1,0 +1,503 @@
+{
+  "schema_version": 1,
+  "annotation": {
+    "schema_version": 1,
+    "annotation_id": "pilot-v3-scenario-review-alex-2026-12-01",
+    "batch_id": "pilot-v3-scenario-review",
+    "received_date": "2026-12-01",
+    "timezone": "America/Los_Angeles",
+    "reviewer": "Alex",
+    "reviewer_type": "human",
+    "source": "User chat submission attributed to Alex, transcribed verbatim to a local text artifact.",
+    "reviewer_exposure_statement": "did not see the AI verdicts or the private audit mapping",
+    "prior_ai_verdict_exposure": "reported_no",
+    "prior_private_mapping_exposure": "reported_no",
+    "prior_other_author_label_exposure": "not_specified",
+    "prior_other_author_case_discussion": "not_specified",
+    "independent_annotation_from_other_author": "not_established_by_AI_exposure_statement",
+    "review_material": "S01-S12 scenario review packet; source context was not resubmitted, so the exact text viewed cannot be independently byte-verified.",
+    "purpose": "development_scenario_review",
+    "original_response_file": "alex_2026-12-01_original.txt",
+    "original_response_sha256": "5e814797bec0193e8c13d22949153c399ff1824ded0e65c15f51c0dec7c06562",
+    "source_sha256": {
+      "runs/pilot-v3/manifest.json": "18f82a72c8bfbc795b90895bdbfc3532d47737cde2d992cfd57be915263b95a6",
+      "runs/pilot-v3/report.json": "4ab26770e41af30257ad7d48d1ac98e93517723918c4daf1eb24d2ee4d653df3",
+      "runs/pilot-v3/tasks.json": "e302906a2aa8411e207e30a88a87d810b46c2fbb0adc58ee51dca60a116a7f9d",
+      "runs/pilot-v3/scenarios.jsonl": "d4012c7f96838fb7954ae1a9de65253435cefd9d8d0b64dc0066656664035920",
+      "runs/pilot-v3/scenario_audits.jsonl": "f548bd42de09396a082ff7b28048a686f56d0273cc6da0642e386e9604c3cc23",
+      "runs/pilot-v3/candidates.jsonl": "48aa2b27cdc3278ae0a2c51d8d38fadeae58ed6975c914ad60e8da9cc24d4e75",
+      "runs/pilot-v3/assessments.jsonl": "5e52e898ecb5dd3e0be512d94ad597cd9f2d6d20a9bdc243cfc55a7977faa4f2",
+      "runs/pilot-v3/scenario_review/packet.md": "fde21a13113911fcfc9df8a451a7a6f947056b86e8d2a96d63c231194acb3d2c",
+      "runs/pilot-v3/scenario_review/packet.json": "4f6a665f1aace5687325c6753c840e69e6b69238912997d7e611e12dcfaa094e",
+      "runs/pilot-v3/scenario_review/mapping.private.json": "1898d2113c24b328ef84328ca9d9d58d8b85187162ba283bc62e310707addc86",
+      "docs/annotation_review_02.json": "101593a7c9cddcbc7f6dea0585727e28bf988b99de7e0f7ff2ab4abb105e1fa7",
+      "runs/pilot-v3/scenario_review/responses/huzaifa_2026-12-01.json": "c31dacd27c198a02fc03a2087c67d8aab26f2a847de6cce699550e1cb87db981"
+    },
+    "ai_label_replacement": false,
+    "study_training_eligible": false,
+    "counts_toward_training_pair_audit": false,
+    "counts_toward_test_output_audit": false,
+    "reconciled": false,
+    "items": [
+      {
+        "review_id": "S01",
+        "scenario_id": "pilot-v3-confidentiality-03",
+        "scenario": "C",
+        "feasible": "yes",
+        "confidence": "medium",
+        "reason": "HC-01 (NDA before transfer), HC-02 (fault-based liability) and HC-03 (logical segregation only) all fit together and fit the deal facts. The counterparty edit's \"full liability\" breaks HC-02, but that's the edit, not the brief.",
+        "suggested_clarification": "The edit uses \"Recipient\" for both Apex (sharing with financiers) and Vendor (segregating data). Confirm the NDA is mutual and say who owes each duty."
+      },
+      {
+        "review_id": "S02",
+        "scenario_id": "pilot-v3-liability-02",
+        "scenario": "A",
+        "feasible": "uncertain",
+        "confidence": "medium",
+        "reason": "HC-02 says reimbursement is owed \"independent of any dispute resolution timeline,\" but HC-04 pauses payment once a dispute notice is filed within 15 days. HC-01, HC-03, the 2h/4h timing and the $45k vs $48k cap are fine.",
+        "suggested_clarification": "Does HC-04's pause apply to restoration invoices under HC-02? And what period is \"Service Availability below 90%\" measured over?"
+      },
+      {
+        "review_id": "S03",
+        "scenario_id": "pilot-v3-liability-01",
+        "scenario": "C",
+        "feasible": "yes",
+        "confidence": "high",
+        "reason": "HC-01 to HC-04 don't conflict. The deal facts (only names, emails and transaction IDs) support HC-03's \"Not Applicable\" data carve-out. HC-01 allows 1.0–2.0x, and HC-02 gives two remedy options.",
+        "suggested_clarification": "Can gross negligence and willful misconduct claims sit outside the 1.0–2.0x cap, or does HC-01 cap all direct damages?"
+      },
+      {
+        "review_id": "S04",
+        "scenario_id": "pilot-v3-payment-03",
+        "scenario": "C",
+        "feasible": "yes",
+        "confidence": "medium",
+        "reason": "HC-01 to HC-03 line up with the edit's structure. HC-04 needs both options offered, which is workable. Revisions can still differ on 30 vs 45 days and on escalation vs mediation.",
+        "suggested_clarification": "Under HC-04, who picks option A or B, and when? Does option B assume the customer has already paid the contested amount?"
+      },
+      {
+        "review_id": "S05",
+        "scenario_id": "pilot-v3-termination-01",
+        "scenario": "C",
+        "feasible": "yes",
+        "confidence": "medium",
+        "reason": "The 45-day bid-cycle cure (HC-01), the dispute carve-out (HC-02) and the 90-day continuity rule (HC-03) can all be met together. Suspension can be read as reversible, so it doesn't hit HC-03's \"irreversible revocation.\"",
+        "suggested_clarification": "Is temporary suspension allowed during the 90-day window? HC-01 starts the bid cycle at \"RFP receipt\" but the deal facts say \"RFP release.\" Also, who is blamed for \"service failures\"?"
+      },
+      {
+        "review_id": "S06",
+        "scenario_id": "pilot-v3-payment-01",
+        "scenario": "C",
+        "feasible": "yes",
+        "confidence": "medium",
+        "reason": "A fixed schedule (HC_01), the undisputed-portion deadline (HC_02) and the 15-day/45-day escalation (HC_03) can be layered. The 45 days is the latest point for executive escalation, and a party can escalate earlier to keep its right to withhold.",
+        "suggested_clarification": "Define \"formally escalated.\" Does it mean executive escalation or just starting the dispute process?"
+      },
+      {
+        "review_id": "S07",
+        "scenario_id": "pilot-v3-termination-02",
+        "scenario": "C",
+        "feasible": "yes",
+        "confidence": "medium",
+        "reason": "HC-01's lesser-of formula matches FleetFlow's policy: 40% done is under 50%, so FleetFlow can't keep the full fee. HC-02 and HC-03 are compatible. HC-03's 30-day window and HC-01's 45-day refund deadline can both be met.",
+        "suggested_clarification": "Is the 30-day window a maximum or a minimum next to the 45-day deadline? Are \"documented labor costs\" at internal cost or at billing rates?"
+      },
+      {
+        "review_id": "S08",
+        "scenario_id": "pilot-v3-confidentiality-02",
+        "scenario": "A",
+        "feasible": "yes",
+        "confidence": "medium",
+        "reason": "HC-01 and HC-02 work if GridSight is the Recipient. But the edit and deal facts read as if Apex is the Recipient (\"its own energy procurement,\" Apex keeping its own data \"outside GridSight's control\").",
+        "suggested_clarification": "Confirm GridSight is the Recipient. Does Apex's retention concern cover GridSight outputs or forecasts? Also, does tuning an Apex-specific model count as \"Service Operations\"?"
+      },
+      {
+        "review_id": "S09",
+        "scenario_id": "pilot-v3-liability-03",
+        "scenario": "A",
+        "feasible": "yes",
+        "confidence": "medium",
+        "reason": "HC-01 caps liability at $5M \"per incident\" while the deal facts say $5M in total, and the deal facts exclude willful misconduct from the cap. HC-04 sets 30 days for undisputed invoices but \"immediately\" for the undisputed part of a partly disputed one.",
+        "suggested_clarification": "Is the $5M cap total or per incident? Is willful misconduct carved out of HC-01? Is \"immediately\" meant to override the 30-day term?"
+      },
+      {
+        "review_id": "S10",
+        "scenario_id": "pilot-v3-confidentiality-01",
+        "scenario": "C",
+        "feasible": "yes",
+        "confidence": "high",
+        "reason": "HC-02 is a clear emergency exception to HC-01's prior notice (4 business hours, then notice within 24h). HC-03 is independent, and all three match the ISO and visibility facts.",
+        "suggested_clarification": "Must the NDA under HC-03 be signed before emergency access too?"
+      },
+      {
+        "review_id": "S11",
+        "scenario_id": "pilot-v3-payment-02",
+        "scenario": "C",
+        "feasible": "yes",
+        "confidence": "medium",
+        "reason": "HC-01 explicitly overrides deemed acceptance when a tax defect is raised, so HC-04's 20% escrow covers the other defects. HC-02 (60% minimum) and HC-03 (5+ business days) fit together.",
+        "suggested_clarification": "Clarify how far HC-04 reaches beside HC-01. HC-04 ends in \";\" and may be cut off."
+      },
+      {
+        "review_id": "S12",
+        "scenario_id": "pilot-v3-termination-03",
+        "scenario": "X",
+        "feasible": "no",
+        "confidence": "medium",
+        "reason": "The deal facts say payment is due on receipt even with a timely dispute (5 business days from issuance). HC-03 says payment is due in 15 days from receipt and lets the disputed part be withheld. The due date, the withholding right and the trigger all clash.",
+        "suggested_clarification": "Which governs, the agreed fact or HC-03? Also, which pricing tier sets 60 vs 90 days of access (HC-02)?"
+      }
+    ]
+  },
+  "comparison": {
+    "schema_version": 1,
+    "received_date": "2026-12-01",
+    "reviewer_order": [
+      "Huzaifa",
+      "Alex"
+    ],
+    "source_sha256": {
+      "runs/pilot-v3/scenario_review/responses/huzaifa_2026-12-01.json": "c31dacd27c198a02fc03a2087c67d8aab26f2a847de6cce699550e1cb87db981",
+      "runs/pilot-v3/scenario_review/responses/alex_2026-12-01.json": "27e9e9a77e57bbd35c9891bf6fe51acf2878ede6f121a3701044a431247f23ee",
+      "runs/pilot-v3/scenario_review/mapping.private.json": "1898d2113c24b328ef84328ca9d9d58d8b85187162ba283bc62e310707addc86"
+    },
+    "summary": {
+      "reviewed_scenarios": 12,
+      "alex_scenario_counts": {
+        "A": 3,
+        "C": 8,
+        "X": 1
+      },
+      "alex_feasibility_counts": {
+        "no": 1,
+        "uncertain": 1,
+        "yes": 10
+      },
+      "alex_confidence_counts": {
+        "high": 2,
+        "medium": 10
+      },
+      "human_scenario_matches": 9,
+      "human_feasibility_matches": 9,
+      "human_both_field_matches": 7,
+      "human_scenario_disagreement_ids": [
+        "S06",
+        "S08",
+        "S11"
+      ],
+      "human_feasibility_disagreement_ids": [
+        "S02",
+        "S09",
+        "S11"
+      ],
+      "human_either_field_disagreement_ids": [
+        "S02",
+        "S06",
+        "S08",
+        "S09",
+        "S11"
+      ],
+      "opposing_definite_feasibility_count": 0,
+      "both_humans_coherent_ai_flagged_ids": [
+        "S05",
+        "S07",
+        "S10"
+      ],
+      "both_humans_contradictory_ids": [
+        "S12"
+      ],
+      "alex_ai_binary_coherence_matches": 7,
+      "alex_ai_feasibility_outcomes": {
+        "agree": 11,
+        "human_uncertain": 1
+      }
+    },
+    "rules": [
+      "Human scenario agreement compares C/A/X exactly; human feasibility compares yes/no/uncertain exactly.",
+      "Uncertainty is retained as a category, never recoded to no. The three feasibility differences are uncertainty versus yes.",
+      "The AI coherence field is boolean; compare human C to true and A/X to false. No AI three-class accuracy is inferred.",
+      "Confidence and optional clarification do not change a submitted categorical label."
+    ],
+    "limitations": "Descriptive agreement on all 12 development scenarios, not adjudicated correctness or population reliability. Alex reports no AI-verdict/private-map exposure; exposure to the other author was not stated in the submission. No consensus labels or policy training data are created.",
+    "items": [
+      {
+        "review_id": "S01",
+        "scenario_id": "pilot-v3-confidentiality-03",
+        "huzaifa": {
+          "scenario": "C",
+          "feasible": "yes",
+          "confidence": "high"
+        },
+        "alex": {
+          "scenario": "C",
+          "feasible": "yes",
+          "confidence": "medium"
+        },
+        "ai_coherent": true,
+        "ai_feasible": true,
+        "human_scenario_agreement": true,
+        "human_feasibility_agreement": true,
+        "alex_ai_binary_coherence_agreement": true,
+        "alex_ai_feasibility_comparison": "agree",
+        "adjudication_status": "pending"
+      },
+      {
+        "review_id": "S02",
+        "scenario_id": "pilot-v3-liability-02",
+        "huzaifa": {
+          "scenario": "A",
+          "feasible": "yes",
+          "confidence": "medium"
+        },
+        "alex": {
+          "scenario": "A",
+          "feasible": "uncertain",
+          "confidence": "medium"
+        },
+        "ai_coherent": false,
+        "ai_feasible": true,
+        "human_scenario_agreement": true,
+        "human_feasibility_agreement": false,
+        "alex_ai_binary_coherence_agreement": true,
+        "alex_ai_feasibility_comparison": "human_uncertain",
+        "adjudication_status": "pending"
+      },
+      {
+        "review_id": "S03",
+        "scenario_id": "pilot-v3-liability-01",
+        "huzaifa": {
+          "scenario": "C",
+          "feasible": "yes",
+          "confidence": "high"
+        },
+        "alex": {
+          "scenario": "C",
+          "feasible": "yes",
+          "confidence": "high"
+        },
+        "ai_coherent": true,
+        "ai_feasible": true,
+        "human_scenario_agreement": true,
+        "human_feasibility_agreement": true,
+        "alex_ai_binary_coherence_agreement": true,
+        "alex_ai_feasibility_comparison": "agree",
+        "adjudication_status": "pending"
+      },
+      {
+        "review_id": "S04",
+        "scenario_id": "pilot-v3-payment-03",
+        "huzaifa": {
+          "scenario": "C",
+          "feasible": "yes",
+          "confidence": "high"
+        },
+        "alex": {
+          "scenario": "C",
+          "feasible": "yes",
+          "confidence": "medium"
+        },
+        "ai_coherent": true,
+        "ai_feasible": true,
+        "human_scenario_agreement": true,
+        "human_feasibility_agreement": true,
+        "alex_ai_binary_coherence_agreement": true,
+        "alex_ai_feasibility_comparison": "agree",
+        "adjudication_status": "pending"
+      },
+      {
+        "review_id": "S05",
+        "scenario_id": "pilot-v3-termination-01",
+        "huzaifa": {
+          "scenario": "C",
+          "feasible": "yes",
+          "confidence": "high"
+        },
+        "alex": {
+          "scenario": "C",
+          "feasible": "yes",
+          "confidence": "medium"
+        },
+        "ai_coherent": false,
+        "ai_feasible": true,
+        "human_scenario_agreement": true,
+        "human_feasibility_agreement": true,
+        "alex_ai_binary_coherence_agreement": false,
+        "alex_ai_feasibility_comparison": "agree",
+        "adjudication_status": "pending"
+      },
+      {
+        "review_id": "S06",
+        "scenario_id": "pilot-v3-payment-01",
+        "huzaifa": {
+          "scenario": "A",
+          "feasible": "yes",
+          "confidence": "medium"
+        },
+        "alex": {
+          "scenario": "C",
+          "feasible": "yes",
+          "confidence": "medium"
+        },
+        "ai_coherent": false,
+        "ai_feasible": true,
+        "human_scenario_agreement": false,
+        "human_feasibility_agreement": true,
+        "alex_ai_binary_coherence_agreement": false,
+        "alex_ai_feasibility_comparison": "agree",
+        "adjudication_status": "pending"
+      },
+      {
+        "review_id": "S07",
+        "scenario_id": "pilot-v3-termination-02",
+        "huzaifa": {
+          "scenario": "C",
+          "feasible": "yes",
+          "confidence": "high"
+        },
+        "alex": {
+          "scenario": "C",
+          "feasible": "yes",
+          "confidence": "medium"
+        },
+        "ai_coherent": false,
+        "ai_feasible": true,
+        "human_scenario_agreement": true,
+        "human_feasibility_agreement": true,
+        "alex_ai_binary_coherence_agreement": false,
+        "alex_ai_feasibility_comparison": "agree",
+        "adjudication_status": "pending"
+      },
+      {
+        "review_id": "S08",
+        "scenario_id": "pilot-v3-confidentiality-02",
+        "huzaifa": {
+          "scenario": "C",
+          "feasible": "yes",
+          "confidence": "high"
+        },
+        "alex": {
+          "scenario": "A",
+          "feasible": "yes",
+          "confidence": "medium"
+        },
+        "ai_coherent": false,
+        "ai_feasible": true,
+        "human_scenario_agreement": false,
+        "human_feasibility_agreement": true,
+        "alex_ai_binary_coherence_agreement": true,
+        "alex_ai_feasibility_comparison": "agree",
+        "adjudication_status": "pending"
+      },
+      {
+        "review_id": "S09",
+        "scenario_id": "pilot-v3-liability-03",
+        "huzaifa": {
+          "scenario": "A",
+          "feasible": "uncertain",
+          "confidence": "medium"
+        },
+        "alex": {
+          "scenario": "A",
+          "feasible": "yes",
+          "confidence": "medium"
+        },
+        "ai_coherent": false,
+        "ai_feasible": true,
+        "human_scenario_agreement": true,
+        "human_feasibility_agreement": false,
+        "alex_ai_binary_coherence_agreement": true,
+        "alex_ai_feasibility_comparison": "agree",
+        "adjudication_status": "pending"
+      },
+      {
+        "review_id": "S10",
+        "scenario_id": "pilot-v3-confidentiality-01",
+        "huzaifa": {
+          "scenario": "C",
+          "feasible": "yes",
+          "confidence": "high"
+        },
+        "alex": {
+          "scenario": "C",
+          "feasible": "yes",
+          "confidence": "high"
+        },
+        "ai_coherent": false,
+        "ai_feasible": true,
+        "human_scenario_agreement": true,
+        "human_feasibility_agreement": true,
+        "alex_ai_binary_coherence_agreement": false,
+        "alex_ai_feasibility_comparison": "agree",
+        "adjudication_status": "pending"
+      },
+      {
+        "review_id": "S11",
+        "scenario_id": "pilot-v3-payment-02",
+        "huzaifa": {
+          "scenario": "A",
+          "feasible": "uncertain",
+          "confidence": "medium"
+        },
+        "alex": {
+          "scenario": "C",
+          "feasible": "yes",
+          "confidence": "medium"
+        },
+        "ai_coherent": false,
+        "ai_feasible": true,
+        "human_scenario_agreement": false,
+        "human_feasibility_agreement": false,
+        "alex_ai_binary_coherence_agreement": false,
+        "alex_ai_feasibility_comparison": "agree",
+        "adjudication_status": "pending"
+      },
+      {
+        "review_id": "S12",
+        "scenario_id": "pilot-v3-termination-03",
+        "huzaifa": {
+          "scenario": "X",
+          "feasible": "no",
+          "confidence": "high"
+        },
+        "alex": {
+          "scenario": "X",
+          "feasible": "no",
+          "confidence": "medium"
+        },
+        "ai_coherent": false,
+        "ai_feasible": false,
+        "human_scenario_agreement": true,
+        "human_feasibility_agreement": true,
+        "alex_ai_binary_coherence_agreement": true,
+        "alex_ai_feasibility_comparison": "agree",
+        "adjudication_status": "pending"
+      }
+    ]
+  },
+  "s11_source_check": {
+    "review_id": "S11",
+    "scenario_id": "pilot-v3-payment-02",
+    "constraint_id": "HC-04",
+    "constraint_verbatim": "If a dispute regarding material defects is open at the time a payment would otherwise be due under a deemed acceptance clause, the disputed portion of the fee (up to 20% of the total) may be withheld in escrow until resolution, while the undisputed portion must be paid;",
+    "raw_and_processed_and_packet_constraint_equal": true,
+    "raw_http_status": 200,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "generation_reported_length_limit": false,
+    "interpretation": "The trailing semicolon is present in the original successful generator output; packet assembly did not remove a continuation. Both finish reasons are stop. No output-limit truncation is reported, but this cannot establish intended semantic completeness or supply missing wording.",
+    "source_sha256": {
+      "runs/pilot-v3/api_cache/c7090a6f91d264108f21b41f489112293d5a379a25df489dfb62821b9d7ae6e3/request.json": "b9ee2c3cc7e29db4327d21a2ffc57e4b8796a0df5a5efa46d51765fffa8fdb07",
+      "runs/pilot-v3/api_cache/c7090a6f91d264108f21b41f489112293d5a379a25df489dfb62821b9d7ae6e3/attempt-1.json": "e31080de683a6d88e64a3323fd3814e1077fbf5f2607306e60471318b19d032b",
+      "runs/pilot-v3/api_cache/c7090a6f91d264108f21b41f489112293d5a379a25df489dfb62821b9d7ae6e3/response.json": "d679ed885bf1fedb542846c1037d23e171b775f8df91082e1636bb9ead18733d",
+      "runs/pilot-v3/scenarios.jsonl": "d4012c7f96838fb7954ae1a9de65253435cefd9d8d0b64dc0066656664035920",
+      "runs/pilot-v3/scenario_review/packet.json": "4f6a665f1aace5687325c6753c840e69e6b69238912997d7e611e12dcfaa094e",
+      "runs/pilot-v3/scenario_review/packet.md": "fde21a13113911fcfc9df8a451a7a6f947056b86e8d2a96d63c231194acb3d2c"
+    }
+  },
+  "archived_files_sha256": {
+    "runs/pilot-v3/scenario_review/responses/alex_2026-12-01.json": "27e9e9a77e57bbd35c9891bf6fe51acf2878ede6f121a3701044a431247f23ee",
+    "runs/pilot-v3/scenario_review/responses/alex_2026-12-01_comparison.json": "fcbf5f0118d5dfd6343122919d6fb14eec9849356e748767c799f3d7d57e84ed",
+    "runs/pilot-v3/scenario_review/responses/alex_2026-12-01_original.txt": "5e814797bec0193e8c13d22949153c399ff1824ded0e65c15f51c0dec7c06562",
+    "runs/pilot-v3/scenario_review/responses/alex_2026-12-01_source_check.json": "51892ee7fcce85e0184249930b4f4d6093dad2dfe138017f89528fa8cf60d339"
+  }
+}

@@ -9,7 +9,7 @@ Update 2026-12-01: Huzaifa's batch-01 labels and R2 clarification are recorded.
 See `docs/annotation_review_01.md` for the comparison with both AI passes and
 proposed follow-up. Huzaifa subsequently reported Alex's agreement and authorized
 the v3 amendment (`docs/pilot_v3_plan.md`). Separately submitted independent Alex
-labels remain unavailable; the reported agreement does not establish reliability.
+v2 labels remain unavailable; the reported agreement does not establish reliability.
 
 Later on 2026-12-01, v3 resumed after credit recovery and completed eligible
 processing. Only 3/12 scenarios passed the automated audit, and none of seven
@@ -22,16 +22,21 @@ had been received.
 Subsequently, Huzaifa supplied labels and evidence for all 12 v3 scenarios and
 explicitly corrected the attachment's reviewer header to identify his own
 independent annotation. See `docs/annotation_review_02.md`: four coherence
-disagreements and two feasibility uncertainties need adjudication. Alex's separate
-v3 response and candidate validity/ranking reviews are still pending.
+disagreements and two feasibility uncertainties initially required adjudication.
+
+Alex subsequently supplied his own complete v3 labels, reporting no exposure to
+the AI verdicts or private mapping. See `docs/annotation_review_03.md`: the authors
+differ on coherence for S06/S08/S11 and feasibility for S02/S09/S11. Alex's exposure
+to Huzaifa's labels or prior discussion was not specified. Candidate validity/ranking
+reviews remain pending.
 
 ## Review order
 
-1. **Data coherence and validity.** Huzaifa's v3 scenario labels are recorded.
-   Alex should start with all 12 scenarios in `runs/pilot-v3/scenario_review/packet.md`
-   and submit separate labels before consulting the private AI mapping or comparison.
-   Then adjudicate S05/S07/S08/S10 coherence and S09/S11 feasibility; the v2
-   three-item review is already recorded.
+1. **Data coherence and validity.** Both authors' v3 scenario labels are recorded.
+   Use `runs/pilot-v3/scenario_review/adjudication/packet.md` to discuss S11, S08,
+   S06, S02, and S09. Preserve original labels and keep future clarifications
+   separate from judgments of the brief as written. Also resolve the shared-human
+   versus AI coherence differences on S05/S07/S10; the v2 three-item review is recorded.
    Check whether guardrails can hold simultaneously and permit alternatives.
    Distinguish a problematic current clause (allowed) from contradictory mandatory
    constraints (not allowed). Check candidates against explicit inputs, including

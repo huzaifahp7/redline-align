@@ -11,9 +11,10 @@ As of 2026-12-01, v3 resumed after credit recovery and finished eligible process
 and retained preferences were unstable on repeat. Read the [v3 results](docs/pilot_v3_results.md)
 before scaling. The study remains draft and no policy has been trained.
 
-Huzaifa's [12-scenario review](docs/annotation_review_02.md) is now recorded:
-7 coherent, 4 ambiguous, 1 contradictory. Four coherence disagreements with the
-automated audit and two feasibility uncertainties remain to be adjudicated.
+Both authors' [12-scenario reviews](docs/annotation_review_03.md) are now recorded.
+They match on 9/12 coherence labels and 9/12 feasibility labels. Five scenarios
+need author adjudication; three others share a coherent label from both authors
+but were flagged by the automated audit. Candidate-ranking review remains pending.
 
 ## Setup
 
