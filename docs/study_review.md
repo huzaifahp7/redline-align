@@ -4,6 +4,9 @@ The source collection runs from its saved snapshot. Offline reporting and human
 review do not alter the collected clauses, AI labels, calibration margin, or test
 assignment. The T4 smoke is engineering evidence only.
 
+The active execution is `runs/study-v4-recovery`, following the recorded laptop-sleep
+transport amendment. Its parent retains all original responses and reservations.
+
 ## Before preparing the packet
 
 Finish the bounded scenario collection and resolve its completeness/duplicate
@@ -16,7 +19,7 @@ uncertainty without further API requests:
 
 ```bash
 uv run --locked python -m redline_align.data.study_report \
-  --collection runs/study-v4-refill --output runs/study-v4-refill/pretraining-diagnostics.json
+  --collection runs/study-v4-recovery --output runs/study-v4-recovery/pretraining-diagnostics.json
 ```
 
 This reuses the existing bootstrap over whole calibration contexts, including
@@ -31,13 +34,16 @@ first-pass assessments and the fixed margin/cap. Per-split summaries retain the
 denominators for candidate validity, distinct unordered pairs, zero-pair contexts,
 and opposite Protect/Close winners. Reversals count only pairs retained under both
 profiles after selection. These synthetic labels do not establish human-verified
-commercial trade-offs. Test scenarios never enter these supervision summaries.
+commercial trade-offs. A separate pre-margin summary applies the same validity and
+clause-deduplication rules, then compares all unordered pairs before any gap or cap.
+It separates ties from pairs with strict directions under both profiles and reports
+both denominators and context coverage. Test scenarios never enter these summaries.
 
 ## Prepare the fixed 50-pair packet
 
 ```bash
 uv run --locked python -m redline_align.data.study_review \
-  --collection runs/study-v4-refill --output runs/study-v4-refill/author-audit
+  --collection runs/study-v4-recovery --output runs/study-v4-recovery/author-audit
 ```
 
 Sampling uses seed 20261207, training pairs only, and the already-declared coverage
@@ -46,6 +52,9 @@ seed 20261208. The private map retains source IDs and the AI-selected winner;
 `packet.md` and `packet.json` omit them. The packet includes the represented party,
 full context and constraints, both clauses/rationales, and the declared profile
 description/weights. It is not selected for author agreement or profile reversals.
+The readable Markdown preserves every field verbatim. Five `batch-*.md` files
+present the same 50 items in groups of ten, with identical instructions and A/B
+order. These are reading conveniences, not new samples. Review all five batches.
 
 The command fails if fewer than 50 training pairs exist. Do not duplicate rows,
 lower the margin, use validation/test pairs, or substitute pilot reviews to fill
@@ -74,7 +83,7 @@ Import a completed original JSON without overwriting it:
 
 ```bash
 uv run --locked python -m redline_align.data.study_review \
-  --output runs/study-v4-refill/author-audit --submission /path/to/author-review.json
+  --output runs/study-v4-recovery/author-audit --submission /path/to/author-review.json
 ```
 
 The submission must identify the exact packet hash from the template. It is stored

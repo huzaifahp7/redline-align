@@ -37,6 +37,50 @@ def preserve_json(path: Path, value) -> None:
     write_json(path, value)
 
 
+def render_item(item: dict) -> str:
+    """Present every substantive field verbatim, without private IDs or AI verdicts."""
+    context = item["context"]
+    fields = (
+        ("issue_family", "Issue"),
+        ("represented_party", "Represented party"),
+        ("deal_facts", "Deal facts"),
+        ("history", "History"),
+        ("negotiation_stage", "Negotiation stage"),
+        ("original_clause", "Original clause"),
+        ("counterparty_edit", "Counterparty proposal"),
+    )
+    if set(context) != {key for key, _ in fields} | {"hard_constraints"}:
+        raise ValueError("Render every context field; do not silently omit new information")
+
+    def quote(text):
+        return "\n".join("> " + line for line in text.split("\n")) + "\n\n"
+
+    blocks = [
+        f"## {item['item_id']} — {item['profile']}\n\n",
+        f"**Client priorities:** {item['profile_description']}\n\n",
+    ]
+    for key, label in fields:
+        blocks.extend([f"**{label}**\n\n", quote(context[key])])
+    blocks.append("**Mandatory constraints**\n\n")
+    for constraint in context["hard_constraints"]:
+        blocks.extend([f"**{constraint['id']}**\n\n", quote(constraint["text"])])
+    for letter in ("A", "B"):
+        blocks.extend(
+            [
+                f"### Candidate {letter}\n\n",
+                quote(item[letter]["replacement_clause"]),
+                "**Candidate's rationale**\n\n",
+                quote(item[letter]["rationale"]),
+            ]
+        )
+    blocks.append(
+        "```text\n"
+        f"{item['item_id']}: scenario=__; A=__; B=__; preference=__; confidence=__\n"
+        "Evidence (cite constraint IDs): __\n```\n\n"
+    )
+    return "".join(blocks)
+
+
 def sample_training_pairs(pairs, scenarios, candidates, assignments, *, seed=20261207, count=50):
     """Cover observed profile/issue/generator/margin categories, then fill with a fixed shuffle."""
     contexts, outputs = {s.id: s for s in scenarios}, {c.id: c for c in candidates}
@@ -150,13 +194,12 @@ def make_packet(source: Path, output: Path) -> dict:
         blocks.append(
             "Weights: " + ", ".join(f"{k}={v}" for k, v in profile.weights.items()) + ".\n\n"
         )
-    for item in packet:
-        blocks.append(f"## {item['item_id']} — {item['profile']}\n\n")
-        blocks.append("```json\n" + json.dumps(item, indent=2, ensure_ascii=False) + "\n```\n\n")
-        blocks.append(
-            "Labels: scenario=__; A=__; B=__; preference=__; confidence=__\n\nEvidence: __\n\n"
-        )
-    (output / "packet.md").write_text("".join(blocks))
+    guidance = "".join(blocks)
+    (output / "packet.md").write_text(guidance + "".join(render_item(item) for item in packet))
+    for start in range(0, len(packet), 10):
+        batch = packet[start : start + 10]
+        filename = f"batch-{start // 10 + 1}-{batch[0]['item_id']}-{batch[-1]['item_id']}.md"
+        (output / filename).write_text(guidance + "".join(render_item(item) for item in batch))
     template = {
         "reviewer": "",
         "review_date": "",

@@ -236,6 +236,19 @@ def test_blind_packet_has_profile_guidance_and_no_ai_choice(collection_case, tmp
     assert all(not item["preference"] for item in template["items"])
     mapping = json.loads((output / "mapping.private.json").read_text())
     assert all(item["scenario_id"].startswith("train-") for item in mapping)
+    batches = sorted(output.glob("batch-*.md"))
+    assert len(batches) == 5
+    combined = "".join(path.read_text() for path in batches)
+    for item in packet["items"]:
+        assert combined.count(f"## {item['item_id']} —") == 1
+        for value in item["context"].values():
+            if isinstance(value, str):
+                assert all("> " + line in combined for line in value.split("\n"))
+        for constraint in item["context"]["hard_constraints"]:
+            assert constraint["text"] in combined
+        for letter in ("A", "B"):
+            for value in item[letter].values():
+                assert all("> " + line in combined for line in value.split("\n"))
     (output / "mapping.private.json").write_text("[]")
     with pytest.raises(ValueError, match="existing artifact differs"):
         make_packet(collection_case, output)
