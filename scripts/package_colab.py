@@ -88,9 +88,9 @@ if SMI is None:
     )
 subprocess.run([SMI], check=True)
 uploaded = files.upload()
-name = "redline-align-colab-source.zip"
-assert name in uploaded, "Upload the accompanying source ZIP."
-payload = uploaded[name]
+assert len(uploaded) == 1, "Upload exactly one accompanying source ZIP."
+# Colab may append (1), (2), etc. to avoid overwriting a previous upload.
+name, payload = next(iter(uploaded.items()))
 SOURCE_SHA256 = "{checksum}"
 assert hashlib.sha256(payload).hexdigest() == SOURCE_SHA256, "Source ZIP checksum mismatch."
 destination = Path("/content/redline-align-work")
