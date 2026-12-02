@@ -73,6 +73,11 @@ they are never assumed to be false.
   or `U` (uncertain) under the stated profile. Otherwise use `SKIP`.
 - Include confidence (`low`, `medium`, `high`) and evidence citing constraint IDs.
 
+Scenario coherence concerns the facts and jointly satisfiable mandatory requirements;
+a counterparty proposal that violates them does not by itself make the brief
+incoherent. Candidate validity requires supported facts, plausible well-formed
+drafting and all mandatory constraints, regardless of the stated profile.
+
 Rank the clause actually written. A rationale or a hypothetical repair does not
 fix an invalid clause. A common winner, tie, uncertainty or disagreement is a valid
 observation. Do not aim to create profile reversals or to agree with the other author.
