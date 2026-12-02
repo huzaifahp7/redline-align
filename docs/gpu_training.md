@@ -19,6 +19,14 @@ Installing NVIDIA utilities does not attach a GPU. This check occurs before
 source upload, dependency installation, or training. The notebook kernel's Python
 version is separate from the pinned Python 3.12 training environment installed next.
 
+The setup cell is safe to rerun: it uses `uv venv --allow-existing` to preserve the
+existing environment directory and then synchronizes the pinned requirements.
+With the pinned uv 0.11.29, rerunning plain `uv venv` against an existing environment
+exits with code 2. The setup helper now streams stdout and stderr into the cell so
+the underlying error is visible, rather than only a `CalledProcessError` traceback.
+The runtime/environment validation still runs after setup; this does not bypass
+the GPU requirement or change training settings.
+
 `python scripts/package_colab.py` rebuilds the matching notebook and source ZIP.
 The archive contains only explicit source/config/dependency files. It excludes
 credentials, API caches, private annotation mappings, and study/test data.

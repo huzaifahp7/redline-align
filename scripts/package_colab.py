@@ -85,16 +85,32 @@ print("Verified source:", PROJECT)
     cell(
         "code",
         """# Isolate pinned dependencies from Colab's preinstalled Python packages.
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "uv==0.11.29"], check=True)
-subprocess.run(["uv", "python", "install", "3.12.10"], check=True)
-subprocess.run(["uv", "venv", str(PROJECT / ".venv-training"), "--python", "3.12.10"], check=True)
+def run_setup(command, **kwargs):
+    # Surface stderr in the notebook, including the reason for a failed command.
+    with subprocess.Popen(
+        command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        text=True, bufsize=1, **kwargs,
+    ) as process:
+        for line in process.stdout:
+            print(line, end="", flush=True)
+        code = process.wait()
+    if code:
+        raise subprocess.CalledProcessError(code, command)
+
+
+run_setup([sys.executable, "-m", "pip", "install", "-q", "uv==0.11.29"])
+run_setup(["uv", "python", "install", "3.12.10"])
+run_setup([
+    "uv", "venv", str(PROJECT / ".venv-training"),
+    "--python", "3.12.10", "--allow-existing",
+])
 PYTHON = str(PROJECT / ".venv-training/bin/python")
-subprocess.run(["uv", "pip", "sync", "--python", PYTHON,
-                str(PROJECT / "training/requirements.txt")], check=True)
+run_setup(["uv", "pip", "sync", "--python", PYTHON,
+           str(PROJECT / "training/requirements.txt")])
 ENV = dict(os.environ, PYTHONPATH=str(PROJECT / "src"), TOKENIZERS_PARALLELISM="false",
            HF_HOME="/content/redline-align-hf-cache", PYTHONUNBUFFERED="1")
-subprocess.run([PYTHON, "-c", "from redline_align.training.runtime import check_environment; "
-                "print(check_environment(cuda=True))"], env=ENV, cwd=PROJECT, check=True)
+run_setup([PYTHON, "-c", "from redline_align.training.runtime import check_environment; "
+           "print(check_environment(cuda=True))"], env=ENV, cwd=PROJECT)
 """,
     )
     cell(
