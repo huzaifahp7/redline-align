@@ -1,0 +1,28 @@
+Create one distinct, entirely fictional contract-redlining decision about
+{{ slot.topic }} in the {{ slot.issue_family }} family. The represented party
+must be the {{ slot.represented_role }}. Variation index: {{ slot.variant }}.
+Use realistic but invented small-business facts; do not copy an existing contract.
+
+Return a structured specification with exactly two named parties (one supplier,
+one customer), two to four hard rules, and at least one negotiable choice with
+two or more substantively distinct alternatives that can satisfy every hard rule.
+Do not encode a preferred answer. Do not mention study profiles, utility weights,
+models, scoring, or predicted preference reversals.
+
+One canonical definition must govern each actor, event, deadline, and bounded
+quantity. Use plain {identifier} placeholders to reference declared parties,
+events, clocks, bounds, and choices from the background, clauses, history, and
+rule templates. Every clock has a positive integer amount, explicit day/hour
+unit, and a trigger referencing an event ID. Every rule identifies its duty
+holders and beneficiaries by party IDs. If a rule is an exception to another,
+declare exception_to explicitly and limit its scope in the text. Do not create
+cycles or conflicts between binding facts and rules. Keep negotiable proposals
+distinct from mandatory constraints. A proposal may breach a hard rule because
+it is the text to revise; that is not an inconsistency in the binding brief.
+
+Use simple language and a single clause-level decision. Do not smuggle extra
+mandatory duties into the background. Choose substantive alternatives with
+different commercial consequences, without requiring either to be better overall.
+All actor/event/clock/bound/choice IDs must be globally distinct snake_case names.
+Use HC-01, HC-02, etc. for rule IDs. Do not include id or issue_family in the response;
+the collection code supplies those. Keep the complete object under 3000 tokens.

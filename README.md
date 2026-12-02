@@ -2,14 +2,15 @@
 
 Codebase for preference-conditioned contract redlining. The study compares conditional DPO, profile-omitted pooled DPO, a shuffled-profile control, and the unchanged base model.
 
-**Status:** working offline foundation, a resumable live data pilot, and a draft
-protocol. The quickstart uses designed fixtures and simulated judgments. The pilot
-collects separate diagnostic data; neither command trains a policy model.
+**Status:** resumable pilot/main collection code, a pinned DPO runtime and Colab
+smoke notebook, offline paper diagnostics, and a draft protocol. A tiny CPU DPO
+engineering test passes. The six actual study jobs have not run.
 
-As of 2026-12-01, v3 resumed after credit recovery and finished eligible processing:
-3/12 scenarios passed the audit, 11 schema-valid candidates received 22 assessments,
-and retained preferences were unstable on repeat. Read the [v3 results](docs/pilot_v3_results.md)
-before scaling. The study remains draft and no policy has been trained.
+As of 2026-12-01, [v4](docs/pilot_v4_results.md) has 12/12 audit-accepted structured
+scenarios, 45 parsed candidates, and 90 assessments. Three candidate transport
+requests failed. Preference calibration still lacks the required evidence.
+The [main collection plan](docs/study_collection_plan.md) preserves that gate.
+Start the [L4 smoke test](docs/gpu_training.md) before study training.
 
 Both authors' [12-scenario reviews](docs/annotation_review_03.md) are now recorded.
 They match on 9/12 coherence labels and 9/12 feasibility labels. Five scenarios

@@ -1,0 +1,36 @@
+schema_version: 1
+collection_id: study-v1
+seed: 20261206
+budget_usd: 25.0
+max_http_attempts: 8000
+max_scenario_attempts_per_slot: 3
+price_limits:
+  qwen/qwen3.5-397b-a17b:
+    prompt: 1.0
+    completion: 5.0
+  deepseek/deepseek-v4.1-flash-1017:
+    prompt: 0.5
+    completion: 2.0
+  openai/gpt-6.1-sol:
+    prompt: 3.0
+    completion: 12.0
+parameters:
+  scenario_generator:
+    max_tokens: 4096
+    temperature: 0.7
+    reasoning:
+      enabled: false
+  candidate_generator_a:
+    max_tokens: 2048
+    temperature: 0.7
+    reasoning:
+      enabled: false
+  candidate_generator_b:
+    max_tokens: 2048
+    temperature: 0.7
+    reasoning:
+      effort: none
+  training_judge:
+    max_tokens: 4096
+    reasoning:
+      effort: low

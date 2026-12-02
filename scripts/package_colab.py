@@ -1,0 +1,141 @@
+"""Build a credential-free source ZIP and its checksum-pinned Colab smoke notebook."""
+
+import hashlib
+import json
+import zipfile
+from pathlib import Path
+
+
+def main():
+    root = Path(__file__).resolve().parents[1]
+    output = root / "dist"
+    output.mkdir(exist_ok=True)
+    source = output / "redline-align-colab-source.zip"
+    files = [root / name for name in ("pyproject.toml", "requirements.txt", "README.md")]
+    for directory, pattern in (
+        ("src", "*.py"),
+        ("configs", "*.yaml"),
+        ("prompts", "*.jinja"),
+        ("training", "requirements.*"),
+    ):
+        files.extend((root / directory).rglob(pattern))
+    with zipfile.ZipFile(source, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        for path in sorted(files):
+            name = str(Path("redline-align") / path.relative_to(root))
+            entry = zipfile.ZipInfo(name, date_time=(2026, 12, 1, 0, 0, 0))
+            entry.compress_type = zipfile.ZIP_DEFLATED
+            archive.writestr(entry, path.read_bytes())
+    checksum = hashlib.sha256(source.read_bytes()).hexdigest()
+    cells = []
+
+    def cell(kind, text):
+        value = {"cell_type": kind, "metadata": {}, "source": text.splitlines(keepends=True)}
+        if kind == "code":
+            value.update(execution_count=None, outputs=[])
+        cells.append(value)
+
+    cell(
+        "markdown",
+        """# RedlineAlign: L4 training smoke test
+
+Select **Runtime → Change runtime type → L4 GPU**, then run these cells in order.
+Upload the accompanying `redline-align-colab-source.zip` when prompted. This uses
+Colab compute and downloads the pinned public Qwen 4B checkpoint. It needs no
+OpenRouter key and makes no OpenRouter requests.
+
+This is an engineering check using 20 synthetic fixtures, not a paper experiment.
+It checks near-budget memory, actual LoRA updates, an unchanged reference, and
+save/reload agreement. The full study still requires the reviewed data freeze,
+then all six matched jobs. Download the report at the end and return it in chat.
+""",
+    )
+    cell(
+        "code",
+        f'''from pathlib import Path
+from google.colab import files
+import hashlib, io, json, os, subprocess, sys, zipfile
+
+subprocess.run(["nvidia-smi"], check=True)
+uploaded = files.upload()
+name = "redline-align-colab-source.zip"
+assert name in uploaded, "Upload the accompanying source ZIP."
+payload = uploaded[name]
+assert hashlib.sha256(payload).hexdigest() == "{checksum}", "Source ZIP checksum mismatch."
+destination = Path("/content/redline-align-work")
+destination.mkdir(exist_ok=True)
+with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+    for member in archive.infolist():
+        assert (destination / member.filename).resolve().is_relative_to(destination.resolve())
+    archive.extractall(destination)
+PROJECT = destination / "redline-align"
+print("Verified source:", PROJECT)
+''',
+    )
+    cell(
+        "code",
+        """# Isolate pinned dependencies from Colab's preinstalled Python packages.
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "uv==0.11.29"], check=True)
+subprocess.run(["uv", "python", "install", "3.12.10"], check=True)
+subprocess.run(["uv", "venv", str(PROJECT / ".venv-training"), "--python", "3.12.10"], check=True)
+PYTHON = str(PROJECT / ".venv-training/bin/python")
+subprocess.run(["uv", "pip", "sync", "--python", PYTHON,
+                str(PROJECT / "training/requirements.txt")], check=True)
+ENV = dict(os.environ, PYTHONPATH=str(PROJECT / "src"), TOKENIZERS_PARALLELISM="false",
+           HF_HOME="/content/redline-align-hf-cache", PYTHONUNBUFFERED="1")
+subprocess.run([PYTHON, "-c", "from redline_align.training.runtime import check_environment; "
+                "print(check_environment(cuda=True))"], env=ENV, cwd=PROJECT, check=True)
+""",
+    )
+    cell(
+        "code",
+        """from datetime import datetime, timezone
+RUN = PROJECT / "runs" / ("l4-smoke-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
+LOG = PROJECT / "l4-smoke.log"
+command = [PYTHON, "-u", "-m", "redline_align.training.smoke", "--root", str(PROJECT),
+           "--output", str(RUN)]
+with LOG.open("w") as log:
+    process = subprocess.Popen(command, env=ENV, cwd=PROJECT, stdout=subprocess.PIPE,
+                               stderr=subprocess.STDOUT, text=True, bufsize=1)
+    for line in process.stdout:
+        print(line, end="")
+        log.write(line)
+    code = process.wait()
+if code:
+    files.download(str(LOG))
+    raise RuntimeError("Smoke failed. Return the downloaded log before changing settings.")
+report = json.loads((RUN / "smoke_report.json").read_text())
+print(json.dumps(report, indent=2))
+files.download(str(RUN / "smoke_report.json"))
+""",
+    )
+    cell(
+        "markdown",
+        """## After this check
+
+Return `smoke_report.json` in chat. Keep the runtime for the next step if practical;
+the six study jobs use the same environment. Do not train on these fixtures or pilot
+observations as if they were study data. A reviewed training bundle is required by
+the training command, with matched pairs, shared length exclusions, and fixed seeds.
+No study dataset is included in this upload.
+""",
+    )
+    notebook = {
+        "nbformat": 4,
+        "nbformat_minor": 5,
+        "cells": cells,
+        "metadata": {
+            "colab": {"name": "RedlineAlign_L4_smoke.ipynb", "provenance": []},
+            "accelerator": "GPU",
+            "kernelspec": {"name": "python3", "display_name": "Python 3"},
+            "language_info": {"name": "python"},
+        },
+    }
+    path = root / "notebooks/RedlineAlign_L4_smoke.ipynb"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(notebook, indent=2) + "\n")
+    (output / "redline-align-colab-source.sha256").write_text(checksum + "  " + source.name + "\n")
+    print(json.dumps({"notebook": str(path), "source_zip": str(source), "sha256": checksum}))
+
+
+if __name__ == "__main__":
+    main()

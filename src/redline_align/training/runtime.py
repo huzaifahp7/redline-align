@@ -1,0 +1,197 @@
+"""Pinned DPO/QLoRA runtime. Heavy dependencies are imported only on the GPU path."""
+
+import hashlib
+import platform
+from importlib.metadata import version
+from pathlib import Path
+
+PINNED_PACKAGES = {
+    "torch": "2.8.0",
+    "transformers": "4.56.2",
+    "trl": "0.24.0",
+    "peft": "0.17.1",
+    "accelerate": "1.10.1",
+    "datasets": "4.2.0",
+    "huggingface-hub": "0.35.3",
+    "tokenizers": "0.22.1",
+    "safetensors": "0.6.2",
+}
+
+
+def check_environment(*, cuda: bool) -> dict:
+    import torch
+
+    expected = {**PINNED_PACKAGES, **({"bitsandbytes": "0.48.1"} if cuda else {})}
+    packages = {name: version(name) for name in expected}
+    mismatch = {
+        name: actual for name, actual in packages.items() if actual.split("+")[0] != expected[name]
+    }
+    if platform.python_version_tuple()[:2] != ("3", "12") or mismatch:
+        raise ValueError(f"Use the pinned Python 3.12 training environment: {mismatch}")
+    if cuda and (not torch.cuda.is_available() or not torch.cuda.is_bf16_supported()):
+        raise ValueError("This protocol requires a CUDA GPU supporting bfloat16 (L4 or A100)")
+    return {
+        "python": platform.python_version(),
+        "packages": packages,
+        "cuda_version": torch.version.cuda,
+        "gpu": torch.cuda.get_device_name(0) if cuda else None,
+        "gpu_memory_bytes": torch.cuda.get_device_properties(0).total_memory if cuda else None,
+    }
+
+
+def load_base(settings: dict):
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+
+    revision = settings["base_revision"]
+    if not isinstance(revision, str) or len(revision) != 40:
+        raise ValueError("Pin an immutable base-model revision before training")
+    quant = settings["quantization"]
+    model = AutoModelForCausalLM.from_pretrained(
+        settings["base_model"],
+        revision=revision,
+        trust_remote_code=False,
+        torch_dtype=torch.bfloat16,
+        device_map={"": 0},
+        attn_implementation=settings["attn_implementation"],
+        quantization_config=BitsAndBytesConfig(
+            load_in_4bit=quant["load_in_4bit"],
+            bnb_4bit_quant_type=quant["quant_type"],
+            bnb_4bit_use_double_quant=quant["use_double_quant"],
+            bnb_4bit_compute_dtype=torch.bfloat16,
+        ),
+    )
+    tokenizer = AutoTokenizer.from_pretrained(
+        settings["base_model"], revision=revision, trust_remote_code=False
+    )
+    if tokenizer.pad_token_id is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    model.config.use_cache = False
+    return model, tokenizer
+
+
+def lora_config(settings: dict):
+    from peft import LoraConfig
+
+    config = settings["lora"]
+    return LoraConfig(
+        r=config["r"],
+        lora_alpha=config["alpha"],
+        lora_dropout=config["dropout"],
+        target_modules=config["target_modules"],
+        task_type="CAUSAL_LM",
+        bias="none",
+    )
+
+
+def dpo_config(settings: dict, output: Path, seed: int, *, cuda: bool, smoke: bool = False):
+    from trl import DPOConfig
+
+    return DPOConfig(
+        output_dir=str(output),
+        seed=seed,
+        data_seed=seed,
+        learning_rate=settings["learning_rate"],
+        beta=settings["beta"],
+        loss_type=settings["loss_type"],
+        num_train_epochs=settings["num_train_epochs"],
+        max_steps=2 if smoke else -1,
+        per_device_train_batch_size=settings["per_device_train_batch_size"],
+        gradient_accumulation_steps=settings["gradient_accumulation_steps"],
+        gradient_checkpointing=settings["gradient_checkpointing"],
+        gradient_checkpointing_kwargs={"use_reentrant": False},
+        disable_dropout=settings["disable_dropout"],
+        optim=settings["optimizer"],
+        lr_scheduler_type=settings["lr_scheduler_type"],
+        warmup_ratio=settings["warmup_ratio"],
+        weight_decay=settings["weight_decay"],
+        max_grad_norm=settings["max_grad_norm"],
+        # The exact same tokenizer path rejects overlength pairs before this point.
+        max_length=settings["max_sequence_length"],
+        max_prompt_length=None,
+        max_completion_length=None,
+        precompute_ref_log_probs=settings["precompute_ref_log_probs"],
+        bf16=cuda,
+        fp16=False,
+        use_cpu=not cuda,
+        tf32=False,
+        report_to="none",
+        push_to_hub=False,
+        logging_steps=1,
+        save_strategy="no" if smoke else "steps",
+        save_steps=50,
+        save_total_limit=2,
+        eval_strategy="no",
+        load_best_model_at_end=False,
+        dataloader_num_workers=0,
+        dataset_num_proc=None,
+        remove_unused_columns=True,
+    )
+
+
+def make_trainer(
+    model,
+    tokenizer,
+    rows: list[dict],
+    settings: dict,
+    output: Path,
+    seed: int,
+    *,
+    cuda: bool,
+    smoke: bool = False,
+):
+    from datasets import Dataset
+    from trl import DPOTrainer
+
+    from redline_align.training.tokenization import validate_lengths
+
+    validate_lengths(rows, tokenizer, settings["max_sequence_length"])
+    data = [{key: row[key] for key in ("prompt", "chosen", "rejected")} for row in rows]
+    trainer = DPOTrainer(
+        model=model,
+        ref_model=None,
+        args=dpo_config(settings, output, seed, cuda=cuda, smoke=smoke),
+        processing_class=tokenizer,
+        train_dataset=Dataset.from_list(data),
+        peft_config=lora_config(settings),
+    )
+    if any(
+        parameter.requires_grad
+        for name, parameter in trainer.model.named_parameters()
+        if "lora_" not in name
+    ):
+        raise ValueError("Only LoRA parameters may receive optimizer updates")
+    return trainer
+
+
+def adapter_digest(model) -> str:
+    """Hash trainable adapter state without copying the complete base model."""
+    import torch
+    from peft import get_peft_model_state_dict
+
+    digest = hashlib.sha256()
+    for name, value in sorted(get_peft_model_state_dict(model).items()):
+        digest.update(name.encode())
+        digest.update(value.detach().cpu().contiguous().view(torch.uint8).numpy().tobytes())
+    return digest.hexdigest()
+
+
+def file_hashes(directory: Path) -> dict:
+    return {
+        str(path.relative_to(directory)): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in sorted(directory.rglob("*"))
+        if path.is_file()
+    }
+
+
+def smoke_code_hashes(root: Path) -> dict:
+    paths = [
+        root / "training/requirements.txt",
+        *[
+            root / "src/redline_align/training" / name
+            for name in ("runtime.py", "tokenization.py", "smoke.py")
+        ],
+    ]
+    return {
+        str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths
+    }

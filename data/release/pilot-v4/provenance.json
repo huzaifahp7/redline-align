@@ -1,0 +1,253 @@
+{
+  "configuration": {
+    "assessment_passes": 2,
+    "budget_usd": 5.0,
+    "coverage": [
+      {
+        "id": "liability-01",
+        "instruction": "Render the corresponding canonical structured specification; do not generate new binding facts.",
+        "issue_family": "liability"
+      },
+      {
+        "id": "liability-02",
+        "instruction": "Render the corresponding canonical structured specification; do not generate new binding facts.",
+        "issue_family": "liability"
+      },
+      {
+        "id": "liability-03",
+        "instruction": "Render the corresponding canonical structured specification; do not generate new binding facts.",
+        "issue_family": "liability"
+      },
+      {
+        "id": "termination-01",
+        "instruction": "Render the corresponding canonical structured specification; do not generate new binding facts.",
+        "issue_family": "termination"
+      },
+      {
+        "id": "termination-02",
+        "instruction": "Render the corresponding canonical structured specification; do not generate new binding facts.",
+        "issue_family": "termination"
+      },
+      {
+        "id": "termination-03",
+        "instruction": "Render the corresponding canonical structured specification; do not generate new binding facts.",
+        "issue_family": "termination"
+      },
+      {
+        "id": "confidentiality-01",
+        "instruction": "Render the corresponding canonical structured specification; do not generate new binding facts.",
+        "issue_family": "confidentiality"
+      },
+      {
+        "id": "confidentiality-02",
+        "instruction": "Render the corresponding canonical structured specification; do not generate new binding facts.",
+        "issue_family": "confidentiality"
+      },
+      {
+        "id": "confidentiality-03",
+        "instruction": "Render the corresponding canonical structured specification; do not generate new binding facts.",
+        "issue_family": "confidentiality"
+      },
+      {
+        "id": "payment-01",
+        "instruction": "Render the corresponding canonical structured specification; do not generate new binding facts.",
+        "issue_family": "payment"
+      },
+      {
+        "id": "payment-02",
+        "instruction": "Render the corresponding canonical structured specification; do not generate new binding facts.",
+        "issue_family": "payment"
+      },
+      {
+        "id": "payment-03",
+        "instruction": "Render the corresponding canonical structured specification; do not generate new binding facts.",
+        "issue_family": "payment"
+      }
+    ],
+    "max_http_attempts": 180,
+    "parameters": {
+      "candidate_generator_a": {
+        "max_tokens": 2048,
+        "reasoning": {
+          "enabled": false
+        },
+        "temperature": 0.7
+      },
+      "candidate_generator_b": {
+        "max_tokens": 2048,
+        "reasoning": {
+          "effort": "none"
+        },
+        "temperature": 0.7
+      },
+      "scenario_generator": {
+        "max_tokens": 2048,
+        "reasoning": {
+          "enabled": false
+        },
+        "temperature": 0.7
+      },
+      "training_judge": {
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "low"
+        }
+      }
+    },
+    "pilot_id": "pilot-v4",
+    "price_limits": {
+      "deepseek/deepseek-v4.1-flash-1017": {
+        "completion": 2.0,
+        "prompt": 0.5
+      },
+      "openai/gpt-6.1-sol": {
+        "completion": 12.0,
+        "prompt": 3.0
+      },
+      "qwen/qwen3.5-397b-a17b": {
+        "completion": 5.0,
+        "prompt": 1.0
+      }
+    },
+    "scenario_source": "data/specs/pilot_v4.json",
+    "schema_version": 1,
+    "seed": 20261204
+  },
+  "excluded_from_study": true,
+  "files_sha256": {
+    "assessments.jsonl": "16d9b96f1a3fea2ff8ba6e604559f1540f2e5973fa47e12e2bb148380bfc5b1a",
+    "candidates.jsonl": "f5287ba2a128b5930183b7f99e41ac8deea84361928362d483fd8179a98fb11b",
+    "report.json": "33b771c9c030541c2c80b997e97c7bef184c41a680938d50f70bafc8f4dcf737",
+    "scenario_audits.jsonl": "630bdc34b49179d8c04551ce60aea52cd91f4ef823ebf54fd5c7085be6ce3d33",
+    "scenarios.jsonl": "f6f70dbd24fe1daa6b704817db3cd43783e56e0bbeb0da1fc7b9175f4bb85e17"
+  },
+  "inference_git_commit": "c1e636378c3f899b1b278062df34cc8426520a6c",
+  "inference_inputs_sha256": {
+    "configs/models.yaml": "4dbde295b52335cbcdd381075f60319146219c03728cb86a5c04a42db784842e",
+    "configs/pilot_v4.yaml": "2a4accd4baca9586bdd5ed74054c15cc656a66bab4e0eaca212a279b4fc6a0a9",
+    "configs/study.yaml": "dc56d605887183f646b6607c710617d38682dd26e186140b4f6e11bd43513752",
+    "data/specs/pilot_v4.json": "2bf38c2fc9410c5f96907cd3f7c5cf84087f160a68fbdc65c1d0400733193c3c",
+    "prompts/candidate.jinja": "1954065f4110c7e9ad21a913b8176268a7cd0879e156685e106d968e2cf36388",
+    "prompts/compare.jinja": "5e97ea3eb357a6989b41ced2f662568f9163f3863cee758ef29a7e7728985f35",
+    "prompts/policy.jinja": "ceb47fcc14afd06e816e1fdfd3e921ca482f6a9f0c6a22f2d88c22df69ac075c",
+    "prompts/scenario.jinja": "78d9d830e9b88b3730fe115823c481f73f1a8d481d9a27cba0d36d82c1665cfc",
+    "prompts/scenario_audit.jinja": "d4924f8b385018cf43b82df6a9ec1445ad0c00c1a204e8b2132bb2c871aa0884",
+    "prompts/score.jinja": "91615ed04f5bd4638d99f4cd96ae8542630b57323ba659733326ada7b78ad66c",
+    "pyproject.toml": "ada9f53aab16fa48a7e804949dfeffbc158fb5eb595c9e518378ca4d091d4a73",
+    "src/redline_align/__init__.py": "5ea021a3550b8c84fd244932b8820c82497a1b82f39323f8372fcd75c87c4b0b",
+    "src/redline_align/analysis/__init__.py": "eac62aa0f48918cd4a8597b7b41416fa0b0bc6903003e8461bfa47888c12d2e4",
+    "src/redline_align/analysis/report.py": "49ad3a317f5c9e841e34b3fe868e32fa5a676ed047ea103551b5491dccad0a69",
+    "src/redline_align/artifacts.py": "ff88d2529386fde791e2586e4d9d48daaecbba365d4ecdcc1cb4bb36ce4451a6",
+    "src/redline_align/budget.py": "28a8a8a2297e086ecf31f522f3d1d697383b8dd4ee56f664f8dc6db3c5300da6",
+    "src/redline_align/cli.py": "fda142c01ebd9a59e9b94f4917e49a6d16ce2887efa9c5885f9d28a62e7d3b46",
+    "src/redline_align/config.py": "debec06907e45c729dd5ffb8cfea2660d0e762bd83350e0ed16794ea1c1f3e72",
+    "src/redline_align/data/__init__.py": "a3ab47dc414ce3782b5a0eaaaa16c56a7bb5bde8bf5cbe49c8d68bc425f035ef",
+    "src/redline_align/data/preferences.py": "0110dd7b3d1f51cc716c05b2098cce62da4cd33d7accc2bd41fe18a796296c10",
+    "src/redline_align/data/scenario_specs.py": "8a12844ddc2b6f8a665e3fc262d499827ea7545a6f7e84f38b39c64606ac67fd",
+    "src/redline_align/data/splits.py": "cb8b8dbcf882aaa1f2d02a3b65317751ee5ee1e06163709e1f025ce5f5876041",
+    "src/redline_align/evaluation/__init__.py": "3eeb1097c198191e8168a60799bad28c7ab1597dcb2ad3cac30b8ead4ba7a596",
+    "src/redline_align/evaluation/judging.py": "da0bf6cb3d33b1daa81d727673be8b08300db890ec3bd74de4f92227ccd53be1",
+    "src/redline_align/evaluation/metrics.py": "0846c3c5ab8d040f8090feeed956ba63484215137c7bee889386d885d4b23833",
+    "src/redline_align/experiments.py": "5da6e4e33ef0f78a72b9d5640c25c845e7b2cfdd48b9e46f352c9ba519917921",
+    "src/redline_align/pilot.py": "de0961bc5babaf82ae78c37f9cad2f9b1a3cf1be94628748d1b97d4f9d8a263e",
+    "src/redline_align/pilot_report.py": "40a3d7bffceb4cbcb209faaeff921608bc8c10846505e272a1e443e094af45e2",
+    "src/redline_align/pilot_review.py": "31ebac01797a7afda2121f3a72b81a4125115e86d0d16e8b9d9fa9f653bc4967",
+    "src/redline_align/prompts.py": "7a7c4326fd831f64a9550a6add54304df1104915f470c18d2badff0f68558b79",
+    "src/redline_align/providers.py": "8c82a33a0049bc5d66d7b9a1a5b32ecea6cb561121cf3f926b9ef08891c51b11",
+    "src/redline_align/quickstart.py": "b663ba294c430aeb151db08b734822e2ac9e13126addcb2c6b3397fec45df47b",
+    "src/redline_align/schemas.py": "320ddde7f6df9e1af511ac872a56744a44003f43e5c51ae464a397eaa87822be",
+    "src/redline_align/training/__init__.py": "e3da1809d190c7ca003d6cae0f9c3578283c31eec0bd143272180efb6c3bd0e9",
+    "src/redline_align/training/dataset.py": "6c57b992726138af6b4d5d3be68a5944c38fd5a50f24036e8c7c80e0f0eaae46",
+    "uv.lock": "a5219550233962e0d5c7a284b9d0ff860051171b37681fc0d290274a12285c12"
+  },
+  "input_fingerprint": "84b933e543ab20eb42964ca091cec47f7732aae6dba8493e1945d9320fa9dc09",
+  "interpretation": "All processed observations, including invalid candidates and flagged scenarios. Raw transport/cache files and credentials are excluded. API aliases are not claims of immutable serving weights. This release supports offline analysis.",
+  "kind": "processed_pilot_release",
+  "models": {
+    "base_model": {
+      "id": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": null
+    },
+    "provider": "openrouter",
+    "roles": {
+      "audit_judge": "google/gemini-4-argon",
+      "candidate_generator_a": "qwen/qwen3.5-397b-a17b",
+      "candidate_generator_b": "deepseek/deepseek-v4.1-flash-1017",
+      "evaluation_judge": "anthropic/claude-opus-5.5",
+      "scenario_generator": "qwen/qwen3.5-397b-a17b",
+      "training_judge": "openai/gpt-6.1-sol"
+    },
+    "transport": {
+      "allow_provider_fallbacks": false,
+      "max_attempts": 3,
+      "timeout_seconds": 120
+    }
+  },
+  "pilot_id": "pilot-v4",
+  "source_execution_status": "incomplete",
+  "study": {
+    "analysis": {
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261126,
+      "confidence_level": 0.95,
+      "profile_weights": "equal",
+      "resampling_unit": "transaction",
+      "seed_weights": "equal",
+      "tie_credit": 0.5
+    },
+    "issue_families": [
+      "liability",
+      "termination",
+      "confidentiality",
+      "payment"
+    ],
+    "preferences": {
+      "agreement_target": 0.85,
+      "calibration_contexts": 12,
+      "calibration_repeats": 2,
+      "fallback_margin": 0.2,
+      "margin_options": [
+        0.05,
+        0.1,
+        0.2
+      ],
+      "max_pairs_per_context_profile": 3,
+      "min_calibration_contexts": 8,
+      "min_calibration_pairs": 30,
+      "selected_margin": null,
+      "selection": "largest_gap_then_candidate_id",
+      "weighting": "equal_pair"
+    },
+    "profiles": {
+      "close": {
+        "description": "Prioritize commercially reasonable deal closure within all mandatory constraints.",
+        "weights": {
+          "client_protection": 0.1,
+          "commercial_alignment": 0.25,
+          "counterparty_acceptability": 0.15,
+          "deal_closing": 0.35,
+          "negotiation_quality": 0.15
+        }
+      },
+      "protect": {
+        "description": "Prioritize defensible downside protection within all mandatory constraints.",
+        "weights": {
+          "client_protection": 0.4,
+          "commercial_alignment": 0.25,
+          "counterparty_acceptability": 0.1,
+          "deal_closing": 0.1,
+          "negotiation_quality": 0.15
+        }
+      }
+    },
+    "schema_version": 1,
+    "split_counts": {
+      "test": 30,
+      "train": 140,
+      "validation": 30
+    },
+    "split_seed": 20261125,
+    "status": "draft",
+    "study_id": "redline-align-v1"
+  }
+}

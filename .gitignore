@@ -153,6 +153,7 @@ activemq-data/
 .env
 .envrc
 .venv
+.venv-*/
 env/
 venv/
 ENV/
@@ -230,3 +231,14 @@ results/generated/
 *.pt
 *.pth
 *.ckpt
+
+# LaTeX compiler intermediates
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.out
+paper/*.synctex.gz
+paper/main.pdf
+output/

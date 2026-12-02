@@ -296,6 +296,17 @@ and human adjudication are the next development steps, before another prospectiv
 amendment or study freeze. Cross-pilot comparisons are descriptive because both
 contexts and measurement rules differ.
 
+On 2026-12-01, after the v4 development observations, the authors retained the full
+six-run DPO scope. `docs/study_collection_plan.md` records the next prospective
+collection amendment: generated canonical specifications, fixed topic/role slots,
+bounded pre-label scenario screening, unchanged calibration thresholds, and a
+USD 25 collection ceiling. The optimizer, immutable base revision, and isolated
+GPU environment are now explicit in `configs/training.yaml`. The completed CPU
+smoke test is engineering evidence only; L4 feasibility remains to be observed.
+The assumption-based precision simulation retains the 30-context test design and
+documents its limited sensitivity. No main-study labels or policy outcomes were
+available when this amendment was recorded. Study status remains draft.
+
 ## Sources
 
 - [TRL DPO trainer](https://huggingface.co/docs/trl/dpo_trainer)
