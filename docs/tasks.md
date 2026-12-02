@@ -12,8 +12,8 @@ The active collection and gate rules are in `docs/study_collection_plan.md`.
 - [x] Pass the actual T4 FP16 engineering smoke with reference, frozen-state and reload checks.
 - [x] Implement verified-snapshot collection, blind author packets and offline calibration reports.
 - [x] Verify pinned-tokenizer bundle export and matched inputs across all six jobs.
-- [ ] Finish the bounded 200-slot scenario construction and record all shortfalls.
-- [ ] Resolve the scenario screen and any pre-label sample-size amendment.
+- [x] Finish the bounded 200-slot scenario construction and record all shortfalls.
+- [x] Preserve 200 cases with the approved bounded clock-direction refill; pass the combined screen.
 - [ ] Collect training/validation candidates, repeated calibration and remaining labels.
 - [ ] Obtain both independent 50-pair training audits and adjudicate objective findings.
 - [ ] Freeze matched data and qualify actual completion lengths and shared precision.
@@ -21,6 +21,13 @@ The active collection and gate rules are in `docs/study_collection_plan.md`.
 
 Manuscript work is paused at the user's request. Prior pilot labels do not replace
 the main-study audits, and a passing engineering smoke is not a policy result.
+
+The original v4 batch accepted 192/200 slots. The separately recorded refill
+accepted all eight missing slots on its first attempts, retained the other 192
+records unchanged, and passed exact/0.92 near-duplicate screening. Coverage and
+140/30/30 splitting match the original target. Construction cost USD 4.3512791;
+see `docs/collection/study_v4_construction.json`. Candidate collection and scoring
+now run from `runs/study-v4-refill/snapshot`; original v4 is preserved separately.
 
 ## Completed foundation
 

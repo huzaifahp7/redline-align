@@ -16,7 +16,7 @@ uncertainty without further API requests:
 
 ```bash
 uv run --locked python -m redline_align.data.study_report \
-  --collection runs/study-v4 --output runs/study-v4/pretraining-diagnostics.json
+  --collection runs/study-v4-refill --output runs/study-v4-refill/pretraining-diagnostics.json
 ```
 
 This reuses the existing bootstrap over whole calibration contexts, including
@@ -37,7 +37,7 @@ commercial trade-offs. Test scenarios never enter these supervision summaries.
 
 ```bash
 uv run --locked python -m redline_align.data.study_review \
-  --collection runs/study-v4 --output runs/study-v4/author-audit
+  --collection runs/study-v4-refill --output runs/study-v4-refill/author-audit
 ```
 
 Sampling uses seed 20261207, training pairs only, and the already-declared coverage
@@ -74,7 +74,7 @@ Import a completed original JSON without overwriting it:
 
 ```bash
 uv run --locked python -m redline_align.data.study_review \
-  --output runs/study-v4/author-audit --submission /path/to/author-review.json
+  --output runs/study-v4-refill/author-audit --submission /path/to/author-review.json
 ```
 
 The submission must identify the exact packet hash from the template. It is stored
