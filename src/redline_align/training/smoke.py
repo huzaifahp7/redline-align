@@ -93,7 +93,7 @@ def tiny_model():
     return model, tokenizer
 
 
-def run_smoke(root: Path, output: Path, *, tiny: bool) -> dict:
+def run_smoke(root: Path, output: Path, *, tiny: bool, compute_dtype: str | None = None) -> dict:
     import torch
     from peft import PeftModel
     from transformers import set_seed
@@ -102,7 +102,16 @@ def run_smoke(root: Path, output: Path, *, tiny: bool) -> dict:
         raise ValueError("Use an empty smoke output directory; preserve previous attempts")
     output.mkdir(parents=True, exist_ok=True)
     settings = load_yaml(root / "configs/training.yaml")
-    environment = check_environment(cuda=not tiny)
+    if compute_dtype is not None:
+        if tiny:
+            raise ValueError("A compute-dtype override is only meaningful for the GPU smoke test")
+        settings = {
+            **settings,
+            "quantization": {**settings["quantization"], "compute_dtype": compute_dtype},
+        }
+    environment = check_environment(
+        cuda=not tiny, compute_dtype=settings["quantization"]["compute_dtype"]
+    )
     write_json(output / "environment.json", environment)
     started = time.monotonic()
     set_seed(17)
@@ -189,8 +198,18 @@ def main():
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--tiny", action="store_true")
+    parser.add_argument(
+        "--compute-dtype",
+        choices=("bfloat16", "float16"),
+        help="Engineering-only precision override; does not amend the study configuration",
+    )
     args = parser.parse_args()
-    report = run_smoke(args.root.resolve(), args.output.resolve(), tiny=args.tiny)
+    report = run_smoke(
+        args.root.resolve(),
+        args.output.resolve(),
+        tiny=args.tiny,
+        compute_dtype=args.compute_dtype,
+    )
     print({key: report[key] for key in ("status", "mode", "steps", "loss", "elapsed_seconds")})
 
 

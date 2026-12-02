@@ -39,6 +39,34 @@ compatibility or 4B memory fit. The L4 check uses twenty near-budget fixtures an
 two optimizer steps with the planned quantization, LoRA, and accumulation settings.
 Neither smoke test supplies paper outcomes.
 
+### T4 fallback engineering trial
+
+On 2026-12-02, the user authorized trying T4 if L4 allocation remains unavailable.
+The study configuration stays BF16. An A100 also supports that configuration;
+T4 requires an explicit FP16 trial. `python scripts/package_colab.py --t4` writes
+`notebooks/RedlineAlign_T4_smoke.ipynb` and a separately named source ZIP without
+overwriting the L4 packet. It passes `--compute-dtype float16` to the smoke runner
+and validates the environment for that precision. The model load, quantized
+compute, and Trainer mixed precision all use the same requested dtype.
+
+The T4 trial keeps the pinned model, 3,072-token limit, twenty long fixtures,
+batch size one, and eight-step accumulation. It must establish memory fit,
+finite loss, an actual adapter update, an unchanged reference, and reload agreement.
+FP16 can overflow with BF16-pretrained models; success is not assumed. The BF16
+guard explicitly rejects emulation as a substitute for native hardware support.
+
+A T4 report records FP16 settings and cannot satisfy the frozen BF16 study runner.
+Only after the engineering result is reviewed can a prospective shared precision
+amendment and a fresh matched bundle make it the six-run study configuration.
+Measure runtime and the actual Colab compute-unit rate before projecting whether
+the remaining credits cover all jobs and policy generation. Do not silently
+shorten examples or change one arm's settings to make a device fit.
+
+The 2026-12-02 browser attempt ended with Colab reporting "No backend with GPU
+available" after requests for L4, A100, and finally T4. No Qwen GPU smoke or study
+training completed. The new local tiny-CPU regression passed; it does not establish
+FP16 stability or T4 memory fit. The original BF16 source ZIP is preserved.
+
 ## Frozen implementation choices
 
 `configs/training.yaml` pins Qwen3-4B-Instruct-2507 revision

@@ -1,5 +1,6 @@
 """Build a credential-free source ZIP and its checksum-pinned Colab smoke notebook."""
 
+import argparse
 import hashlib
 import json
 import zipfile
@@ -7,10 +8,16 @@ from pathlib import Path
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--t4", action="store_true", help="Build a separate FP16 engineering trial")
+    args = parser.parse_args()
+    gpu = "T4" if args.t4 else "L4"
+    dtype = "float16" if args.t4 else "bfloat16"
+    stem = "redline-align-colab-t4-source" if args.t4 else "redline-align-colab-source"
     root = Path(__file__).resolve().parents[1]
     output = root / "dist"
     output.mkdir(exist_ok=True)
-    source = output / "redline-align-colab-source.zip"
+    source = output / f"{stem}.zip"
     files = [root / name for name in ("pyproject.toml", "requirements.txt", "README.md")]
     for directory, pattern in (
         ("src", "*.py"),
@@ -51,9 +58,17 @@ then all six matched jobs. Download the report at the end and return it in chat.
     )
     cell(
         "code",
-        f'''from pathlib import Path
+        f'''import hashlib
+import io
+import json
+import os
+import shutil
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
 from google.colab import files
-import hashlib, io, json, os, shutil, subprocess, sys, zipfile
 
 SMI = shutil.which("nvidia-smi") or next(
     (p for p in ("/usr/bin/nvidia-smi", "/usr/local/nvidia/bin/nvidia-smi")
@@ -115,8 +130,8 @@ run_setup([PYTHON, "-c", "from redline_align.training.runtime import check_envir
     )
     cell(
         "code",
-        """from datetime import datetime, timezone
-RUN = PROJECT / "runs" / ("l4-smoke-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
+        """from datetime import UTC, datetime
+RUN = PROJECT / "runs" / ("l4-smoke-" + datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ"))
 LOG = PROJECT / "l4-smoke.log"
 command = [PYTHON, "-u", "-m", "redline_align.training.smoke", "--root", str(PROJECT),
            "--output", str(RUN)]
@@ -157,10 +172,32 @@ No study dataset is included in this upload.
             "language_info": {"name": "python"},
         },
     }
-    path = root / "notebooks/RedlineAlign_L4_smoke.ipynb"
+    if args.t4:
+        for entry in cells:
+            content = "".join(entry["source"])
+            content = content.replace("L4", gpu).replace("l4-smoke", "t4-smoke")
+            content = content.replace("redline-align-colab-source.zip", source.name)
+            content = content.replace(
+                "check_environment(cuda=True)",
+                f"check_environment(cuda=True, compute_dtype={dtype!r})",
+            )
+            content = content.replace(
+                '"--output", str(RUN)]', '"--output", str(RUN), "--compute-dtype", "float16"]'
+            )
+            entry["source"] = content.splitlines(keepends=True)
+        cells[0]["source"].extend(
+            [
+                "\nThis is an explicit FP16 fallback trial. The frozen study still uses BF16.\n",
+                "A pass does not authorize study training: amend and freeze one shared precision\n",
+                "configuration for all six jobs first. Length and batch size are unchanged.\n",
+            ]
+        )
+    notebook_name = f"RedlineAlign_{gpu}_smoke.ipynb"
+    notebook["metadata"]["colab"]["name"] = notebook_name
+    path = root / "notebooks" / notebook_name
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(notebook, indent=2) + "\n")
-    (output / "redline-align-colab-source.sha256").write_text(checksum + "  " + source.name + "\n")
+    (output / f"{stem}.sha256").write_text(checksum + "  " + source.name + "\n")
     print(json.dumps({"notebook": str(path), "source_zip": str(source), "sha256": checksum}))
 
 

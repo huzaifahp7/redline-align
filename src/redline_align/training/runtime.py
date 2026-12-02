@@ -18,7 +18,14 @@ PINNED_PACKAGES = {
 }
 
 
-def check_environment(*, cuda: bool) -> dict:
+def compute_dtype_name(settings: dict) -> str:
+    name = settings["quantization"]["compute_dtype"]
+    if name not in {"bfloat16", "float16"}:
+        raise ValueError(f"Unsupported training compute dtype: {name}")
+    return name
+
+
+def check_environment(*, cuda: bool, compute_dtype: str = "bfloat16") -> dict:
     import torch
 
     expected = {**PINNED_PACKAGES, **({"bitsandbytes": "0.48.1"} if cuda else {})}
@@ -28,8 +35,16 @@ def check_environment(*, cuda: bool) -> dict:
     }
     if platform.python_version_tuple()[:2] != ("3", "12") or mismatch:
         raise ValueError(f"Use the pinned Python 3.12 training environment: {mismatch}")
-    if cuda and (not torch.cuda.is_available() or not torch.cuda.is_bf16_supported()):
-        raise ValueError("This protocol requires a CUDA GPU supporting bfloat16 (L4 or A100)")
+    if compute_dtype not in {"bfloat16", "float16"}:
+        raise ValueError(f"Unsupported training compute dtype: {compute_dtype}")
+    if cuda and not torch.cuda.is_available():
+        raise ValueError("This protocol requires a CUDA GPU")
+    if (
+        cuda
+        and compute_dtype == "bfloat16"
+        and not torch.cuda.is_bf16_supported(including_emulation=False)
+    ):
+        raise ValueError("This protocol requires native bfloat16 support (L4 or A100)")
     return {
         "python": platform.python_version(),
         "packages": packages,
@@ -47,18 +62,19 @@ def load_base(settings: dict):
     if not isinstance(revision, str) or len(revision) != 40:
         raise ValueError("Pin an immutable base-model revision before training")
     quant = settings["quantization"]
+    compute_dtype = getattr(torch, compute_dtype_name(settings))
     model = AutoModelForCausalLM.from_pretrained(
         settings["base_model"],
         revision=revision,
         trust_remote_code=False,
-        torch_dtype=torch.bfloat16,
+        torch_dtype=compute_dtype,
         device_map={"": 0},
         attn_implementation=settings["attn_implementation"],
         quantization_config=BitsAndBytesConfig(
             load_in_4bit=quant["load_in_4bit"],
             bnb_4bit_quant_type=quant["quant_type"],
             bnb_4bit_use_double_quant=quant["use_double_quant"],
-            bnb_4bit_compute_dtype=torch.bfloat16,
+            bnb_4bit_compute_dtype=compute_dtype,
         ),
     )
     tokenizer = AutoTokenizer.from_pretrained(
@@ -87,6 +103,7 @@ def lora_config(settings: dict):
 def dpo_config(settings: dict, output: Path, seed: int, *, cuda: bool, smoke: bool = False):
     from trl import DPOConfig
 
+    compute_dtype = compute_dtype_name(settings)
     return DPOConfig(
         output_dir=str(output),
         seed=seed,
@@ -111,8 +128,8 @@ def dpo_config(settings: dict, output: Path, seed: int, *, cuda: bool, smoke: bo
         max_prompt_length=None,
         max_completion_length=None,
         precompute_ref_log_probs=settings["precompute_ref_log_probs"],
-        bf16=cuda,
-        fp16=False,
+        bf16=cuda and compute_dtype == "bfloat16",
+        fp16=cuda and compute_dtype == "float16",
         use_cpu=not cuda,
         tf32=False,
         report_to="none",
