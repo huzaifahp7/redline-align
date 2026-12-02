@@ -12,6 +12,13 @@ checks the ZIP hash, installs an isolated Python 3.12.10 environment, and downlo
 the exact Qwen checkpoint. No API key is needed. It downloads `smoke_report.json`
 on success or a log on failure. Return that file before changing settings.
 
+If the first cell cannot find `nvidia-smi`, confirm the currently connected Colab
+runtime is the hosted L4 runtime, then reconnect and rerun the first cell. The
+notebook also checks standard executable locations in case only PATH is missing.
+Installing NVIDIA utilities does not attach a GPU. This check occurs before
+source upload, dependency installation, or training. The notebook kernel's Python
+version is separate from the pinned Python 3.12 training environment installed next.
+
 `python scripts/package_colab.py` rebuilds the matching notebook and source ZIP.
 The archive contains only explicit source/config/dependency files. It excludes
 credentials, API caches, private annotation mappings, and study/test data.

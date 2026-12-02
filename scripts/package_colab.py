@@ -53,9 +53,20 @@ then all six matched jobs. Download the report at the end and return it in chat.
         "code",
         f'''from pathlib import Path
 from google.colab import files
-import hashlib, io, json, os, subprocess, sys, zipfile
+import hashlib, io, json, os, shutil, subprocess, sys, zipfile
 
-subprocess.run(["nvidia-smi"], check=True)
+SMI = shutil.which("nvidia-smi") or next(
+    (p for p in ("/usr/bin/nvidia-smi", "/usr/local/nvidia/bin/nvidia-smi")
+     if Path(p).is_file() and os.access(p, os.X_OK)), None
+)
+if SMI is None:
+    raise RuntimeError(
+        "NVIDIA GPU utility is unavailable in this session. In Colab choose Runtime > "
+        "Change runtime type > L4 GPU, save, and reconnect to the hosted runtime. "
+        "Then rerun this cell. If L4 is already selected, report the runtime/device "
+        "diagnostics before installing anything. No source upload or training has started."
+    )
+subprocess.run([SMI], check=True)
 uploaded = files.upload()
 name = "redline-align-colab-source.zip"
 assert name in uploaded, "Upload the accompanying source ZIP."
