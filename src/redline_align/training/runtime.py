@@ -1,6 +1,7 @@
 """Pinned DPO/QLoRA runtime. Heavy dependencies are imported only on the GPU path."""
 
 import hashlib
+import json
 import platform
 from importlib.metadata import version
 from pathlib import Path
@@ -193,6 +194,37 @@ def adapter_digest(model) -> str:
         digest.update(name.encode())
         digest.update(value.detach().cpu().contiguous().view(torch.uint8).numpy().tobytes())
     return digest.hexdigest()
+
+
+def frozen_state_digest(model) -> str:
+    """Hash non-LoRA state, including saved quantization state, in bounded CPU chunks."""
+    import torch
+
+    digest = hashlib.sha256()
+    for name, value in sorted(model.state_dict().items()):
+        if "lora_" in name:
+            continue
+        digest.update(json.dumps([name, str(value.dtype), list(value.shape)]).encode())
+        # Slicing before copying avoids keeping a second full checkpoint in CPU memory.
+        flat = value.detach().reshape(-1)
+        chunk_size = max(1, (16 * 1024**2) // value.element_size())
+        for start in range(0, flat.numel(), chunk_size):
+            chunk = flat[start : start + chunk_size].cpu().contiguous().view(torch.uint8)
+            digest.update(chunk.numpy().tobytes())
+    return digest.hexdigest()
+
+
+def probe_logits(model, inputs: dict, accelerator):
+    """Use the same autocast policy before/after Trainer prepares the forward wrapper."""
+    import torch
+
+    was_training = model.training
+    model.eval()
+    try:
+        with torch.no_grad(), accelerator.autocast():
+            return model(**inputs).logits.detach().float().cpu()
+    finally:
+        model.train(was_training)
 
 
 def file_hashes(directory: Path) -> dict:

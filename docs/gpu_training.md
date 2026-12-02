@@ -116,6 +116,50 @@ environment and reuses the model cache. New logs have unique attempt names and
 record the source ZIP hash, runtime settings, code hashes and fixture lengths.
 Return `smoke_report.json` on success or the downloaded log on failure.
 
+### T4 training completed; reference probe precision mismatch
+
+The next user-returned log, `t4-smoke-20261202T093850Z.log`, verifies packet
+`318ec9429cfb8ef1b4fa1abfcce44cc7e6f34b13019fb93bcd2ba32be530e22f` and matching
+code hashes on an actual Tesla T4. Both Trainer steps completed in 367.4355 seconds
+with finite loss and gradient norms; the adapter-change check passed. Each fixture
+had 2,889 prompt tokens and 14/9 chosen/rejected tokens. This establishes that the
+tested training workload fit after the logits optimization. It does not establish
+fit for longer completions or successful reference/reload validation.
+
+The run then failed exact reference-output equality, with maximum absolute
+difference 0.0232825. Its original log is preserved under
+`runs/t4-smoke-reference-failure-20261202T093850Z/`, SHA-256
+`80f2ddc52f2e590e70defa2c6707795e318876ffdf3e24d4e61186c497c499ab`.
+No successful GPU smoke report was produced; adapter reload was not reached.
+
+Inspection of [pinned Accelerate 1.10.1](https://github.com/huggingface/accelerate/blob/v1.10.1/src/accelerate/accelerator.py)
+identified a probe bug: `Trainer.train()` installs a mixed-precision forward
+wrapper after the original baseline probe. The original probe was outside
+autocast, whereas the post-training probe was inside the wrapper. A tiny Qwen3
+CPU BF16 reproduction produced unequal outputs merely by preparing the model,
+with no weight updates. Applying the same `accelerator.autocast()` context before
+and after preparation restored exact equality. This explains a real test defect;
+confirmation that it explains the T4 failure awaits the corrected GPU run.
+
+All smoke reference/policy/reload probes now use that shared context and restore
+the model's previous train/eval mode. Exact reference equality is retained. A
+callback checks it immediately after preparation and before the first training
+step. The smoke also hashes non-LoRA serialized state, including saved quantization
+metadata, before/after training in bounded CPU chunks. A mismatch fails the check.
+Post-training diagnostics record steps, timings, adapter/base hashes and peak GPU
+allocation before validation. Adapter files are saved before output comparisons;
+they remain unvalidated fixtures unless every check passes and a success report
+is written. Training settings and the BF16 study gate are unchanged.
+
+The separate CPU precision regression reproduces the old failure, verifies exact
+reference and saved-adapter reload agreement under the common context, and checks
+that the state digest detects weight and persistent-buffer corruption. Run it with:
+
+```bash
+PYTHONPATH=src TOKENIZERS_PARALLELISM=false .venv-training/bin/python \
+  -m unittest discover -s tests -p test_training_probes.py -v
+```
+
 ## Frozen implementation choices
 
 `configs/training.yaml` pins Qwen3-4B-Instruct-2507 revision

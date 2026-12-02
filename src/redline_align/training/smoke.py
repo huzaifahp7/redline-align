@@ -13,8 +13,10 @@ from redline_align.training.runtime import (
     adapter_digest,
     check_environment,
     file_hashes,
+    frozen_state_digest,
     load_base,
     make_trainer,
+    probe_logits,
     smoke_code_hashes,
 )
 
@@ -100,7 +102,7 @@ def tiny_model():
 def run_smoke(root: Path, output: Path, *, tiny: bool, compute_dtype: str | None = None) -> dict:
     import torch
     from peft import PeftModel
-    from transformers import set_seed
+    from transformers import TrainerCallback, set_seed
 
     if output.exists() and any(output.iterdir()):
         raise ValueError("Use an empty smoke output directory; preserve previous attempts")
@@ -157,32 +159,67 @@ def run_smoke(root: Path, output: Path, *, tiny: bool, compute_dtype: str | None
         lengths.append(
             {key: len(processed[f"{key}_input_ids"]) for key in ("prompt", "chosen", "rejected")}
         )
-    print(json.dumps({"stage": "training", "fixture_token_lengths": lengths}), flush=True)
+    print(json.dumps({"stage": "preflight", "fixture_token_lengths": lengths}), flush=True)
     probe = tokenizer("Payment is due within 30 days .", return_tensors="pt").to(model.device)
-    trainer.model.eval()
-    with torch.no_grad(), trainer.null_ref_context():
-        reference_before = trainer.model(**probe).logits.detach().float().cpu()
+    with trainer.null_ref_context():
+        reference_before = probe_logits(trainer.model, probe, trainer.accelerator)
+    frozen_before = frozen_state_digest(trainer.model)
     adapter_before = adapter_digest(trainer.model)
+
+    class ReferencePreflight(TrainerCallback):
+        passed = False
+
+        def __init__(self, trainer):
+            self.trainer = trainer
+
+        def on_train_begin(self, args, state, control, **kwargs):
+            # Trainer has now installed its mixed-precision wrapper; no step has run.
+            trainer = self.trainer
+            with trainer.null_ref_context():
+                prepared = probe_logits(trainer.model, probe, trainer.accelerator)
+            torch.testing.assert_close(reference_before, prepared, rtol=0, atol=0)
+            self.passed = True
+            print(json.dumps({"stage": "training", "reference_preflight_passed": True}), flush=True)
+
+    preflight = ReferencePreflight(trainer)
+    trainer.add_callback(preflight)
     result = trainer.train()
+    trainer.remove_callback(preflight)
+    adapter_after = adapter_digest(trainer.model)
+    frozen_after = frozen_state_digest(trainer.model)
+    diagnostics = {
+        "status": "training_completed_validation_pending",
+        "study_evidence": False,
+        "steps": result.global_step,
+        "metrics": result.metrics,
+        "adapter_before_sha256": adapter_before,
+        "adapter_after_sha256": adapter_after,
+        "frozen_before_sha256": frozen_before,
+        "frozen_after_sha256": frozen_after,
+        "peak_cuda_memory_bytes": torch.cuda.max_memory_allocated() if not tiny else None,
+        "reference_preflight_passed": preflight.passed,
+    }
+    write_json(output / "training_diagnostics.json", diagnostics)
+    print(json.dumps({"stage": "post_training", **diagnostics}), flush=True)
     if not math.isfinite(result.training_loss):
         raise ValueError("Nonfinite DPO smoke loss")
-    adapter_after = adapter_digest(trainer.model)
     if adapter_before == adapter_after:
         raise ValueError("No adapter parameter changed during DPO")
-    trainer.model.eval()
-    with torch.no_grad(), trainer.null_ref_context():
-        reference_after = trainer.model(**probe).logits.detach().float().cpu()
-    torch.testing.assert_close(reference_before, reference_after, rtol=0, atol=0)
-    with torch.no_grad():
-        trained_logits = trainer.model(**probe).logits.detach().float().cpu()
+    if frozen_before != frozen_after:
+        raise ValueError("Frozen base-model state changed during DPO")
+    if not preflight.passed:
+        raise ValueError("Reference preflight was not completed")
     adapter_dir = output / "adapter"
     trainer.save_model(str(adapter_dir))
     tokenizer.save_pretrained(adapter_dir)
+    with trainer.null_ref_context():
+        reference_after = probe_logits(trainer.model, probe, trainer.accelerator)
+    torch.testing.assert_close(reference_before, reference_after, rtol=0, atol=0)
+    trained_logits = probe_logits(trainer.model, probe, trainer.accelerator)
     # Remove adapter tensors, then reload the saved artifact onto the unchanged base.
     base = trainer.model.unload()
     reloaded = PeftModel.from_pretrained(base, adapter_dir).eval()
-    with torch.no_grad():
-        reload_logits = reloaded(**probe).logits.detach().float().cpu()
+    reload_logits = probe_logits(reloaded, probe, trainer.accelerator)
     torch.testing.assert_close(trained_logits, reload_logits, rtol=1e-5, atol=1e-5)
     report = {
         "kind": "engineering_smoke",
@@ -196,6 +233,9 @@ def run_smoke(root: Path, output: Path, *, tiny: bool, compute_dtype: str | None
         "loss": result.training_loss,
         "adapter_changed": True,
         "reference_unchanged": True,
+        "reference_preflight_passed": True,
+        "frozen_state_unchanged": True,
+        "frozen_state_sha256": frozen_after,
         "save_reload_matches": True,
         "tokenization_matches_trainer": True,
         "fixture_token_lengths": lengths,
@@ -206,7 +246,7 @@ def run_smoke(root: Path, output: Path, *, tiny: bool, compute_dtype: str | None
         "code_sha256": smoke_code_hashes(root),
     }
     write_json(output / "smoke_report.json", report)
-    del trainer, model, base, reloaded
+    del trainer, preflight, model, base, reloaded
     gc.collect()
     if not tiny:
         torch.cuda.empty_cache()
