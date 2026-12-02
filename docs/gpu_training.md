@@ -151,6 +151,15 @@ allocation before validation. Adapter files are saved before output comparisons;
 they remain unvalidated fixtures unless every check passes and a success report
 is written. Training settings and the BF16 study gate are unchanged.
 
+The subsequent `t4-smoke-20261202T100538Z.log` repeated the old reference failure
+after 367.4408 seconds. Its recorded ZIP and code hashes still match `318ec942...`,
+so it did not execute the corrected `bb5bc6c9...` source. Preserve it as a separate
+stale-source attempt, not a test of the correction. Packets now include filenames
+with their source hash prefix under `dist/`, and the launch cell verifies both
+the upload hash and installed training/config file hashes before loading Qwen.
+Both protections require the updated notebook cells; old cells cannot detect a
+newer packet they have never been told to expect.
+
 The separate CPU precision regression reproduces the old failure, verifies exact
 reference and saved-adapter reload agreement under the common context, and checks
 that the state digest detects weight and persistent-buffer corruption. Run it with:

@@ -33,6 +33,16 @@ def main():
             entry.compress_type = zipfile.ZIP_DEFLATED
             archive.writestr(entry, path.read_bytes())
     checksum = hashlib.sha256(source.read_bytes()).hexdigest()
+    checked_paths = [
+        "configs/training.yaml",
+        "training/requirements.txt",
+        "src/redline_align/training/runtime.py",
+        "src/redline_align/training/smoke.py",
+        "src/redline_align/training/tokenization.py",
+    ]
+    checked_hashes = {
+        name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in checked_paths
+    }
     cells = []
 
     def cell(kind, text):
@@ -100,7 +110,7 @@ with zipfile.ZipFile(io.BytesIO(payload)) as archive:
         assert (destination / member.filename).resolve().is_relative_to(destination.resolve())
     archive.extractall(destination)
 PROJECT = destination / "redline-align"
-print("Verified source:", PROJECT)
+print("Verified source:", PROJECT, "SHA-256:", SOURCE_SHA256)
 ''',
     )
     cell(
@@ -136,8 +146,22 @@ run_setup([PYTHON, "-c", "from redline_align.training.runtime import check_envir
     )
     cell(
         "code",
-        """from datetime import UTC, datetime
-RUN = PROJECT / "runs" / ("l4-smoke-" + datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ"))
+        f'''from datetime import UTC, datetime
+
+# Check the installed files before paying for another model load/training attempt.
+EXPECTED_SOURCE_SHA256 = "{checksum}"
+EXPECTED_FILE_SHA256 = dict({json.dumps(list(checked_hashes.items()), indent=4)})
+if globals().get("SOURCE_SHA256") != EXPECTED_SOURCE_SHA256:
+    raise RuntimeError("Run this notebook's updated upload cell with its matching ZIP first.")
+for relative, expected in EXPECTED_FILE_SHA256.items():
+    path = PROJECT / relative
+    if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+        raise RuntimeError("Installed source is stale or modified: " + relative
+                           + ". Rerun the updated upload cell with the matching ZIP.")
+print("Verified installed source:", EXPECTED_SOURCE_SHA256, flush=True)
+
+'''
+        + """RUN = PROJECT / "runs" / ("l4-smoke-" + datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ"))
 LOG = PROJECT / (RUN.name + ".log")
 command = [PYTHON, "-u", "-m", "redline_align.training.smoke", "--root", str(PROJECT),
            "--output", str(RUN)]
@@ -205,7 +229,27 @@ No study dataset is included in this upload.
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(notebook, indent=2) + "\n")
     (output / f"{stem}.sha256").write_text(checksum + "  " + source.name + "\n")
-    print(json.dumps({"notebook": str(path), "source_zip": str(source), "sha256": checksum}))
+    # Distinct download names make old local copies distinguishable from this packet.
+    versioned_source = output / f"{stem}-{checksum[:12]}.zip"
+    versioned_source.write_bytes(source.read_bytes())
+    versioned_notebook = output / f"RedlineAlign_{gpu}_smoke_{checksum[:12]}.ipynb"
+    versioned_notebook.write_text(
+        json.dumps(notebook, indent=2)
+        .replace(source.name, versioned_source.name)
+        .replace(notebook_name, versioned_notebook.name)
+        + "\n"
+    )
+    print(
+        json.dumps(
+            {
+                "notebook": str(path),
+                "source_zip": str(source),
+                "versioned_notebook": str(versioned_notebook),
+                "versioned_source_zip": str(versioned_source),
+                "sha256": checksum,
+            }
+        )
+    )
 
 
 if __name__ == "__main__":
