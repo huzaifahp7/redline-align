@@ -19,6 +19,7 @@ from redline_align.artifacts import (
 )
 from redline_align.budget import BudgetExceeded, RequestBudget
 from redline_align.config import load_study, load_yaml
+from redline_align.data.collection_handoff import load_precollected_scenarios
 from redline_align.data.preferences import build_pairs, calibrate_margin
 from redline_align.data.scenario_specs import ScenarioSpec
 from redline_align.data.splits import assign_splits, find_near_duplicates, scenario_fingerprint
@@ -449,8 +450,15 @@ def run_collection(
     if not model_path.is_relative_to(root.resolve()):
         raise ValueError("Model configuration must be inside the source snapshot")
     study, models = load_study(root / "configs/study.yaml"), load_yaml(model_path)
-    if sum(study.split_counts.values()) != 200 or study.status != "draft":
-        raise ValueError("Collection requires the declared, still-draft 200-context design")
+    imported, import_inputs = None, []
+    if "precollected_scenarios" in config:
+        if limit is not None:
+            raise ValueError("An imported corpus cannot be limited to a partial batch")
+        imported, import_inputs = load_precollected_scenarios(root, config, study, coverage_slots())
+    elif sum(study.split_counts.values()) != 200:
+        raise ValueError("Collection requires 200 contexts or a recorded construction handoff")
+    if study.status != "draft":
+        raise ValueError("Collection requires a still-draft design")
     output.mkdir(parents=True, exist_ok=True)
     lock = output / "collection.lock"
     fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
@@ -464,6 +472,7 @@ def run_collection(
             root / "uv.lock",
             *sorted((root / "src").rglob("*.py")),
             *sorted((root / "prompts").glob("*.jinja")),
+            *import_inputs,
         ]
         hashes = {str(p.relative_to(root)): digest(p.read_text()) for p in inputs}
         manifest_path = output / "manifest.json"
@@ -489,6 +498,12 @@ def run_collection(
             max_attempts=config["max_http_attempts"],
             prices=config["price_limits"],
         )
+        if imported is not None and stage == "scenarios":
+            # Import screening is entirely offline; catalog/auth checks belong to labeling.
+            write_jsonl(output / "scenarios.jsonl", imported)
+            split_and_screen(output, imported, study)
+            write_json(output / "budget_summary.json", budget.summary())
+            return
         with client_factory(
             cache_dir=output / "api_cache",
             env_file=root / ".env",
@@ -511,9 +526,13 @@ def run_collection(
                 write_json(output / "catalog.json", selected)
             store = RequestStore(output, client, models, config)
             try:
-                scenarios = collect_scenarios(
-                    root, output, store, config, workers=workers, limit=limit
-                )
+                if imported is None:
+                    scenarios = collect_scenarios(
+                        root, output, store, config, workers=workers, limit=limit
+                    )
+                else:
+                    scenarios = imported
+                    write_jsonl(output / "scenarios.jsonl", scenarios)
                 assignments = split_and_screen(output, scenarios, study)
                 if stage == "labels":
                     if assignments is None:

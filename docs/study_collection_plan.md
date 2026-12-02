@@ -174,3 +174,37 @@ in `docs/study_review.md`. New review helpers explicitly preserve exposure, unce
 validity and nonpreferences; they do not rewrite source snapshots or infer human
 labels. The three-attempt construction bound can produce missing slots. Any
 shortfall disposition must be recorded before labels, not concealed by extra retries.
+
+## Preserving a bounded construction shortfall
+
+The default construction still requires the declared 200 slots. A separate handoff
+can retain **all** accepted cases unchanged, with 30 validation cases, 30 test cases,
+and the remainder for training. Record the actual count, exhausted topic/role slots,
+and the decision's rationale before any candidate or preference label is collected.
+This is a sample-size amendment after construction observations, not an outcome-free
+preregistration. It does not change the six-job comparison or its calibration gate.
+
+`data.collection_handoff` verifies all 200 terminal dispositions, the first-accepted
+rule, the original source snapshot, and the exact accepted corpus. It copies those
+inputs into a new source directory, together with a timestamped amendment. Prompt,
+model, scoring, seed, validation/test-size and calibration changes are rejected.
+The new labeling allowance is at most the original USD 24.47 cap minus the original
+accounted cost, rounded down to cents. Original unsettled reservations remain charged
+against that cap. The original run is preserved rather than rewritten.
+
+```bash
+# Run only after construction stops and before any candidate requests.
+uv run --locked python -m redline_align.data.collection_handoff \
+  --origin runs/study-v4 --destination runs/study-v4-labels-source \
+  --rationale 'Retain all accepted scenarios after bounded construction; preserve 30/30 holdouts.'
+uv run --locked python -m redline_align.collection \
+  --root runs/study-v4-labels-source --output runs/study-v4-labels --workers 4
+# Only after the imported corpus passes the unchanged duplicate screen:
+uv run --locked python scripts/resume_collection_snapshot.py \
+  --run runs/study-v4-labels --stage labels --workers 4
+```
+
+The screen now avoids expensive text comparisons when either of SequenceMatcher's
+guaranteed upper bounds is below 0.92. The ordered exact ratio, threshold, and flag
+decisions are unchanged and covered by equivalence tests. The original snapshot is
+not edited to gain this runtime improvement. No failed slot receives another attempt.

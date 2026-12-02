@@ -1,10 +1,16 @@
 from decimal import Decimal
+from difflib import SequenceMatcher
 
 import pytest
 
 from redline_align.config import Profile
 from redline_align.data.preferences import build_pairs, calibrate_margin, weighted_score
-from redline_align.data.splits import assign_splits, validate_partitions
+from redline_align.data.splits import (
+    assign_splits,
+    find_near_duplicates,
+    normalize_text,
+    validate_partitions,
+)
 from redline_align.schemas import Assessment
 
 
@@ -17,6 +23,36 @@ def test_splits_are_reproducible_and_balanced(corpus):
         rows = [s for s in scenarios if first[s.id] == split]
         assert len(rows) == counts[split]
         assert len({s.issue_family for s in rows}) == 4
+
+
+@pytest.mark.parametrize("threshold", [0.25, 0.5, 0.92, 1.0])
+def test_fast_duplicate_screen_matches_original_ordered_ratio(corpus, threshold):
+    # Include exact/near duplicates, unequal lengths, and an order-sensitive match.
+    texts = ["a" * 100, "a" * 92 + "b" * 8, "a" * 100, "b" * 10, "tide", "diet"]
+    scenarios = [
+        corpus[0][0].model_copy(
+            update={
+                "id": str(i),
+                "original_clause": text,
+                "counterparty_edit": text,
+                "deal_facts": text,
+            }
+        )
+        for i, text in enumerate(texts)
+    ]
+    expected = []
+    for i, left in enumerate(scenarios):
+        for right in scenarios[i + 1 :]:
+            a = normalize_text(
+                " ".join([left.original_clause, left.counterparty_edit, left.deal_facts])
+            )
+            b = normalize_text(
+                " ".join([right.original_clause, right.counterparty_edit, right.deal_facts])
+            )
+            ratio = SequenceMatcher(None, a, b, autojunk=False).ratio()
+            if ratio >= threshold:
+                expected.append({"left": left.id, "right": right.id, "similarity": ratio})
+    assert find_near_duplicates(scenarios, threshold) == expected
 
 
 @pytest.mark.parametrize("field", ["transaction_id", "duplicate_group"])

@@ -30,9 +30,12 @@ def find_near_duplicates(scenarios: list[Scenario], threshold: float = 0.92) -> 
     matches = []
     for i, left in enumerate(scenarios):
         for right in scenarios[i + 1 :]:
-            similarity = SequenceMatcher(
-                None, text[left.id], text[right.id], autojunk=False
-            ).ratio()
+            matcher = SequenceMatcher(None, text[left.id], text[right.id], autojunk=False)
+            # Both are guaranteed upper bounds on the same ordered ratio. They only
+            # skip pairs that cannot reach the threshold; the screening rule is unchanged.
+            if matcher.real_quick_ratio() < threshold or matcher.quick_ratio() < threshold:
+                continue
+            similarity = matcher.ratio()
             if similarity >= threshold:
                 matches.append({"left": left.id, "right": right.id, "similarity": similarity})
     return matches
