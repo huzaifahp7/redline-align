@@ -73,3 +73,9 @@ def test_spec_rejects_duplicates_in_declared_choices(specification):
     spec["choices"][0]["options"] = ["USD 5000", " usd  5000 "]
     with pytest.raises(ValidationError):
         ScenarioSpec.model_validate(spec)
+
+
+def test_choice_options_cannot_leak_unexpanded_placeholders(specification):
+    specification["choices"][0]["options"][0] = "payment within {undeclared_clock}"
+    with pytest.raises(ValidationError, match="literal"):
+        ScenarioSpec.model_validate(specification)

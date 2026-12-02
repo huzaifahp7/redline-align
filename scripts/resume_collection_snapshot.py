@@ -16,6 +16,10 @@ def main():
     parser.add_argument("--env-file", type=Path, default=Path(".env"))
     args, flags = parser.parse_known_args()
     run = args.run.resolve()
+    if (run / "retired.json").exists():
+        raise ValueError(
+            "This collection was retired; preserve it and use the documented successor"
+        )
     snapshot = run / "snapshot"
     manifest = json.loads((run / "manifest.json").read_text())
     if manifest.get("kind") != "study_collection":

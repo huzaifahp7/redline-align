@@ -1,10 +1,13 @@
-Create one distinct, entirely fictional contract-redlining decision about
+Create one distinct, entirely fictional SOFTWARE OR SAAS contract-redlining decision about
 {{ slot.topic }} in the {{ slot.issue_family }} family. The represented party
 must be the {{ slot.represented_role }}. Variation index: {{ slot.variant }}.
 Use realistic but invented small-business facts; do not copy an existing contract.
+The supplier must explicitly provide software, SaaS, or software implementation
+to the customer. Physical goods, transportation, maintenance, food, and unrelated
+professional services are outside this study's scope.
 
 Return a structured specification with exactly two named parties (one supplier,
-one customer), two to four hard rules, and at least one negotiable choice with
+one customer), two or three simple hard rules, and one negotiable choice with
 two or more substantively distinct alternatives that can satisfy every hard rule.
 Do not encode a preferred answer. Do not mention study profiles, utility weights,
 models, scoring, or predicted preference reversals.
@@ -26,3 +29,17 @@ different commercial consequences, without requiring either to be better overall
 All actor/event/clock/bound/choice IDs must be globally distinct snake_case names.
 Use HC-01, HC-02, etc. for rule IDs. Do not include id or issue_family in the response;
 the collection code supplies those. Keep the complete object under 3000 tokens.
+
+Declarations (party names, event descriptions, choice descriptions/options, bound
+units) are literal text, with no brace placeholders. Only the background, clause
+texts, history, and rule templates can contain placeholders. A placeholder must
+be exactly an explicitly declared actor/event/clock/bound/choice ID. Field names
+such as obligors or beneficiaries are not placeholder definitions. In each rule
+template, identify the actual party by its declared ID.
+
+Keep the decision simple. Prefer one adjustable term (for example, a notice
+period or a monetary cap) with explicit permitted alternatives and compatible
+common safeguards. Each alternative must unambiguously satisfy those safeguards.
+Avoid unnecessary conditional exceptions, circular clocks, changing measurement
+periods, or alternative mechanisms that need unstated facts. Describe a range
+as a range; do not insert a rendered range inside another "not exceeding" phrase.

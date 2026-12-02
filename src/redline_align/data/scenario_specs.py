@@ -94,6 +94,17 @@ class ScenarioSpec(Record):
 
     @model_validator(mode="after")
     def references_and_precedence(self) -> "ScenarioSpec":
+        literals = [
+            *[party.name for party in self.parties],
+            *[event.description for event in self.events],
+            *[bound.unit for bound in self.bounds],
+            *[choice.description for choice in self.choices],
+            *[option for choice in self.choices for option in choice.options],
+        ]
+        if any("{" in text or "}" in text for text in literals):
+            raise ValueError(
+                "Declarations and choice options must be literal, without placeholders"
+            )
         objects = [*self.parties, *self.events, *self.clocks, *self.bounds, *self.choices]
         names = [item.id for item in objects]
         if len(set(names)) != len(names):

@@ -529,7 +529,7 @@ def run_collection(
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
-    parser.add_argument("--output", type=Path, default=Path("runs/study-v2"))
+    parser.add_argument("--output", type=Path, default=Path("runs/study-v3"))
     parser.add_argument("--config", type=Path, default=Path("configs/collection.yaml"))
     parser.add_argument("--stage", choices=["scenarios", "labels"], default="scenarios")
     parser.add_argument("--workers", type=int, default=3)

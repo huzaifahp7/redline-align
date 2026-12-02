@@ -82,9 +82,9 @@ Actual provider cost and conservative unsettled reservations stay separate.
 
 ```bash
 uv run --locked python -m redline_align.collection --limit 4
-uv run --locked python scripts/resume_collection_snapshot.py --run runs/study-v2
+uv run --locked python scripts/resume_collection_snapshot.py --run runs/study-v3
 # Only after a complete clean scenario screen:
-uv run --locked python scripts/resume_collection_snapshot.py --run runs/study-v2 --stage labels
+uv run --locked python scripts/resume_collection_snapshot.py --run runs/study-v3 --stage labels
 ```
 
 Every source/config/prompt is saved and hashed at initialization. Resume from that
@@ -108,3 +108,30 @@ The corrected run is `runs/study-v2`, with unchanged coverage and seed. Its budg
 is USD 24.64; together with the previous reservations this stays below the USD 25
 collection allocation. This request-format fix precedes all study observations.
 The four initial v2 slots remain study slots under the new saved request inputs.
+
+## Construction correction after the four-slot screen
+
+The corrected v2 request format produced twelve specification attempts: nine
+passed structural parsing and three failed undeclared template references. Every
+one of the nine audited briefs was outside the software/SaaS scope. Inspection
+identified a prompt omission: the specification generator requested generic
+small-business negotiations while the unchanged audit required software/SaaS.
+Some parsed options also contained brace placeholders the renderer did not expand.
+No context was accepted; no candidate or preference label was generated. All four
+slots exhausted their three-attempt bounds. Reported/accounted spend was USD
+0.09665195 across 21 HTTP attempts, with no unsettled reservations.
+
+Retire v1 and v2 as construction-development runs, preserving every output. Their
+contexts never enter training, calibration, or test sets. The next run, v3, makes
+the software/SaaS domain explicit, requires simple compatible rule scopes, and
+requires literal option/declaration text. Validation now rejects brace placeholders
+in those declarations instead of passing unresolved text to the semantic audit.
+Existing hand-designed v4 pilot specifications continue to validate. The reviewer,
+scoring rules, weights, margins, split counts, and policy experiment are unchanged.
+
+This amendment uses only construction outcomes, before any main-study preference
+labels. It is not an outcome-free redesign of scenario construction. V3 starts
+fresh, with the same declared coverage, and receives a USD 24.55 cap. Including
+v1 reservations and v2 charges, cumulative collection dispatch is bounded below
+USD 25. The resume wrapper refuses retired runs. Start with four v3 slots, preserve
+any new shortfalls, and do not expand scenario retries beyond the declared cap.
