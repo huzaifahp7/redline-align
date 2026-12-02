@@ -14,7 +14,7 @@ from redline_align.collection import (
 from redline_align.config import load_yaml
 from redline_align.data.scenario_specs import load_specifications
 from redline_align.data.splits import assign_splits
-from redline_align.providers import ProviderError
+from redline_align.providers import ProviderError, ProviderHTTPError
 from redline_align.schemas import Provenance, Revision
 
 
@@ -116,6 +116,7 @@ def test_initial_batch_is_resumable_and_does_not_label(root, tmp_path):
         def complete_json(self, **kwargs):
             rid = kwargs["request_id"]
             calls.append(rid)
+            assert "json" in kwargs["messages"][0]["content"].lower()
             if rid.endswith("/specification"):
                 spec = next(s for s in specs if f"-{s.issue_family}-" in rid)
                 value = spec.model_dump(mode="json", exclude={"id", "issue_family"})
@@ -182,3 +183,25 @@ def test_labels_never_generate_or_score_test_candidates(root, tmp_path, study, c
     calibration = json.loads((tmp_path / "calibration.json").read_text())
     assert calibration["reliability_met"] is False
     assert calibration["selected_margin"] == 0.2
+
+
+def test_permanent_request_error_stops_new_scenario_attempts(tmp_path):
+    class Client:
+        calls = 0
+
+        def complete_json(self, **kwargs):
+            self.calls += 1
+            raise ProviderHTTPError(400)
+
+    client = Client()
+    models = {"roles": {"generator": "fixture/model"}}
+    config = {"parameters": {"generator": {"max_tokens": 64}}}
+    store = RequestStore(tmp_path, client, models, config)
+    with pytest.raises(ProviderHTTPError):
+        store.request("one", "generator", Revision, "prompt", {}, 17)
+    with pytest.raises(ProviderError, match="halted"):
+        store.request("two", "generator", Revision, "prompt", {}, 18)
+    fresh = RequestStore(tmp_path, client, models, config)
+    with pytest.raises(ProviderHTTPError):
+        fresh.request("one", "generator", Revision, "prompt", {}, 17)
+    assert client.calls == 1

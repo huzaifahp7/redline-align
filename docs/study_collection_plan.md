@@ -82,12 +82,29 @@ Actual provider cost and conservative unsettled reservations stay separate.
 
 ```bash
 uv run --locked python -m redline_align.collection --limit 4
-uv run --locked python scripts/resume_collection_snapshot.py --run runs/study-v1
+uv run --locked python scripts/resume_collection_snapshot.py --run runs/study-v2
 # Only after a complete clean scenario screen:
-uv run --locked python scripts/resume_collection_snapshot.py --run runs/study-v1 --stage labels
+uv run --locked python scripts/resume_collection_snapshot.py --run runs/study-v2 --stage labels
 ```
 
 Every source/config/prompt is saved and hashed at initialization. Resume from that
 snapshot if working-tree implementation changes. Credentials remain process-local.
 The collection is not the reviewed study freeze; retain draft status until human
 review, tokenizer filtering, provenance, and required checks are complete.
+
+## Request-format correction before any study observations
+
+The four-slot initial attempt (`runs/study-v1`, source commit `9eee14f`) received
+twelve HTTP 400 rejections. The provider required the word "JSON" in the message
+when JSON response mode is requested; the new specification request wrapper had
+omitted it. No successful scenario output, semantic audit, candidate, or label was
+produced. The attempts and snapshot are retained. Reported cost is zero and
+conservative unsettled reservations total USD 0.350412; absence of a usage field
+is not treated as proof of zero billing.
+
+Before retrying, add the explicit JSON wording and halt a collection on permanent
+request/authentication errors instead of treating those as replaceable scenarios.
+The corrected run is `runs/study-v2`, with unchanged coverage and seed. Its budget
+is USD 24.64; together with the previous reservations this stays below the USD 25
+collection allocation. This request-format fix precedes all study observations.
+The four initial v2 slots remain study slots under the new saved request inputs.

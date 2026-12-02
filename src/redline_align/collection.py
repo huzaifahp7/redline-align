@@ -7,6 +7,7 @@ import random
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Event
 
 from redline_align.artifacts import (
     atomic_write,
@@ -23,7 +24,7 @@ from redline_align.data.scenario_specs import ScenarioSpec
 from redline_align.data.splits import assign_splits, find_near_duplicates, scenario_fingerprint
 from redline_align.pilot import ScenarioAudit
 from redline_align.prompts import context_payload, render_prompt
-from redline_align.providers import OpenRouterClient, ProviderError
+from redline_align.providers import OpenRouterClient, ProviderError, ProviderHTTPError
 from redline_align.schemas import Assessment, Candidate, Revision
 
 TOPICS = {
@@ -98,10 +99,13 @@ class RequestStore:
 
     def __init__(self, output: Path, client, models: dict, config: dict):
         self.output, self.client, self.models, self.config = output, client, models, config
+        self.halted = Event()
 
     def request(
         self, request_id: str, role: str, schema, prompt: str, local: dict, seed: int
     ) -> dict:
+        if self.halted.is_set():
+            raise ProviderError("Collection halted after a permanent request error")
         wire = schema.model_json_schema()
         supplied = {**local}
         if "provenance" in schema.model_fields:
@@ -113,7 +117,7 @@ class RequestStore:
             {
                 "role": "user",
                 "content": prompt
-                + "\n\nReturn exactly one object matching this schema:\n"
+                + "\n\nReturn exactly one JSON object matching this JSON schema:\n"
                 + canonical_json(wire),
             }
         ]
@@ -136,6 +140,9 @@ class RequestStore:
             saved = json.loads(path.read_text())
             if saved["input_hash"] != identity:
                 raise ValueError("Logical task inputs changed on resume")
+            if saved.get("permanent_http_error"):
+                self.halted.set()
+                raise ProviderHTTPError(saved["permanent_http_error"])
             return saved
         item = {"request_id": request_id, "input_hash": identity, "provenance": provenance}
         try:
@@ -158,6 +165,13 @@ class RequestStore:
             )
         except BudgetExceeded:
             # Budget blockage is terminal for this invocation, not a content outcome.
+            raise
+        except ProviderHTTPError as exc:
+            item.update(
+                status="failed", error_type=type(exc).__name__, permanent_http_error=exc.status_code
+            )
+            write_json(path, item)
+            self.halted.set()
             raise
         except (ValueError, ProviderError) as exc:
             # Pydantic errors can echo model content; retain raw data in the cache only.
@@ -515,7 +529,7 @@ def run_collection(
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
-    parser.add_argument("--output", type=Path, default=Path("runs/study-v1"))
+    parser.add_argument("--output", type=Path, default=Path("runs/study-v2"))
     parser.add_argument("--config", type=Path, default=Path("configs/collection.yaml"))
     parser.add_argument("--stage", choices=["scenarios", "labels"], default="scenarios")
     parser.add_argument("--workers", type=int, default=3)

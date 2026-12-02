@@ -19,6 +19,14 @@ class ProviderError(RuntimeError):
     """Sanitized provider failure; response bodies and credentials are never printed."""
 
 
+class ProviderHTTPError(ProviderError):
+    """Non-retryable request/authentication error with a safe status code."""
+
+    def __init__(self, status_code: int):
+        self.status_code = status_code
+        super().__init__(f"OpenRouter returned HTTP {status_code}")
+
+
 def api_key_available(env_file: Path) -> bool:
     """Load only the requested dotenv file and report presence, never its value."""
     load_dotenv(env_file, override=False)
@@ -174,7 +182,7 @@ class OpenRouterClient:
                         write_json(response_path, raw)
                         return self._parse_response(raw, request_hash, False)
                     if response.status_code != 429 and response.status_code < 500:
-                        raise ProviderError(f"OpenRouter returned HTTP {response.status_code}")
+                        raise ProviderHTTPError(response.status_code)
                 if attempt < self.max_attempts:
                     time.sleep(min(2**attempt, 8))
             raise ProviderError("OpenRouter request failed after bounded retries")
