@@ -19,6 +19,7 @@ warmup_ratio: 0.1
 weight_decay: 0.0
 max_grad_norm: 1.0
 attn_implementation: sdpa
+use_logits_to_keep: true
 precompute_ref_log_probs: false
 quantization:
   load_in_4bit: true

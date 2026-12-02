@@ -31,7 +31,8 @@ the GPU requirement or change training settings.
 The archive contains only explicit source/config/dependency files. It excludes
 credentials, API caches, private annotation mappings, and study/test data.
 
-The local CPU smoke test uses a randomly initialized tiny GPT-2 model, not Qwen.
+The local CPU smoke test now uses a randomly initialized tiny Qwen3 architecture,
+not the pretrained 4B checkpoint (earlier smoke versions used tiny GPT-2).
 It has passed actual optimizer steps, adapter-change detection, reference-output
 invariance, exact agreement between the length checker and trainer tokenization,
 and saved-adapter reload. That verifies the code path; it does not establish CUDA
@@ -64,8 +65,56 @@ shorten examples or change one arm's settings to make a device fit.
 
 The 2026-12-02 browser attempt ended with Colab reporting "No backend with GPU
 available" after requests for L4, A100, and finally T4. No Qwen GPU smoke or study
-training completed. The new local tiny-CPU regression passed; it does not establish
-FP16 stability or T4 memory fit. The original BF16 source ZIP is preserved.
+training completed during that browser attempt. The local tiny-CPU regression
+passed; it does not establish FP16 stability or T4 memory fit. The original BF16
+source ZIP is preserved.
+
+### T4 allocation succeeded; first smoke ran out of memory
+
+The subsequently returned `t4-smoke.log` shows successful checkpoint loading and
+fixture tokenization, then a CUDA out-of-memory failure at the Qwen output head
+during the first reference forward: 1.64 GiB requested, 1.38 GiB free on a device
+with 14.56 GiB total memory. No optimizer step completed. The dtype deprecation
+warning was not the cause. The unmodified log is archived locally in
+`runs/t4-smoke-oom-20261202/`, SHA-256
+`1d49a30c79e0e26ed82f24318b510c065922af8331fd12c493728c612063c69c`.
+The most recently delivered source packet is retained under `dist/archive/` with
+hash prefix `7e96a6da42d0`; the returned log itself did not record the packet hash.
+
+The prospective shared implementation now sets `use_logits_to_keep: true`.
+[TRL 0.24.0](https://huggingface.co/docs/trl/v0.24.0/en/dpo_trainer#trl.DPOConfig)
+supports this optimization; pinned Transformers Qwen3 slices hidden states only
+at the vocabulary projection. The model still attends to every prompt token, and
+the trainer scores every completion token with the same sigmoid DPO objective.
+Both policy and reference use it. This removes unnecessary prompt vocabulary
+logits while leaving the sequence limit, fixtures, quantization, batch size,
+accumulation, reference method and all six matched jobs unchanged. BF16 remains
+the study precision; the T4 trial remains explicitly FP16.
+
+A pinned CPU integration check uses tiny Qwen3 with nonzero LoRA weights,
+non-reentrant gradient checkpointing, short/long prompts, unequal completions and
+padding. Full and suffix logits agree on completion log probabilities, reference
+scores, DPO loss, metrics and every trainable gradient within numerical tolerances.
+Forward hooks verify identical complete inputs and smaller logit tensors for both
+policy and reference. Run it with:
+
+```bash
+PYTHONPATH=src TOKENIZERS_PARALLELISM=false .venv-training/bin/python \
+  -m unittest discover -s tests -p test_training_logits.py -v
+```
+
+The updated CPU smoke also passes actual updates, reference invariance and reload.
+These CPU checks do not establish FP16 stability, CUDA numerical equivalence or
+T4 fit; a new GPU report is required. The fixtures stress long prompts with short
+completions, not every possible prompt/completion allocation below 3,072 tokens.
+Longer real completions still need a memory check before study execution.
+
+For a retry, copy all three code cells from the updated matching notebook into the
+existing connected notebook, run them in order, and upload the rebuilt matching
+ZIP. No runtime reset is needed solely for this code change: setup preserves the
+environment and reuses the model cache. New logs have unique attempt names and
+record the source ZIP hash, runtime settings, code hashes and fixture lengths.
+Return `smoke_report.json` on success or the downloaded log on failure.
 
 ## Frozen implementation choices
 

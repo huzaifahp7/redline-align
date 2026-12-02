@@ -2,6 +2,7 @@
 
 import argparse
 import gc
+import json
 import math
 import time
 from pathlib import Path
@@ -44,7 +45,7 @@ def tiny_model():
     from tokenizers import Tokenizer
     from tokenizers.models import WordLevel
     from tokenizers.pre_tokenizers import Whitespace
-    from transformers import GPT2Config, GPT2LMHeadModel, PreTrainedTokenizerFast
+    from transformers import PreTrainedTokenizerFast, Qwen3Config, Qwen3ForCausalLM
 
     words = [
         "[PAD]",
@@ -75,19 +76,22 @@ def tiny_model():
         "{% for m in messages %}{{ m['role'] + ' ' + m['content'] + ' [EOS] ' }}{% endfor %}"
         "{% if add_generation_prompt %}{{ 'assistant ' }}{% endif %}"
     )
-    model = GPT2LMHeadModel(
-        GPT2Config(
+    model = Qwen3ForCausalLM(
+        Qwen3Config(
             vocab_size=len(words),
-            n_positions=256,
-            n_embd=32,
-            n_layer=1,
-            n_head=2,
+            max_position_embeddings=256,
+            hidden_size=32,
+            intermediate_size=64,
+            num_hidden_layers=1,
+            num_attention_heads=2,
+            num_key_value_heads=1,
+            head_dim=16,
             bos_token_id=tokenizer.eos_token_id,
             eos_token_id=tokenizer.eos_token_id,
             pad_token_id=tokenizer.pad_token_id,
-            resid_pdrop=0,
-            embd_pdrop=0,
-            attn_pdrop=0,
+            attention_dropout=0,
+            use_cache=False,
+            attn_implementation="sdpa",
         )
     )
     return model, tokenizer
@@ -109,17 +113,27 @@ def run_smoke(root: Path, output: Path, *, tiny: bool, compute_dtype: str | None
             **settings,
             "quantization": {**settings["quantization"], "compute_dtype": compute_dtype},
         }
+    if tiny:
+        settings = {**settings, "max_sequence_length": 256, "gradient_checkpointing": False}
     environment = check_environment(
         cuda=not tiny, compute_dtype=settings["quantization"]["compute_dtype"]
     )
     write_json(output / "environment.json", environment)
+    attempt = {
+        "kind": "engineering_smoke",
+        "study_evidence": False,
+        "mode": "tiny_cpu" if tiny else "qwen4b_qlora_cuda",
+        "environment": environment,
+        "settings": settings,
+        "code_sha256": smoke_code_hashes(root),
+    }
+    write_json(output / "attempt.json", attempt)
+    print(json.dumps({"stage": "starting", **attempt}), flush=True)
     started = time.monotonic()
     set_seed(17)
     model, tokenizer = tiny_model() if tiny else load_base(settings)
     rows = fixture_rows()
-    if tiny:
-        settings = {**settings, "max_sequence_length": 256, "gradient_checkpointing": False}
-    else:
+    if not tiny:
         # Also exercise a near-budget prompt; short fixtures alone do not establish L4 fit.
         from redline_align.training.tokenization import sequence_length
 
@@ -135,10 +149,15 @@ def run_smoke(root: Path, output: Path, *, tiny: bool, compute_dtype: str | None
     )
     from redline_align.training.tokenization import encode_pair
 
+    lengths = []
     for row, processed in zip(rows, trainer.train_dataset, strict=True):
         for key, values in encode_pair(row, tokenizer).items():
             if processed[key] != values:
                 raise ValueError("Length-check tokenization differs from trainer tokenization")
+        lengths.append(
+            {key: len(processed[f"{key}_input_ids"]) for key in ("prompt", "chosen", "rejected")}
+        )
+    print(json.dumps({"stage": "training", "fixture_token_lengths": lengths}), flush=True)
     probe = tokenizer("Payment is due within 30 days .", return_tensors="pt").to(model.device)
     trainer.model.eval()
     with torch.no_grad(), trainer.null_ref_context():
@@ -171,7 +190,7 @@ def run_smoke(root: Path, output: Path, *, tiny: bool, compute_dtype: str | None
         "status": "passed",
         "mode": "tiny_cpu" if tiny else "qwen4b_qlora_cuda",
         "environment": environment,
-        "base_model": settings["base_model"] if not tiny else "random_tiny_gpt2",
+        "base_model": settings["base_model"] if not tiny else "random_tiny_qwen3",
         "base_revision": settings["base_revision"] if not tiny else None,
         "steps": result.global_step,
         "loss": result.training_loss,
@@ -179,6 +198,7 @@ def run_smoke(root: Path, output: Path, *, tiny: bool, compute_dtype: str | None
         "reference_unchanged": True,
         "save_reload_matches": True,
         "tokenization_matches_trainer": True,
+        "fixture_token_lengths": lengths,
         "elapsed_seconds": time.monotonic() - started,
         "peak_cuda_memory_bytes": torch.cuda.max_memory_allocated() if not tiny else None,
         "settings": settings,

@@ -68,5 +68,5 @@ def test_model_and_quantization_use_same_precision(monkeypatch, dtype):
     }
     runtime.load_base(settings)
     expected = {"bfloat16": "bf16", "float16": "fp16"}[dtype]
-    assert model_args["torch_dtype"] == expected
+    assert model_args["dtype"] == expected
     assert model_args["quantization_config"]["bnb_4bit_compute_dtype"] == expected

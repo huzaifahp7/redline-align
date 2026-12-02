@@ -67,7 +67,7 @@ def load_base(settings: dict):
         settings["base_model"],
         revision=revision,
         trust_remote_code=False,
-        torch_dtype=compute_dtype,
+        dtype=compute_dtype,
         device_map={"": 0},
         attn_implementation=settings["attn_implementation"],
         quantization_config=BitsAndBytesConfig(
@@ -127,6 +127,8 @@ def dpo_config(settings: dict, output: Path, seed: int, *, cuda: bool, smoke: bo
         max_length=settings["max_sequence_length"],
         max_prompt_length=None,
         max_completion_length=None,
+        # Keep all context; skip prompt-only vocabulary projections in both forwards.
+        use_logits_to_keep=settings["use_logits_to_keep"],
         precompute_ref_log_probs=settings["precompute_ref_log_probs"],
         bf16=cuda and compute_dtype == "bfloat16",
         fp16=cuda and compute_dtype == "float16",

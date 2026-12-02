@@ -54,6 +54,11 @@ This is an engineering check using 20 synthetic fixtures, not a paper experiment
 It checks near-budget memory, actual LoRA updates, an unchanged reference, and
 save/reload agreement. The full study still requires the reviewed data freeze,
 then all six matched jobs. Download the report at the end and return it in chat.
+
+This version preserves the full prompt but computes vocabulary logits only for
+the completion suffix. If retrying a failed smoke, replace all three code cells
+in your existing connected notebook with these updated cells, then rerun in order
+and upload the new matching ZIP. Existing model downloads and packages are reused.
 """,
     )
     cell(
@@ -86,7 +91,8 @@ uploaded = files.upload()
 name = "redline-align-colab-source.zip"
 assert name in uploaded, "Upload the accompanying source ZIP."
 payload = uploaded[name]
-assert hashlib.sha256(payload).hexdigest() == "{checksum}", "Source ZIP checksum mismatch."
+SOURCE_SHA256 = "{checksum}"
+assert hashlib.sha256(payload).hexdigest() == SOURCE_SHA256, "Source ZIP checksum mismatch."
 destination = Path("/content/redline-align-work")
 destination.mkdir(exist_ok=True)
 with zipfile.ZipFile(io.BytesIO(payload)) as archive:
@@ -132,10 +138,11 @@ run_setup([PYTHON, "-c", "from redline_align.training.runtime import check_envir
         "code",
         """from datetime import UTC, datetime
 RUN = PROJECT / "runs" / ("l4-smoke-" + datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ"))
-LOG = PROJECT / "l4-smoke.log"
+LOG = PROJECT / (RUN.name + ".log")
 command = [PYTHON, "-u", "-m", "redline_align.training.smoke", "--root", str(PROJECT),
            "--output", str(RUN)]
 with LOG.open("w") as log:
+    log.write(json.dumps({"source_zip_sha256": SOURCE_SHA256}) + "\\n")
     process = subprocess.Popen(command, env=ENV, cwd=PROJECT, stdout=subprocess.PIPE,
                                stderr=subprocess.STDOUT, text=True, bufsize=1)
     for line in process.stdout:
