@@ -98,7 +98,10 @@ assistant inspected audit outcomes; this is disclosed and it is not an independe
 validation set. Each author should label coherence (C/A/X), feasibility of two
 compliant revisions (yes/no/uncertain), evidence, and confidence. The private
 mapping contains the AI findings and should be consulted after original labels.
-No fresh human labels have been received.
+No fresh human labels had been received at the time of this run report. Huzaifa
+subsequently reviewed all 12 scenarios; see [author review 02](annotation_review_02.md).
+The original run and tracked `pilot_v3_summary.json` remain snapshots from before
+that response. Scenario adjudication and candidate preference review remain pending.
 
 ## Implications for the next implementation
 

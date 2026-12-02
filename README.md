@@ -11,6 +11,10 @@ As of 2026-12-01, v3 resumed after credit recovery and finished eligible process
 and retained preferences were unstable on repeat. Read the [v3 results](docs/pilot_v3_results.md)
 before scaling. The study remains draft and no policy has been trained.
 
+Huzaifa's [12-scenario review](docs/annotation_review_02.md) is now recorded:
+7 coherent, 4 ambiguous, 1 contradictory. Four coherence disagreements with the
+automated audit and two feasibility uncertainties remain to be adjudicated.
+
 ## Setup
 
 Use Python 3.12 and [uv](https://docs.astral.sh/uv/). From the repository root:

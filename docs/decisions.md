@@ -21,6 +21,7 @@ unfrozen pending pilot and data checks.
 
 | Version | Date | Change | Available outcome information |
 | --- | --- | --- | --- |
+| Author review 02 | 2026-12-01 | Archive all 12 v3 scenario labels and explicit reviewer correction; keep coherence disagreements and feasibility uncertainties unresolved | Huzaifa's independent annotation as explicitly reported; saved v3 AI judgments and prior aggregate findings; no Alex v3 labels or candidate-ranking review |
 | Pilot v3 findings | 2026-12-01 | Record incomplete coverage and unstable repeated preferences; prioritize scenario specification and human adjudication before scaling | Full v3 eligible processing: 12 audits, 11 schema-valid candidates, 22 assessments; no trained-policy outcomes |
 | Pilot v3 recovery | 2026-12-01 | After user-confirmed top-up, requeue only verified HTTP 402 failures with archived state and unchanged inference inputs/budgets | Twelve generated v3 scenarios; no v3 audit judgments or candidate assessments at recovery authorization |
 | Pilot v3 stopped | 2026-12-01 | Preserve 12 generated scenarios and 12 HTTP 402 audit failures; stop at user's request | No v3 audit judgments, candidates, or assessments; no new scientific conclusions |

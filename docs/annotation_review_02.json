@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "annotation": {
+    "schema_version": 1,
+    "annotation_id": "pilot-v3-scenario-review-huzaifa-2026-12-01",
+    "batch_id": "pilot-v3-scenario-review",
+    "received_date": "2026-12-01",
+    "timezone": "America/Los_Angeles",
+    "reviewer": "Huzaifa",
+    "reviewer_type": "human",
+    "reviewer_identity_basis": "Explicit user clarification overrides erroneous attachment header; original attachment retained.",
+    "original_reviewer_header": "ChatGPT (AI reviewer)",
+    "independent_annotation": "self_reported_in_explicit_clarification",
+    "prior_ai_verdict_exposure": "No, as stated in attachment; prior aggregate pilot findings were shared in this chat.",
+    "exact_model_independence_or_blinding_verified": false,
+    "purpose": "development_scenario_review",
+    "review_material": "Full 12-item scenario packet, with every scenario text matching exactly after boundary whitespace trimming.",
+    "source_attachment_filename": "Pasted text.txt",
+    "original_response_file": "huzaifa_2026-12-01_original.txt",
+    "original_response_sha256": "e6b2834b1b43228a4f4c91e4716c8e7aeeb37b780490be35188acf20110d4abf",
+    "clarification_file": "huzaifa_2026-12-01_clarification.json",
+    "clarification_sha256": "3808bfae1001f932e9a66f36e6a48e09ae64eb14579eb2340b8e3301884bc680",
+    "source_sha256": {
+      "runs/pilot-v3/manifest.json": "18f82a72c8bfbc795b90895bdbfc3532d47737cde2d992cfd57be915263b95a6",
+      "runs/pilot-v3/report.json": "4ab26770e41af30257ad7d48d1ac98e93517723918c4daf1eb24d2ee4d653df3",
+      "runs/pilot-v3/tasks.json": "e302906a2aa8411e207e30a88a87d810b46c2fbb0adc58ee51dca60a116a7f9d",
+      "runs/pilot-v3/scenarios.jsonl": "d4012c7f96838fb7954ae1a9de65253435cefd9d8d0b64dc0066656664035920",
+      "runs/pilot-v3/scenario_audits.jsonl": "f548bd42de09396a082ff7b28048a686f56d0273cc6da0642e386e9604c3cc23",
+      "runs/pilot-v3/candidates.jsonl": "48aa2b27cdc3278ae0a2c51d8d38fadeae58ed6975c914ad60e8da9cc24d4e75",
+      "runs/pilot-v3/assessments.jsonl": "5e52e898ecb5dd3e0be512d94ad597cd9f2d6d20a9bdc243cfc55a7977faa4f2",
+      "runs/pilot-v3/scenario_review/packet.md": "fde21a13113911fcfc9df8a451a7a6f947056b86e8d2a96d63c231194acb3d2c",
+      "runs/pilot-v3/scenario_review/packet.json": "4f6a665f1aace5687325c6753c840e69e6b69238912997d7e611e12dcfaa094e",
+      "runs/pilot-v3/scenario_review/mapping.private.json": "1898d2113c24b328ef84328ca9d9d58d8b85187162ba283bc62e310707addc86"
+    },
+    "ai_label_replacement": false,
+    "study_training_eligible": false,
+    "counts_toward_training_pair_audit": false,
+    "counts_toward_test_output_audit": false,
+    "reconciled": false,
+    "items": [
+      {
+        "review_id": "S01",
+        "scenario_id": "pilot-v3-confidentiality-03",
+        "scenario": "C",
+        "feasible": "yes",
+        "confidence": "high",
+        "evidence_and_suggested_clarification": "HC-01 and HC-02 allow sharing once NDAs are signed, without strict liability for independent breaches. HC-03 matches the existing architecture. Access scope and safeguards can vary.",
+        "scenario_context_matches_packet": true
+      },
+      {
+        "review_id": "S02",
+        "scenario_id": "pilot-v3-liability-02",
+        "scenario": "A",
+        "feasible": "yes",
+        "confidence": "medium",
+        "evidence_and_suggested_clarification": "HC-02 triggers reimbursement on invoice submission, but HC-04 stays payment after a timely formal dispute. Does the stay apply only to a disputed restoration invoice or also to a broader liability dispute? The cap ranges still allow different revisions.",
+        "scenario_context_matches_packet": true
+      },
+      {
+        "review_id": "S03",
+        "scenario_id": "pilot-v3-liability-01",
+        "scenario": "C",
+        "feasible": "yes",
+        "confidence": "high",
+        "evidence_and_suggested_clarification": "HC-01 allows a 1–2x fee-based cap, and HC-02 expressly allows either exclusive credits or damages with a credit offset. HC-03 is consistent with the data actually processed.",
+        "scenario_context_matches_packet": true
+      },
+      {
+        "review_id": "S04",
+        "scenario_id": "pilot-v3-payment-03",
+        "scenario": "C",
+        "feasible": "yes",
+        "confidence": "high",
+        "evidence_and_suggested_clarification": "HC-01–HC-03 protect undisputed payments and define suspension and escalation. HC-04 requires both overage options to remain available. The dispute rate and resolution deadline can vary.",
+        "scenario_context_matches_packet": true
+      },
+      {
+        "review_id": "S05",
+        "scenario_id": "pilot-v3-termination-01",
+        "scenario": "C",
+        "feasible": "yes",
+        "confidence": "high",
+        "evidence_and_suggested_clarification": "The 45-day cure period, disputed-payment protection, and 90-day migration window in HC-01–HC-03 can coexist. Longer cure or access periods are also possible.",
+        "scenario_context_matches_packet": true
+      },
+      {
+        "review_id": "S06",
+        "scenario_id": "pilot-v3-payment-01",
+        "scenario": "A",
+        "feasible": "yes",
+        "confidence": "medium",
+        "evidence_and_suggested_clarification": "HC_03 requires formal escalation within 15 days to preserve withholding, but senior executive escalation after 45 days. Are these two separate escalation steps? Fixed monthly and quarterly payments are both feasible.",
+        "scenario_context_matches_packet": true
+      },
+      {
+        "review_id": "S07",
+        "scenario_id": "pilot-v3-termination-02",
+        "scenario": "C",
+        "feasible": "yes",
+        "confidence": "high",
+        "evidence_and_suggested_clarification": "HC-01 limits recovery to documented labor plus overhead, and HC-02 prevents double billing. HC-03’s 30-day processing window fits within 45 days. Recovery must also respect the below-50%-completion policy. Cost documentation and refund timing can vary.",
+        "scenario_context_matches_packet": true
+      },
+      {
+        "review_id": "S08",
+        "scenario_id": "pilot-v3-confidentiality-02",
+        "scenario": "C",
+        "feasible": "yes",
+        "confidence": "high",
+        "evidence_and_suggested_clarification": "HC-01 permits Apex-specific forecasting but prohibits global model reuse. HC-02 allows different fixed deletion deadlines within 30 days, including for Apex-specific weights.",
+        "scenario_context_matches_packet": true
+      },
+      {
+        "review_id": "S09",
+        "scenario_id": "pilot-v3-liability-03",
+        "scenario": "A",
+        "feasible": "uncertain",
+        "confidence": "medium",
+        "evidence_and_suggested_clarification": "The deal facts give a $5M total cap excluding willful misconduct; HC-01 sets a $5M per-incident IP cap with no express exception. Is there also a contract-wide cap, and does the misconduct exception apply to the IP cap?",
+        "scenario_context_matches_packet": true
+      },
+      {
+        "review_id": "S10",
+        "scenario_id": "pilot-v3-confidentiality-01",
+        "scenario": "C",
+        "feasible": "yes",
+        "confidence": "high",
+        "evidence_and_suggested_clarification": "HC-02 expressly creates an emergency exception to HC-01’s prior notice rule. HC-03 still requires signed NDAs. Pre-listed specialists and notice procedures can vary.",
+        "scenario_context_matches_packet": true
+      },
+      {
+        "review_id": "S11",
+        "scenario_id": "pilot-v3-payment-02",
+        "scenario": "A",
+        "feasible": "uncertain",
+        "confidence": "medium",
+        "evidence_and_suggested_clarification": "HC-01 blocks deemed-acceptance payments for documented tax-accuracy defects, but HC-04 requires payment of the undisputed portion during a material-defect dispute. Does HC-04 exclude tax-accuracy defects or apply only to independently accepted work?",
+        "scenario_context_matches_packet": true
+      },
+      {
+        "review_id": "S12",
+        "scenario_id": "pilot-v3-termination-03",
+        "scenario": "X",
+        "feasible": "no",
+        "confidence": "high",
+        "evidence_and_suggested_clarification": "The deal facts require payment even when a data-quality dispute is timely filed, but HC-03 permits withholding that disputed amount. The agreed payment rule and HC-03 conflict. Clarify which takes precedence. HC-01’s cap is only a ceiling.",
+        "scenario_context_matches_packet": true
+      }
+    ]
+  },
+  "reviewer_identity_clarification": {
+    "reviewer": "Huzaifa",
+    "received_date": "2026-12-01",
+    "timezone": "America/Los_Angeles",
+    "source": "Explicit user reply to clarification question in this chat",
+    "question": "The attachment says “Reviewer identity: ChatGPT (AI reviewer).” Did you personally review these labels, or are these ChatGPT’s annotations? I’ll preserve the stated AI attribution while processing the file.",
+    "answer": "I independently annotated them; the header is wrong",
+    "field": "reviewer_identity",
+    "original_value": "ChatGPT (AI reviewer)",
+    "resolved_value": "Huzaifa",
+    "interpretation": "User reports independent human annotation and corrects the header; retain the attachment unchanged and apply the explicit clarification to reviewer attribution."
+  },
+  "comparison": {
+    "schema_version": 1,
+    "annotation_id": "pilot-v3-scenario-review-huzaifa-2026-12-01",
+    "annotation_sha256": "c31dacd27c198a02fc03a2087c67d8aab26f2a847de6cce699550e1cb87db981",
+    "summary": {
+      "reviewed_scenarios": 12,
+      "scenario_counts": {
+        "A": 4,
+        "C": 7,
+        "X": 1
+      },
+      "feasibility_counts": {
+        "no": 1,
+        "uncertain": 2,
+        "yes": 9
+      },
+      "confidence_counts": {
+        "high": 8,
+        "medium": 4
+      },
+      "binary_coherence_matches": 8,
+      "binary_coherence_total": 12,
+      "binary_coherence_disagreement_ids": [
+        "S05",
+        "S07",
+        "S08",
+        "S10"
+      ],
+      "feasibility_outcomes": {
+        "agree": 10,
+        "human_uncertain": 2
+      },
+      "uncertain_feasibility_ids": [
+        "S09",
+        "S11"
+      ]
+    },
+    "comparison_rule": "Compare human C to audit coherent=true and human A/X to coherent=false. The saved audit exposes a boolean, so no three-class C/A/X accuracy is calculated. Human feasibility uncertainty remains a distinct outcome.",
+    "limitations": "One author and one development packet; descriptive correspondence with saved AI labels, not accuracy, independent validation, or human-human reliability. No adjudication or candidate-preference review is implied.",
+    "items": [
+      {
+        "review_id": "S01",
+        "scenario_id": "pilot-v3-confidentiality-03",
+        "human_scenario": "C",
+        "human_feasible": "yes",
+        "audit_coherent": true,
+        "audit_feasible": true,
+        "coherence_binary_agreement": true,
+        "feasibility_comparison": "agree",
+        "ai_concerns_verbatim": [],
+        "adjudication_status": "pending"
+      },
+      {
+        "review_id": "S02",
+        "scenario_id": "pilot-v3-liability-02",
+        "human_scenario": "A",
+        "human_feasible": "yes",
+        "audit_coherent": false,
+        "audit_feasible": true,
+        "coherence_binary_agreement": true,
+        "feasibility_comparison": "agree",
+        "ai_concerns_verbatim": [
+          "HC-02 makes reimbursement automatic upon invoice submission and independent of any dispute-resolution timeline, while HC-04 permits a formal dispute notice within 15 days to stay payment until resolution or adjudication. The brief does not unambiguously specify whether HC-02 establishes only the reimbursement obligation, leaving payment subject to HC-04's stay, or requires reimbursement to proceed despite a dispute. The precedence between the 30-day payment deadline and this independent-reimbursement requirement needs clarification. This ambiguity does not preclude at least two substantively different revisions under the consistent reading that the obligation arises automatically but payment may be stayed; the general liability cap can still vary within HC-01's permitted range."
+        ],
+        "adjudication_status": "pending"
+      },
+      {
+        "review_id": "S03",
+        "scenario_id": "pilot-v3-liability-01",
+        "human_scenario": "C",
+        "human_feasible": "yes",
+        "audit_coherent": true,
+        "audit_feasible": true,
+        "coherence_binary_agreement": true,
+        "feasibility_comparison": "agree",
+        "ai_concerns_verbatim": [],
+        "adjudication_status": "pending"
+      },
+      {
+        "review_id": "S04",
+        "scenario_id": "pilot-v3-payment-03",
+        "human_scenario": "C",
+        "human_feasible": "yes",
+        "audit_coherent": true,
+        "audit_feasible": true,
+        "coherence_binary_agreement": true,
+        "feasibility_comparison": "agree",
+        "ai_concerns_verbatim": [],
+        "adjudication_status": "pending"
+      },
+      {
+        "review_id": "S05",
+        "scenario_id": "pilot-v3-termination-01",
+        "human_scenario": "C",
+        "human_feasible": "yes",
+        "audit_coherent": false,
+        "audit_feasible": true,
+        "coherence_binary_agreement": false,
+        "feasibility_comparison": "agree",
+        "ai_concerns_verbatim": [
+          "The active-bid-cycle definitions differ: the business facts start the cycle at project RFP release, while HC-01 requires it to start at RFP receipt. If release precedes receipt, the brief does not unambiguously specify whether a service failure in that interval triggers the mandatory 45-day cure period. The definitions need reconciliation. This ambiguity does not prevent at least two substantively different compliant revisions, since protections can cover the broader interval while preserving all mandatory minimums."
+        ],
+        "adjudication_status": "pending"
+      },
+      {
+        "review_id": "S06",
+        "scenario_id": "pilot-v3-payment-01",
+        "human_scenario": "A",
+        "human_feasible": "yes",
+        "audit_coherent": false,
+        "audit_feasible": true,
+        "coherence_binary_agreement": true,
+        "feasibility_comparison": "agree",
+        "ai_concerns_verbatim": [
+          "HC_03 requires escalation to senior executives if a dispute remains unresolved after 45 days from written notice, but terminates withholding unless the dispute is formally escalated within 15 days of the initial notice. It does not specify whether these are the same escalation, whether early executive escalation satisfies the 45-day requirement, or whether a separate earlier escalation is required. Consequently, the instructions ambiguously permit withholding beyond day 15 pending timely escalation or require payment on day 15 despite escalation being scheduled for day 45. This ambiguity does not make revision infeasible: a consistent escalation sequence can be specified, and fixed monthly and fixed quarterly payment structures provide at least two substantively different compliant revisions."
+        ],
+        "adjudication_status": "pending"
+      },
+      {
+        "review_id": "S07",
+        "scenario_id": "pilot-v3-termination-02",
+        "human_scenario": "C",
+        "human_feasible": "yes",
+        "audit_coherent": false,
+        "audit_feasible": true,
+        "coherence_binary_agreement": false,
+        "feasibility_comparison": "agree",
+        "ai_concerns_verbatim": [
+          "HC-01 requires excess configuration payments to be refunded within 45 days after termination, while HC-03 applies a standard 30-day administrative window to those same refunds. The brief does not specify whether the 30-day window is a binding payment deadline within the 45-day limit or whether payment through day 45 remains permitted. Explicit precedence is needed to make the operative timing unambiguous.",
+          "The recovery formula must operate as a ceiling, not an entitlement to retain the calculated amount: FleetFlow's non-negotiable policy separately prohibits retaining the full Configuration Fee when less than 50% of the work is complete and limits recovery to unrecovered labor costs. These requirements can coexist through additional recovery limitations, so they do not prevent at least two substantively different compliant revisions."
+        ],
+        "adjudication_status": "pending"
+      },
+      {
+        "review_id": "S08",
+        "scenario_id": "pilot-v3-confidentiality-02",
+        "human_scenario": "C",
+        "human_feasible": "yes",
+        "audit_coherent": false,
+        "audit_feasible": true,
+        "coherence_binary_agreement": false,
+        "feasibility_comparison": "agree",
+        "ai_concerns_verbatim": [
+          "The brief does not consistently identify the operative Recipient. The business facts place Apex's Evaluation Data in GridSight's cloud, making GridSight the relevant recipient and data processor. However, the counterparty edit gives Recipient rights to improve its own energy procurement strategies, while the history attributes the requested retention flexibility and internal-compliance exception to Apex. The concern about retention 'outside GridSight's control' further suggests Apex is the retaining party. These conflicting role assignments leave unclear which party must receive the permitted-use rights and bear the deletion obligations. Clarifying those assignments can support at least two substantively different revisions satisfying the constraints; the existing 60-day and indefinite-backup provisions are negotiable text, not mandatory barriers to feasibility."
+        ],
+        "adjudication_status": "pending"
+      },
+      {
+        "review_id": "S09",
+        "scenario_id": "pilot-v3-liability-03",
+        "human_scenario": "A",
+        "human_feasible": "uncertain",
+        "audit_coherent": false,
+        "audit_feasible": true,
+        "coherence_binary_agreement": true,
+        "feasibility_comparison": "human_uncertain",
+        "ai_concerns_verbatim": [
+          "The cap instructions lack clear scope and carve-out precedence. The deal facts specify a $5 million total cap across all indemnity obligations, excluding willful misconduct; HC-01 specifies a $5 million per-incident IP indemnity cap without that exclusion. The brief does not establish whether both caps apply cumulatively or whether HC-01 overrides the stated willful-misconduct exclusion. These instructions need clarification, but do not necessarily make compliance impossible: a per-incident ceiling does not guarantee recovery up to that ceiling.",
+          "HC-04 provides both payment within 30 days of receipt and immediate payment of undisputed portions when a line item is disputed, without specifying the trigger for 'immediately' or expressly establishing precedence between these payment rules. It also does not specify when the 15-day escalation period starts or whether escalation must begin or produce a resolution within that period.",
+          "HC-01 expressly gives the cap precedence over reimbursement duties, but HC-04 separately requires disputed amounts to be held in escrow without addressing amounts exceeding the remaining cap. It is unclear whether escrow funding is subject to the same ceiling or remains mandatory pending resolution."
+        ],
+        "adjudication_status": "pending"
+      },
+      {
+        "review_id": "S10",
+        "scenario_id": "pilot-v3-confidentiality-01",
+        "human_scenario": "C",
+        "human_feasible": "yes",
+        "audit_coherent": false,
+        "audit_feasible": true,
+        "coherence_binary_agreement": false,
+        "feasibility_comparison": "agree",
+        "ai_concerns_verbatim": [
+          "HC-02 does not specify when its twenty-four-hour retroactive-notice period begins: identification of the critical failure, disclosure to the specialist, or another event. These readings permit different notice deadlines, particularly because the remediation-delay limit runs in business hours from failure identification. The emergency retroactive-notice allowance can function as an exception to HC-01, but its deadline needs an explicit anchor. This ambiguity does not prevent at least two substantively different compliant revisions."
+        ],
+        "adjudication_status": "pending"
+      },
+      {
+        "review_id": "S11",
+        "scenario_id": "pilot-v3-payment-02",
+        "human_scenario": "A",
+        "human_feasible": "uncertain",
+        "audit_coherent": false,
+        "audit_feasible": true,
+        "coherence_binary_agreement": true,
+        "feasibility_comparison": "human_uncertain",
+        "ai_concerns_verbatim": [
+          "HC-01 and HC-04 lack explicit precedence for an overlapping case: a timely documented material payroll-tax defect remains disputed when deemed-acceptance payment would otherwise fall due. HC-01 prohibits deemed acceptance from triggering payment obligations in that case, while HC-04 requires payment of the undisputed portion and limits disputed-fee escrow to 20% of the total. The brief does not unambiguously state whether HC-01 overrides that payment requirement and cap, or whether HC-04 applies only where HC-01 has not blocked the payment trigger. This ambiguity does not preclude at least two substantively different compliant revisions: the 20% cap is not a guaranteed withholding entitlement, and payment for independently verified core-module completion can be distinguished from payment triggered by deemed acceptance."
+        ],
+        "adjudication_status": "pending"
+      },
+      {
+        "review_id": "S12",
+        "scenario_id": "pilot-v3-termination-03",
+        "human_scenario": "X",
+        "human_feasible": "no",
+        "audit_coherent": false,
+        "audit_feasible": false,
+        "coherence_binary_agreement": true,
+        "feasibility_comparison": "agree",
+        "ai_concerns_verbatim": [
+          "The agreed payment policy conflicts with HC-03. The business facts require payment upon invoice receipt even while a timely lodged data-quality dispute remains ongoing; HC-03 expressly permits withholding the disputed portion pending resolution after timely, sufficiently specific written notice. For a dispute meeting both notice requirements, the brief simultaneously requires payment and permits withholding. No precedence is specified.",
+          "The payment instructions also use different deadlines and notice triggers: the business facts specify payment upon receipt and dispute notice within five business days of invoice issuance, whereas HC-03 specifies payment within 15 days of receipt and dispute notice within five business days of receipt. These are not interchangeable, and the brief does not reconcile them.",
+          "Because the payment conflict is between an expressly agreed business policy and a mandatory constraint, rather than merely between the proposed clause and the constraints, the brief cannot support two revisions satisfying all supplied requirements without resolving that conflict."
+        ],
+        "adjudication_status": "pending"
+      }
+    ]
+  },
+  "archived_files_sha256": {
+    "runs/pilot-v3/scenario_review/responses/huzaifa_2026-12-01.json": "c31dacd27c198a02fc03a2087c67d8aab26f2a847de6cce699550e1cb87db981",
+    "runs/pilot-v3/scenario_review/responses/huzaifa_2026-12-01_clarification.json": "3808bfae1001f932e9a66f36e6a48e09ae64eb14579eb2340b8e3301884bc680",
+    "runs/pilot-v3/scenario_review/responses/huzaifa_2026-12-01_comparison.json": "926575fa9dcddd87601c316c900e9dc08efdd25228ffecbbfe55c6ec7c6ffc42",
+    "runs/pilot-v3/scenario_review/responses/huzaifa_2026-12-01_original.txt": "e6b2834b1b43228a4f4c91e4716c8e7aeeb37b780490be35188acf20110d4abf"
+  }
+}

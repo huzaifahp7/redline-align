@@ -16,13 +16,22 @@ processing. Only 3/12 scenarios passed the automated audit, and none of seven
 retained profile pairs at margin 0.05 retained their preference direction on
 repeat (two reversed, three tied, two failed repeat validity). See
 `docs/pilot_v3_results.md`. All 12 v3 scenarios are now available for development
-review, with AI verdicts omitted. No fresh human labels have been received.
+review, with AI verdicts omitted. At that reporting point no fresh human labels
+had been received.
+
+Subsequently, Huzaifa supplied labels and evidence for all 12 v3 scenarios and
+explicitly corrected the attachment's reviewer header to identify his own
+independent annotation. See `docs/annotation_review_02.md`: four coherence
+disagreements and two feasibility uncertainties need adjudication. Alex's separate
+v3 response and candidate validity/ranking reviews are still pending.
 
 ## Review order
 
-1. **Data coherence and validity.** Start with all 12 scenarios in
-   `runs/pilot-v3/scenario_review/packet.md`. Submit separate author labels before
-   consulting the private AI mapping; the v2 three-item review is already recorded.
+1. **Data coherence and validity.** Huzaifa's v3 scenario labels are recorded.
+   Alex should start with all 12 scenarios in `runs/pilot-v3/scenario_review/packet.md`
+   and submit separate labels before consulting the private AI mapping or comparison.
+   Then adjudicate S05/S07/S08/S10 coherence and S09/S11 feasibility; the v2
+   three-item review is already recorded.
    Check whether guardrails can hold simultaneously and permit alternatives.
    Distinguish a problematic current clause (allowed) from contradictory mandatory
    constraints (not allowed). Check candidates against explicit inputs, including

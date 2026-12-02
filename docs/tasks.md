@@ -28,12 +28,14 @@ and passes the relevant checks.
 
 - [x] Record Huzaifa's three diagnostic reviews and explicit R2 clarification (2026-12-01).
 - [x] Record Alex's agreement as reported by Huzaifa; distinguish it from independent labels.
-- [ ] Collect separate author responses on `runs/pilot-v3/scenario_review/packet.md`.
+- [x] Record Huzaifa's 12 v3 scenario labels, explicit reviewer correction, and source hashes.
+- [ ] Collect Alex's separate response on `runs/pilot-v3/scenario_review/packet.md`.
 - [ ] Review all pilot scenarios for coherent constraints and feasible alternatives.
 - [x] Implement explicit validity checks and grading anchors in the dated v3 amendment.
 - [x] Resolve v3's allowance failure using verified HTTP 402 recovery with preserved attempts.
 - [x] Complete eligible v3 processing and report data quality/repeatability diagnostics.
-- [ ] Adjudicate scenario and scoring disagreements; fresh human annotations remain pending.
+- [ ] Adjudicate S05/S07/S08/S10 coherence and S09/S11 feasibility; preserve original labels.
+- [ ] Collect and adjudicate candidate validity/profile-ranking reviews; scenario labels do not resolve scoring disagreements.
 - [ ] Implement a structured scenario specification before another prospectively amended pilot.
 - [ ] Decide which lecture-inspired diagnostics to adopt from `docs/review_plan.md`.
 
@@ -49,6 +51,11 @@ V3 accepted only 3/12 scenarios. Its 11 schema-valid candidates produced 22
 assessments, but retained preference agreement was 0/7 at margin 0.05. Two
 pre-margin reversals fail joint eligibility. See `docs/pilot_v3_results.md`;
 production scaling and training remain inappropriate until these issues are resolved.
+
+Huzaifa's complete v3 scenario review records 7 coherent, 4 ambiguous, and 1
+contradictory case. Binary coherence agrees with the saved audit on 8/12; feasibility
+has ten definite matches and two uncertainties. See `docs/annotation_review_02.md`.
+These are descriptive development comparisons, not adjudicated accuracy estimates.
 
 ## Before study data collection
 
