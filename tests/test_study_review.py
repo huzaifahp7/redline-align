@@ -6,6 +6,7 @@ import pytest
 from redline_align.artifacts import write_json
 from redline_align.data.preferences import build_pairs
 from redline_align.data.study_review import import_review, sample_training_pairs, validate_reviews
+from redline_align.data.study_review_report import review_report, summarize_reviews
 from redline_align.training.bundle import sha256
 
 
@@ -103,3 +104,49 @@ def test_unknown_exposure_and_inconsistent_rankings_fail(review_case):
     reviews[0]["reviewer"] = "huz aifa"
     with pytest.raises(ValueError, match="distinct"):
         validate_reviews(packet, reviews)
+
+
+def test_review_summary_keeps_uncertainty_and_original_disagreement(review_case):
+    packet, reviews = review_case
+    reviews[0]["items"][0]["preference"] = "A"
+    reviews[1]["items"][0]["preference"] = "B"
+    reviews[0]["items"][2]["preference"] = "U"
+    reviews[1]["items"][2]["preference"] = "A"
+    reviews[0]["items"][3].update(B="U", preference="SKIP")
+    mapping = [
+        {
+            "item_id": row["item_id"],
+            "scenario_id": f"s{i // 2}",
+            "A": f"s{i // 2}-a",
+            "B": f"s{i // 2}-b",
+            "chosen_id": f"s{i // 2}-a",
+        }
+        for i, row in enumerate(packet["items"])
+    ]
+    original = copy.deepcopy(reviews)
+    report = summarize_reviews(packet, mapping, reviews)
+    assert reviews == original
+    assert report["distinct_contexts"] == report["distinct_unordered_pairs"] == 25
+    assert report["authors"][0]["preference_outcomes_all_50"] == {
+        "chose_ai_winner": 1,
+        "chose_other_candidate": 0,
+        "tie": 47,
+        "uncertain": 1,
+        "not_rankable": 1,
+    }
+    assert report["agreement"]["preference_among_both_rankable"] == {"agree": 47, "total": 49}
+    assert report["agreement"]["preference_among_both_strict"] == {"agree": 0, "total": 1}
+    assert report["agreement"]["candidate_validity"] == {"agree": 99, "total": 100}
+    assert report["objective_concern_item_ids"] == ["T03"]
+    assert not report["labels_modified"] and not report["adjudication_performed"]
+
+
+def test_review_report_does_not_unblind_incomplete_reviews(review_case, tmp_path):
+    packet, reviews = review_case
+    write_json(tmp_path / "packet.json", packet)
+    source = tmp_path / "author.json"
+    write_json(source, reviews[0])
+    # No private map or collection exists: the completeness check must fail first.
+    with pytest.raises(ValueError, match="Two distinct"):
+        review_report(tmp_path / "absent", tmp_path, [source], tmp_path / "report.json")
+    assert not (tmp_path / "report.json").exists()

@@ -93,6 +93,23 @@ two independent blind reviews required by the initial freeze path. If labels are
 submitted in chat, also preserve the original message and exposure disclosures;
 structured transcription must not invent missing labels, reasons or metadata.
 
+Only after both complete independent submissions, summarize the originals:
+
+```bash
+uv run --locked python -m redline_align.data.study_review_report \
+  --collection runs/study-v4-recovery --audit runs/study-v4-recovery/author-audit \
+  --submission /path/to/huzaifa-original.json --submission /path/to/alex-original.json \
+  --output runs/study-v4-recovery/author-audit/review-summary.private.json
+```
+
+This reproduces the sampled inventory and verifies packet/source hashes before
+using the private mapping. It reports scenario and candidate agreement, preference
+agreement with explicit rankable/strict denominators, distinct contexts/pairs, and
+each author's outcomes against the synthetic winner. All 50 items remain in those
+outcome counts: ties, uncertainty and nonrankable cases are not dropped. It records
+objective concerns for adjudication but changes no labels. The coverage sample
+does not justify a random-sample estimate of population accuracy.
+
 Freeze verifies the original reviews, all source hashes, and calibration/screen
 artifacts. Objective concerns require explicit recorded adjudication and a new
 version before exclusion decisions are applied consistently to all arms. The
