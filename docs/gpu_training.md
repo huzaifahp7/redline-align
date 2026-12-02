@@ -4,7 +4,13 @@ The full experiment remains three DPO arms × seeds 17 and 29, plus the unchange
 base policy. Colab Pro L4 access was confirmed by the user. The USD 100 remaining
 budget includes GPU usage; its allocation is in `configs/execution_budget.yaml`.
 
-## Run now: GPU engineering check
+**Current status (2026-12-02):** the corrected T4 FP16 engineering smoke passed
+all checks. See [the archived report](gpu/t4_smoke_20261202.json) and the result
+below. No repeat of that same fixture smoke is needed. Main-study execution still
+requires reviewed data, qualification of actual completion lengths, and either a
+BF16 GPU smoke or a prospective shared FP16 amendment before the six matched jobs.
+
+## GPU engineering check notebooks
 
 Open `notebooks/RedlineAlign_L4_smoke.ipynb` in Colab, select L4, and run its three
 code cells. Upload `dist/redline-align-colab-source.zip` when prompted. The notebook
@@ -168,6 +174,51 @@ that the state digest detects weight and persistent-buffer corruption. Run it wi
 PYTHONPATH=src TOKENIZERS_PARALLELISM=false .venv-training/bin/python \
   -m unittest discover -s tests -p test_training_probes.py -v
 ```
+
+### Corrected T4 smoke passed
+
+The user returned `smoke_report.json` and the matching console transcript on
+2026-12-02. The report records `status: passed` for Qwen3-4B on Tesla T4 with the
+explicit FP16 engineering override. All four code/dependency hashes match both
+the current runtime and source ZIP `bb5bc6c938fd1b10dbf23f712dda85bc27590aa0b48a6ea8c2ef4fa4e97e050a`.
+Package versions and the Python 3.12.10 runtime match the pinned environment.
+Every training setting matches the study config except the explicit FP16 override.
+
+| Check | Observed result |
+| --- | --- |
+| Trainer steps | 2; adapter state changed (first step had zero warmup learning rate) |
+| Reference preflight | Passed after mixed-precision preparation, before training |
+| Frozen serialized base state | Identical SHA-256 before/after training |
+| Reference outputs | Exact before/after equality |
+| Saved-adapter reload | Passed the declared numerical comparison |
+| Tokenization | Exact agreement with the length-check path |
+| Training time | 367.8434 seconds |
+| Total smoke time | 419.3034 seconds, about 6 minutes 59 seconds |
+| Peak PyTorch allocated memory | 9,997,768,704 bytes, 9.31 GiB |
+| GPU capacity | 15,637,086,208 bytes, 14.56 GiB |
+
+The memory statistic is PyTorch's peak allocation, not total device usage or
+guaranteed spare memory. The twenty fixtures each have 2,889 prompt tokens and
+14/9 chosen/rejected tokens. Thus this establishes feasibility for this long-prompt,
+short-completion workload; longer study completions still require a check. The
+finite loss of 0.693147 is not an outcome about preference learning: metrics were
+recorded before the sole nonzero-learning-rate update, and all rows are fixtures.
+
+The original report is tracked at `docs/gpu/t4_smoke_20261202.json`, SHA-256
+`41ce257bfdfe1d46204e4f002e7701a0d24466bf4ba360eb19997722648eab0a`.
+The unchanged report, console transcript and import verification are also retained
+under `runs/t4-smoke-passed-20261202/`. The transcript hash is
+`8e2ca59867c5c785e16d78cdac5ed5613882e808429565fa10b7c67d8f2464b8`.
+The GPU checks are evidenced by these submitted artifacts; remote adapter files
+were not attached, so their reported hashes have not been independently checked
+against downloaded checkpoint files. No study policy was trained or evaluated.
+
+The corrected GPU result supports the precision-mismatch diagnosis of the earlier
+probe failures. Do not relax those checks, repeat the same smoke for a preferred
+loss, treat FP16 as already adopted for the study, or infer complete-study cost
+from this two-step fixture run. Next: complete calibration and the training audit,
+freeze matched data, then qualify the actual length distribution on the selected
+shared study precision before all six jobs.
 
 ## Frozen implementation choices
 

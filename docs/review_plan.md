@@ -65,9 +65,11 @@ the main-study audits remain pending.
    reversal. Review the fresh packet independently before individual AI findings;
    distinguish coarse categories from a changed interpretation of closing. This
    has not changed the main endpoint, scoring prompt, weights or evidence gate.
-3. **Training readiness:** obtain the actual L4 smoke result; then complete main
-   calibration and the distinct 50-pair training audit before training. The
-   current four development items do not substitute for those checks.
+3. **Training readiness:** the T4 FP16 engineering smoke now passes all checks
+   (`docs/gpu_training.md`). Complete main calibration and the distinct 50-pair
+   training audit, freeze matched data, and qualify actual completion lengths.
+   The BF16 study still requires a matching GPU smoke, or a prospective shared
+   FP16 amendment. The four development items do not substitute for these checks.
 
 The user approved explicit mandatory reimbursement and broad verification access
 for new R2/R4 versions. `docs/validity_clarifications_v1.md` records their scope and

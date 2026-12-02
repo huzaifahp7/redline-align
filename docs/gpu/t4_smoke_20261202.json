@@ -1,0 +1,197 @@
+{
+  "adapter_changed": true,
+  "artifact_sha256": {
+    "README.md": "ceb60f26676304661d5256f896d50f8d20d1a92da5cc4455955acd2ba00fa4f3",
+    "adapter_config.json": "7513740d015fa9cd098b0255de311749a81120b713dfa64ab3af785c1295a975",
+    "adapter_model.safetensors": "934bff8d36b6bd33bdeea76dd0f33f3321d17b0628d90fcdb9db1ae8d10f3dce",
+    "added_tokens.json": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+    "chat_template.jinja": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+    "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "4b5f2f80f84faefe8420e1616671adb1dd3d7e632038d34b1f0e3a1363a51059",
+    "training_args.bin": "1ccb32e8999e18a12fda1cb46c3436f7279eab54e7a6d7376421ecbd146675e8",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "code_sha256": {
+    "src/redline_align/training/runtime.py": "1c488f3641e2c9dcdf4c920790c2eaaa6c6cde71bf4401fff5cfd2c4630629b9",
+    "src/redline_align/training/smoke.py": "75ba4b2849c257f5c4cd7ef0f665fdef1fc2f7842efeefb96b2a29eb4ba86e88",
+    "src/redline_align/training/tokenization.py": "df2f0ef75a104407b71adf4f446660eeea972d41e1f38116cffaa558e98ad62b",
+    "training/requirements.txt": "d458fcd7a353f9ae151b40f6c206bcbcff44c86f461395e4cc070f11e0d20bf2"
+  },
+  "elapsed_seconds": 419.303431170003,
+  "environment": {
+    "cuda_version": "12.8",
+    "gpu": "Tesla T4",
+    "gpu_memory_bytes": 15637086208,
+    "packages": {
+      "accelerate": "1.10.1",
+      "bitsandbytes": "0.48.1",
+      "datasets": "4.2.0",
+      "huggingface-hub": "0.35.3",
+      "peft": "0.17.1",
+      "safetensors": "0.6.2",
+      "tokenizers": "0.22.1",
+      "torch": "2.8.0",
+      "transformers": "4.56.2",
+      "trl": "0.24.0"
+    },
+    "python": "3.12.10"
+  },
+  "fixture_token_lengths": [
+    {
+      "chosen": 14,
+      "prompt": 2889,
+      "rejected": 9
+    },
+    {
+      "chosen": 14,
+      "prompt": 2889,
+      "rejected": 9
+    },
+    {
+      "chosen": 14,
+      "prompt": 2889,
+      "rejected": 9
+    },
+    {
+      "chosen": 14,
+      "prompt": 2889,
+      "rejected": 9
+    },
+    {
+      "chosen": 14,
+      "prompt": 2889,
+      "rejected": 9
+    },
+    {
+      "chosen": 14,
+      "prompt": 2889,
+      "rejected": 9
+    },
+    {
+      "chosen": 14,
+      "prompt": 2889,
+      "rejected": 9
+    },
+    {
+      "chosen": 14,
+      "prompt": 2889,
+      "rejected": 9
+    },
+    {
+      "chosen": 14,
+      "prompt": 2889,
+      "rejected": 9
+    },
+    {
+      "chosen": 14,
+      "prompt": 2889,
+      "rejected": 9
+    },
+    {
+      "chosen": 14,
+      "prompt": 2889,
+      "rejected": 9
+    },
+    {
+      "chosen": 14,
+      "prompt": 2889,
+      "rejected": 9
+    },
+    {
+      "chosen": 14,
+      "prompt": 2889,
+      "rejected": 9
+    },
+    {
+      "chosen": 14,
+      "prompt": 2889,
+      "rejected": 9
+    },
+    {
+      "chosen": 14,
+      "prompt": 2889,
+      "rejected": 9
+    },
+    {
+      "chosen": 14,
+      "prompt": 2889,
+      "rejected": 9
+    },
+    {
+      "chosen": 14,
+      "prompt": 2889,
+      "rejected": 9
+    },
+    {
+      "chosen": 14,
+      "prompt": 2889,
+      "rejected": 9
+    },
+    {
+      "chosen": 14,
+      "prompt": 2889,
+      "rejected": 9
+    },
+    {
+      "chosen": 14,
+      "prompt": 2889,
+      "rejected": 9
+    }
+  ],
+  "frozen_state_sha256": "39e5f599adf1759dfb5e2cb81eeedb0cb5a21c1171ee21b57a0c5da3c3c1d7ad",
+  "frozen_state_unchanged": true,
+  "kind": "engineering_smoke",
+  "loss": 0.6931471824645996,
+  "mode": "qwen4b_qlora_cuda",
+  "peak_cuda_memory_bytes": 9997768704,
+  "reference_preflight_passed": true,
+  "reference_unchanged": true,
+  "save_reload_matches": true,
+  "settings": {
+    "attn_implementation": "sdpa",
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "beta": 0.1,
+    "checkpoint_selection": "final",
+    "disable_dropout": true,
+    "gradient_accumulation_steps": 8,
+    "gradient_checkpointing": true,
+    "learning_rate": 5e-06,
+    "lora": {
+      "alpha": 32,
+      "dropout": 0.0,
+      "r": 16,
+      "target_modules": "all-linear"
+    },
+    "loss_type": "sigmoid",
+    "lr_scheduler_type": "linear",
+    "max_grad_norm": 1.0,
+    "max_sequence_length": 3072,
+    "num_train_epochs": 2,
+    "optimizer": "adamw_torch",
+    "per_device_train_batch_size": 1,
+    "precompute_ref_log_probs": false,
+    "quantization": {
+      "compute_dtype": "float16",
+      "load_in_4bit": true,
+      "quant_type": "nf4",
+      "use_double_quant": true
+    },
+    "seed_values": [
+      17,
+      29
+    ],
+    "truncation": "reject_pair_in_all_arms",
+    "use_logits_to_keep": true,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.0
+  },
+  "status": "passed",
+  "steps": 2,
+  "study_evidence": false,
+  "tokenization_matches_trainer": true
+}
