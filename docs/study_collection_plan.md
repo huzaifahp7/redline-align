@@ -60,8 +60,9 @@ required before study training. Original pilot annotations do not fill this audi
 The exact optimizer/runtime settings are recorded in `configs/training.yaml` and
 `docs/gpu_training.md` before study training. Use the final checkpoint, shared
 tokenizer-based exclusions, and the same pairs/update counts across arms. The
-base model revision and dependency lock are pinned. GPU feasibility remains
-pending the L4 smoke result.
+base model revision and dependency lock are pinned. The corrected T4 FP16 smoke
+passed on 2026-12-02; see `docs/gpu_training.md`. BF16 study qualification or a
+prospective shared FP16 amendment, plus actual-completion memory checks, remain.
 
 An assumption-based precision simulation now precedes study labels. With 30
 contexts, four comparisons/context, 20% independent ties, and latent pre-tie
@@ -159,3 +160,17 @@ V4 starts four fresh slots under saved inputs before scaling. Its cap is USD
 24.47. Together with v1 reservations and v2/v3 charges, maximum cumulative
 collection accounting is USD 24.99405602. Retired runs cannot be resumed through
 the wrapper. No run's reservations or original outputs have been erased.
+
+## Resumption after the GPU engineering check
+
+On 2026-12-02 the user requested the next steps immediately after the passing T4
+smoke. Resume all remaining v4 construction slots from the original verified
+snapshot, using four request workers and the same USD 24.47 ledger. The four
+previously accepted slots are replayed without new requests. No scoring rules,
+generator inputs, attempt limits or sample-size rules are changed by this resume.
+
+Offline calibration reporting and the 50-pair blind author workflow are documented
+in `docs/study_review.md`. New review helpers explicitly preserve exposure, uncertain
+validity and nonpreferences; they do not rewrite source snapshots or infer human
+labels. The three-attempt construction bound can produce missing slots. Any
+shortfall disposition must be recorded before labels, not concealed by extra retries.

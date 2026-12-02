@@ -1,0 +1,105 @@
+import copy
+import json
+
+import pytest
+
+from redline_align.artifacts import write_json
+from redline_align.data.preferences import build_pairs
+from redline_align.data.study_review import import_review, sample_training_pairs, validate_reviews
+from redline_align.training.bundle import sha256
+
+
+def test_audit_sampling_excludes_test_and_is_stable(corpus, study):
+    scenarios, candidates, assessments = corpus
+    pairs, _ = build_pairs(scenarios, candidates, assessments, study, 0.05)
+    split = {s.id: "train" for s in scenarios}
+    split[scenarios[-1].id] = "test"
+    selected = sample_training_pairs(pairs, scenarios, candidates, split, count=4)
+    assert all(split[p.scenario_id] == "train" for p in selected)
+    assert selected == sample_training_pairs(pairs[::-1], scenarios, candidates, split, count=4)
+    with pytest.raises(ValueError, match="unmet"):
+        sample_training_pairs(pairs, scenarios, candidates, split)
+
+
+@pytest.fixture
+def review_case():
+    packet = {"items": [{"item_id": f"T{i:02d}"} for i in range(50)]}
+    rows = [
+        {
+            **item,
+            "scenario": "C",
+            "A": "V",
+            "B": "V",
+            "preference": "T",
+            "confidence": "medium",
+            "reason": "constraint evidence",
+        }
+        for item in packet["items"]
+    ]
+    reviews = [
+        {
+            "reviewer": name,
+            "review_date": "2026-12-02",
+            "reviewed_separately": True,
+            "saw_ai_verdicts": False,
+            "saw_other_reviewer_labels": False,
+            "prior_exposure": "none",
+            "items": copy.deepcopy(rows),
+        }
+        for name in ("Huzaifa", "Alex")
+    ]
+    return packet, reviews
+
+
+def test_freeze_requires_two_complete_original_reviews(review_case):
+    packet, reviews = review_case
+    validate_reviews(packet, reviews)
+    missing = copy.deepcopy(reviews)
+    missing[1]["items"].pop()
+    with pytest.raises(ValueError, match="exact packet"):
+        validate_reviews(packet, missing)
+    duplicates = copy.deepcopy(reviews)
+    duplicates[1]["items"][0] = duplicates[1]["items"][1]
+    with pytest.raises(ValueError, match="exact packet"):
+        validate_reviews(packet, duplicates)
+    with pytest.raises(ValueError, match="distinct"):
+        validate_reviews(packet, [reviews[0], reviews[0]])
+
+
+@pytest.mark.parametrize("field", ["saw_ai_verdicts", "saw_other_reviewer_labels"])
+def test_exposed_originals_are_preserved_but_do_not_pass_blind_freeze(review_case, tmp_path, field):
+    packet, reviews = review_case
+    write_json(tmp_path / "packet.json", packet)
+    exposed = reviews[0]
+    exposed[field] = True
+    exposed["prior_exposure"] = "prior feedback disclosed"
+    exposed["packet_sha256"] = sha256(tmp_path / "packet.json")
+    submitted = tmp_path / "author.json"
+    submitted.write_text(json.dumps(exposed, indent=3) + "\n")
+    stored = import_review(tmp_path, submitted)
+    assert stored.read_bytes() == submitted.read_bytes()
+    assert import_review(tmp_path, submitted) == stored
+    with pytest.raises(ValueError, match="blind reviews"):
+        validate_reviews(packet, reviews)
+    exposed["packet_sha256"] = "incorrect"
+    submitted.write_text(json.dumps(exposed))
+    with pytest.raises(ValueError, match="exact reviewed packet"):
+        import_review(tmp_path, submitted)
+    assert json.loads(stored.read_text())["packet_sha256"] == sha256(tmp_path / "packet.json")
+
+
+def test_unknown_exposure_and_inconsistent_rankings_fail(review_case):
+    packet, reviews = review_case
+    reviews[0]["saw_ai_verdicts"] = None
+    with pytest.raises(ValueError, match="explicit yes/no"):
+        validate_reviews(packet, reviews)
+    reviews[0]["saw_ai_verdicts"] = False
+    reviews[0]["items"][0]["B"] = "U"
+    with pytest.raises(ValueError, match="SKIP"):
+        validate_reviews(packet, reviews)
+    reviews[0]["items"][0]["preference"] = "SKIP"
+    validate_reviews(packet, reviews)  # Findings are valid annotations, not approval to freeze.
+    reviews[1]["reviewer"] = " HUZ AIFA "
+    reviews[0]["reviewer"] = "huz aifa"
+    with pytest.raises(ValueError, match="distinct"):
+        validate_reviews(packet, reviews)
