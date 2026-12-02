@@ -14,9 +14,15 @@ The active collection and gate rules are in `docs/study_collection_plan.md`.
 - [x] Verify pinned-tokenizer bundle export and matched inputs across all six jobs.
 - [x] Finish the bounded 200-slot scenario construction and record all shortfalls.
 - [x] Preserve 200 cases with the approved bounded clock-direction refill; pass the combined screen.
-- [ ] Collect training/validation candidates, repeated calibration and remaining labels.
+- [x] Collect 680 candidate requests and preserve 679 parsed outputs plus one schema failure.
+- [x] Complete all 96 calibration assessments; retain the 0.20 exploratory fallback.
+- [ ] Finish remaining first-pass labels in the bounded transport recovery.
+- [x] Predeclare the 420 policy outputs, 864 judge calls, eight-transaction audit and 30-output human sample.
+- [x] Measure all candidate/profile token lengths and prepare matching workload smoke notebooks.
+- [x] Implement readable blind-review batches and original-review summaries with explicit denominators.
 - [ ] Obtain both independent 50-pair training audits and adjudicate objective findings.
 - [ ] Freeze matched data and qualify actual completion lengths and shared precision.
+- [ ] Complete live policy-generation and evaluation orchestration from the fixed inventory.
 - [ ] Run six DPO jobs, followed by the fixed policy-evaluation and human-audit grids.
 
 Manuscript work is paused at the user's request. Prior pilot labels do not replace
@@ -26,8 +32,12 @@ The original v4 batch accepted 192/200 slots. The separately recorded refill
 accepted all eight missing slots on its first attempts, retained the other 192
 records unchanged, and passed exact/0.92 near-duplicate screening. Coverage and
 140/30/30 splitting match the original target. Construction cost USD 4.3512791;
-see `docs/collection/study_v4_construction.json`. Candidate collection and scoring
-now run from `runs/study-v4-refill/snapshot`; original v4 is preserved separately.
+see `docs/collection/study_v4_construction.json`. The completed candidate and
+calibration results are preserved in `runs/study-v4-refill`; remaining scoring
+resumes in `runs/study-v4-recovery`. The infrastructure amendment retains every
+received response and unknown-charge reservation, adds a bounded USD 8 allowance
+inside the authorized USD 100 total, and stops dispatch on transport interruption.
+Neither the calibration margin nor candidate content is changed by this recovery.
 
 ## Completed foundation
 

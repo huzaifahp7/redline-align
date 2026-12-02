@@ -2,9 +2,18 @@
 
 Codebase for preference-conditioned contract redlining. The study compares conditional DPO, profile-omitted pooled DPO, a shuffled-profile control, and the unchanged base model.
 
-**Status:** resumable pilot/main collection code, a pinned DPO runtime and Colab
-smoke notebook, offline paper diagnostics, and a draft protocol. A tiny CPU DPO
-engineering test passes. The six actual study jobs have not run.
+**Status (2026-12-02):** all 200 main-study scenarios are constructed and screened,
+with the declared 140/30/30 split. Candidate collection returned 679 parsed outputs
+from 680 requests. Calibration is complete but lacks the required pair/context
+coverage; the fixed 0.20 fallback and exploratory interpretation apply. Remaining
+scoring is running from a verified recovery snapshot after a laptop interruption.
+The six actual DPO jobs have not run.
+
+The T4 FP16 engineering smoke passed. A separate [workload check](docs/gpu_training.md)
+now covers the observed longer completions and still needs its GPU result. Both
+authors must complete the [main training-pair audit](docs/study_review.md) before
+the data freeze. The [task list](docs/tasks.md) distinguishes these gates from
+completed engineering work. Manuscript writing is paused.
 
 As of 2026-12-01, [v4](docs/pilot_v4_results.md) has 12/12 audit-accepted structured
 scenarios, 45 parsed candidates, and 90 assessments. Three candidate transport
@@ -187,8 +196,11 @@ make requirements   # Regenerate the exact runtime dependency export
 ```
 
 CI installs the locked environment, runs checks and quickstart, and verifies the
-dependency export. Heavy GPU dependencies await a tested Linux/CUDA environment.
-`configs/training.yaml` contains protocol settings, not a verified training implementation.
+dependency export. Heavy GPU dependencies are pinned separately in
+`training/requirements.txt`. The implemented trainer requires a reviewed data
+bundle and a matching GPU smoke report covering every training row's token shape.
+The passing T4 engineering trial used FP16; `configs/training.yaml` still declares
+BF16 until one shared precision is recorded for all six jobs.
 
 ## Attribution and release
 
