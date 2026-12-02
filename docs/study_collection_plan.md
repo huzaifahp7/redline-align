@@ -82,9 +82,9 @@ Actual provider cost and conservative unsettled reservations stay separate.
 
 ```bash
 uv run --locked python -m redline_align.collection --limit 4
-uv run --locked python scripts/resume_collection_snapshot.py --run runs/study-v3
+uv run --locked python scripts/resume_collection_snapshot.py --run runs/study-v4
 # Only after a complete clean scenario screen:
-uv run --locked python scripts/resume_collection_snapshot.py --run runs/study-v3 --stage labels
+uv run --locked python scripts/resume_collection_snapshot.py --run runs/study-v4 --stage labels
 ```
 
 Every source/config/prompt is saved and hashed at initialization. Resume from that
@@ -135,3 +135,27 @@ fresh, with the same declared coverage, and receives a USD 24.55 cap. Including
 v1 reservations and v2 charges, cumulative collection dispatch is bounded below
 USD 25. The resume wrapper refuses retired runs. Start with four v3 slots, preserve
 any new shortfalls, and do not expand scenario retries beyond the declared cap.
+
+## Drafting-model amendment before candidate or label collection
+
+V3's fixed four-slot check accepted liability on attempt one and confidentiality
+on attempt three. Termination and payment exhausted their attempts, with unresolved
+clock/term ambiguities. Cost was USD 0.07699207, all reported, across 18 HTTP
+attempts. The complete construction batch is retained as excluded development,
+including its two accepted cases; no candidate or preference labels were collected.
+
+The next prospective attempt changes only the specification drafting model and
+its supported request parameters: `configs/collection_models.yaml` uses the
+existing structured scorer, openai/gpt-6.1-sol, for specification drafting, with
+4096 maximum output tokens and low reasoning effort. Candidate generators,
+semantic-audit instructions, score dimensions, weights, calibration thresholds,
+and the six-run design stay fixed. This choice follows observed construction
+failures; it does not follow preference or policy outcomes. The generator now
+shares a family with the semantic auditor and training scorer. Their separate
+requests do not constitute independent-model validation, and correlated errors
+remain a limitation requiring the planned author audits.
+
+V4 starts four fresh slots under saved inputs before scaling. Its cap is USD
+24.47. Together with v1 reservations and v2/v3 charges, maximum cumulative
+collection accounting is USD 24.99405602. Retired runs cannot be resumed through
+the wrapper. No run's reservations or original outputs have been erased.

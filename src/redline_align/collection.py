@@ -445,7 +445,10 @@ def run_collection(
     config = load_yaml(config_path)
     if config["budget_usd"] > 25 or config["max_scenario_attempts_per_slot"] not in {1, 2, 3}:
         raise ValueError("Collection exceeds the authorized allocation or scenario-attempt cap")
-    study, models = load_study(root / "configs/study.yaml"), load_yaml(root / "configs/models.yaml")
+    model_path = (root / config.get("models_config", "configs/models.yaml")).resolve()
+    if not model_path.is_relative_to(root.resolve()):
+        raise ValueError("Model configuration must be inside the source snapshot")
+    study, models = load_study(root / "configs/study.yaml"), load_yaml(model_path)
     if sum(study.split_counts.values()) != 200 or study.status != "draft":
         raise ValueError("Collection requires the declared, still-draft 200-context design")
     output.mkdir(parents=True, exist_ok=True)
@@ -456,7 +459,7 @@ def run_collection(
         inputs = [
             config_path,
             root / "configs/study.yaml",
-            root / "configs/models.yaml",
+            model_path,
             root / "pyproject.toml",
             root / "uv.lock",
             *sorted((root / "src").rglob("*.py")),
@@ -529,7 +532,7 @@ def run_collection(
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
-    parser.add_argument("--output", type=Path, default=Path("runs/study-v3"))
+    parser.add_argument("--output", type=Path, default=Path("runs/study-v4"))
     parser.add_argument("--config", type=Path, default=Path("configs/collection.yaml"))
     parser.add_argument("--stage", choices=["scenarios", "labels"], default="scenarios")
     parser.add_argument("--workers", type=int, default=3)

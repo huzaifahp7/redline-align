@@ -1,0 +1,15 @@
+provider: openrouter
+roles:
+  scenario_generator: openai/gpt-6.1-sol
+  candidate_generator_a: qwen/qwen3.5-397b-a17b
+  candidate_generator_b: deepseek/deepseek-v4.1-flash-1017
+  training_judge: openai/gpt-6.1-sol
+  evaluation_judge: anthropic/claude-opus-5.5
+  audit_judge: google/gemini-4-argon
+base_model:
+  id: Qwen/Qwen3-4B-Instruct-2507
+  revision: cdbee75f17c01a7cc42f958dc650907174af0554
+transport:
+  timeout_seconds: 120
+  max_attempts: 3
+  allow_provider_fallbacks: false
