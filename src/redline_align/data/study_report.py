@@ -2,17 +2,54 @@
 
 import argparse
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from redline_align.artifacts import read_jsonl, write_json
 from redline_align.collection import calibration_ids
 from redline_align.config import load_study
-from redline_align.data.preferences import calibrate_margin
+from redline_align.data.preferences import build_pairs, calibrate_margin
 from redline_align.data.splits import validate_partitions
 from redline_align.pilot_report import pilot_report
-from redline_align.schemas import Assessment, Candidate, Scenario
+from redline_align.schemas import Assessment, Candidate, PreferencePair, Scenario
 from redline_align.training.bundle import sha256
+
+
+def supervision_summary(scenarios, candidates, first, pairs, assignments) -> dict:
+    """Describe actual retained supervision; these are synthetic labels, not human findings."""
+    outputs = {c.id: c for c in candidates}
+    result = {}
+    for split in ("train", "validation"):
+        ids = {s.id for s in scenarios if assignments[s.id] == split}
+        scores = [a for a in first if outputs[a.candidate_id].scenario_id in ids]
+        retained = [p for p in pairs if p.scenario_id in ids]
+        groups = defaultdict(dict)
+        for pair in retained:
+            key = (pair.scenario_id, *sorted((pair.chosen_id, pair.rejected_id)))
+            if pair.profile in groups[key]:
+                raise ValueError("Repeated context/profile/unordered pair in supervision")
+            groups[key][pair.profile] = pair
+        both = [g for g in groups.values() if set(g) == {"protect", "close"}]
+        reversals = [g for g in both if g["protect"].chosen_id != g["close"].chosen_id]
+        result[split] = {
+            "contexts": len(ids),
+            "generated_candidates": sum(c.scenario_id in ids for c in candidates),
+            "assessed_candidates": len(scores),
+            "valid_candidates": sum(a.valid for a in scores),
+            "valid_fraction_of_assessed": sum(a.valid for a in scores) / len(scores)
+            if scores
+            else None,
+            "retained_profile_pairs": len(retained),
+            "pairs_by_profile": dict(Counter(p.profile for p in retained)),
+            "distinct_unordered_pairs": len(groups),
+            "contexts_with_pairs": len({p.scenario_id for p in retained}),
+            "contexts_without_pairs": len(ids - {p.scenario_id for p in retained}),
+            "unordered_pairs_retained_under_both_profiles": len(both),
+            "opposite_winners_under_both_profiles": len(reversals),
+            "reversal_contexts": len({g["protect"].scenario_id for g in reversals}),
+            "reversal_fraction_among_both_retained": len(reversals) / len(both) if both else None,
+        }
+    return result
 
 
 def collection_report(source: Path) -> dict:
@@ -21,6 +58,7 @@ def collection_report(source: Path) -> dict:
         "scenarios.jsonl",
         "candidates.jsonl",
         "assessments.jsonl",
+        "pairs.jsonl",
         "splits.json",
         "calibration_ids.json",
         "calibration.json",
@@ -73,6 +111,18 @@ def collection_report(source: Path) -> dict:
         # Do not present partial-grid repeatability as the declared calibration result.
         diagnostics["margin_diagnostics"] = []
         diagnostics["scoring_complete"] = False
+    first_all = [a for a in assessments if a.id.endswith("-pass-1")]
+    scored = {a.candidate_id for a in first_all}
+    reconstructed, _ = build_pairs(
+        scenarios,
+        [c for c in candidates if c.id in scored],
+        first_all,
+        study,
+        saved["selected_margin"],
+    )
+    pairs = read_jsonl(source / "pairs.jsonl", PreferencePair)
+    if reconstructed != pairs:
+        raise ValueError("Saved training/validation pairs do not reproduce from original labels")
     return {
         "kind": "main_pretraining_diagnostics",
         "policy_outcomes_observed": False,
@@ -81,6 +131,15 @@ def collection_report(source: Path) -> dict:
         "saved_calibration": saved,
         "calibration_grid_complete": complete,
         "calibration_diagnostics": diagnostics,
+        "supervision_by_split": supervision_summary(
+            scenarios, candidates, first_all, pairs, assignments
+        ),
+        "supervision_note": (
+            "Counts describe synthetic first-pass labels after the fixed margin and pair cap. "
+            "Opposite winners are counted only when the same unordered pair survives under both "
+            "profiles; these counts do not establish substantive human-verified trade-offs. "
+            "Test scenarios are excluded. Zero-pair training/validation contexts remain reported."
+        ),
         "bootstrap_note": (
             "Whole calibration contexts are resampled, retaining both profiles and all pairs; "
             "resamples with zero retained pairs do not define an agreement ratio and are omitted. "

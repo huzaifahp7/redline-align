@@ -26,6 +26,13 @@ two-pass labels. Incomplete calibration remains exploratory. Confidence interval
 describe uncertainty; they do not replace the point-estimate gate or choose a new
 margin. Keep a new report filename if its inputs have changed.
 
+The report also reconstructs every saved train/validation pair from original
+first-pass assessments and the fixed margin/cap. Per-split summaries retain the
+denominators for candidate validity, distinct unordered pairs, zero-pair contexts,
+and opposite Protect/Close winners. Reversals count only pairs retained under both
+profiles after selection. These synthetic labels do not establish human-verified
+commercial trade-offs. Test scenarios never enter these supervision summaries.
+
 ## Prepare the fixed 50-pair packet
 
 ```bash

@@ -6,7 +6,7 @@ import pytest
 from redline_align.artifacts import write_json, write_jsonl
 from redline_align.collection import calibration_ids
 from redline_align.data.preferences import build_pairs, calibrate_margin
-from redline_align.data.study_report import collection_report
+from redline_align.data.study_report import collection_report, supervision_summary
 from redline_align.data.study_review import make_packet
 
 
@@ -100,6 +100,8 @@ def test_report_reproduces_gate_and_transaction_uncertainty(collection_case):
     assert report["calibration_grid_complete"]
     assert report["policy_outcomes_observed"] is False
     assert report["saved_calibration"]["reliability_met"]
+    assert set(report["supervision_by_split"]) == {"train", "validation"}
+    assert report["supervision_by_split"]["train"]["retained_profile_pairs"] > 0
     for row in report["calibration_diagnostics"]["margin_diagnostics"]:
         if row["retained_profile_pairs"]:
             assert row["repeat_direction_agreement"] == 1
@@ -109,6 +111,48 @@ def test_report_reproduces_gate_and_transaction_uncertainty(collection_case):
     saved["selected_margin"] = 0.20
     write_json(collection_case / "calibration.json", saved)
     with pytest.raises(ValueError, match="does not reproduce"):
+        collection_report(collection_case)
+
+
+def test_supervision_counts_actual_matched_reversals_and_empty_contexts(corpus, study):
+    scenarios, candidates, assessments = corpus
+    pairs, _ = build_pairs(scenarios, candidates, assessments, study, 0.05)
+    protect = next(p for p in pairs if p.profile == "protect")
+    close = protect.model_copy(
+        update={
+            "id": "fixture-opposite",
+            "profile": "close",
+            "chosen_id": protect.rejected_id,
+            "rejected_id": protect.chosen_id,
+        }
+    )
+    assignments = {s.id: "train" for s in scenarios}
+    report = supervision_summary(scenarios, candidates, assessments, [protect, close], assignments)
+    train = report["train"]
+    assert train["retained_profile_pairs"] == 2
+    assert train["distinct_unordered_pairs"] == 1
+    assert train["opposite_winners_under_both_profiles"] == 1
+    assert train["reversal_contexts"] == 1
+    assert train["contexts_without_pairs"] == len(scenarios) - 1
+    assert report["validation"]["valid_fraction_of_assessed"] is None
+    same = close.model_copy(
+        update={
+            "chosen_id": protect.chosen_id,
+            "rejected_id": protect.rejected_id,
+        }
+    )
+    assert (
+        supervision_summary(scenarios, candidates, assessments, [protect, same], assignments)[
+            "train"
+        ]["opposite_winners_under_both_profiles"]
+        == 0
+    )
+
+
+def test_report_rejects_altered_pair_selection(collection_case):
+    path = collection_case / "pairs.jsonl"
+    path.write_text("\n".join(path.read_text().splitlines()[1:]) + "\n")
+    with pytest.raises(ValueError, match="pairs do not reproduce"):
         collection_report(collection_case)
 
 
