@@ -1,0 +1,138 @@
+{
+  "exact_duplicates": [],
+  "near_duplicates": [],
+  "slots": [
+    {
+      "disposition": "accepted",
+      "scenario_id": "measurement-v1-confidentiality-01",
+      "slot": {
+        "id": "confidentiality-01",
+        "issue_family": "confidentiality",
+        "represented_role": "supplier",
+        "topic": "mutual protection duration",
+        "variant": 11
+      }
+    },
+    {
+      "disposition": "accepted",
+      "scenario_id": "measurement-v1-confidentiality-02",
+      "slot": {
+        "id": "confidentiality-02",
+        "issue_family": "confidentiality",
+        "represented_role": "customer",
+        "topic": "permitted adviser disclosure and reciprocal duties",
+        "variant": 12
+      }
+    },
+    {
+      "disposition": "accepted",
+      "scenario_id": "measurement-v1-confidentiality-03",
+      "slot": {
+        "id": "confidentiality-03",
+        "issue_family": "confidentiality",
+        "represented_role": "supplier",
+        "topic": "return and deletion timing",
+        "variant": 13
+      }
+    },
+    {
+      "disposition": "accepted",
+      "scenario_id": "measurement-v1-liability-01",
+      "slot": {
+        "id": "liability-01",
+        "issue_family": "liability",
+        "represented_role": "customer",
+        "topic": "documented software restoration reimbursement ceiling",
+        "variant": 11
+      }
+    },
+    {
+      "disposition": "accepted",
+      "scenario_id": "measurement-v1-liability-02",
+      "slot": {
+        "id": "liability-02",
+        "issue_family": "liability",
+        "represented_role": "supplier",
+        "topic": "aggregate direct-damage cap",
+        "variant": 12
+      }
+    },
+    {
+      "disposition": "accepted",
+      "scenario_id": "measurement-v1-liability-03",
+      "slot": {
+        "id": "liability-03",
+        "issue_family": "liability",
+        "represented_role": "customer",
+        "topic": "allocation of third-party IP defense expenses",
+        "variant": 13
+      }
+    },
+    {
+      "disposition": "accepted",
+      "scenario_id": "measurement-v1-payment-01",
+      "slot": {
+        "id": "payment-01",
+        "issue_family": "payment",
+        "represented_role": "supplier",
+        "topic": "disputed overage interim payment",
+        "variant": 11
+      }
+    },
+    {
+      "disposition": "accepted",
+      "scenario_id": "measurement-v1-payment-02",
+      "slot": {
+        "id": "payment-02",
+        "issue_family": "payment",
+        "represented_role": "customer",
+        "topic": "undisputed invoice deadline",
+        "variant": 12
+      }
+    },
+    {
+      "disposition": "accepted",
+      "scenario_id": "measurement-v1-payment-03",
+      "slot": {
+        "id": "payment-03",
+        "issue_family": "payment",
+        "represented_role": "supplier",
+        "topic": "documented billing-error credit timing",
+        "variant": 13
+      }
+    },
+    {
+      "disposition": "accepted",
+      "scenario_id": "measurement-v1-termination-01",
+      "slot": {
+        "id": "termination-01",
+        "issue_family": "termination",
+        "represented_role": "customer",
+        "topic": "post-termination verification access duration",
+        "variant": 11
+      }
+    },
+    {
+      "disposition": "accepted",
+      "scenario_id": "measurement-v1-termination-02",
+      "slot": {
+        "id": "termination-02",
+        "issue_family": "termination",
+        "represented_role": "supplier",
+        "topic": "convenience termination notice",
+        "variant": 12
+      }
+    },
+    {
+      "disposition": "generation_failed",
+      "scenario_id": "measurement-v1-termination-03",
+      "slot": {
+        "id": "termination-03",
+        "issue_family": "termination",
+        "represented_role": "customer",
+        "topic": "unused prepaid software fee refund",
+        "variant": 13
+      }
+    }
+  ]
+}

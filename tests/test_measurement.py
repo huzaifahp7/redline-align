@@ -1,5 +1,6 @@
 import json
 import re
+import runpy
 import shutil
 
 import pytest
@@ -216,6 +217,18 @@ def test_frozen_diagnostic_grid_resume_and_no_main_data_mutation(root, tmp_path)
     run_measurement(repo, output, path, client_factory=Fake)
     assert len(calls) == 192
     assert (output / "review/packet.json").read_bytes() == original_packet
+    export = runpy.run_path(str(root / "scripts/export_measurement_release.py"))["export_run"]
+    destination = tmp_path / "release"
+    metadata = export(output, destination)
+    assert metadata["report_reproduced"]
+    assert not (destination / "api_cache").exists()
+    assert export(output, destination) == metadata
+    report_path = output / "report.json"
+    corrupted = json.loads(report_path.read_text())
+    corrupted["stable_direct_reversal_cases"] = 0
+    report_path.write_text(json.dumps(corrupted))
+    with pytest.raises(ValueError, match="does not reproduce"):
+        export(output, destination)
     with (repo / "prompts/score.jinja").open("a") as f:
         f.write("\nChanged input\n")
     with pytest.raises(ValueError, match="inputs changed"):

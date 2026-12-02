@@ -1,0 +1,90 @@
+[
+  {
+    "candidate_ids": {
+      "A": "measurement-v1-confidentiality-01-c2",
+      "B": "measurement-v1-confidentiality-01-c1"
+    },
+    "review_id": "M01",
+    "scenario_id": "measurement-v1-confidentiality-01"
+  },
+  {
+    "candidate_ids": {
+      "A": "measurement-v1-confidentiality-02-c2",
+      "B": "measurement-v1-confidentiality-02-c1"
+    },
+    "review_id": "M02",
+    "scenario_id": "measurement-v1-confidentiality-02"
+  },
+  {
+    "candidate_ids": {
+      "A": "measurement-v1-confidentiality-03-c2",
+      "B": "measurement-v1-confidentiality-03-c1"
+    },
+    "review_id": "M03",
+    "scenario_id": "measurement-v1-confidentiality-03"
+  },
+  {
+    "candidate_ids": {
+      "A": "measurement-v1-liability-01-c1",
+      "B": "measurement-v1-liability-01-c2"
+    },
+    "review_id": "M04",
+    "scenario_id": "measurement-v1-liability-01"
+  },
+  {
+    "candidate_ids": {
+      "A": "measurement-v1-liability-02-c1",
+      "B": "measurement-v1-liability-02-c2"
+    },
+    "review_id": "M05",
+    "scenario_id": "measurement-v1-liability-02"
+  },
+  {
+    "candidate_ids": {
+      "A": "measurement-v1-liability-03-c1",
+      "B": "measurement-v1-liability-03-c2"
+    },
+    "review_id": "M06",
+    "scenario_id": "measurement-v1-liability-03"
+  },
+  {
+    "candidate_ids": {
+      "A": "measurement-v1-payment-01-c1",
+      "B": "measurement-v1-payment-01-c2"
+    },
+    "review_id": "M07",
+    "scenario_id": "measurement-v1-payment-01"
+  },
+  {
+    "candidate_ids": {
+      "A": "measurement-v1-payment-02-c1",
+      "B": "measurement-v1-payment-02-c2"
+    },
+    "review_id": "M08",
+    "scenario_id": "measurement-v1-payment-02"
+  },
+  {
+    "candidate_ids": {
+      "A": "measurement-v1-payment-03-c2",
+      "B": "measurement-v1-payment-03-c1"
+    },
+    "review_id": "M09",
+    "scenario_id": "measurement-v1-payment-03"
+  },
+  {
+    "candidate_ids": {
+      "A": "measurement-v1-termination-01-c1",
+      "B": "measurement-v1-termination-01-c2"
+    },
+    "review_id": "M10",
+    "scenario_id": "measurement-v1-termination-01"
+  },
+  {
+    "candidate_ids": {
+      "A": "measurement-v1-termination-02-c1",
+      "B": "measurement-v1-termination-02-c2"
+    },
+    "review_id": "M11",
+    "scenario_id": "measurement-v1-termination-02"
+  }
+]

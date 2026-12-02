@@ -59,11 +59,21 @@ the main-study audits remain pending.
    bulk labeling, predeclare a diagnostic on fresh cases comparing the existing
    grading route with direct pairwise profile rankings. Retain common winners,
    ties and invalid/uncertain cases; do not select or revise cases for reversals.
-   This is a proposed diagnostic, not an adopted change to the main endpoint,
-   scoring prompt, weights or evidence gate.
+   That diagnostic is now complete: `docs/measurement_v1_results.md` records six
+   stable direct reversals and three repeated raw grading reversals across eleven
+   complete pairs. Neither consistently grade-tied pair has a stable direct
+   reversal. Review the fresh packet independently before individual AI findings;
+   distinguish coarse categories from a changed interpretation of closing. This
+   has not changed the main endpoint, scoring prompt, weights or evidence gate.
 3. **Training readiness:** obtain the actual L4 smoke result; then complete main
    calibration and the distinct 50-pair training audit before training. The
    current four development items do not substitute for those checks.
+
+The user approved explicit mandatory reimbursement and broad verification access
+for new R2/R4 versions. `docs/validity_clarifications_v1.md` records their scope and
+links the actual new clauses. Those requirements do not adjudicate the original
+wording or assign labels to the new text. Keep their exposed development review
+separate from the eleven fresh measurement pairs and the eventual study audits.
 
 ## Review order
 

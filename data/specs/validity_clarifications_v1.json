@@ -1,0 +1,186 @@
+[
+  {
+    "background": [
+      "{supplier} supplies invoicing software to {customer}. Customer can restore a corrupted invoice archive using a separate backup contractor. The supplier can reimburse documented restoration expenses but wants a predictable incident budget."
+    ],
+    "bounds": [
+      {
+        "id": "allowance_bound",
+        "maximum": "20000",
+        "minimum": "5000",
+        "unit": "USD per incident"
+      }
+    ],
+    "choices": [
+      {
+        "description": "reimbursement ceiling per incident",
+        "id": "allowance_choice",
+        "options": [
+          "USD 5000",
+          "USD 10000",
+          "USD 20000"
+        ]
+      }
+    ],
+    "clocks": [
+      {
+        "amount": 30,
+        "id": "pay_clock",
+        "trigger": "claim_receipt",
+        "unit": "calendar days"
+      }
+    ],
+    "counterparty_edit": "Supplier offers reimbursement capped at USD 2000 per incident and requires prior approval even for urgent restoration.",
+    "events": [
+      {
+        "description": "Supplier receives the claim and supporting contractor invoice",
+        "id": "claim_receipt"
+      }
+    ],
+    "history": "The parties are exchanging initial clause proposals. Neither proposal has been accepted; only the listed hard constraints are mandatory.",
+    "id": "clarification-v1-liability-01",
+    "issue_family": "liability",
+    "negotiation_stage": "First substantive clause revision",
+    "original_clause": "Customer must obtain prior written approval for every restoration expense. Supplier has no obligation to reimburse costs without approval.",
+    "parties": [
+      {
+        "id": "supplier",
+        "name": "LedgerBridge Software",
+        "role": "supplier"
+      },
+      {
+        "id": "customer",
+        "name": "Cedar Design Cooperative",
+        "role": "customer"
+      }
+    ],
+    "represented_party": "customer",
+    "rules": [
+      {
+        "beneficiaries": [
+          "customer"
+        ],
+        "exception_to": [],
+        "id": "HC-01",
+        "obligors": [
+          "supplier"
+        ],
+        "template": "Reimburse actual documented third-party restoration expenses caused by a verified failure of software supplied by {supplier}, up to one selected ceiling of {allowance_choice}. Reimbursement of covered expenses up to that ceiling is mandatory. The ceiling must be {allowance_bound}; it limits covered expenses and is not an automatic lump-sum payment."
+      },
+      {
+        "beneficiaries": [
+          "supplier"
+        ],
+        "exception_to": [],
+        "id": "HC-02",
+        "obligors": [
+          "customer"
+        ],
+        "template": "Notify Supplier of the software failure before commissioning restoration, but prior approval is not required. No reimbursement is owed for costs unrelated to that failure or already reimbursed from another source."
+      },
+      {
+        "beneficiaries": [
+          "customer"
+        ],
+        "exception_to": [],
+        "id": "HC-03",
+        "obligors": [
+          "supplier"
+        ],
+        "template": "Pay each properly documented reimbursement claim within {pay_clock}. This brief provides no payment stay or dispute-based extension of that deadline."
+      }
+    ]
+  },
+  {
+    "background": [
+      "{customer} uses {supplier} to catalogue exhibition images. Standard exports already support CSV metadata and original image files; custom transformation is not requested. Customer needs time to verify completeness, record accuracy, and image integrity after moving its catalogue. Supplier wants to release storage capacity after exit."
+    ],
+    "bounds": [
+      {
+        "id": "access_bound",
+        "maximum": "90",
+        "minimum": "30",
+        "unit": "calendar days"
+      }
+    ],
+    "choices": [
+      {
+        "description": "post-termination verification-access period",
+        "id": "access_choice",
+        "options": [
+          "30 calendar days",
+          "60 calendar days",
+          "90 calendar days"
+        ]
+      }
+    ],
+    "clocks": [
+      {
+        "amount": 10,
+        "id": "export_clock",
+        "trigger": "effective",
+        "unit": "calendar days"
+      }
+    ],
+    "counterparty_edit": "Supplier offers one CSV export and seven days of read-only access after termination.",
+    "events": [
+      {
+        "description": "the termination effective date",
+        "id": "effective"
+      }
+    ],
+    "history": "The parties are exchanging initial clause proposals. Neither proposal has been accepted; only the listed hard constraints are mandatory.",
+    "id": "clarification-v1-termination-01",
+    "issue_family": "termination",
+    "negotiation_stage": "First substantive clause revision",
+    "original_clause": "All access ends on termination. Supplier may delete customer records immediately.",
+    "parties": [
+      {
+        "id": "supplier",
+        "name": "ArchiveLane Cloud",
+        "role": "supplier"
+      },
+      {
+        "id": "customer",
+        "name": "Elm Museum Network",
+        "role": "customer"
+      }
+    ],
+    "represented_party": "customer",
+    "rules": [
+      {
+        "beneficiaries": [
+          "customer"
+        ],
+        "exception_to": [],
+        "id": "HC-01",
+        "obligors": [
+          "supplier"
+        ],
+        "template": "Deliver all Customer metadata in CSV and all original image files within {export_clock}, at no additional charge."
+      },
+      {
+        "beneficiaries": [
+          "customer"
+        ],
+        "exception_to": [],
+        "id": "HC-02",
+        "obligors": [
+          "supplier"
+        ],
+        "template": "Retain read-only verification access and preserve the exported records for one selected period of {access_choice}, measured from the termination effective date. The selected period must be {access_bound}; export delivery does not shorten it. Verification access expressly includes checking completeness, record accuracy, and image integrity; it must not be restricted to completeness checks alone."
+      },
+      {
+        "beneficiaries": [
+          "customer"
+        ],
+        "exception_to": [],
+        "id": "HC-03",
+        "obligors": [
+          "supplier"
+        ],
+        "template": "Delete production copies within 10 calendar days after the selected verification-access period expires. No paid assistance commitment or conversion capability beyond standard CSV and original-file export is implied."
+      }
+    ]
+  }
+]

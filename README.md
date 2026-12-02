@@ -25,6 +25,15 @@ The [original R2 reviews](docs/annotation_review_04.md) remain separate from
 Huzaifa's informed revision and Alex's carry-over. These are four development
 cases; the main-study human audits and six DPO jobs remain pending.
 
+The [grading-versus-ranking diagnostic](docs/measurement_v1_results.md) is complete:
+11 fresh candidate pairs, 44 grading assessments and 88 direct judgments, for
+USD 1.47. Direct ranking finds six stable profile reversals; weighted grades find
+three raw reversals, with one clearing both profile margins at 0.05 or 0.10.
+Neither of the two consistently grade-tied pairs has a stable direct reversal.
+Both measurements are retained; primary study rules remain unchanged. The
+[clarified R2/R4 versions](docs/validity_clarifications_v1.md) are separately saved
+development drafts with author-approved requirements and no assigned review labels.
+
 ## Setup
 
 Use Python 3.12 and [uv](https://docs.astral.sh/uv/). From the repository root:
