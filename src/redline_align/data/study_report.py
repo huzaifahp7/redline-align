@@ -3,16 +3,78 @@
 import argparse
 import json
 from collections import Counter, defaultdict
+from itertools import combinations
 from pathlib import Path
 
 from redline_align.artifacts import read_jsonl, write_json
 from redline_align.collection import calibration_ids
 from redline_align.config import load_study
-from redline_align.data.preferences import build_pairs, calibrate_margin
-from redline_align.data.splits import validate_partitions
+from redline_align.data.preferences import build_pairs, calibrate_margin, weighted_score
+from redline_align.data.splits import normalize_text, validate_partitions
 from redline_align.pilot_report import pilot_report
 from redline_align.schemas import Assessment, Candidate, PreferencePair, Scenario
 from redline_align.training.bundle import sha256
+
+
+def pre_margin_summary(scenarios, candidates, first, assignments, study) -> dict:
+    """Count profile direction changes after validity/deduplication, before gaps or caps."""
+    if set(study.profiles) != {"protect", "close"}:
+        raise ValueError("Direction comparison requires the two declared profiles")
+    scores = {a.candidate_id: a for a in first}
+    result = {}
+    for split in ("train", "validation"):
+        counts, pair_contexts, strict_contexts, reversal_contexts = Counter(), set(), set(), set()
+        for scenario in scenarios:
+            if assignments[scenario.id] != split:
+                continue
+            eligible, seen = [], set()
+            for candidate in sorted(candidates, key=lambda c: c.id):
+                if candidate.scenario_id != scenario.id or candidate.id not in scores:
+                    continue
+                clause = normalize_text(candidate.revision.replacement_clause)
+                if not scores[candidate.id].valid or clause in seen:
+                    continue
+                seen.add(clause)
+                eligible.append(candidate)
+            for left, right in combinations(eligible, 2):
+                counts["valid_distinct_unordered_pairs"] += 1
+                pair_contexts.add(scenario.id)
+                gaps = [
+                    weighted_score(scores[left.id], study.profiles[profile])
+                    - weighted_score(scores[right.id], study.profiles[profile])
+                    for profile in ("protect", "close")
+                ]
+                if 0 in gaps:
+                    counts["tie_under_at_least_one_profile"] += 1
+                    continue
+                counts["strict_under_both_profiles"] += 1
+                strict_contexts.add(scenario.id)
+                if gaps[0] * gaps[1] < 0:
+                    counts["opposite_winners"] += 1
+                    reversal_contexts.add(scenario.id)
+                else:
+                    counts["same_winner"] += 1
+        result[split] = {
+            key: counts[key]
+            for key in (
+                "valid_distinct_unordered_pairs",
+                "tie_under_at_least_one_profile",
+                "strict_under_both_profiles",
+                "opposite_winners",
+                "same_winner",
+            )
+        }
+        result[split].update(
+            contexts_with_eligible_pairs=len(pair_contexts),
+            contexts_with_strict_pairs=len(strict_contexts),
+            reversal_contexts=len(reversal_contexts),
+            reversal_fraction_among_strict_pairs=(
+                counts["opposite_winners"] / counts["strict_under_both_profiles"]
+                if counts["strict_under_both_profiles"]
+                else None
+            ),
+        )
+    return result
 
 
 def supervision_summary(scenarios, candidates, first, pairs, assignments) -> dict:
@@ -133,6 +195,15 @@ def collection_report(source: Path) -> dict:
         "calibration_diagnostics": diagnostics,
         "supervision_by_split": supervision_summary(
             scenarios, candidates, first_all, pairs, assignments
+        ),
+        "pre_margin_directions_by_split": pre_margin_summary(
+            scenarios, candidates, first_all, assignments, study
+        ),
+        "pre_margin_note": (
+            "Use the same first-pass validity and normalized-clause deduplication as production. "
+            "Compare every eligible unordered pair before margin filtering or the per-profile "
+            "cap. Report ties separately; the strict-pair denominator requires nonzero gaps "
+            "under both profiles. This describes fixed rubric weights, not human preferences."
         ),
         "supervision_note": (
             "Counts describe synthetic first-pass labels after the fixed margin and pair cap. "

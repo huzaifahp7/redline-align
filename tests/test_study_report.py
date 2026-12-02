@@ -6,7 +6,11 @@ import pytest
 from redline_align.artifacts import write_json, write_jsonl
 from redline_align.collection import calibration_ids
 from redline_align.data.preferences import build_pairs, calibrate_margin
-from redline_align.data.study_report import collection_report, supervision_summary
+from redline_align.data.study_report import (
+    collection_report,
+    pre_margin_summary,
+    supervision_summary,
+)
 from redline_align.data.study_review import make_packet
 
 
@@ -154,6 +158,69 @@ def test_report_rejects_altered_pair_selection(collection_case):
     path.write_text("\n".join(path.read_text().splitlines()[1:]) + "\n")
     with pytest.raises(ValueError, match="pairs do not reproduce"):
         collection_report(collection_case)
+
+
+def test_pre_margin_reversals_keep_ties_and_exclude_invalid_duplicates(corpus, study):
+    scenario = corpus[0][0]
+    template = next(c for c in corpus[1] if c.scenario_id == scenario.id)
+    assessment = next(a for a in corpus[2] if a.candidate_id == template.id)
+    candidates, scores = [], []
+    for index, (clause, protection, closure) in enumerate(
+        [
+            ("one", 1, 0),
+            ("two", 0, 1),
+            ("three", 1, 0),
+            ("one", 0, 1),
+            ("bad", 2, 2),
+            ("unassessed", 2, 2),
+        ]
+    ):
+        cid = f"c{index}"
+        candidates.append(
+            template.model_copy(
+                update={
+                    "id": cid,
+                    "revision": template.revision.model_copy(update={"replacement_clause": clause}),
+                }
+            )
+        )
+        if index == 5:
+            continue
+        grades = {key: 0 for key in type(assessment.scores).model_fields}
+        grades.update(client_protection=protection, deal_closing=closure)
+        scores.append(
+            assessment.model_copy(
+                update={
+                    "id": f"{cid}-pass-1",
+                    "candidate_id": cid,
+                    "scores": assessment.scores.model_copy(update=grades),
+                    "well_formed": True,
+                    "factual_support": index != 4,
+                    "constraint_checks": [
+                        c.model_copy(update={"status": "pass"})
+                        for c in assessment.constraint_checks
+                    ],
+                }
+            )
+        )
+    assignments = {scenario.id: "train"}
+    report = pre_margin_summary([scenario], candidates, scores, assignments, study)
+    assert report == pre_margin_summary([scenario], candidates[::-1], scores, assignments, study)
+    assert report["train"] == {
+        "valid_distinct_unordered_pairs": 3,
+        "tie_under_at_least_one_profile": 1,
+        "strict_under_both_profiles": 2,
+        "opposite_winners": 2,
+        "same_winner": 0,
+        "contexts_with_eligible_pairs": 1,
+        "contexts_with_strict_pairs": 1,
+        "reversal_contexts": 1,
+        "reversal_fraction_among_strict_pairs": 1.0,
+    }
+    assert report["validation"]["reversal_fraction_among_strict_pairs"] is None
+    # These genuine synthetic direction changes are below the fixed fallback margin.
+    retained, _ = build_pairs([scenario], candidates[:-1], scores, study, 0.20)
+    assert retained == []
 
 
 def test_blind_packet_has_profile_guidance_and_no_ai_choice(collection_case, tmp_path):
