@@ -25,6 +25,7 @@ from redline_align.artifacts import (
 from redline_align.budget import BudgetExceeded, RequestBudget
 from redline_align.config import load_study, load_yaml
 from redline_align.data.preferences import build_pairs, calibrate_margin
+from redline_align.data.scenario_specs import load_specifications
 from redline_align.data.splits import find_near_duplicates
 from redline_align.pilot_report import pilot_report
 from redline_align.pilot_review import write_review_packet
@@ -63,6 +64,7 @@ class PilotConfig(Record):
     price_limits: dict[str, dict[str, float]]
     parameters: dict[str, dict]
     coverage: list[CoverageSlot] = Field(min_length=4, max_length=12)
+    scenario_source: str | None = None
 
     @model_validator(mode="after")
     def balanced_coverage(self) -> "PilotConfig":
@@ -95,10 +97,12 @@ def pilot_plan(config: PilotConfig) -> dict:
         "kind": "pilot",
         "pilot_id": config.pilot_id,
         "scenarios": n,
+        "scenario_requests": 0 if config.scenario_source else n,
+        "scenario_mode": "structured_specification" if config.scenario_source else "generated",
         "candidate_requests": n * 4,
         "assessment_requests": n * 4 * config.assessment_passes,
         "scenario_audit_requests": n,
-        "logical_requests": n * 14,
+        "logical_requests": n * (13 if config.scenario_source else 14),
         "budget_usd": config.budget_usd,
         "max_http_attempts": config.max_http_attempts,
         "study_data": False,
@@ -171,6 +175,17 @@ def run_pilot(
 def _run_locked(
     root, output, config_path, config, study, models, stop_after, workers, progress, factory
 ):
+    specifications = None
+    specification_path = None
+    if config.scenario_source:
+        specification_path = (root / config.scenario_source).resolve()
+        if not specification_path.is_relative_to(root.resolve()):
+            raise ValueError("Scenario specifications must be inside the repository root")
+        specifications = {spec.id: spec for spec in load_specifications(specification_path)}
+        if set(specifications) != {slot.id for slot in config.coverage} or any(
+            specifications[slot.id].issue_family != slot.issue_family for slot in config.coverage
+        ):
+            raise ValueError("Scenario specifications must exactly match the coverage slots")
     input_files = [
         config_path,
         root / "configs/study.yaml",
@@ -179,6 +194,8 @@ def _run_locked(
         *sorted((root / "src/redline_align").rglob("*.py")),
         *[root / name for name in ("pyproject.toml", "uv.lock") if (root / name).exists()],
     ]
+    if specification_path:
+        input_files.append(specification_path)
     hashes = {str(path.relative_to(root)): digest(path.read_text()) for path in input_files}
     fingerprint = digest(hashes)
     manifest_path = output / "manifest.json"
@@ -324,7 +341,29 @@ def _run_locked(
                 return task_id, {"stage": stage, "status": "request_error", "error": str(exc)}
 
         for stage in ("scenarios", "scenario_audits", "candidates", "assessments"):
-            tasks, skipped = _stage_tasks(stage, records, config, root / "prompts")
+            if stage == "scenarios" and specifications is not None:
+                for slot in config.coverage:
+                    sid = f"{config.pilot_id}-{slot.id}"
+                    task_id = f"{config.pilot_id}/scenarios/{sid}"
+                    row = specifications[slot.id].render(sid)
+                    if task_id in state and state[task_id].get("record") != row.model_dump():
+                        raise ValueError("Saved structured scenario differs from its specification")
+                    state.setdefault(
+                        task_id,
+                        {
+                            "stage": stage,
+                            "status": "ok",
+                            "record": row.model_dump(),
+                            "provenance": {
+                                "kind": "deterministic_specification",
+                                "specification_hash": digest(specifications[slot.id]),
+                            },
+                        },
+                    )
+                    records[stage][sid] = row
+                tasks, skipped = [], []
+            else:
+                tasks, skipped = _stage_tasks(stage, records, config, root / "prompts")
             for task_id in skipped:
                 state.setdefault(task_id, {"stage": stage, "status": "skipped_missing_parent"})
             # A fully rejected stage has no futures to persist its skipped tasks.

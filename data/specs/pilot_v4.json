@@ -1,0 +1,1074 @@
+[
+  {
+    "id": "liability-01",
+    "issue_family": "liability",
+    "parties": [
+      {
+        "id": "supplier",
+        "name": "StockHarbor Systems",
+        "role": "supplier"
+      },
+      {
+        "id": "customer",
+        "name": "Larch Outfitters",
+        "role": "customer"
+      }
+    ],
+    "represented_party": "supplier",
+    "background": [
+      "{supplier} provides inventory allocation software to {customer}. Annual subscription fees are USD 120000. The customer worries about lost store sales during inventory synchronization outages; the supplier prices the service independently of customer retail revenue."
+    ],
+    "original_clause": "Supplier liability for any service failure is limited to USD 20000 in total. Service credits are the exclusive remedy.",
+    "counterparty_edit": "Customer requests a USD 1000000 aggregate cap and recovery of lost retail profits in addition to service credits.",
+    "history": "The parties are exchanging initial clause proposals. Neither proposal has been accepted; only the listed hard constraints are mandatory.",
+    "negotiation_stage": "First substantive clause revision",
+    "events": [],
+    "clocks": [],
+    "bounds": [
+      {
+        "id": "cap_range",
+        "minimum": 1,
+        "maximum": 2,
+        "unit": "times annual subscription fees"
+      }
+    ],
+    "choices": [
+      {
+        "id": "cap_choice",
+        "description": "aggregate cap expressed as a multiple of annual subscription fees",
+        "options": [
+          "1.0 times annual subscription fees",
+          "1.5 times annual subscription fees",
+          "2.0 times annual subscription fees"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "HC-01",
+        "obligors": [
+          "supplier"
+        ],
+        "beneficiaries": [
+          "customer"
+        ],
+        "template": "The aggregate cap for all direct damages under this clause must be {cap_range}; select {cap_choice}. No revenue-based or unlimited exception may be added.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-02",
+        "obligors": [
+          "supplier"
+        ],
+        "beneficiaries": [
+          "customer"
+        ],
+        "template": "Customer lost profits and consequential damages are excluded. Proven direct recovery costs remain eligible within the aggregate cap.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-03",
+        "obligors": [
+          "supplier",
+          "customer"
+        ],
+        "beneficiaries": [
+          "supplier",
+          "customer"
+        ],
+        "template": "Any service credit for an incident must be deducted dollar for dollar from direct damages awarded for that same incident. The cap applies to their combined total.",
+        "exception_to": []
+      }
+    ]
+  },
+  {
+    "id": "liability-02",
+    "issue_family": "liability",
+    "parties": [
+      {
+        "id": "supplier",
+        "name": "LedgerBridge Software",
+        "role": "supplier"
+      },
+      {
+        "id": "customer",
+        "name": "Cedar Design Cooperative",
+        "role": "customer"
+      }
+    ],
+    "represented_party": "customer",
+    "background": [
+      "{supplier} supplies invoicing software to {customer}. Customer can restore a corrupted invoice archive using a separate backup contractor. The supplier can reimburse documented restoration expenses but wants a predictable incident budget."
+    ],
+    "original_clause": "Customer must obtain prior written approval for every restoration expense. Supplier has no obligation to reimburse costs without approval.",
+    "counterparty_edit": "Supplier offers reimbursement capped at USD 2000 per incident and requires prior approval even for urgent restoration.",
+    "history": "The parties are exchanging initial clause proposals. Neither proposal has been accepted; only the listed hard constraints are mandatory.",
+    "negotiation_stage": "First substantive clause revision",
+    "events": [
+      {
+        "id": "claim_receipt",
+        "description": "Supplier receives the claim and supporting contractor invoice"
+      }
+    ],
+    "clocks": [
+      {
+        "id": "pay_clock",
+        "amount": 30,
+        "unit": "calendar days",
+        "trigger": "claim_receipt"
+      }
+    ],
+    "bounds": [
+      {
+        "id": "allowance_bound",
+        "minimum": 5000,
+        "maximum": 20000,
+        "unit": "USD per incident"
+      }
+    ],
+    "choices": [
+      {
+        "id": "allowance_choice",
+        "description": "reimbursement ceiling per incident",
+        "options": [
+          "USD 5000",
+          "USD 10000",
+          "USD 20000"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "HC-01",
+        "obligors": [
+          "supplier"
+        ],
+        "beneficiaries": [
+          "customer"
+        ],
+        "template": "Reimburse actual documented third-party restoration expenses caused by a verified supplier software failure, up to one selected ceiling of {allowance_choice}. The ceiling must be {allowance_bound}; it is not a guaranteed payment.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-02",
+        "obligors": [
+          "customer"
+        ],
+        "beneficiaries": [
+          "supplier"
+        ],
+        "template": "Notify Supplier of the software failure before commissioning restoration, but prior approval is not required. No reimbursement is owed for costs unrelated to that failure or already reimbursed from another source.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-03",
+        "obligors": [
+          "supplier"
+        ],
+        "beneficiaries": [
+          "customer"
+        ],
+        "template": "Pay each properly documented reimbursement claim within {pay_clock}. This brief provides no payment stay or dispute-based extension of that deadline.",
+        "exception_to": []
+      }
+    ]
+  },
+  {
+    "id": "liability-03",
+    "issue_family": "liability",
+    "parties": [
+      {
+        "id": "supplier",
+        "name": "DiagramPort Technologies",
+        "role": "supplier"
+      },
+      {
+        "id": "customer",
+        "name": "Birch Engineering Group",
+        "role": "customer"
+      }
+    ],
+    "represented_party": "supplier",
+    "background": [
+      "{supplier} licenses a technical-diagram editor to {customer}. A third-party copyright claim concerning the unmodified editor would require a coordinated defense. Supplier has an in-house litigation coordinator; Customer wants visibility into decisions affecting its operations."
+    ],
+    "original_clause": "Supplier alone controls defense and settlement of claims relating to the software, and Customer must accept every settlement.",
+    "counterparty_edit": "Customer requests control of the defense and an unconditional right to reject any settlement.",
+    "history": "The parties are exchanging initial clause proposals. Neither proposal has been accepted; only the listed hard constraints are mandatory.",
+    "negotiation_stage": "First substantive clause revision",
+    "events": [
+      {
+        "id": "expense_receipt",
+        "description": "Supplier receives documented cooperation expenses"
+      }
+    ],
+    "clocks": [
+      {
+        "id": "reimburse_clock",
+        "amount": 30,
+        "unit": "calendar days",
+        "trigger": "expense_receipt"
+      }
+    ],
+    "bounds": [],
+    "choices": [
+      {
+        "id": "consent_choice",
+        "description": "settlement consent standard",
+        "options": [
+          "Customer consent for every settlement, not to be unreasonably withheld",
+          "Customer consent only when a settlement imposes an obligation, admission, or operational restriction on Customer"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "HC-01",
+        "obligors": [
+          "supplier"
+        ],
+        "beneficiaries": [
+          "customer"
+        ],
+        "template": "Supplier controls and funds defense of third-party copyright claims arising solely from the unmodified licensed editor. Claims caused solely by Customer modifications are outside this duty.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-02",
+        "obligors": [
+          "supplier"
+        ],
+        "beneficiaries": [
+          "customer"
+        ],
+        "template": "No settlement may admit Customer wrongdoing or impose a payment or operational restriction on Customer without its prior written consent. Choose {consent_choice}; either permitted choice retains this minimum protection.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-03",
+        "obligors": [
+          "customer"
+        ],
+        "beneficiaries": [
+          "supplier"
+        ],
+        "template": "Customer must provide relevant claim documents and reasonable cooperation. Supplier reimburses documented reasonable cooperation expenses within {reimburse_clock}.",
+        "exception_to": []
+      }
+    ]
+  },
+  {
+    "id": "termination-01",
+    "issue_family": "termination",
+    "parties": [
+      {
+        "id": "supplier",
+        "name": "ClientCanvas Software",
+        "role": "supplier"
+      },
+      {
+        "id": "customer",
+        "name": "Willow Advisory Partners",
+        "role": "customer"
+      }
+    ],
+    "represented_party": "customer",
+    "background": [
+      "{customer} uses {supplier} for client-project tracking. Customer anticipates reorganizing its consulting teams and values exit flexibility. Supplier schedules support staffing against committed subscriptions. Subscription fees are prepaid monthly."
+    ],
+    "original_clause": "Customer may not terminate for convenience during the initial contract term; prepaid fees are nonrefundable.",
+    "counterparty_edit": "Supplier offers convenience termination with 120 days notice and no refund of prepaid fees.",
+    "history": "The parties are exchanging initial clause proposals. Neither proposal has been accepted; only the listed hard constraints are mandatory.",
+    "negotiation_stage": "First substantive clause revision",
+    "events": [
+      {
+        "id": "effective",
+        "description": "the termination effective date"
+      }
+    ],
+    "clocks": [
+      {
+        "id": "refund_clock",
+        "amount": 20,
+        "unit": "calendar days",
+        "trigger": "effective"
+      },
+      {
+        "id": "export_clock",
+        "amount": 10,
+        "unit": "calendar days",
+        "trigger": "effective"
+      }
+    ],
+    "bounds": [
+      {
+        "id": "notice_bound",
+        "minimum": 30,
+        "maximum": 90,
+        "unit": "calendar days"
+      }
+    ],
+    "choices": [
+      {
+        "id": "notice_choice",
+        "description": "customer convenience-termination notice",
+        "options": [
+          "30 calendar days",
+          "60 calendar days",
+          "90 calendar days"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "HC-01",
+        "obligors": [
+          "customer"
+        ],
+        "beneficiaries": [
+          "supplier"
+        ],
+        "template": "Customer may terminate for convenience by written notice selecting {notice_choice}, measured from Supplier receipt of that notice. The selected period must be {notice_bound}.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-02",
+        "obligors": [
+          "supplier"
+        ],
+        "beneficiaries": [
+          "customer"
+        ],
+        "template": "Refund prepaid subscription fees attributable to days after the termination effective date within {refund_clock}. No additional termination penalty may be charged.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-03",
+        "obligors": [
+          "supplier"
+        ],
+        "beneficiaries": [
+          "customer"
+        ],
+        "template": "Provide a complete CSV export of customer project records within {export_clock}. Continue read-only access until that export is delivered, without additional subscription fees.",
+        "exception_to": []
+      }
+    ]
+  },
+  {
+    "id": "termination-02",
+    "issue_family": "termination",
+    "parties": [
+      {
+        "id": "supplier",
+        "name": "RouteNest Applications",
+        "role": "supplier"
+      },
+      {
+        "id": "customer",
+        "name": "Maple Field Services",
+        "role": "customer"
+      }
+    ],
+    "represented_party": "supplier",
+    "background": [
+      "{supplier} configures field-service routing software for {customer}. Documented implementation labor can remain unrecovered if Customer exits early. The subscription price excludes implementation labor. Both parties want to avoid double recovery of the same expense."
+    ],
+    "original_clause": "On convenience termination Customer owes all remaining annual subscription fees and the entire setup fee.",
+    "counterparty_edit": "Customer requests convenience termination without any setup-cost recovery and repayment of unused prepaid subscription fees.",
+    "history": "The parties are exchanging initial clause proposals. Neither proposal has been accepted; only the listed hard constraints are mandatory.",
+    "negotiation_stage": "First substantive clause revision",
+    "events": [
+      {
+        "id": "effective",
+        "description": "the termination effective date"
+      }
+    ],
+    "clocks": [
+      {
+        "id": "refund_clock",
+        "amount": 30,
+        "unit": "calendar days",
+        "trigger": "effective"
+      }
+    ],
+    "bounds": [
+      {
+        "id": "recovery_bound",
+        "minimum": null,
+        "maximum": 5000,
+        "unit": "USD"
+      }
+    ],
+    "choices": [
+      {
+        "id": "recovery_choice",
+        "description": "maximum recoverable setup-cost allowance",
+        "options": [
+          "USD 1000",
+          "USD 3000",
+          "USD 5000"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "HC-01",
+        "obligors": [
+          "customer"
+        ],
+        "beneficiaries": [
+          "supplier"
+        ],
+        "template": "On convenience termination reimburse only actual documented implementation labor costs that remain unrecovered, subject to the selected ceiling {recovery_choice}. The ceiling is {recovery_bound}, not a minimum payment or a liquidated fee.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-02",
+        "obligors": [
+          "supplier"
+        ],
+        "beneficiaries": [
+          "customer"
+        ],
+        "template": "Subtract every implementation payment already received when calculating unrecovered cost. The same labor cannot be billed separately or counted in another termination charge.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-03",
+        "obligors": [
+          "supplier"
+        ],
+        "beneficiaries": [
+          "customer"
+        ],
+        "template": "Refund all prepaid subscription fees for service days after the termination effective date within {refund_clock}; no remaining-term subscription fee or other termination penalty is owed.",
+        "exception_to": []
+      }
+    ]
+  },
+  {
+    "id": "termination-03",
+    "issue_family": "termination",
+    "parties": [
+      {
+        "id": "supplier",
+        "name": "ArchiveLane Cloud",
+        "role": "supplier"
+      },
+      {
+        "id": "customer",
+        "name": "Elm Museum Network",
+        "role": "customer"
+      }
+    ],
+    "represented_party": "customer",
+    "background": [
+      "{customer} uses {supplier} to catalogue exhibition images. Standard exports already support CSV metadata and original image files; custom transformation is not requested. Customer needs time to verify completeness after moving its catalogue. Supplier wants to release storage capacity after exit."
+    ],
+    "original_clause": "All access ends on termination. Supplier may delete customer records immediately.",
+    "counterparty_edit": "Supplier offers one CSV export and seven days of read-only access after termination.",
+    "history": "The parties are exchanging initial clause proposals. Neither proposal has been accepted; only the listed hard constraints are mandatory.",
+    "negotiation_stage": "First substantive clause revision",
+    "events": [
+      {
+        "id": "effective",
+        "description": "the termination effective date"
+      }
+    ],
+    "clocks": [
+      {
+        "id": "export_clock",
+        "amount": 10,
+        "unit": "calendar days",
+        "trigger": "effective"
+      }
+    ],
+    "bounds": [
+      {
+        "id": "access_bound",
+        "minimum": 30,
+        "maximum": 90,
+        "unit": "calendar days"
+      }
+    ],
+    "choices": [
+      {
+        "id": "access_choice",
+        "description": "post-termination verification-access period",
+        "options": [
+          "30 calendar days",
+          "60 calendar days",
+          "90 calendar days"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "HC-01",
+        "obligors": [
+          "supplier"
+        ],
+        "beneficiaries": [
+          "customer"
+        ],
+        "template": "Deliver all Customer metadata in CSV and all original image files within {export_clock}, at no additional charge.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-02",
+        "obligors": [
+          "supplier"
+        ],
+        "beneficiaries": [
+          "customer"
+        ],
+        "template": "Retain read-only verification access and preserve the exported records for one selected period of {access_choice}, measured from the termination effective date. The selected period must be {access_bound}; export delivery does not shorten it.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-03",
+        "obligors": [
+          "supplier"
+        ],
+        "beneficiaries": [
+          "customer"
+        ],
+        "template": "Delete production copies within 10 calendar days after the selected verification-access period expires. No paid assistance commitment or conversion capability beyond standard CSV and original-file export is implied.",
+        "exception_to": []
+      }
+    ]
+  },
+  {
+    "id": "confidentiality-01",
+    "issue_family": "confidentiality",
+    "parties": [
+      {
+        "id": "supplier",
+        "name": "SensorMosaic Cloud",
+        "role": "supplier"
+      },
+      {
+        "id": "customer",
+        "name": "Pine Fabrication Works",
+        "role": "customer"
+      }
+    ],
+    "represented_party": "supplier",
+    "background": [
+      "{supplier} processes {customer} machine-maintenance readings. Supplier occasionally adds specialist support contractors. Customer wants time to assess a new contractor; Supplier wants support onboarding to remain predictable. No emergency exception is requested."
+    ],
+    "original_clause": "Supplier may disclose customer maintenance data to any contractor without notice or restrictions.",
+    "counterparty_edit": "Customer requests written consent for each new support contractor before access is granted.",
+    "history": "The parties are exchanging initial clause proposals. Neither proposal has been accepted; only the listed hard constraints are mandatory.",
+    "negotiation_stage": "First substantive clause revision",
+    "events": [],
+    "clocks": [],
+    "bounds": [],
+    "choices": [
+      {
+        "id": "notice_choice",
+        "description": "advance notice period for a new contractor",
+        "options": [
+          "5 business days",
+          "10 business days",
+          "15 business days"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "HC-01",
+        "obligors": [
+          "supplier"
+        ],
+        "beneficiaries": [
+          "customer"
+        ],
+        "template": "Before granting a new external support contractor access to Customer maintenance data, identify that contractor and access purpose in a written notice received by Customer at least the selected {notice_choice} before access. Prior consent is not required.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-02",
+        "obligors": [
+          "supplier"
+        ],
+        "beneficiaries": [
+          "customer"
+        ],
+        "template": "Every such contractor must execute a written confidentiality agreement covering the data before receiving access; Supplier remains responsible for the contractor complying with those duties.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-03",
+        "obligors": [
+          "supplier"
+        ],
+        "beneficiaries": [
+          "customer"
+        ],
+        "template": "Contractors may access only the records needed to perform the stated support work and may not use them for advertising, resale, or development of products for other customers.",
+        "exception_to": []
+      }
+    ]
+  },
+  {
+    "id": "confidentiality-02",
+    "issue_family": "confidentiality",
+    "parties": [
+      {
+        "id": "supplier",
+        "name": "ForecastWren Systems",
+        "role": "supplier"
+      },
+      {
+        "id": "customer",
+        "name": "Ash Market Collective",
+        "role": "customer"
+      }
+    ],
+    "represented_party": "customer",
+    "background": [
+      "{customer} provides store-level demand records to {supplier} solely to operate a forecasting dashboard. Data processing for that service is permitted. The parties are negotiating deletion verification after service ends, with a trade-off between a formal certificate and administrative effort."
+    ],
+    "original_clause": "Supplier may retain customer records indefinitely and use them for any internal business purpose.",
+    "counterparty_edit": "Supplier offers deletion of active records after termination, with backups excluded and confirmation only if convenient.",
+    "history": "The parties are exchanging initial clause proposals. Neither proposal has been accepted; only the listed hard constraints are mandatory.",
+    "negotiation_stage": "First substantive clause revision",
+    "events": [
+      {
+        "id": "effective",
+        "description": "the service termination effective date"
+      },
+      {
+        "id": "request_receipt",
+        "description": "Supplier receives the written certificate request after deletion"
+      }
+    ],
+    "clocks": [
+      {
+        "id": "delete_clock",
+        "amount": 30,
+        "unit": "calendar days",
+        "trigger": "effective"
+      },
+      {
+        "id": "certificate_clock",
+        "amount": 5,
+        "unit": "business days",
+        "trigger": "request_receipt"
+      }
+    ],
+    "bounds": [],
+    "choices": [
+      {
+        "id": "certificate_choice",
+        "description": "deletion evidence",
+        "options": [
+          "automatic signed deletion certificate after deletion",
+          "signed deletion certificate on Customer written request after deletion"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "HC-01",
+        "obligors": [
+          "supplier"
+        ],
+        "beneficiaries": [
+          "customer"
+        ],
+        "template": "Use Customer records only to provide the forecasting dashboard to Customer. Resale, advertising use, and training or improving models for other customers are prohibited.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-02",
+        "obligors": [
+          "supplier"
+        ],
+        "beneficiaries": [
+          "customer"
+        ],
+        "template": "Delete all active and backup copies of Customer records within {delete_clock}; no indefinite archival exception is allowed.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-03",
+        "obligors": [
+          "supplier"
+        ],
+        "beneficiaries": [
+          "customer"
+        ],
+        "template": "Provide deletion evidence using one selected mechanism: {certificate_choice}. Any requested certificate is due within {certificate_clock}; the automatic option is due within 5 business days after deletion.",
+        "exception_to": []
+      }
+    ]
+  },
+  {
+    "id": "confidentiality-03",
+    "issue_family": "confidentiality",
+    "parties": [
+      {
+        "id": "supplier",
+        "name": "BeaconDraft Software",
+        "role": "supplier"
+      },
+      {
+        "id": "customer",
+        "name": "Juniper Studio Group",
+        "role": "customer"
+      }
+    ],
+    "represented_party": "supplier",
+    "background": [
+      "{supplier} and {customer} will exchange nonpublic product plans during an integration evaluation. Both will disclose and receive information. Supplier wants its roadmap protected but also receives Customer business plans, creating reciprocal retention and administration duties. No personal data are involved."
+    ],
+    "original_clause": "Each recipient must protect all confidential information forever, regardless of whether it remains secret.",
+    "counterparty_edit": "Customer requests a five-year confidentiality period for ordinary information and continuing protection for trade secrets.",
+    "history": "The parties are exchanging initial clause proposals. Neither proposal has been accepted; only the listed hard constraints are mandatory.",
+    "negotiation_stage": "First substantive clause revision",
+    "events": [],
+    "clocks": [],
+    "bounds": [],
+    "choices": [
+      {
+        "id": "duration_choice",
+        "description": "reciprocal ordinary-information protection period",
+        "options": [
+          "2 years after each disclosure",
+          "3 years after each disclosure",
+          "5 years after each disclosure"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "HC-01",
+        "obligors": [
+          "supplier",
+          "customer"
+        ],
+        "beneficiaries": [
+          "supplier",
+          "customer"
+        ],
+        "template": "Each party is a recipient for information disclosed by the other. Apply the same selected ordinary-information protection period of {duration_choice} to both parties.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-02",
+        "obligors": [
+          "supplier",
+          "customer"
+        ],
+        "beneficiaries": [
+          "supplier",
+          "customer"
+        ],
+        "template": "Trade secrets must remain protected for as long as they qualify as trade secrets, independently of the selected ordinary-information period. Information already public without a breach is excluded.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-03",
+        "obligors": [
+          "supplier",
+          "customer"
+        ],
+        "beneficiaries": [
+          "supplier",
+          "customer"
+        ],
+        "template": "Use received confidential information only to evaluate the integration. Disclosure to staff is limited to those who need it for that evaluation and are bound by confidentiality duties.",
+        "exception_to": []
+      }
+    ]
+  },
+  {
+    "id": "payment-01",
+    "issue_family": "payment",
+    "parties": [
+      {
+        "id": "supplier",
+        "name": "StageBirch Platforms",
+        "role": "supplier"
+      },
+      {
+        "id": "customer",
+        "name": "Alder Event Operations",
+        "role": "customer"
+      }
+    ],
+    "represented_party": "supplier",
+    "background": [
+      "{supplier} licenses a scheduling platform to {customer} for a fixed annual subscription of USD 96000. Customer prefers spreading payments; Supplier values earlier collection. Usage does not change the annual fee."
+    ],
+    "original_clause": "The entire annual fee is payable before service starts.",
+    "counterparty_edit": "Customer requests variable monthly payments based on event attendance, without a minimum annual commitment.",
+    "history": "The parties are exchanging initial clause proposals. Neither proposal has been accepted; only the listed hard constraints are mandatory.",
+    "negotiation_stage": "First substantive clause revision",
+    "events": [
+      {
+        "id": "invoice_receipt",
+        "description": "Customer receives the scheduled invoice"
+      },
+      {
+        "id": "notice_receipt",
+        "description": "Customer receives the written suspension notice after an undisputed payment is overdue"
+      }
+    ],
+    "clocks": [
+      {
+        "id": "due_clock",
+        "amount": 15,
+        "unit": "calendar days",
+        "trigger": "invoice_receipt"
+      },
+      {
+        "id": "cure_clock",
+        "amount": 10,
+        "unit": "calendar days",
+        "trigger": "notice_receipt"
+      }
+    ],
+    "bounds": [],
+    "choices": [
+      {
+        "id": "schedule_choice",
+        "description": "fixed payment schedule",
+        "options": [
+          "twelve equal monthly installments",
+          "four equal quarterly installments",
+          "one annual prepayment"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "HC-01",
+        "obligors": [
+          "customer"
+        ],
+        "beneficiaries": [
+          "supplier"
+        ],
+        "template": "The annual subscription remains USD 96000 regardless of event attendance. Choose {schedule_choice}; installment amounts must total the annual fee.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-02",
+        "obligors": [
+          "customer"
+        ],
+        "beneficiaries": [
+          "supplier"
+        ],
+        "template": "Each scheduled invoice is due within {due_clock}. A dispute over another invoice or another line item does not defer undisputed payment.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-03",
+        "obligors": [
+          "supplier"
+        ],
+        "beneficiaries": [
+          "customer"
+        ],
+        "template": "Late-payment suspension requires written notice identifying unpaid undisputed amounts and a cure period of {cure_clock}. An open dispute alone cannot trigger suspension.",
+        "exception_to": []
+      }
+    ]
+  },
+  {
+    "id": "payment-02",
+    "issue_family": "payment",
+    "parties": [
+      {
+        "id": "supplier",
+        "name": "RosterFinch Integrations",
+        "role": "supplier"
+      },
+      {
+        "id": "customer",
+        "name": "Spruce Learning Centres",
+        "role": "customer"
+      }
+    ],
+    "represented_party": "customer",
+    "background": [
+      "{supplier} is implementing an enrollment-data integration for {customer}. The implementation fee is USD 60000, with half paid at project start and half tied to acceptance. Acceptance testing uses an agreed sample dataset and documented field-mapping checks; the parties can negotiate the testing window."
+    ],
+    "original_clause": "The remaining implementation fee becomes due immediately when Supplier declares the integration deployed.",
+    "counterparty_edit": "Supplier proposes automatic acceptance 24 hours after deployment, even if test results have not been delivered.",
+    "history": "The parties are exchanging initial clause proposals. Neither proposal has been accepted; only the listed hard constraints are mandatory.",
+    "negotiation_stage": "First substantive clause revision",
+    "events": [
+      {
+        "id": "acceptance",
+        "description": "express written acceptance or valid deemed acceptance under the stated testing rule"
+      }
+    ],
+    "clocks": [
+      {
+        "id": "pay_clock",
+        "amount": 15,
+        "unit": "calendar days",
+        "trigger": "acceptance"
+      }
+    ],
+    "bounds": [],
+    "choices": [
+      {
+        "id": "test_choice",
+        "description": "acceptance-testing window",
+        "options": [
+          "5 business days",
+          "10 business days",
+          "15 business days"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "HC-01",
+        "obligors": [
+          "supplier",
+          "customer"
+        ],
+        "beneficiaries": [
+          "supplier",
+          "customer"
+        ],
+        "template": "The selected testing window of {test_choice} starts only when Customer has received both deployment notice and the agreed test dataset with results. Calendar-hour deadlines are prohibited.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-02",
+        "obligors": [
+          "customer"
+        ],
+        "beneficiaries": [
+          "supplier"
+        ],
+        "template": "If Customer gives no written notice of a failed agreed field-mapping check during that window, acceptance is deemed at its end. A timely notice identifying a failed check prevents deemed acceptance until that check passes retesting.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-03",
+        "obligors": [
+          "customer"
+        ],
+        "beneficiaries": [
+          "supplier"
+        ],
+        "template": "The final USD 30000 installment is due within {pay_clock}. Neither deployment alone nor a failed acceptance test triggers this installment. No additional implementation fee is permitted.",
+        "exception_to": []
+      }
+    ]
+  },
+  {
+    "id": "payment-03",
+    "issue_family": "payment",
+    "parties": [
+      {
+        "id": "supplier",
+        "name": "BatchCedar Services",
+        "role": "supplier"
+      },
+      {
+        "id": "customer",
+        "name": "Hazel Print Cooperative",
+        "role": "customer"
+      }
+    ],
+    "represented_party": "supplier",
+    "background": [
+      "{supplier} converts print-job files for {customer}. The subscription includes a fixed volume and additional usage is measured by a shared page counter. Billing errors can be documented against that counter; both parties want predictable handling of a disputed overage without interrupting paid base service."
+    ],
+    "original_clause": "Customer must pay every invoiced amount while any billing dispute is investigated; Supplier may suspend all service immediately for nonpayment.",
+    "counterparty_edit": "Customer requests withholding of every invoice whenever any page-count discrepancy is raised, without a resolution deadline.",
+    "history": "The parties are exchanging initial clause proposals. Neither proposal has been accepted; only the listed hard constraints are mandatory.",
+    "negotiation_stage": "First substantive clause revision",
+    "events": [
+      {
+        "id": "invoice_receipt",
+        "description": "Customer receives the invoice"
+      },
+      {
+        "id": "dispute_receipt",
+        "description": "Supplier receives the written notice identifying the disputed line and page-counter evidence"
+      }
+    ],
+    "clocks": [
+      {
+        "id": "pay_clock",
+        "amount": 20,
+        "unit": "calendar days",
+        "trigger": "invoice_receipt"
+      },
+      {
+        "id": "end_clock",
+        "amount": 30,
+        "unit": "calendar days",
+        "trigger": "dispute_receipt"
+      },
+      {
+        "id": "escalate_clock",
+        "amount": 10,
+        "unit": "calendar days",
+        "trigger": "dispute_receipt"
+      }
+    ],
+    "bounds": [],
+    "choices": [
+      {
+        "id": "interim_choice",
+        "description": "interim treatment of a documented disputed overage",
+        "options": [
+          "Customer pays 50 percent of the disputed line pending resolution",
+          "Customer withholds the entire disputed line pending resolution"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "HC-01",
+        "obligors": [
+          "customer"
+        ],
+        "beneficiaries": [
+          "supplier"
+        ],
+        "template": "Undisputed base fees and undisputed overage portions remain due within {pay_clock}. Only the specifically documented disputed overage line qualifies for interim treatment.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-02",
+        "obligors": [
+          "customer",
+          "supplier"
+        ],
+        "beneficiaries": [
+          "customer",
+          "supplier"
+        ],
+        "template": "Choose {interim_choice}. That interim treatment ends when the parties resolve the dispute or at {end_clock}, whichever occurs first; any remaining invoiced balance is then due, with refunds later if the invoice is corrected.",
+        "exception_to": []
+      },
+      {
+        "id": "HC-03",
+        "obligors": [
+          "customer",
+          "supplier"
+        ],
+        "beneficiaries": [
+          "customer",
+          "supplier"
+        ],
+        "template": "An unresolved dispute must be escalated to each party business lead at {escalate_clock}. This escalation never extends the interim-payment deadline. Supplier may not suspend base service solely over the disputed overage before that deadline.",
+        "exception_to": []
+      }
+    ]
+  }
+]

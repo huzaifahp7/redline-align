@@ -1,0 +1,16 @@
+schema_version: 1
+authorized_date: '2026-12-01'
+timezone: America/Los_Angeles
+scope: Remaining work after the user's USD 100 authorization; earlier pilot spending excluded.
+total_limit_usd: 100
+allocations_usd:
+  structured_pilot: 5
+  study_data: 25
+  policy_evaluation: 30
+  gpu: 30
+  reserve: 10
+notes:
+  - Each paid stage must have a durable ledger and explicit request/cost ceilings.
+  - Allocations are ceilings, not spending targets; their sum must not exceed the total.
+  - GPU access and charges require a supplied runtime; no rental has been started here.
+  - Reported cost and conservative unknown-cost reservations remain separate.

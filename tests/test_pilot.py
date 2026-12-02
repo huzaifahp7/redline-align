@@ -278,3 +278,33 @@ def test_http_402_recovery_preserves_raw_attempts_and_reuses_scenarios(
     assert (output / "scenarios.jsonl").read_bytes() == scenarios_before
     for path, value in raw_before.items():
         assert path.read_bytes() == value
+
+
+def test_structured_pilot_avoids_generation_and_freezes_specs(root, tmp_path, corpus, monkeypatch):
+    config_path = pilot_root(root, tmp_path)
+    config = load_yaml(config_path)
+    config["scenario_source"] = "data/specs/test.json"
+    specs = json.loads((root / "data/specs/pilot_v4.json").read_text())[::3]
+    spec_path = tmp_path / config["scenario_source"]
+    spec_path.parent.mkdir(parents=True)
+    spec_path.write_text(json.dumps(specs))
+    config_path.write_text(yaml.safe_dump(config))
+    assert pilot_plan(PilotConfig.model_validate(config))["logical_requests"] == 52
+    models = load_yaml(tmp_path / "configs/models.yaml")
+    factory, calls = fake_client_factory(corpus, models, monkeypatch)
+    output = tmp_path / "runs/structured"
+    result = run_pilot(
+        tmp_path, output, config_path, stop_after="candidates", client_factory=factory
+    )
+    assert len(calls) == 20  # Four audits, sixteen candidates, no scenario API requests.
+    assert result["scenarios"] == 4
+    assert result["candidates"] == 16
+    assert not any(c["messages"][0]["content"].startswith("Construct") for c in calls)
+    assert (output / "snapshot/data/specs/test.json").read_bytes() == spec_path.read_bytes()
+    run_pilot(tmp_path, output, config_path, stop_after="candidates", client_factory=factory)
+    assert len(calls) == 20
+    specs[0]["background"].append("New binding background must not enter a resumed run.")
+    spec_path.write_text(json.dumps(specs))
+    with pytest.raises(ValueError, match="changed"):
+        run_pilot(tmp_path, output, config_path, client_factory=factory)
+    assert len(calls) == 20

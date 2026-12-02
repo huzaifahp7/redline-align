@@ -21,6 +21,7 @@ unfrozen pending pilot and data checks.
 
 | Version | Date | Change | Available outcome information |
 | --- | --- | --- | --- |
+| Pilot v4 | 2026-12-01 | Prospectively test canonical structured briefs while keeping weights, model roles, and scoring/audit prompts fixed; retain unresolved v3 reviews | All v2/v3 development results and both authors' v3 scenario labels; no v4 outcomes or trained policies |
 | Author review 03 clarification | 2026-12-01 | Record explicit confirmation that Alex reviewed separately without seeing Huzaifa's labels or discussing the cases beforehand; preserve original snapshots | Both authors' original labels and comparison already recorded; no label changes or consensus decisions |
 | Author review 03 | 2026-12-01 | Preserve Alex's 12 labels, compare both authors, verify S11 source integrity, and prepare an unblinded adjudication worksheet without assigning consensus | Two full v3 author submissions and saved AI judgments; Alex reports no AI/private-map exposure, exposure to the other author's labels unspecified; no candidate-ranking review |
 | Author review 02 | 2026-12-01 | Archive all 12 v3 scenario labels and explicit reviewer correction; keep coherence disagreements and feasibility uncertainties unresolved | Huzaifa's independent annotation as explicitly reported; saved v3 AI judgments and prior aggregate findings; no Alex v3 labels or candidate-ranking review |
