@@ -10,6 +10,27 @@ below. No repeat of that same fixture smoke is needed. Main-study execution stil
 requires reviewed data, qualification of actual completion lengths, and either a
 BF16 GPU smoke or a prospective shared FP16 amendment before the six matched jobs.
 
+## Measure actual completion lengths
+
+After candidate generation, use the pinned training environment and the cached
+public tokenizer to measure all three profile views without loading Qwen weights:
+
+```bash
+PYTHONPATH=src HF_HOME=.cache/huggingface HF_HUB_DISABLE_IMPLICIT_TOKEN=1 \
+  .venv-training/bin/python -m redline_align.training.sizing \
+  --collection runs/study-v4-refill \
+  --output runs/study-v4-refill/candidate-lengths.private.json
+```
+
+This is an offline diagnostic of raw candidates before validity, margin and
+human review. It rejects test candidates, retains all measured views, and reports
+any-profile overlength cases without changing data. The exact pinned TRL
+transformation is shared with training. A fixture integration check matched all
+144 measured view/completion lengths against the training-view length checker.
+The reviewed bundle's common filter remains authoritative. Neither token counts
+nor the earlier short-completion smoke establish memory fit for actual long
+completions; use these measurements to prepare the next GPU qualification.
+
 ## GPU engineering check notebooks
 
 Open `notebooks/RedlineAlign_L4_smoke.ipynb` in Colab, select L4, and run its three
