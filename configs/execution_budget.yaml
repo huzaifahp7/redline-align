@@ -8,9 +8,11 @@ allocations_usd:
   study_data: 25
   policy_evaluation: 30
   gpu: 30
-  reserve: 10
+  measurement_diagnostic: 5
+  reserve: 5
 notes:
   - Each paid stage must have a durable ledger and explicit request/cost ceilings.
   - Allocations are ceilings, not spending targets; their sum must not exceed the total.
   - GPU access and charges require a supplied runtime; no rental has been started here.
   - Reported cost and conservative unknown-cost reservations remain separate.
+  - Measurement v1 uses USD 5 from the original reserve; the total allowance is unchanged.
