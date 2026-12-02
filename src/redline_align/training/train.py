@@ -18,6 +18,7 @@ from redline_align.training.runtime import (
     make_trainer,
     smoke_code_hashes,
 )
+from redline_align.training.tokenization import assert_smoke_covers_rows
 
 
 def train_job(
@@ -101,6 +102,7 @@ def train_job(
         rows = [json.loads(line) for line in (bundle / job["data_file"]).read_text().splitlines()]
         if len(rows) != job["rows"]:
             raise ValueError("Training row count changed")
+        assert_smoke_covers_rows(rows, tokenizer, smoke.get("fixture_token_lengths", []))
         trainer = make_trainer(model, tokenizer, rows, settings, output, job["seed"], cuda=True)
         before = adapter_digest(trainer.model)
         started = time.monotonic()

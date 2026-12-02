@@ -41,3 +41,26 @@ def validate_lengths(rows: list[dict], tokenizer, maximum: int) -> list[dict]:
             raise ValueError(f"Empty/overlength frozen pair: {row.get('pair_id', index)} {sizes}")
         result.append({"pair_id": row.get("pair_id", str(index)), **sizes})
     return result
+
+
+def assert_smoke_covers_rows(rows: list[dict], tokenizer, fixture_lengths: list[dict]) -> None:
+    """Require a tested shape at least as large in prompt and both completion dimensions."""
+    if not fixture_lengths or any(
+        type(row.get(key)) is not int or row[key] <= 0
+        for row in fixture_lengths
+        for key in ("prompt", "chosen", "rejected")
+    ):
+        raise ValueError("GPU smoke report must contain positive observed fixture token lengths")
+    for index, row in enumerate(rows):
+        encoded = encode_pair(row, tokenizer)
+        prompt = len(encoded["prompt_input_ids"])
+        completion = max(len(encoded[f"{key}_input_ids"]) for key in ("chosen", "rejected"))
+        if not any(
+            prompt <= fixture["prompt"]
+            and completion <= min(fixture["chosen"], fixture["rejected"])
+            for fixture in fixture_lengths
+        ):
+            raise ValueError(
+                f"GPU smoke does not cover frozen pair {row.get('pair_id', index)}: "
+                f"prompt={prompt}, completion={completion}; run the workload-sized smoke first"
+            )

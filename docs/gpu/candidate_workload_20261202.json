@@ -1,0 +1,38 @@
+{
+  "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "candidate_sizing_sha256": "a101e15f5927f2d7bec02a2b240cc81bdcddf18215208c7fad4396534a62c2b1",
+  "contains_study_text": false,
+  "covered_candidate_profile_views": 2037,
+  "data_distributions": {
+    "completion_tokens": {
+      "max": 480,
+      "median": 261.0,
+      "min": 142,
+      "p95": 349.39999999999964
+    },
+    "prompt_tokens": {
+      "max": 1496,
+      "median": 936.0,
+      "min": 730,
+      "p95": 1249.0
+    },
+    "total_tokens": {
+      "max": 1863,
+      "median": 1199.0,
+      "min": 911,
+      "p95": 1575.9999999999982
+    }
+  },
+  "data_max_sequence_length": 3072,
+  "fixture_rows": 20,
+  "gpu_passed": false,
+  "kind": "engineering_workload_envelope",
+  "no_raw_candidate_overlength": true,
+  "observed_fixture_lengths": {
+    "chosen": 518,
+    "prompt": 1539,
+    "rejected": 513
+  },
+  "requested_completion_tokens": 512,
+  "requested_prompt_tokens": 1536
+}

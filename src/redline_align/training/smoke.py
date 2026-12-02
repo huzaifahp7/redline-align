@@ -43,6 +43,44 @@ def fixture_rows(n: int = 20) -> list[dict]:
     ]
 
 
+def memory_fixture_rows(tokenizer, maximum: int, *, prompt_tokens=None, completion_tokens=None):
+    """Build synthetic shapes without including study text, labels or trained adapters."""
+    from redline_align.training.tokenization import encode_pair, sequence_length
+
+    if (prompt_tokens is None) != (completion_tokens is None):
+        raise ValueError("Specify both prompt and completion token targets")
+    if prompt_tokens is not None and (
+        type(prompt_tokens) is not int
+        or type(completion_tokens) is not int
+        or min(prompt_tokens, completion_tokens) <= 0
+        or prompt_tokens + completion_tokens + 64 > maximum
+    ):
+        raise ValueError("Positive workload targets must leave padding below the sequence limit")
+    rows = fixture_rows()
+    first = rows[0]
+    filler = " Background fact: this is a synthetic memory test."
+    if prompt_tokens is None:
+        length = sequence_length(tokenizer)
+        while length(first["prompt"], first["chosen"]) < 2900:
+            first["prompt"][0]["content"] += filler
+    else:
+        for key in ("chosen", "rejected"):
+            while len(encode_pair(first, tokenizer)[f"{key}_input_ids"]) < completion_tokens:
+                first[key][0]["content"] += " This sentence is synthetic workload padding."
+        while len(encode_pair(first, tokenizer)["prompt_input_ids"]) < prompt_tokens:
+            first["prompt"][0]["content"] += filler
+    for row in rows[1:]:
+        for key in ("prompt", "chosen", "rejected"):
+            row[key][0]["content"] = first[key][0]["content"]
+    encoded = encode_pair(first, tokenizer)
+    if any(
+        len(encoded["prompt_input_ids"]) + len(encoded[f"{key}_input_ids"]) > maximum
+        for key in ("chosen", "rejected")
+    ):
+        raise ValueError("Synthetic workload exceeds the configured sequence limit")
+    return rows
+
+
 def tiny_model():
     from tokenizers import Tokenizer
     from tokenizers.models import WordLevel
@@ -99,7 +137,15 @@ def tiny_model():
     return model, tokenizer
 
 
-def run_smoke(root: Path, output: Path, *, tiny: bool, compute_dtype: str | None = None) -> dict:
+def run_smoke(
+    root: Path,
+    output: Path,
+    *,
+    tiny: bool,
+    compute_dtype: str | None = None,
+    prompt_tokens: int | None = None,
+    completion_tokens: int | None = None,
+) -> dict:
     import torch
     from peft import PeftModel
     from transformers import TrainerCallback, set_seed
@@ -116,6 +162,8 @@ def run_smoke(root: Path, output: Path, *, tiny: bool, compute_dtype: str | None
             "quantization": {**settings["quantization"], "compute_dtype": compute_dtype},
         }
     if tiny:
+        if prompt_tokens is not None or completion_tokens is not None:
+            raise ValueError("Workload envelope targets are for the GPU smoke test")
         settings = {**settings, "max_sequence_length": 256, "gradient_checkpointing": False}
     environment = check_environment(
         cuda=not tiny, compute_dtype=settings["quantization"]["compute_dtype"]
@@ -128,24 +176,26 @@ def run_smoke(root: Path, output: Path, *, tiny: bool, compute_dtype: str | None
         "environment": environment,
         "settings": settings,
         "code_sha256": smoke_code_hashes(root),
+        "workload_targets": {
+            "prompt_tokens": prompt_tokens,
+            "completion_tokens": completion_tokens,
+        },
     }
     write_json(output / "attempt.json", attempt)
     print(json.dumps({"stage": "starting", **attempt}), flush=True)
     started = time.monotonic()
     set_seed(17)
     model, tokenizer = tiny_model() if tiny else load_base(settings)
-    rows = fixture_rows()
-    if not tiny:
-        # Also exercise a near-budget prompt; short fixtures alone do not establish L4 fit.
-        from redline_align.training.tokenization import sequence_length
-
-        length = sequence_length(tokenizer)
-        long_row = rows[0]
-        while length(long_row["prompt"], long_row["chosen"]) < 2900:
-            long_row["prompt"][0]["content"] += " Background fact: this is a synthetic memory test."
-        # Every sampled batch exercises the long input, independent of sampler order.
-        for row in rows[1:]:
-            row["prompt"][0]["content"] = long_row["prompt"][0]["content"]
+    rows = (
+        fixture_rows()
+        if tiny
+        else memory_fixture_rows(
+            tokenizer,
+            settings["max_sequence_length"],
+            prompt_tokens=prompt_tokens,
+            completion_tokens=completion_tokens,
+        )
+    )
     trainer = make_trainer(
         model, tokenizer, rows, settings, output / "trainer", 17, cuda=not tiny, smoke=True
     )
@@ -239,6 +289,7 @@ def run_smoke(root: Path, output: Path, *, tiny: bool, compute_dtype: str | None
         "save_reload_matches": True,
         "tokenization_matches_trainer": True,
         "fixture_token_lengths": lengths,
+        "workload_targets": attempt["workload_targets"],
         "elapsed_seconds": time.monotonic() - started,
         "peak_cuda_memory_bytes": torch.cuda.max_memory_allocated() if not tiny else None,
         "settings": settings,
@@ -258,6 +309,8 @@ def main():
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--tiny", action="store_true")
+    parser.add_argument("--prompt-tokens", type=int)
+    parser.add_argument("--completion-tokens", type=int)
     parser.add_argument(
         "--compute-dtype",
         choices=("bfloat16", "float16"),
@@ -269,6 +322,8 @@ def main():
         args.output.resolve(),
         tiny=args.tiny,
         compute_dtype=args.compute_dtype,
+        prompt_tokens=args.prompt_tokens,
+        completion_tokens=args.completion_tokens,
     )
     print({key: report[key] for key in ("status", "mode", "steps", "loss", "elapsed_seconds")})
 

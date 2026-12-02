@@ -10,10 +10,21 @@ from pathlib import Path
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--t4", action="store_true", help="Build a separate FP16 engineering trial")
+    parser.add_argument("--prompt-tokens", type=int)
+    parser.add_argument("--completion-tokens", type=int)
     args = parser.parse_args()
+    workload = args.prompt_tokens is not None or args.completion_tokens is not None
+    if workload and (
+        args.prompt_tokens is None
+        or args.completion_tokens is None
+        or min(args.prompt_tokens, args.completion_tokens) <= 0
+    ):
+        parser.error("Provide both positive prompt and completion targets")
     gpu = "T4" if args.t4 else "L4"
     dtype = "float16" if args.t4 else "bfloat16"
     stem = "redline-align-colab-t4-source" if args.t4 else "redline-align-colab-source"
+    if workload:
+        stem += f"-p{args.prompt_tokens}-c{args.completion_tokens}"
     root = Path(__file__).resolve().parents[1]
     output = root / "dist"
     output.mkdir(exist_ok=True)
@@ -36,9 +47,10 @@ def main():
     checked_paths = [
         "configs/training.yaml",
         "training/requirements.txt",
-        "src/redline_align/training/runtime.py",
-        "src/redline_align/training/smoke.py",
-        "src/redline_align/training/tokenization.py",
+        *[
+            str(p.relative_to(root))
+            for p in sorted((root / "src/redline_align/training").glob("*.py"))
+        ],
     ]
     checked_hashes = {
         name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in checked_paths
@@ -224,6 +236,35 @@ No study dataset is included in this upload.
             ]
         )
     notebook_name = f"RedlineAlign_{gpu}_smoke.ipynb"
+    if workload:
+        notebook_name = f"RedlineAlign_{gpu}_workload_smoke.ipynb"
+        for entry in cells:
+            content = "".join(entry["source"])
+            content = content.replace("redline-align-colab-source.zip", source.name)
+            content = content.replace("near-budget memory", "candidate-sized memory")
+            content = content.replace(f"{gpu.lower()}-smoke-", f"{gpu.lower()}-workload-smoke-")
+            content = content.replace(
+                '"--output", str(RUN)',
+                f'"--output", str(RUN), "--prompt-tokens", "{args.prompt_tokens}", '
+                f'"--completion-tokens", "{args.completion_tokens}"',
+            )
+            content = content.replace(
+                'files.download(str(RUN / "smoke_report.json"))',
+                'DOWNLOAD_REPORT = PROJECT / (RUN.name + "-report.json")\n'
+                'shutil.copyfile(RUN / "smoke_report.json", DOWNLOAD_REPORT)\n'
+                "files.download(str(DOWNLOAD_REPORT))",
+            )
+            content = content.replace(
+                "Return `smoke_report.json` in chat.",
+                "Return the downloaded `*-workload-smoke-*-report.json` in chat.",
+            )
+            entry["source"] = content.splitlines(keepends=True)
+        cells[0]["source"].append(
+            f"\nThis separate workload check targets at least {args.prompt_tokens} prompt tokens "
+            f"and {args.completion_tokens} tokens in EACH completion. It uses synthetic padding, "
+            "contains no study examples, and reports actual token lengths. Return its newly "
+            "named workload report. It retains all reference, update and reload checks.\n"
+        )
     notebook["metadata"]["colab"]["name"] = notebook_name
     path = root / "notebooks" / notebook_name
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -232,7 +273,8 @@ No study dataset is included in this upload.
     # Distinct download names make old local copies distinguishable from this packet.
     versioned_source = output / f"{stem}-{checksum[:12]}.zip"
     versioned_source.write_bytes(source.read_bytes())
-    versioned_notebook = output / f"RedlineAlign_{gpu}_smoke_{checksum[:12]}.ipynb"
+    variant = f"_p{args.prompt_tokens}_c{args.completion_tokens}" if workload else ""
+    versioned_notebook = output / f"{path.stem}{variant}_{checksum[:12]}.ipynb"
     versioned_notebook.write_text(
         json.dumps(notebook, indent=2)
         .replace(source.name, versioned_source.name)

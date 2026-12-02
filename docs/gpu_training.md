@@ -31,6 +31,42 @@ The reviewed bundle's common filter remains authoritative. Neither token counts
 nor the earlier short-completion smoke establish memory fit for actual long
 completions; use these measurements to prepare the next GPU qualification.
 
+### Observed study workload and the next engineering check
+
+The completed candidate batch contains 679 parsed responses (one of 680 requested
+responses failed schema validation). All 2,037 candidate/profile views fit the
+3,072-token rule. Maximum observed lengths are 1,496 prompt tokens, 480 completion
+tokens, and 1,863 total tokens. No source text, grade, or preference label is altered
+by this measurement. The tokenizer and chat-template hashes match the original
+GPU check. Full details are in `runs/study-v4-refill/candidate-lengths.private.json`.
+
+The next synthetic workload check targets at least 1,536 prompt tokens and 512
+tokens in **each** completion. The pinned tokenizer produces 1,539/518/513 tokens
+for prompt/chosen/rejected across every one of twenty fixtures. These dimensions
+cover all observed candidate/profile views; this is a token-shape check, not a GPU
+pass. See `docs/gpu/candidate_workload_20261202.json`. No study text or labels enter
+the source ZIP or synthetic workload. All original reference, state, update and
+reload checks remain required. The updated tiny CPU smoke passes those checks.
+
+```bash
+python scripts/package_colab.py --t4 --prompt-tokens 1536 --completion-tokens 512
+# For L4/A100 BF16, omit --t4 and keep the same workload targets.
+```
+
+Use the separately named workload notebook and its matching, hash-named ZIP.
+Uploads with Colab's `(1)`/`(2)` filename suffix still work because the bytes are
+verified. The notebook now checks every installed training source file and
+downloads a timestamped workload report. The source/config remains credential-free.
+The T4 command is still an explicit FP16 engineering override; the study remains
+BF16 until a shared precision choice is recorded before the six matched jobs.
+
+The study runner now checks that a successful smoke includes a single measured
+fixture shape covering each frozen row's prompt and both completion branches.
+A long-prompt/short-completion report alone cannot qualify longer completions;
+separate maxima from incompatible fixture shapes cannot be combined. This guard
+requires a new workload check when needed, never truncation or deletion to fit an
+old smoke report. Actual GPU qualification remains pending.
+
 ## GPU engineering check notebooks
 
 Open `notebooks/RedlineAlign_L4_smoke.ipynb` in Colab, select L4, and run its three
@@ -200,8 +236,8 @@ PYTHONPATH=src TOKENIZERS_PARALLELISM=false .venv-training/bin/python \
 
 The user returned `smoke_report.json` and the matching console transcript on
 2026-12-02. The report records `status: passed` for Qwen3-4B on Tesla T4 with the
-explicit FP16 engineering override. All four code/dependency hashes match both
-the current runtime and source ZIP `bb5bc6c938fd1b10dbf23f712dda85bc27590aa0b48a6ea8c2ef4fa4e97e050a`.
+explicit FP16 engineering override. All four code/dependency hashes match the
+tested runtime snapshot and source ZIP `bb5bc6c938fd1b10dbf23f712dda85bc27590aa0b48a6ea8c2ef4fa4e97e050a`.
 Package versions and the Python 3.12.10 runtime match the pinned environment.
 Every training setting matches the study config except the explicit FP16 override.
 
