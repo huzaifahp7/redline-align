@@ -21,6 +21,7 @@ unfrozen pending pilot and data checks.
 
 | Version | Date | Change | Available outcome information |
 | --- | --- | --- | --- |
+| Author review 04 | 2026-12-01 | Preserve both separate v4-R2 reviews (C, A valid, B uncertain, preferences skipped); distinguish Alex's conditional prediction after an edit from an observed ranking | Original v4 data and two human submissions; no repaired-case labels or main-study policy outcomes; original AI labels remain unchanged |
 | Main collection plan | 2026-12-01 | Keep all six DPO jobs, pin training runtime/base revision, prospectively declare generated structured scenarios and bounded pre-label screening; retain gate and 30-context test design | All v4 pilot outcomes and a successful tiny CPU engineering test; no main-study labels or trained study policies |
 | Pilot v4 | 2026-12-01 | Prospectively test canonical structured briefs while keeping weights, model roles, and scoring/audit prompts fixed; retain unresolved v3 reviews | All v2/v3 development results and both authors' v3 scenario labels; no v4 outcomes or trained policies |
 | Author review 03 clarification | 2026-12-01 | Record explicit confirmation that Alex reviewed separately without seeing Huzaifa's labels or discussing the cases beforehand; preserve original snapshots | Both authors' original labels and comparison already recorded; no label changes or consensus decisions |

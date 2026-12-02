@@ -17,6 +17,11 @@ They match on 9/12 coherence labels and 9/12 feasibility labels. Five scenarios
 need author adjudication; three others share a coherent label from both authors
 but were flagged by the automated audit. Candidate-ranking review remains pending.
 
+Both authors' [v4-R2 candidate reviews](docs/annotation_review_04.md) are recorded:
+scenario coherent, A valid, B uncertain, and both profile rankings skipped.
+The predicted reversal after clarifying B remains a hypothesis. Three v4 packet
+items and the main-study human audits remain pending.
+
 ## Setup
 
 Use Python 3.12 and [uv](https://docs.astral.sh/uv/). From the repository root:

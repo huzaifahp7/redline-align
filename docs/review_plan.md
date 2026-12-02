@@ -31,6 +31,12 @@ confirmed that Alex had neither seen Huzaifa's labels nor discussed the cases
 with him before submission. This reported separate review is preserved as an
 explicit clarification. Candidate validity/ranking reviews remain pending.
 
+Subsequently, both authors independently submitted pilot-v4 R2 candidate reviews,
+reporting separate review and no individual AI-verdict exposure. Both label the
+scenario C, A valid, B uncertain, and both preferences SKIP. See
+`docs/annotation_review_04.md`. These provide a validity-interpretation diagnostic,
+not an observed profile reversal. V4 R1/R3/R4 and the main-study audits remain pending.
+
 ## Review order
 
 1. **Data coherence and validity.** Both authors' v3 scenario labels are recorded.

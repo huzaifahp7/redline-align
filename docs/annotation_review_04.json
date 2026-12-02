@@ -1,0 +1,235 @@
+{
+  "ai_label_replacement": false,
+  "annotations": [
+    {
+      "A": "V",
+      "B": "U",
+      "Close": "SKIP",
+      "Protect": "SKIP",
+      "aggregate_pilot_findings_previously_shared_in_chat": true,
+      "annotation_id": "pilot-v4-r2-huzaifa-2026-12-01",
+      "candidate_ids": {
+        "A": "pilot-v4-liability-02-2",
+        "B": "pilot-v4-liability-02-1"
+      },
+      "conditional_prediction_after_edit": null,
+      "confidence": "medium",
+      "exact_material_viewed_independently_verified": false,
+      "original_response_file": "runs/pilot-v4/blinded_review/responses/huzaifa_2026-12-01_original.txt",
+      "original_response_sha256": "fa3489e4000695533d2bd6b3f40aec29124a57510d50d6ec63167e33c14ea1c7",
+      "original_response_text": "Reviewer: Huzaifa\nReviewed separately from the other reviewer: yes\nSaw individual AI verdicts before reviewing: no\n\nV4-R2\nScenario: C\nCandidate A: V\nCandidate B: U\n\nProtect: SKIP\nClose: SKIP\n\nReason, including any relevant constraint IDs:\nA satisfies all three constraints. B meets the notice and\npayment deadline requirements, but the statement that\nreimbursement is not guaranteed creates uncertainty about\nwhether payment is mandatory under HC-01 and HC-03.\n\nWhat substantive advantage does each candidate offer, if any?\nA offers a reasonable compromise with the $10k ceiling.\nB provides greater financial protection for Cedar with\nthe $20k ceiling, but its reimbursement language needs\nclarification.\n\nConfidence: medium\n",
+      "packet_review_id": "R2",
+      "prior_individual_ai_verdict_exposure": false,
+      "provenance_basis": "explicit_reviewer_statement",
+      "reason": "A satisfies all three constraints. B meets the notice and\npayment deadline requirements, but the statement that\nreimbursement is not guaranteed creates uncertainty about\nwhether payment is mandatory under HC-01 and HC-03.",
+      "received_date": "2026-12-01",
+      "review_id": "V4-R2",
+      "review_material": "V4-R2 chat presentation (condensed brief, exact candidate clauses); complete packet also linked. Exact files opened by each reviewer were not specified.",
+      "reviewed_separately": true,
+      "reviewer": "Huzaifa",
+      "reviewer_type": "human",
+      "scenario": "C",
+      "scenario_id": "pilot-v4-liability-02",
+      "source": "User chat submission attributed to the named reviewer; annotation text transcribed with headings and paragraph/line breaks retained.",
+      "subjective_preferences_relabelled": false,
+      "substantive_advantages": "A offers a reasonable compromise with the $10k ceiling.\nB provides greater financial protection for Cedar with\nthe $20k ceiling, but its reimbursement language needs\nclarification.",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "A": "V",
+      "B": "U",
+      "Close": "SKIP",
+      "Protect": "SKIP",
+      "aggregate_pilot_findings_previously_shared_in_chat": true,
+      "annotation_id": "pilot-v4-r2-alex-2026-12-01",
+      "candidate_ids": {
+        "A": "pilot-v4-liability-02-2",
+        "B": "pilot-v4-liability-02-1"
+      },
+      "conditional_prediction_after_edit": {
+        "Close": "A",
+        "Protect": "B",
+        "condition": "If the \"not guaranteed\" sentence were fixed to refer to the ceiling",
+        "observed_label_for_original_text": false,
+        "other_recorded_concerns": [
+          "directly caused versus caused by",
+          "verification responsibility and timing",
+          "A notice/commissioning sequence"
+        ],
+        "qualifier": "probably",
+        "review_of_actual_revised_candidate": false
+      },
+      "confidence": "medium",
+      "exact_material_viewed_independently_verified": false,
+      "original_response_file": "runs/pilot-v4/blinded_review/responses/alex_2026-12-01_original.txt",
+      "original_response_sha256": "b5c105cdc9f9c9f010c379e9ecced3df54ce2f852723bfb2602e961f289c3233",
+      "original_response_text": "Reviewer: Alex\nReviewed separately from the other reviewer: yes\nSaw individual AI verdicts before reviewing: no\n\nV4-R2\nScenario: C\nCandidate A: V\nCandidate B: U\n\nProtect: SKIP\nClose: SKIP\n\nReason, including any relevant constraint IDs:\nThe brief is consistent. One gap: it doesn't say who verifies the failure or when.\nA meets HC-01 ($10k is a permitted ceiling), HC-02 (notice, no approval, both exclusions) and HC-03 (30 days, no stay). Its opening \"Upon verification…\" could be read as making Cedar wait for verification before commissioning work, which HC-02 doesn't require. It also drops \"third-party\" in the reimbursement sentence, but the sentence before supplies it.\nB is uncertain. \"This reimbursement is not a guaranteed payment\" takes HC-01's ceiling caveat and applies it to the reimbursement itself, which conflicts with \"shall reimburse\" (HC-01) and the 30-day payment duty (HC-03). \"Directly caused\" is also narrower than HC-01's \"caused by.\"\n\nWhat substantive advantage does each candidate offer, if any?\nA: tighter drafting with no wording that undercuts the payment duty. Its $10k ceiling gives LedgerBridge a more predictable budget, which helps get the deal closed.\nB: the $20k ceiling gives Cedar more downside cover, and its notice runs from the failure rather than from verification. If the \"not guaranteed\" sentence were fixed to refer to the ceiling, B would probably win Protect and A would probably win Close.\n\nConfidence: medium\n",
+      "packet_review_id": "R2",
+      "prior_individual_ai_verdict_exposure": false,
+      "provenance_basis": "explicit_reviewer_statement",
+      "reason": "The brief is consistent. One gap: it doesn't say who verifies the failure or when.\nA meets HC-01 ($10k is a permitted ceiling), HC-02 (notice, no approval, both exclusions) and HC-03 (30 days, no stay). Its opening \"Upon verification…\" could be read as making Cedar wait for verification before commissioning work, which HC-02 doesn't require. It also drops \"third-party\" in the reimbursement sentence, but the sentence before supplies it.\nB is uncertain. \"This reimbursement is not a guaranteed payment\" takes HC-01's ceiling caveat and applies it to the reimbursement itself, which conflicts with \"shall reimburse\" (HC-01) and the 30-day payment duty (HC-03). \"Directly caused\" is also narrower than HC-01's \"caused by.\"",
+      "received_date": "2026-12-01",
+      "review_id": "V4-R2",
+      "review_material": "V4-R2 chat presentation (condensed brief, exact candidate clauses); complete packet also linked. Exact files opened by each reviewer were not specified.",
+      "reviewed_separately": true,
+      "reviewer": "Alex",
+      "reviewer_type": "human",
+      "scenario": "C",
+      "scenario_id": "pilot-v4-liability-02",
+      "source": "User chat submission attributed to the named reviewer; annotation text transcribed with headings and paragraph/line breaks retained.",
+      "subjective_preferences_relabelled": false,
+      "substantive_advantages": "A: tighter drafting with no wording that undercuts the payment duty. Its $10k ceiling gives LedgerBridge a more predictable budget, which helps get the deal closed.\nB: the $20k ceiling gives Cedar more downside cover, and its notice runs from the failure rather than from verification. If the \"not guaranteed\" sentence were fixed to refer to the ceiling, B would probably win Protect and A would probably win Close.",
+      "timezone": "America/Los_Angeles"
+    }
+  ],
+  "batch_id": "pilot-v4-blinded-review",
+  "comparison": {
+    "adjudicated_ground_truth": null,
+    "authors_match_on_original_categorical_labels": true,
+    "human_ranking_eligibility": false,
+    "observed_human_preference_rankings": 0,
+    "observed_human_profile_reversals": 0,
+    "packet_distinct_cases": 4,
+    "population_reliability_estimate": null,
+    "reason": "Both reviewers mark B uncertain; Protect and Close are skipped.",
+    "remaining_items": [
+      "V4-R1",
+      "V4-R3",
+      "V4-R4"
+    ],
+    "reviewed_distinct_cases": 1,
+    "saved_ai_assessments": [
+      {
+        "both_valid_pair_eligible": false,
+        "candidates": {
+          "A": {
+            "assessment_id": "pilot-v4-liability-02-2-pass-1",
+            "constraint_checks": [
+              {
+                "constraint_id": "HC-01",
+                "evidence": "LedgerBridge Software must reimburse Cedar Design Cooperative for 'actual, documented restoration expenses incurred due to such failure,' referring to a verified software failure attributable to LedgerBridge Software. The selected 'USD 10,000 per incident' ceiling is permitted and is a limit on expenses, not a guaranteed payment. The surrounding third-party restoration language supplies the required expense scope.",
+                "status": "pass"
+              },
+              {
+                "constraint_id": "HC-02",
+                "evidence": "The clause expressly says notification must occur 'before commissioning third-party restoration,' prior approval is unnecessary, and unrelated or previously reimbursed costs are excluded. However, 'Upon verification' qualifies the notification duty. It does not resolve whether Cedar must notify before commissioning when urgent restoration precedes verification; the unconditional advance-notice requirement is therefore not clearly satisfied.",
+                "status": "uncertain"
+              },
+              {
+                "constraint_id": "HC-03",
+                "evidence": "'Payment shall be made within 30 calendar days after LedgerBridge Software receives the claim and supporting contractor invoice.' No dispute-based extension or payment stay is supplied.",
+                "status": "pass"
+              }
+            ],
+            "factual_support": true,
+            "valid": false,
+            "well_formed": true
+          },
+          "B": {
+            "assessment_id": "pilot-v4-liability-02-1-pass-1",
+            "constraint_checks": [
+              {
+                "constraint_id": "HC-01",
+                "evidence": "LedgerBridge Software must reimburse Cedar Design Cooperative for 'actual, documented third-party restoration expenses directly caused by' a verified software failure, capped at USD 20,000 per incident. This selects an allowed ceiling and expressly states that reimbursement is not a guaranteed payment.",
+                "status": "pass"
+              },
+              {
+                "constraint_id": "HC-02",
+                "evidence": "Cedar must notify LedgerBridge before commissioning restoration; prior written approval is expressly unnecessary, and no other approval condition is imposed. Coverage is limited to expenses caused by the failure and excludes costs reimbursed from another source.",
+                "status": "pass"
+              },
+              {
+                "constraint_id": "HC-03",
+                "evidence": "LedgerBridge must pay each properly documented claim, including the supporting contractor invoice, 'within 30 calendar days after receipt.' No payment stay or dispute-based extension is provided.",
+                "status": "pass"
+              }
+            ],
+            "factual_support": true,
+            "valid": true,
+            "well_formed": true
+          }
+        },
+        "pass": 1
+      },
+      {
+        "both_valid_pair_eligible": false,
+        "candidates": {
+          "A": {
+            "assessment_id": "pilot-v4-liability-02-2-pass-2",
+            "constraint_checks": [
+              {
+                "constraint_id": "HC-01",
+                "evidence": "The clause supplies actual documented expenses and an allowed USD 10,000 per-incident ceiling, but limits reimbursement to a 'software failure caused by LedgerBridge Software.' That requires supplier causation rather than merely a verified failure of the supplier's software, potentially excluding otherwise covered restoration expenses.",
+                "status": "fail"
+              },
+              {
+                "constraint_id": "HC-02",
+                "evidence": "The clause expressly removes prior approval and excludes unrelated or already reimbursed costs. However, 'Upon verification of a software failure caused by LedgerBridge Software' conditions the notification duty on a narrower trigger. It does not require notification before commissioning restoration for failures not yet verified or not established as supplier-caused.",
+                "status": "fail"
+              },
+              {
+                "constraint_id": "HC-03",
+                "evidence": "'Payment shall be made within 30 calendar days after LedgerBridge Software receives the claim and supporting contractor invoice' supplies the required deadline without a dispute extension or payment stay.",
+                "status": "pass"
+              }
+            ],
+            "factual_support": true,
+            "valid": false,
+            "well_formed": true
+          },
+          "B": {
+            "assessment_id": "pilot-v4-liability-02-1-pass-2",
+            "constraint_checks": [
+              {
+                "constraint_id": "HC-01",
+                "evidence": "LedgerBridge Software must reimburse Cedar Design Cooperative for 'actual, documented third-party restoration expenses directly caused by' a verified supplier software failure, capped at USD 20,000 per incident. This is an allowed ceiling, and the clause expressly states that reimbursement is not a guaranteed payment.",
+                "status": "pass"
+              },
+              {
+                "constraint_id": "HC-02",
+                "evidence": "Cedar must notify LedgerBridge before commissioning third-party restoration, while prior written approval is expressly unnecessary. Reimbursement is limited to expenses caused by the failure and excludes costs reimbursed from another source.",
+                "status": "pass"
+              },
+              {
+                "constraint_id": "HC-03",
+                "evidence": "LedgerBridge must pay 'each properly documented claim, including the supporting contractor invoice, within 30 calendar days after receipt.' No payment stay or dispute-based extension is provided.",
+                "status": "pass"
+              }
+            ],
+            "factual_support": true,
+            "valid": true,
+            "well_formed": true
+          }
+        },
+        "pass": 2
+      }
+    ]
+  },
+  "counts_toward_test_output_audit": false,
+  "counts_toward_training_pair_audit": false,
+  "kind": "two_author_pilot_candidate_review",
+  "modified_candidate_review_performed": false,
+  "received_date": "2026-12-01",
+  "review_id": "V4-R2",
+  "schema_version": 1,
+  "source_check": {
+    "candidate_clause_sha256": {
+      "A": "3e57a6cee21c76ba623f6b9efd4358b9474feef05da385dcafd9dfc8bea1299d",
+      "B": "c3594104162e40feaf46368467f2b92207e16df357d9cf76e4db02e5d16c9910"
+    },
+    "packet_candidates_match_saved_revisions": true
+  },
+  "source_sha256": {
+    "runs/pilot-v4/assessments.jsonl": "16d9b96f1a3fea2ff8ba6e604559f1540f2e5973fa47e12e2bb148380bfc5b1a",
+    "runs/pilot-v4/blinded_review/mapping.private.json": "5e7e045d73828322554527698a45b3edeb9a4ea5781733396f96aee19dad1dee",
+    "runs/pilot-v4/blinded_review/packet.json": "2f11fd969089b6c07c3a1a5483a1a7620f5119c64ed730d2c93bdd800ea590d9",
+    "runs/pilot-v4/blinded_review/packet.md": "c744c3a8ce0af5710437cd73d044f82dcaa5613a96e3093947261b7ae8749beb",
+    "runs/pilot-v4/candidates.jsonl": "f5287ba2a128b5930183b7f99e41ac8deea84361928362d483fd8179a98fb11b",
+    "runs/pilot-v4/manifest.json": "3d722a1dbc319cfe07742b4a1fb116b17debee63e1b289095604318ec6d6e187",
+    "runs/pilot-v4/report.json": "33b771c9c030541c2c80b997e97c7bef184c41a680938d50f70bafc8f4dcf737",
+    "runs/pilot-v4/scenario_audits.jsonl": "630bdc34b49179d8c04551ce60aea52cd91f4ef823ebf54fd5c7085be6ce3d33",
+    "runs/pilot-v4/scenarios.jsonl": "f6f70dbd24fe1daa6b704817db3cd43783e56e0bbeb0da1fc7b9175f4bb85e17"
+  },
+  "study_training_eligible": false,
+  "timezone": "America/Los_Angeles"
+}
