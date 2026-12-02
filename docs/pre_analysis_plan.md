@@ -5,6 +5,39 @@ experiment to implement. The authors must record any prior experiments and
 inspected outcomes before assigning confirmatory status. Changes following outcome
 inspection require dated amendments and exploratory labeling.
 
+### Evaluation implementation detail recorded 2026-12-02
+
+Before any study policy training or outputs, the executable evaluation inventory
+is implemented in `evaluation.plan`. It retains the declared 420 outputs, 480
+original comparisons and 384 additional audit calls. Every arm, including pooled,
+receives the target profile at evaluation. Base outputs have no training seed and
+are reused across matched seeds and comparisons. A/B assignment is balanced within
+each comparison/profile/seed stratum; its deterministic substream seed is the first
+16 hexadecimal digits of the canonical digest of presentation seed, comparison ID,
+profile and training seed. Reversed audit order flips that original assignment.
+
+Sample eight audit transaction IDs uniformly without replacement from the sorted
+test transaction list, using the existing audit seed 20261128. The 30-output human
+audit uses seed 20261210, added prospectively to `configs/evaluation.yaml`. Shuffle
+the sorted output-ID inventory once, greedily cover the marginal arm/profile/issue/
+seed categories with that fixed tie order, then fill the remainder in that order.
+Base's absent training seed is a distinct category. This covers marginal categories,
+not every combination, and is not a uniform probability sample; report the actual
+distinct transaction count. No candidate score, policy text or judgment enters
+either selection. These operational details do not change the primary estimand,
+training settings, calibration thresholds or requirement for human review.
+
+Save the private inventory before policy generation:
+
+```bash
+uv run --locked python -m redline_align.evaluation.plan \
+  --collection runs/study-v4-refill --output runs/study-v4-refill/evaluation-design
+```
+
+The command binds scenario/split/screen and protocol hashes, refuses to overwrite
+a different design, and makes no model requests. This is an evaluation plan, not
+authorization to bypass the reviewed training-data freeze or GPU qualification.
+
 ## Question and scope
 
 Does DPO trained with accurate client-priority descriptions generate revisions that
