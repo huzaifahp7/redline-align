@@ -33,6 +33,22 @@ def test_structured_briefs_share_values_and_preserve_actor_roles(root):
     assert rendered.hard_constraints[0].text.startswith("Duty holder(s): LedgerBridge Software.")
 
 
+def test_clock_direction_is_explicit_and_legacy_rendering_is_unchanged(specification):
+    original = ScenarioSpec.model_validate(specification)
+    legacy = original.render("legacy-clock")
+    explicit = copy.deepcopy(specification)
+    for clock in explicit["clocks"]:
+        clock["relation"] = "after"
+    assert ScenarioSpec.model_validate(explicit).render("legacy-clock") == legacy
+    explicit["clocks"][0]["relation"] = "before"
+    before = ScenarioSpec.model_validate(explicit).render("before-clock")
+    assert "30 calendar days before Supplier receives" in before.hard_constraints[2].text
+    assert "30 calendar days after Supplier receives" not in before.hard_constraints[2].text
+    explicit["clocks"][0]["relation"] = "around"
+    with pytest.raises(ValidationError):
+        ScenarioSpec.model_validate(explicit)
+
+
 @pytest.mark.parametrize(
     "defect", ["actor", "trigger", "placeholder", "attribute", "bound", "cycle"]
 )

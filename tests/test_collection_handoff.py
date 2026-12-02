@@ -5,13 +5,14 @@ import pytest
 import yaml
 
 from redline_align.artifacts import build_manifest, write_json, write_jsonl
-from redline_align.collection import coverage_slots, run_collection
+from redline_align.collection import collect_scenarios, coverage_slots, run_collection
 from redline_align.config import load_study, load_yaml
 from redline_align.data.collection_handoff import (
     load_precollected_scenarios,
     prepare_handoff,
     sha256,
 )
+from redline_align.data.scenario_specs import load_specifications
 
 
 @pytest.fixture
@@ -205,3 +206,76 @@ def test_handoff_requires_finished_pre_label_construction(handoff, root, tmp_pat
     (origin / blocker).touch()
     with pytest.raises(ValueError, match="active construction|precede candidate"):
         prepare_handoff(origin, tmp_path / "blocked", root, rationale="Cannot proceed.")
+
+
+def test_refill_retains_accepted_cases_and_requests_only_exhausted_slots(handoff, root, tmp_path):
+    origin, _ = handoff
+    source, output = tmp_path / "refill-source", tmp_path / "refill-run"
+    amendment = prepare_handoff(origin, source, root, rationale="Clock direction fix.", refill=True)
+    config = load_yaml(source / "configs/collection.yaml")
+    study = load_study(source / "configs/study.yaml")
+    inherited, _ = load_precollected_scenarios(source, config, study, coverage_slots(), refill=True)
+    assert len(inherited) == 196
+    assert study.split_counts == {"train": 140, "validation": 30, "test": 30}
+    assert amendment["additional_attempts_per_exhausted_slot"] == 3
+    specs = load_specifications(root / "data/specs/pilot_v4.json")
+    calls = []
+
+    class Store:
+        def request(self, rid, role, schema, prompt, local, seed):
+            calls.append(rid)
+            if rid.endswith("/specification"):
+                spec = next(s for s in specs if s.issue_family == local["issue_family"])
+                value = spec.model_dump(mode="json")
+                value.update(local)
+                value["represented_party"] = next(
+                    p.id for p in spec.parties if p.role == "supplier"
+                )
+            else:
+                value = {
+                    **local,
+                    "coherent": True,
+                    "feasible": True,
+                    "in_scope": True,
+                    "concerns": [],
+                    "provenance": {
+                        "model": "fixture/model",
+                        "request_id": rid,
+                        "prompt_hash": "fixture",
+                        "seed": seed,
+                    },
+                }
+            return {"status": "ok", "record": value}
+
+    scenarios = collect_scenarios(
+        source, output, Store(), config, workers=2, inherited_slots=inherited
+    )
+    assert len(scenarios) == 200
+    assert len(calls) == 8
+    original = json.loads((origin / "scenario_dispositions.json").read_text())
+    new = json.loads((output / "scenario_dispositions.json").read_text())
+    assert new[4:] == original[4:]
+    assert [row.id for row in scenarios[:4]] == [
+        f"{config['collection_id']}-{slot['id']}-a1" for slot in coverage_slots()[:4]
+    ]
+    assert (
+        collect_scenarios(source, output, Store(), config, workers=2, inherited_slots=inherited)
+        == scenarios
+    )
+    assert len(calls) == 8
+
+
+def test_refill_does_not_accept_scoring_or_split_changes(handoff, root, tmp_path):
+    origin, _ = handoff
+    source = tmp_path / "refill-source"
+    prepare_handoff(origin, source, root, rationale="Clock direction fix.", refill=True)
+    config = load_yaml(source / "configs/collection.yaml")
+    study = load_study(source / "configs/study.yaml")
+    changed = study.model_copy(
+        update={"split_counts": {"train": 136, "validation": 30, "test": 30}}
+    )
+    with pytest.raises(ValueError, match="study rules stay fixed"):
+        load_precollected_scenarios(source, config, changed, coverage_slots(), refill=True)
+    (source / "prompts/score.jinja").write_text("changed")
+    with pytest.raises(ValueError, match="label dependency changed"):
+        load_precollected_scenarios(source, config, study, coverage_slots(), refill=True)

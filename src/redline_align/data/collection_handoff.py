@@ -19,9 +19,11 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def load_precollected_scenarios(root: Path, config: dict, study, slots: list[dict]):
+def load_precollected_scenarios(
+    root: Path, config: dict, study, slots: list[dict], *, refill: bool = False
+):
     """Verify the exact accepted corpus, unchanged label rules, and cumulative cap."""
-    descriptor = config["precollected_scenarios"]
+    descriptor = config["construction_refill" if refill else "precollected_scenarios"]
     names = {"origin_manifest", "origin_budget", "dispositions", "scenarios", "amendment"}
     if set(descriptor) != names:
         raise ValueError("Construction handoff must bind all original inputs and the amendment")
@@ -60,10 +62,11 @@ def load_precollected_scenarios(root: Path, config: dict, study, slots: list[dic
     expected_study = original["study"]
     if expected_study["split_counts"] != {"train": 140, "validation": 30, "test": 30}:
         raise ValueError("Expected the original 200-context construction design")
-    expected_study["split_counts"]["train"] = len(scenarios) - 60
+    if not refill:
+        expected_study["split_counts"]["train"] = len(scenarios) - 60
     if study.model_dump() != expected_study:
         raise ValueError("Handoff may change only training size; all other study rules stay fixed")
-    omitted = {"collection_id", "budget_usd", "precollected_scenarios"}
+    omitted = {"collection_id", "budget_usd", "precollected_scenarios", "construction_refill"}
     if {k: v for k, v in config.items() if k not in omitted} != {
         k: v for k, v in original["configuration"].items() if k not in omitted
     }:
@@ -77,6 +80,8 @@ def load_precollected_scenarios(root: Path, config: dict, study, slots: list[dic
     ):
         raise ValueError("Combined construction and labeling allowances exceed the original cap")
     for relative, expected in original["inputs"].items():
+        if refill and relative == "prompts/scenario_spec.jinja":
+            continue
         if relative.startswith("prompts/") or relative in {
             original["configuration"].get("models_config", "configs/models.yaml"),
             "pyproject.toml",
@@ -85,17 +90,29 @@ def load_precollected_scenarios(root: Path, config: dict, study, slots: list[dic
             if sha256(root / relative) != expected:
                 raise ValueError(f"Original label dependency changed: {relative}")
     amendment = json.loads(paths["amendment"].read_text())
-    if amendment.get("decision") != "retain_all_accepted_keep_validation_test_30" or (
+    decision = (
+        "refill_exhausted_slots_once" if refill else "retain_all_accepted_keep_validation_test_30"
+    )
+    if amendment.get("decision") != decision or (
         amendment.get("accepted_count") != len(scenarios)
         or amendment.get("labels_observed") is not False
         or not amendment.get("recorded_at")
         or not amendment.get("rationale")
     ):
         raise ValueError("A complete pre-label shortfall amendment is required")
+    if refill:
+        if "construction_refill" in original["configuration"] or (
+            amendment.get("additional_attempts_per_exhausted_slot") != cap
+        ):
+            raise ValueError("Only one separately declared bounded refill batch is supported")
+        inherited = {d["slot"]["id"]: d for d in dispositions if d["scenario"] is not None}
+        return inherited, list(paths.values())
     return scenarios, list(paths.values())
 
 
-def prepare_handoff(origin: Path, destination: Path, runtime_root: Path, *, rationale: str):
+def prepare_handoff(
+    origin: Path, destination: Path, runtime_root: Path, *, rationale: str, refill: bool = False
+):
     """Copy verified construction inputs; never modify or regenerate original cases."""
     if (origin / "collection.lock").exists():
         raise ValueError("Finish the active construction invocation before preparing its handoff")
@@ -124,18 +141,27 @@ def prepare_handoff(origin: Path, destination: Path, runtime_root: Path, *, rati
         "src/redline_align/data/collection_handoff.py",
     ):
         (destination / relative).write_bytes((runtime_root / relative).read_bytes())
+    if refill:
+        for relative in ("prompts/scenario_spec.jinja", "src/redline_align/data/scenario_specs.py"):
+            (destination / relative).write_bytes((runtime_root / relative).read_bytes())
     config = manifest["configuration"].copy()
     budget = json.loads((origin / "budget_summary.json").read_text())
     scenarios = read_jsonl(origin / "scenarios.jsonl", Scenario)
     dispositions = json.loads((origin / "scenario_dispositions.json").read_text())
     amendment = {
         "recorded_at": datetime.now(UTC).isoformat(),
-        "decision": "retain_all_accepted_keep_validation_test_30",
+        "decision": "refill_exhausted_slots_once"
+        if refill
+        else "retain_all_accepted_keep_validation_test_30",
         "rationale": rationale,
         "origin": str(origin.resolve()),
         "labels_observed": False,
         "accepted_count": len(scenarios),
-        "split_counts": {"train": len(scenarios) - 60, "validation": 30, "test": 30},
+        "split_counts": {
+            "train": 140 if refill else len(scenarios) - 60,
+            "validation": 30,
+            "test": 30,
+        },
         "accepted_by_family": dict(Counter(s.issue_family for s in scenarios)),
         "exhausted_slots": [d["slot"] for d in dispositions if d["scenario"] is None],
         "construction_accounted_usd": budget["accounted_cost_usd"],
@@ -143,6 +169,11 @@ def prepare_handoff(origin: Path, destination: Path, runtime_root: Path, *, rati
             "unchanged 0.92 ordered SequenceMatcher ratio; exact upper-bound pruning"
         ),
     }
+    if refill:
+        amendment["additional_attempts_per_exhausted_slot"] = config[
+            "max_scenario_attempts_per_slot"
+        ]
+        amendment["accepted_cases_revised"] = False
     import_dir = destination / "construction_import"
     sources = {
         "origin_manifest": origin / "manifest.json",
@@ -162,13 +193,13 @@ def prepare_handoff(origin: Path, destination: Path, runtime_root: Path, *, rati
         "path": str(target.relative_to(destination)),
         "sha256": sha256(target),
     }
-    config["collection_id"] += "-labels"
+    config["collection_id"] += "-refill" if refill else "-labels"
     config["budget_usd"] = (
         math.floor((config["budget_usd"] - budget["accounted_cost_usd"]) * 100) / 100
     )
     if config["budget_usd"] <= 0:
         raise ValueError("No construction allowance remains for labeling")
-    config["precollected_scenarios"] = descriptor
+    config["construction_refill" if refill else "precollected_scenarios"] = descriptor
     (destination / manifest["config_path"]).write_text(yaml.safe_dump(config, sort_keys=False))
     study_config = manifest["study"].copy()
     study_config["split_counts"] = amendment["split_counts"]
@@ -176,7 +207,9 @@ def prepare_handoff(origin: Path, destination: Path, runtime_root: Path, *, rati
     study_path.write_text(yaml.safe_dump(study_config, sort_keys=False))
     from redline_align.collection import coverage_slots
 
-    load_precollected_scenarios(destination, config, load_study(study_path), coverage_slots())
+    load_precollected_scenarios(
+        destination, config, load_study(study_path), coverage_slots(), refill=refill
+    )
     return amendment
 
 
@@ -186,6 +219,7 @@ def main():
     parser.add_argument("--destination", type=Path, required=True)
     parser.add_argument("--runtime-root", type=Path, default=Path.cwd())
     parser.add_argument("--rationale", required=True)
+    parser.add_argument("--refill", action="store_true")
     args = parser.parse_args()
     print(
         json.dumps(
@@ -194,6 +228,7 @@ def main():
                 args.destination.resolve(),
                 args.runtime_root.resolve(),
                 rationale=args.rationale,
+                refill=args.refill,
             ),
             indent=2,
         )

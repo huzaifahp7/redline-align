@@ -175,7 +175,11 @@ validity and nonpreferences; they do not rewrite source snapshots or infer human
 labels. The three-attempt construction bound can produce missing slots. Any
 shortfall disposition must be recorded before labels, not concealed by extra retries.
 
-## Preserving a bounded construction shortfall
+## Optional shortfall handoff (not selected)
+
+The user explicitly chose on 2026-12-02 to retain the 200-case target and plan a
+separate construction amendment. The reduced-sample path below is implemented
+and tested but has **not** been applied to the study. Use the refill amendment below.
 
 The default construction still requires the declared 200 slots. A separate handoff
 can retain **all** accepted cases unchanged, with 30 validation cases, 30 test cases,
@@ -208,3 +212,59 @@ The screen now avoids expensive text comparisons when either of SequenceMatcher'
 guaranteed upper bounds is below 0.92. The ordered exact ratio, threshold, and flag
 decisions are unchanged and covered by equivalence tests. The original snapshot is
 not edited to gain this runtime improvement. No failed slot receives another attempt.
+
+## Bounded clock-direction construction amendment — 2026-12-02
+
+Before any candidate or preference labels, inspection of the exhausted original
+v4 slots found repeated contradictions in advance renewal/expiry notice. The
+renderer inserted `after` into every clock, while generated templates sometimes
+used those complete clock expressions as bare durations followed by `before`.
+This made mandatory terms require notice both after and before the same event.
+The semantic auditor correctly rejected those particular contradictions. This is
+an observed construction/code defect; the amendment follows that evidence.
+
+The user selected keeping the 200-case target. Preserve the entire original v4
+batch, including every failed attempt. After all 200 original slots terminate,
+start one separate `study-v4-refill` batch. Inherit every accepted scenario and its
+original disposition byte-for-byte, without re-rendering, regeneration or re-audit.
+Attempt only exhausted slots, preserving each slot's topic, role and variant. Each
+receives at most three additional attempts under the amendment, so a previously
+exhausted slot has at most six construction attempts across the two versions.
+Use the first structurally valid, role-correct, semantically accepted result. If
+any still exhaust, stop before labels; this is not permission for repeated refills.
+
+The typed clock gains an explicit `before`/`after` relation; omitted legacy values
+still render identically as `after`. The specification prompt explains that clock
+placeholders already include their event anchor, and that a bare duration belongs
+in a bound with equal endpoints. It prohibits adding a second before/after anchor.
+The original snapshot and accepted text are unchanged. The renderer/schema and
+specification prompt are the only construction-input corrections. Drafting model,
+semantic-audit prompt/model, seed, candidate/scoring prompts and parameters,
+profiles, margins and six-job comparison remain fixed.
+
+The resulting dataset must still have 200 cases, 50 per family, 25 represented
+customers and 25 suppliers per family, with the original topic table and 140/30/30
+split. Exact and 0.92 near-duplicate screening applies to the combined corpus
+before splitting or labels. Preserve cohort membership and report construction
+attrition and refilling; the resulting sample is not a single untouched generation
+batch. No preference reversal, pair yield or policy outcome informs replacement.
+
+The refill and subsequent labels share one new allowance, bounded by USD 24.47
+minus original v4 accounted spend, rounded down to cents. Historical reservations
+remain included. All imported inputs and the timestamped amendment are hashed.
+
+```bash
+uv run --locked python -m redline_align.data.collection_handoff \
+  --origin runs/study-v4 --destination runs/study-v4-refill-source --refill \
+  --rationale 'User retained the 200-case target; correct clock direction in one bounded refill batch before labels.'
+uv run --locked python -m redline_align.collection \
+  --root runs/study-v4-refill-source --output runs/study-v4-refill --workers 4
+# Only after all 200 cases pass the combined screen:
+uv run --locked python scripts/resume_collection_snapshot.py \
+  --run runs/study-v4-refill --stage labels --workers 4
+```
+
+For an alternate source root, the CLI loads the working directory's `.env` into
+the process (or the explicitly supplied `--env-file`). Credentials are never copied
+into either source snapshot. Offline import screening does not authenticate or
+make model requests.

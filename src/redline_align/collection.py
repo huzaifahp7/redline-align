@@ -9,6 +9,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from threading import Event
 
+from dotenv import load_dotenv
+
 from redline_align.artifacts import (
     atomic_write,
     build_manifest,
@@ -189,6 +191,7 @@ def collect_scenarios(
     *,
     workers: int,
     limit: int | None = None,
+    inherited_slots: dict | None = None,
 ) -> list:
     slots = coverage_slots()[:limit]
 
@@ -196,6 +199,10 @@ def collect_scenarios(
         disposition = output / "scenario_slots" / f"{slot['id']}.json"
         if disposition.exists():
             return json.loads(disposition.read_text())
+        if inherited_slots and slot["id"] in inherited_slots:
+            result = inherited_slots[slot["id"]]
+            write_json(disposition, result)
+            return result
         attempts = []
         for attempt in range(1, config["max_scenario_attempts_per_slot"] + 1):
             sid = f"{config['collection_id']}-{slot['id']}-a{attempt}"
@@ -450,11 +457,19 @@ def run_collection(
     if not model_path.is_relative_to(root.resolve()):
         raise ValueError("Model configuration must be inside the source snapshot")
     study, models = load_study(root / "configs/study.yaml"), load_yaml(model_path)
-    imported, import_inputs = None, []
+    imported, inherited, import_inputs = None, None, []
+    if {"precollected_scenarios", "construction_refill"} <= set(config):
+        raise ValueError("Choose either accepted-corpus import or bounded construction refill")
     if "precollected_scenarios" in config:
         if limit is not None:
             raise ValueError("An imported corpus cannot be limited to a partial batch")
         imported, import_inputs = load_precollected_scenarios(root, config, study, coverage_slots())
+    elif "construction_refill" in config:
+        if limit is not None:
+            raise ValueError("A refill must cover the complete original slot table")
+        inherited, import_inputs = load_precollected_scenarios(
+            root, config, study, coverage_slots(), refill=True
+        )
     elif sum(study.split_counts.values()) != 200:
         raise ValueError("Collection requires 200 contexts or a recorded construction handoff")
     if study.status != "draft":
@@ -528,7 +543,13 @@ def run_collection(
             try:
                 if imported is None:
                     scenarios = collect_scenarios(
-                        root, output, store, config, workers=workers, limit=limit
+                        root,
+                        output,
+                        store,
+                        config,
+                        workers=workers,
+                        limit=limit,
+                        inherited_slots=inherited,
                     )
                 else:
                     scenarios = imported
@@ -556,7 +577,9 @@ def main():
     parser.add_argument("--stage", choices=["scenarios", "labels"], default="scenarios")
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--env-file", type=Path, default=Path(".env"))
     args = parser.parse_args()
+    load_dotenv(args.env_file, override=False)
     root = args.root.resolve()
     run_collection(
         root,

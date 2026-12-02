@@ -31,6 +31,7 @@ class Clock(Record):
     amount: int = Field(gt=0, strict=True)
     unit: Literal["calendar days", "business days", "hours", "business hours"]
     trigger: Text
+    relation: Literal["before", "after"] = "after"
 
 
 class Bound(Record):
@@ -164,7 +165,7 @@ class ScenarioSpec(Record):
         values.update({bound.id: bound.render() for bound in self.bounds})
         values.update(
             {
-                clock.id: f"{clock.amount} {clock.unit} after {values[clock.trigger]}"
+                clock.id: f"{clock.amount} {clock.unit} {clock.relation} {values[clock.trigger]}"
                 for clock in self.clocks
             }
         )

@@ -23,6 +23,15 @@ cycles or conflicts between binding facts and rules. Keep negotiable proposals
 distinct from mandatory constraints. A proposal may breach a hard rule because
 it is the text to revise; that is not an inconsistency in the binding brief.
 
+A clock also declares relation="before" or relation="after". Its placeholder
+expands to the COMPLETE anchored expression "amount unit relation event"; it
+does not expand to a bare duration. Use relation="before" for advance notice
+before renewal or expiry. For example, with relation="before", write "notice
+must be received at least {notice_deadline}". Do not append another "before",
+"after", or triggering event to that clock placeholder. For a bare duration,
+such as a renewal term length, use a bound with equal minimum and maximum, not
+an event-anchored clock. Keep the direction consistent in facts, rules and choices.
+
 Use simple language and a single clause-level decision. Do not smuggle extra
 mandatory duties into the background. Choose substantive alternatives with
 different commercial consequences, without requiring either to be better overall.
