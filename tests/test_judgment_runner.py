@@ -3,7 +3,13 @@ import json
 import pytest
 from pydantic import ValidationError
 
-from redline_align.evaluation.runner import JudgeResponse, JudgmentStore, canonicalize, displayed
+from redline_align.evaluation.runner import (
+    JudgeResponse,
+    JudgmentStore,
+    canonicalize,
+    displayed,
+    judge_messages,
+)
 from redline_align.schemas import PolicyOutput, Revision
 
 
@@ -95,3 +101,14 @@ def test_exhausted_schema_failure_is_missing_never_a_tie(tmp_path):
     assert result.status == "missing" and result.winner is None
     assert len(client.calls) == 3
     assert json.loads((tmp_path / "tasks/j/result.json").read_text())["judgment"]["winner"] is None
+
+
+def test_judge_presentation_hides_local_identities(root, corpus, study):
+    left, right = output("secret-left-output"), output("secret-right-output")
+    left = left.model_copy(update={"run_id": "secret-training-run"})
+    messages = judge_messages(
+        root, corpus[0][0], study.profiles["protect"], left, right, swapped=True
+    )
+    prompt = messages[0]["content"]
+    assert "Pay in 30 days." in prompt and corpus[0][0].hard_constraints[0].id in prompt
+    assert all(hidden not in prompt for hidden in (left.id, right.id, left.run_id))

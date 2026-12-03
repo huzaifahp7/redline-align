@@ -1,18 +1,20 @@
 # L4 execution and full DPO study
 
 The full experiment remains three DPO arms × seeds 17 and 29, plus the unchanged
-base policy. Colab Pro L4 access was confirmed by the user. The USD 100 remaining
+base policy. Colab Pro L4 access was confirmed by the user. The USD 200 overall
 budget includes GPU usage; its allocation is in `configs/execution_budget.yaml`.
 
 **Current status (2026-12-03):** the reviewed freeze and all six matched 67-row
 datasets are ready. The user authorized rented L4 compute and a USD 200 total
 ceiling; [Modal execution](modal_execution.md) keeps the first stage within USD 22.
-The shared study precision stays BF16. Actual Modal GPU qualification and study
-training have not yet completed. The corrected T4 FP16 engineering smoke passed
+The shared study precision stays BF16. The actual-workload Modal L4 smoke passed
+all update, reference, frozen-state, tokenization and save/reload checks in 208 seconds,
+with 7.44 GiB peak allocated GPU memory. Six matched training jobs are now running.
+See `collection/modal_l4_smoke.json`. The corrected T4 FP16 engineering smoke passed
 all checks. See [the archived report](gpu/t4_smoke_20261202.json) and the result
-below. No repeat of that same fixture smoke is needed. Main-study execution still
-requires qualification of actual completion lengths on the BF16 L4 environment
-before the six matched jobs. No FP16 study amendment has been adopted.
+below. No repeat of that same fixture smoke is needed. Actual completion lengths
+were covered on the BF16 L4 environment before dispatching the six matched jobs.
+No FP16 study amendment has been adopted. The historical workflow below is retained.
 
 ## Measure actual completion lengths
 

@@ -8,11 +8,12 @@ from 680 requests. Calibration is complete but lacks the required pair/context
 coverage; the fixed 0.20 fallback and exploratory interpretation apply. Scoring is
 complete: 76 training pairs from 40 contexts and 19 validation pairs. No opposing
 profile labels survive jointly in the retained training set. See the
-[main collection results](docs/study_v4_results.md). The six actual DPO jobs have
-not run.
+[main collection results](docs/study_v4_results.md). The six actual DPO jobs are
+running on Modal L4; held-out policy outcomes remain unobserved.
 
 The T4 FP16 engineering smoke passed. A separate [workload check](docs/gpu_training.md)
-now covers the observed longer completions and still needs its GPU result. Both
+now covers the observed longer completions and has passed on L4 BF16, including
+adapter updates, reference invariance and save/reload agreement (7.44 GiB peak). Both
 authors' [50-item submissions and wording-only assistance disclosures are preserved](docs/annotation_review_06.md).
 Huzaifa approved three conservative candidate exclusions, leaving **67 training
 pairs across 38 contexts**. The reviewed freeze and all six matched datasets are
@@ -24,7 +25,7 @@ As of 2026-12-01, [v4](docs/pilot_v4_results.md) has 12/12 audit-accepted struct
 scenarios, 45 parsed candidates, and 90 assessments. Three candidate transport
 requests failed. Preference calibration still lacks the required evidence.
 The [main collection plan](docs/study_collection_plan.md) preserves that gate.
-Start the [L4 smoke test](docs/gpu_training.md) before study training.
+The [L4 smoke test](docs/gpu_training.md) passed before study training started.
 
 Both authors' [12-scenario reviews](docs/annotation_review_03.md) are now recorded.
 They match on 9/12 coherence labels and 9/12 feasibility labels. Five scenarios

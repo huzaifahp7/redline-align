@@ -95,14 +95,15 @@ The exact decision and nine affected pairs are preserved in the reviewed freeze.
 
 The actual candidate/profile views all fit 3,072 tokens. Their maximum prompt is
 1,496 tokens and maximum completion is 480. The new synthetic workload has measured
-prompt/chosen/rejected lengths 1,539/518/513. Its GPU pass is still pending. Matching
+prompt/chosen/rejected lengths 1,539/518/513. It passed on Modal L4 BF16 with all
+reference, update, frozen-state and reload checks and 7.44 GiB peak allocated memory. Matching
 T4 FP16 and L4 BF16 notebooks and ZIPs are available; see `gpu_training.md`.
 The study config remains BF16 until one shared precision is recorded before training.
 
-Next: pass the actual-workload smoke on rented Modal L4 and run all six jobs.
+The six matched jobs are now running after the actual-workload smoke passed.
 The initial USD 22 GPU stage is bounded inside the user's new USD 200 overall ceiling.
-Complete the live generation and
-judging orchestration for the already-fixed 420 outputs, 864 judge calls and
+The generation, bounded judging, transaction-level reporting and blind human-packet
+paths are implemented; live evaluation remains pending. Execute the already-fixed 420 outputs, 864 judge calls and
 30-output human audit. No test-output selection may depend on observed outcomes.
 
 ## Recovery, cost and reproducibility
