@@ -6,12 +6,17 @@ exposure declaration is preserved. The remaining T11–T50 submissions were join
 to the previously date-confirmed T01–T10 records; original messages and partial
 records remain separate. The complete receipt and source hashes are in
 [`collection/study_v4_audit_complete_submissions.json`](collection/study_v4_audit_complete_submissions.json).
+The subsequent item-level exposure clarification is preserved in
+[`collection/study_v4_audit_exposure_items.json`](collection/study_v4_audit_exposure_items.json).
 
 Completeness does not establish a fully independent blind audit. Both authors
 reported reviewing separately without seeing the other author's current labels
 or individual AI verdicts. Huzaifa subsequently clarified: “Some exact clauses
-were reviewed with AI earlier—I’ll identify the items”. The affected items and
-kind of assistance are still unknown. This clarification is recorded separately
+were reviewed with AI earlier—I’ll identify the items”, then identified T19, T27,
+T41 and T50. Candidate letters and kind of assistance are still unknown. Exact
+clause/context matching also links T50 to T01 and T09, and T41 to T20. These three
+additional items are possible shared-text overlaps, not additional self-reported
+AI reviews. Both clarifications are recorded separately
 and prevents the assembled submission from passing the blind-review gate. The
 original no-individual-AI-verdicts declarations are retained; the clarification
 does not establish access to the private audit mapping. Alex's disclosures are
@@ -47,7 +52,8 @@ The six occurrences reduce to three exact clause/context combinations:
 | O03 | T41 A | Huzaifa U; Alex V | The covered-lawsuit trigger omits “against the customer”; the authors differ on whether the remaining wording is sufficient. |
 
 The local adjudication packet at
-`runs/study-v4-recovery/author-audit/adjudication/packet.md` includes the original
+`runs/study-v4-recovery/author-audit/adjudication/packet-with-exposure-update.md`
+includes the original
 context, exact clauses and both authors' reasons. Its JSON and blank response
 template preserve the grouping and source hashes. No decision has been filled
 in. A prospective exclusion needs recorded author disposition and consistent
@@ -67,7 +73,7 @@ wording. Both authors marked both candidates valid. No consensus is required to
 erase these preference differences, and they do not justify changing synthetic
 labels to match an author or forcing a profile reversal.
 
-Next, identify Huzaifa's affected items and assistance type, resolve how the
+Next, clarify Huzaifa's candidate scope and assistance type, resolve how the
 required independent review will be satisfied, and record the objective
 dispositions. The actual-workload GPU report is also outstanding. No AI agreement
 report, label edit, exclusion, data freeze or DPO run has been performed from these

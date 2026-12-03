@@ -22,7 +22,7 @@ The active collection and gate rules are in `docs/study_collection_plan.md`.
 - [x] Measure all candidate/profile token lengths and prepare matching workload smoke notebooks.
 - [x] Implement readable blind-review batches and original-review summaries with explicit denominators.
 - [x] Preserve both complete 50-item author submissions and describe human agreement without AI comparisons.
-- [ ] Identify prior AI-assisted overlap and resolve the independent-audit requirement.
+- [ ] Resolve prior AI-assisted candidate scope, assistance type and the independent-audit requirement.
 - [ ] Record author dispositions for the three distinct objective clause concerns.
 - [ ] Freeze matched data and qualify actual completion lengths and shared precision.
 - [ ] Complete live policy-generation and evaluation orchestration from the fixed inventory.
@@ -48,8 +48,10 @@ in the training set. The 50-pair audit covers 32 contexts. Both authors have now
 submitted T01–T50 with original wording and per-message exposure disclosures
 preserved; both review dates are 2026-12-02. The complete receipt is
 `collection/study_v4_audit_complete_submissions.json`; earlier receipts remain
-unchanged. Huzaifa confirmed prior AI-assisted review of some exact clauses, with
-item scope and assistance type pending. These submissions do not yet meet the
+unchanged. Huzaifa identified T19, T27, T41 and T50 as containing clauses previously
+reviewed with AI; exact text also links to T01, T09 and T20 as possible overlaps.
+Candidate scope and assistance type remain pending; see
+`collection/study_v4_audit_exposure_items.json`. These submissions do not yet meet the
 blind-audit gate. [The descriptive review findings](annotation_review_06.md)
 record 99/100 candidate-validity agreements, one validity disagreement, and three
 preference disagreements among the 44 jointly rankable pairs. A three-case

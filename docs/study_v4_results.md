@@ -69,9 +69,11 @@ five ten-item reading batches and a blank response template. It contains no priv
 mapping or individual AI verdicts. Both authors review the same packet separately.
 Both authors have now submitted all 50 items, dated 2026-12-02. The original
 batch-one receipt/date clarification remain preserved; the complete receipt is
-`collection/study_v4_audit_complete_submissions.json`. Huzaifa has disclosed prior
-AI-assisted review of some exact clauses, with affected IDs and assistance type
-still pending. The submitted reviews therefore do not yet satisfy the blind-audit
+`collection/study_v4_audit_complete_submissions.json`. Huzaifa identified prior
+AI-assisted review in T19, T27, T41 and T50. Exact text also links to T01, T09 and
+T20; these are possible additional overlaps. Candidate scope and assistance type
+remain pending in `collection/study_v4_audit_exposure_items.json`. The submitted
+reviews therefore do not yet satisfy the blind-audit
 gate. Descriptive human agreement is 50/50 for scenarios, 99/100 for candidate
 validity, and 41/44 for preferences where both authors found the pair rankable.
 Three distinct clause concerns span six items; T41 A is the sole validity

@@ -1,0 +1,168 @@
+{
+  "adjudication_performed": false,
+  "affected_candidate_letters": null,
+  "agreement": {
+    "candidate_validity": {
+      "agree": 99,
+      "total": 100
+    },
+    "preference_among_both_rankable": {
+      "agree": 41,
+      "total": 44
+    },
+    "preference_among_both_strict": {
+      "agree": 36,
+      "total": 37
+    },
+    "scenario": {
+      "agree": 50,
+      "total": 50
+    }
+  },
+  "ai_assistance_type": null,
+  "ai_comparison_performed": false,
+  "all_annotation_items_received": true,
+  "blind_audit_complete": false,
+  "clarification": {
+    "affected_candidate_letters": null,
+    "affected_item_ids": [
+      "T19",
+      "T27",
+      "T41",
+      "T50"
+    ],
+    "ai_assistance_type": null,
+    "answer": "T19,27,41,50",
+    "exposure_scope_unresolved": true,
+    "interpretation_note": "These are reviewer-reported item IDs. Other occurrences of identical clause text may also be affected; such links are computed separately from the public packet. Original labels and exposure declarations remain preserved. No independent-blind-audit claim or exclusion is inferred.",
+    "item_identification_status": "four_item_ids_reported",
+    "kind": "review_exposure_clarification",
+    "prior_ai_assisted_overlap": true,
+    "question": "Huzaifa, which T01–T50 items contain clauses you previously reviewed with AI? List the T numbers and whether you saw validity or preference judgments, or only help interpreting the wording. If you can’t identify every item, say so.",
+    "reviewer": "Huzaifa",
+    "source": "Explicit user reply identifying four packet items. The response did not specify candidate letters or whether the earlier AI assistance included validity or preference judgments."
+  },
+  "clarification_sha256": "324ad538b67f370012f05a2eab95f23c83abc94344425cc74c1ca9e36562fe00",
+  "duplicate_link_method": "Exact context equality and exact replacement-clause text in the public packet. No private mapping or AI verdicts used.",
+  "duplicate_text_links": [
+    {
+      "candidate": "B",
+      "duplicate_candidate": "B",
+      "duplicate_item_id": "T20",
+      "exposure_status": "possible_shared_text_exposure_candidate_scope_unknown",
+      "reported_item_id": "T41"
+    },
+    {
+      "candidate": "A",
+      "duplicate_candidate": "B",
+      "duplicate_item_id": "T01",
+      "exposure_status": "possible_shared_text_exposure_candidate_scope_unknown",
+      "reported_item_id": "T50"
+    },
+    {
+      "candidate": "B",
+      "duplicate_candidate": "A",
+      "duplicate_item_id": "T01",
+      "exposure_status": "possible_shared_text_exposure_candidate_scope_unknown",
+      "reported_item_id": "T50"
+    },
+    {
+      "candidate": "B",
+      "duplicate_candidate": "B",
+      "duplicate_item_id": "T09",
+      "exposure_status": "possible_shared_text_exposure_candidate_scope_unknown",
+      "reported_item_id": "T50"
+    }
+  ],
+  "human_summary": "runs/study-v4-recovery/author-audit/human-review-summary-item-exposure-identified.json",
+  "human_summary_sha256": "961885ad8e9a3cd2e05f3d2d02c99946804249d72ae4a76c11edefc36e06c1d7",
+  "kind": "main_training_review_exposure_update",
+  "note": "Huzaifa identified T19, T27, T41 and T50. T01, T09 and T20 contain identical text from these items and are flagged as possible additional overlaps, not additional self-reported AI reviews. Candidate scope and assistance type remain unresolved. All original labels, reasons, confidence and earlier disclosures are unchanged. No exclusions or freeze were applied.",
+  "packet_sha256": "1913803c8c28ad853862404cf4b7d249164b9fb4b894864a114c715a9634bad7",
+  "possible_duplicate_item_ids": [
+    "T01",
+    "T09",
+    "T20"
+  ],
+  "private_mapping_opened": false,
+  "reported_ai_assisted_item_ids": [
+    "T19",
+    "T27",
+    "T41",
+    "T50"
+  ],
+  "submissions": [
+    {
+      "batch_sources": [
+        {
+          "batch": 1,
+          "path": "runs/study-v4-recovery/author-audit/responses/partials/batch-1-56e437664bffd47d9f8c44908c7b1d6ca8ca25a0cc5374e9088f14ae68191c9a.json",
+          "sha256": "56e437664bffd47d9f8c44908c7b1d6ca8ca25a0cc5374e9088f14ae68191c9a"
+        },
+        {
+          "batch": 2,
+          "path": "runs/study-v4-recovery/author-audit/responses/partials/batch-2-29572903da668d32922141cc5a50e6e77bb9a44baf12e074817e9d0ec54dadd6.json",
+          "sha256": "29572903da668d32922141cc5a50e6e77bb9a44baf12e074817e9d0ec54dadd6"
+        },
+        {
+          "batch": 3,
+          "path": "runs/study-v4-recovery/author-audit/responses/partials/batch-3-654adcef08161d1839e2e97e3efcb39797724a28a0186c825fe67c5fe44a814e.json",
+          "sha256": "654adcef08161d1839e2e97e3efcb39797724a28a0186c825fe67c5fe44a814e"
+        },
+        {
+          "batch": 4,
+          "path": "runs/study-v4-recovery/author-audit/responses/partials/batch-4-4894afd5b4fec33f3c54027904c2e37bec98c63d11bc73829e80a928da69419d.json",
+          "sha256": "4894afd5b4fec33f3c54027904c2e37bec98c63d11bc73829e80a928da69419d"
+        },
+        {
+          "batch": 5,
+          "path": "runs/study-v4-recovery/author-audit/responses/partials/batch-5-4492361c6c3da1153b50db4b2ad021c25b685161174d0574c16b0fc69c808447.json",
+          "sha256": "4492361c6c3da1153b50db4b2ad021c25b685161174d0574c16b0fc69c808447"
+        }
+      ],
+      "items_received": 50,
+      "items_remaining": 0,
+      "review_date": "2026-12-02",
+      "reviewer": "Huzaifa",
+      "sha256": "bddefab3bdc38ea2a3797d508406aed371e5ea61c56d76d79a662ed2af5407db",
+      "stored_submission": "runs/study-v4-recovery/author-audit/responses/submission-bddefab3bdc38ea2a3797d508406aed371e5ea61c56d76d79a662ed2af5407db.json"
+    },
+    {
+      "batch_sources": [
+        {
+          "batch": 1,
+          "path": "runs/study-v4-recovery/author-audit/responses/partials/batch-1-1451f0869c8eb46bdad7742df4164298b36ddf895500894d1319275717fcd552.json",
+          "sha256": "1451f0869c8eb46bdad7742df4164298b36ddf895500894d1319275717fcd552"
+        },
+        {
+          "batch": 2,
+          "path": "runs/study-v4-recovery/author-audit/responses/partials/batch-2-9babeb1d6311c63b9ff2d5634782ceeefea9d627a58b9d4c8c0c0d29fb7efc3f.json",
+          "sha256": "9babeb1d6311c63b9ff2d5634782ceeefea9d627a58b9d4c8c0c0d29fb7efc3f"
+        },
+        {
+          "batch": 3,
+          "path": "runs/study-v4-recovery/author-audit/responses/partials/batch-3-ebf8639ce8a8b0335ffb588064dc6113f609c76825cd234805d7e25f97e9e8a3.json",
+          "sha256": "ebf8639ce8a8b0335ffb588064dc6113f609c76825cd234805d7e25f97e9e8a3"
+        },
+        {
+          "batch": 4,
+          "path": "runs/study-v4-recovery/author-audit/responses/partials/batch-4-dd947935f386cdbb6d611c6b03d4111b2c74acb5f2dbb2f1c878d55597745ac5.json",
+          "sha256": "dd947935f386cdbb6d611c6b03d4111b2c74acb5f2dbb2f1c878d55597745ac5"
+        },
+        {
+          "batch": 5,
+          "path": "runs/study-v4-recovery/author-audit/responses/partials/batch-5-c54e4ad2a340a43f4d12c2fa8400eb7c339efbb73540226252e0ff194eb4fc91.json",
+          "sha256": "c54e4ad2a340a43f4d12c2fa8400eb7c339efbb73540226252e0ff194eb4fc91"
+        }
+      ],
+      "items_received": 50,
+      "items_remaining": 0,
+      "review_date": "2026-12-02",
+      "reviewer": "Alex",
+      "sha256": "d82bc5712649df9c3926df31cd3cc2c714704fefc27de89db3dcebf35135cad1",
+      "stored_submission": "runs/study-v4-recovery/author-audit/responses/submission-d82bc5712649df9c3926df31cd3cc2c714704fefc27de89db3dcebf35135cad1.json"
+    }
+  ],
+  "supersedes_provenance_status_of_receipt_sha256": "a2a73e3282658f1b24c35a0def23d8302b7e7ca52c47babc463fd6e30baae30c",
+  "training_labels_changed": false
+}
