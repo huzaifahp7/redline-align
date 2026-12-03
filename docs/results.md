@@ -66,6 +66,20 @@ The [processed report](../data/release/measurement-v1/report.json) reproduces
 from its saved observations using the frozen source snapshot. The
 [prospective plan](measurement_v1_plan.md) preserves the original counting rules.
 
+## Generated-output author audit
+
+Both authors returned H01-H30. Alex labels 20 valid, seven invalid and three
+uncertain; Huzaifa labels 19 valid, ten invalid and one uncertain. Exact agreement
+is 26/30, comprising 19 jointly valid and seven jointly invalid. H06, H08, H19 and
+H24 remain unresolved disagreements. The comments identify omitted safeguards,
+poor priority fit in some valid clauses, and inaccurate rationale claims.
+
+This coverage sample spans 19 transactions with repeated clauses. Profile-fit
+comments remain qualitative; no arm-level estimate or population validity rate
+is inferred. The [human-review record](human_review.md) preserves the reported
+separate review, chat rendering, prior exposure and conflicting review chronology.
+These annotations change no frozen test output or automated judgment.
+
 ## Sources and code review
 
 [results.json](../data/study/results.json) consolidates the numerical reports and

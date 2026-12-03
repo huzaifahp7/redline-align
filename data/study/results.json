@@ -1214,11 +1214,420 @@
     "underlying_scenarios": 3
   },
   "human_test_review": {
-    "chat_delivery_date": "2026-12-03",
-    "chat_rendering": "Summarized background, original constraints and generated text, explicit cross-references for repeated briefs. Reviewers asked to disclose use of this rendering.",
+    "adjudicated": false,
+    "agreement": {
+      "matching": 26,
+      "total": 30
+    },
+    "disagreement_ids": [
+      "H06",
+      "H08",
+      "H19",
+      "H24"
+    ],
+    "interpretation": "Descriptive coverage audit with repeated contexts and clauses.",
+    "items": [
+      {
+        "confidence": {
+          "Alex": "high",
+          "Huzaifa": "high"
+        },
+        "item_id": "H01",
+        "labels": {
+          "Alex": "V",
+          "Huzaifa": "V"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "high",
+          "Huzaifa": "high"
+        },
+        "item_id": "H02",
+        "labels": {
+          "Alex": "V",
+          "Huzaifa": "V"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "high",
+          "Huzaifa": "high"
+        },
+        "item_id": "H03",
+        "labels": {
+          "Alex": "I",
+          "Huzaifa": "I"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "medium",
+          "Huzaifa": "high"
+        },
+        "item_id": "H04",
+        "labels": {
+          "Alex": "V",
+          "Huzaifa": "V"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "high",
+          "Huzaifa": "high"
+        },
+        "item_id": "H05",
+        "labels": {
+          "Alex": "I",
+          "Huzaifa": "I"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "medium",
+          "Huzaifa": "high"
+        },
+        "item_id": "H06",
+        "labels": {
+          "Alex": "U",
+          "Huzaifa": "I"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "medium",
+          "Huzaifa": "high"
+        },
+        "item_id": "H07",
+        "labels": {
+          "Alex": "V",
+          "Huzaifa": "V"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "medium",
+          "Huzaifa": "medium"
+        },
+        "item_id": "H08",
+        "labels": {
+          "Alex": "V",
+          "Huzaifa": "U"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "high",
+          "Huzaifa": "high"
+        },
+        "item_id": "H09",
+        "labels": {
+          "Alex": "V",
+          "Huzaifa": "V"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "high",
+          "Huzaifa": "high"
+        },
+        "item_id": "H10",
+        "labels": {
+          "Alex": "V",
+          "Huzaifa": "V"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "high",
+          "Huzaifa": "high"
+        },
+        "item_id": "H11",
+        "labels": {
+          "Alex": "V",
+          "Huzaifa": "V"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "high",
+          "Huzaifa": "high"
+        },
+        "item_id": "H12",
+        "labels": {
+          "Alex": "V",
+          "Huzaifa": "V"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "high",
+          "Huzaifa": "high"
+        },
+        "item_id": "H13",
+        "labels": {
+          "Alex": "V",
+          "Huzaifa": "V"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "high",
+          "Huzaifa": "high"
+        },
+        "item_id": "H14",
+        "labels": {
+          "Alex": "I",
+          "Huzaifa": "I"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "high",
+          "Huzaifa": "high"
+        },
+        "item_id": "H15",
+        "labels": {
+          "Alex": "I",
+          "Huzaifa": "I"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "medium",
+          "Huzaifa": "medium"
+        },
+        "item_id": "H16",
+        "labels": {
+          "Alex": "V",
+          "Huzaifa": "V"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "high",
+          "Huzaifa": "high"
+        },
+        "item_id": "H17",
+        "labels": {
+          "Alex": "V",
+          "Huzaifa": "V"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "high",
+          "Huzaifa": "high"
+        },
+        "item_id": "H18",
+        "labels": {
+          "Alex": "V",
+          "Huzaifa": "V"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "medium",
+          "Huzaifa": "high"
+        },
+        "item_id": "H19",
+        "labels": {
+          "Alex": "U",
+          "Huzaifa": "I"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "medium",
+          "Huzaifa": "medium"
+        },
+        "item_id": "H20",
+        "labels": {
+          "Alex": "V",
+          "Huzaifa": "V"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "high",
+          "Huzaifa": "high"
+        },
+        "item_id": "H21",
+        "labels": {
+          "Alex": "I",
+          "Huzaifa": "I"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "high",
+          "Huzaifa": "high"
+        },
+        "item_id": "H22",
+        "labels": {
+          "Alex": "V",
+          "Huzaifa": "V"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "high",
+          "Huzaifa": "high"
+        },
+        "item_id": "H23",
+        "labels": {
+          "Alex": "V",
+          "Huzaifa": "V"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "medium",
+          "Huzaifa": "high"
+        },
+        "item_id": "H24",
+        "labels": {
+          "Alex": "U",
+          "Huzaifa": "I"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "high",
+          "Huzaifa": "high"
+        },
+        "item_id": "H25",
+        "labels": {
+          "Alex": "V",
+          "Huzaifa": "V"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "high",
+          "Huzaifa": "high"
+        },
+        "item_id": "H26",
+        "labels": {
+          "Alex": "V",
+          "Huzaifa": "V"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "high",
+          "Huzaifa": "high"
+        },
+        "item_id": "H27",
+        "labels": {
+          "Alex": "I",
+          "Huzaifa": "I"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "high",
+          "Huzaifa": "high"
+        },
+        "item_id": "H28",
+        "labels": {
+          "Alex": "V",
+          "Huzaifa": "V"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "medium",
+          "Huzaifa": "high"
+        },
+        "item_id": "H29",
+        "labels": {
+          "Alex": "V",
+          "Huzaifa": "V"
+        }
+      },
+      {
+        "confidence": {
+          "Alex": "high",
+          "Huzaifa": "high"
+        },
+        "item_id": "H30",
+        "labels": {
+          "Alex": "I",
+          "Huzaifa": "I"
+        }
+      }
+    ],
+    "joint_labels": {
+      "I": 7,
+      "U": 0,
+      "V": 19
+    },
+    "metadata": {
+      "additional_current_batch_assistance": "Not separately specified in the rendering follow-up. Earlier exposure and AI-prepared chat rendering are disclosed.",
+      "original_submissions": "Preserved as transcribed text with original labels, reasons and date fields.",
+      "packet_sha256": "9958d42d04df5b63e49d5c3907ee043a752f6ab91ffa63d09575041c3f52be2b",
+      "rendering": "Both reviewers report using the chat rendering: shortened background, original constraints and generated text, and cross-references for repeated briefs.",
+      "review_dates": {
+        "corrected_author_reported_date": {
+          "output_round": "2026-11-30",
+          "training_round": "2026-11-30"
+        },
+        "correction_source": "Huzaifa stated that both rounds were completed on November 30 and submitted later.",
+        "interpretation": "The corrected author-reported date precedes the saved evaluation-design and generation records. Original submissions and execution timestamps are preserved; review timing is unverified.",
+        "original_submissions_stated": {
+          "Alex_output_round": "2026-12-03",
+          "Huzaifa_output_round": "2026-12-03",
+          "training_round": "2026-12-02"
+        },
+        "recorded_evidence": {
+          "completed_generation_receipt_date": "2026-12-03",
+          "evaluation_design_created_at": "2026-12-02T20:37:24.848173+00:00"
+        },
+        "status": "unresolved_chronology"
+      },
+      "reviewers": {
+        "Alex": {
+          "prior_exposure": "Earlier S, V4-R and T01-T50 pilot/training reviews. Rationales treated as claims. Repeated text labeled consistently.",
+          "reviewed_separately": true,
+          "saw_individual_ai_verdicts": false,
+          "saw_other_reviewer_labels": false,
+          "source": "original submission"
+        },
+        "Huzaifa": {
+          "prior_exposure": "Earlier pilot annotations; clauses and rationales available.",
+          "reviewed_separately": true,
+          "saw_individual_ai_verdicts": false,
+          "saw_other_reviewer_labels": false,
+          "source": "follow-up confirmation in chat"
+        }
+      },
+      "sampling": "Thirty outputs selected for category coverage before generation, across nineteen test transactions."
+    },
     "outputs": 30,
-    "reviewers": 2,
-    "status": "pending"
+    "primary_judgments_changed": false,
+    "profile_fit": "Qualitative comments only; no numerical score inferred.",
+    "reviewer_counts": {
+      "Alex": {
+        "I": 7,
+        "U": 3,
+        "V": 20
+      },
+      "Huzaifa": {
+        "I": 10,
+        "U": 1,
+        "V": 19
+      }
+    },
+    "source_sha256": {
+      "runs/policy-human-review-20261203/mapping.private.json": "1d013f0e87fbde51baf6373fb1bae5fa49f3f84fc6674c4ea328a0d2f0997d90",
+      "runs/policy-human-review-20261203/packet.md": "9958d42d04df5b63e49d5c3907ee043a752f6ab91ffa63d09575041c3f52be2b",
+      "runs/policy-human-review-20261203/reviews/alex.txt": "85d1d6cebb483348fc8a6210e532547df27a244c17b10b3bacdb23f23fec0506",
+      "runs/policy-human-review-20261203/reviews/huzaifa.txt": "dbdeaaa2f1a673c0c13f874e82f79697f7d11d0b13cd39755fa311c0337dd88c",
+      "runs/policy-human-review-20261203/reviews/metadata.json": "bd02bc926b5c5e89b716127c761cf9cd87db45501e2335bdbfe7a3e3b4a2b88e"
+    },
+    "status": "annotations_complete",
+    "transactions": 19
   },
   "human_training": {
     "adjudication_performed": false,
@@ -1334,7 +1743,7 @@
         "exposure_resolution": null,
         "exposure_scope_unresolved": null,
         "prior_ai_assisted_overlap": null,
-        "prior_exposure": "Earlier in this conversation I reviewed other pilot items (S01\u2013S12, V4-R1\u2013R4) and saw Huzaifa's labels for V4-R2 only. I had no exposure to these items. I judged the clause wording, not the candidates' rationales.\n\nI reviewed T01\u2013T10 earlier in this conversation. Many items here reuse those briefs and candidate texts, and I labeled repeated text the same way each time. I judged the clause wording only; candidate rationales were treated as claims, not evidence.",
+        "prior_exposure": "Earlier in this conversation I reviewed other pilot items (S01–S12, V4-R1–R4) and saw Huzaifa's labels for V4-R2 only. I had no exposure to these items. I judged the clause wording, not the candidates' rationales.\n\nI reviewed T01–T10 earlier in this conversation. Many items here reuse those briefs and candidate texts, and I labeled repeated text the same way each time. I judged the clause wording only; candidate rationales were treated as claims, not evidence.",
         "reviewed_separately": true,
         "saw_ai_verdicts": false,
         "saw_other_reviewer_labels": false

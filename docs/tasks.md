@@ -2,13 +2,15 @@
 
 Completed: synthetic collection, calibration, both 50-item training audits,
 objective exclusions, six matched training jobs, 420 held-out outputs, bounded
-judging, the separate primary recovery, external checks and critical code review.
+judging, the separate primary recovery, external checks, both H01-H30 author
+annotations and critical code review.
 The draft now reports the completed exploratory results.
 
 Remaining:
 
-- [ ] Receive both separate H01-H30 reviews and preserve disagreements/exposure.
-- [ ] Integrate those reviews into the draft without changing frozen outcomes.
+- [x] Receive both H01-H30 submissions and preserve disagreements/exposure.
+- [x] Integrate the reviews without changing frozen outcomes.
+- [ ] Resolve the conflict between author-reported review dates and saved chronology.
 - [ ] Review the manuscript's framing, numerical tables and limitations.
 - [ ] Package frozen redistributable inputs, outputs, adapters and source snapshots.
 - [ ] Set artifact licenses and complete concise data/model documentation.

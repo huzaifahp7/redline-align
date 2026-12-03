@@ -2,7 +2,8 @@
 
 The draft reports the completed six-run DPO study, original strict analysis,
 post hoc primary completion, supervision diagnostics and limited external check.
-The H01-H30 author audit remains explicitly pending. The course limit is eight
+The H01-H30 author audit is included with original disagreements and the
+unresolved review-date chronology. The course limit is eight
 main-text pages excluding references.
 
 From the repository root:

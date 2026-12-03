@@ -81,6 +81,10 @@ def build(root):
         }.items()
         for r in [study["completed_evaluation"]["audit"][key]]
     ]
+    tables["HumanRows"] = [
+        f"{name} & {counts['V']} & {counts['I']} & {counts['U']}" + r" \\"
+        for name, counts in study["human_test_review"]["reviewer_counts"].items()
+    ]
     (generated / "tables.tex").write_text(
         "\n".join(
             "\\newcommand{\\" + name + "}{%\n" + "\n".join(rows) + "\n}\n"

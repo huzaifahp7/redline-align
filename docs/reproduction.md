@@ -69,6 +69,19 @@ For the completed primary sensitivity, add
 no model calls. Report both analyses. The [evaluation guide](policy_evaluation.md)
 explains their different interpretation and remaining gaps.
 
+The output-author summary can be recomputed from the preserved submissions without
+model calls:
+
+```bash
+uv run --locked python -m redline_align.evaluation.human \
+  --packet runs/policy-human-review-20261203 \
+  --results data/study/results.json
+```
+
+This updates only the human-review section and preserves the original automated
+comparisons. Original review text and follow-up metadata stay in the packet's
+`reviews/` directory. The [review record](human_review.md) explains its scope.
+
 The [development archive](../archive/README.md) preserves original dated receipts,
 retired recovery tools and the earlier manuscript. The archive has an embedded
 file-hash manifest. Executed snapshots and raw experiment folders remain unchanged.

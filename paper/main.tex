@@ -10,8 +10,8 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Contract revisions can satisfy the same mandatory requirements while expressing
-different priorities over downside protection and deal closure. We examine whether
+Contract revisions can satisfy the same mandatory requirements yet reflect
+different priorities. We examine whether
 conditioning Direct Preference Optimization (DPO) on those priorities improves
 single-clause redlining relative to pooling the same preferences. We construct
 200 fictional SaaS negotiation briefs and complete six matched QLoRA runs on
@@ -22,13 +22,14 @@ before margin filtering, no opposing labels survive jointly into training. On 30
 held-out transactions, the conditional-versus-pooled comparison yields 8 wins,
 101 ties and 11 losses after a disclosed post hoc format recovery: a 48.75\%
 win score with half credit for ties and a 95\% transaction-bootstrap interval of
-[44.58\%, 52.92\%]. The original strict-parsing analysis remains separate.
+[44.58\%, 52.92\%].
 Conditional and pooled outputs have identical clause text in 91 of 120 comparisons;
 34 ties reflect shared invalidity. The study finds no clear conditioning advantage
 under this setup and identifies a measurable supervision bottleneck: filtering
 for large utility gaps can leave little direct evidence of preference heterogeneity.
-All results are exploratory because calibration coverage fell short. The planned
-30-output author audit remains pending in this draft.
+All results are exploratory because calibration coverage fell short. The 30-output
+author audit jointly labels 19 valid and seven invalid, with four unresolved
+disagreements, and identifies poor priority fit even among valid clauses.
 \end{abstract}
 
 \section{Introduction}
@@ -324,7 +325,8 @@ Coarse categories may suppress distinctions, but direct qualitative judgments ma
 also interpret the dimensions differently despite receiving the same anchors and
 weights. One case changes eligibility between grading passes. The findings establish
 method-dependent labels in this small model-assessed sample; they do not establish
-that direct rankings are more accurate. Human validation remains pending, and no
+that direct rankings are more accurate. Human validation of this development
+diagnostic remains pending, and no
 diagnostic label or margin replaces the frozen study's decisions.
 
 \subsection{No clear conditional advantage}
@@ -416,12 +418,48 @@ on 9/12 comparisons. Only ten of 199 attorney criteria apply to the selected cla
 the others remain unassessable. This purposive, reduced-context check supplies mixed
 descriptive evidence and no full benchmark score.
 
-A separate 30-output author sample was fixed before generation. Both authors have
-received the blinded packet with validity, confidence, constraint-citation and
-profile-fit fields. \textbf{These reviews remain pending in this draft.} The
-completed 50-item training-pair audit cannot substitute for review of generated
-outputs. Individual test examples and AI assessments are withheld from the draft
-while the authors complete their separate reviews.
+A separate 30-output coverage sample, spanning 19 test transactions, was fixed
+before generation. Both authors submitted validity, confidence, constraint evidence
+and qualitative profile-fit comments (Table~\ref{tab:human}). They report separate
+review without the other author's labels or individual AI verdicts, with exposure
+to earlier pilot and training reviews. Both used the AI-prepared chat rendering,
+which shortened background and cross-referenced repeated briefs while retaining
+constraints and generated text. Review timing remains unverified: a later
+author-reported November 30 completion date conflicts with the saved December 2
+evaluation-design and December 3 generation records. Original submissions and
+execution timestamps are preserved.
+
+\begin{table}[t]
+\centering
+\caption{Original author validity labels on the same 30 selected outputs.
+Exact agreement is 26/30 (86.7\%): 19 jointly valid and seven jointly invalid.
+Four disagreements remain unresolved. Repeated contexts and clauses preclude
+treating these as 30 independent accuracy observations.}
+\label{tab:human}
+\begin{tabular}{lrrr}
+\toprule
+Reviewer & Valid & Invalid & Uncertain \\
+\midrule
+\HumanRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+The disagreements concern omitted backup-access restrictions (H06, H24), an
+earlier withholding-protection trigger (H08), and the scope of a partial replacement
+(H19). We preserve uncertainty and apply no consensus relabeling. Jointly invalid
+examples omit the independent invoice-payment obligation or mandatory settlement
+safeguards, or permit whole-invoice withholding against an explicit constraint.
+
+Validity and priority fit also diverge. Both authors regard H16/H20 as valid but
+poor protection for the represented supplier's limited support capacity; they
+similarly favor a different permitted payment deadline for the supplier in H23.
+Both identify rationale errors, including H23's claim that only one deadline is
+compliant and H25's claim that shorter notice protects supplier revenue. These
+are qualitative findings, without an inferred numerical profile-fit score.
+The selected author audit supplies neither an arm-level performance estimate nor
+professional legal validation. It removes no test output and replaces no primary
+judgment.
 
 \section{Discussion and limitations}
 The central methodological finding is a tension between retaining large,
@@ -446,13 +484,14 @@ That would be a new construction rule rather than a reinterpretation of this stu
 
 All main-study briefs and preference labels are synthetic. Automated screening,
 format checks and evaluator agreement do not establish professional legal validity.
-The author audit is small, selected and partly assisted, with repeated text. Thirty
+The author audits are small and selected, with prior assistance, repeated text
+and unresolved review-date chronology. Thirty
 test transactions and two training seeds provide limited precision, and template
 similarity can create dependence beyond the bootstrap unit. Remote model aliases
 may change over time. The strict parsing failures and post hoc recovery further
 limit confirmatory interpretation. The external sample is too small and adapted
-to support a benchmark-wide claim. Human output review and public artifact
-licensing remain unfinished at this draft's boundary.
+to support a benchmark-wide claim. Public artifact packaging and licensing remain
+unfinished at this draft's boundary.
 
 \section{Reproducibility and conclusion}
 The repository pins local and training dependencies, the base revision, seeds,

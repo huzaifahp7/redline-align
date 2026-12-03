@@ -13,7 +13,10 @@ The original strict analysis is preserved alongside it.
 The final 67 training pairs contain no opposing labels for the same clause pair.
 Conditional and pooled models produce identical clauses in 91/120 comparisons,
 and 34 primary ties have both clauses judged invalid. The automated experiments
-are complete. Both authors' 30-output test reviews remain pending.
+are complete. Both authors reviewed 30 test outputs, agreeing on 26 validity
+labels: 19 jointly valid, seven jointly invalid and four unresolved disagreements.
+Both rounds have a corrected author-reported review date of November 30, 2026;
+the [review record](docs/human_review.md) preserves the conflicting chronology.
 
 Read the [results](docs/results.md), [data description](docs/data.md),
 [pre-analysis plan](docs/pre_analysis_plan.md) and [manuscript](paper/main.tex).
