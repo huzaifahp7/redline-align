@@ -257,6 +257,18 @@ once and reuse them. Use common prompts, tokenization, precision policy, greedy
 decoding, and at most 768 new tokens. Save raw text, finish reason, token counts,
 and parse status. Freeze context-budget behavior before final generation.
 
+Before observing policy outputs, the 2026-12-03 generation inventory fixed a
+3,072-token total budget including the 768-token completion allowance. All 60
+distinct test prompts fit: maximum 1,377 prompt tokens, or 2,145 with the full
+allowance. No prompt is truncated. Generation uses the same BF16 autocast policy
+and pinned tokenizer for every arm. A length-limit stop is recorded as incomplete
+and invalid even if a JSON prefix happens to parse; only an EOS-terminated exact
+two-field JSON revision can have parse status `ok`. Preserve token IDs, raw text
+and special-token decoding, and never strip code fences or extract a substring
+to repair a response. Existing completed outputs, including malformed ones, are
+reused unchanged. Infrastructure attempts are recorded and capped at three per
+output. The frozen 420-output identities and original test design are unchanged.
+
 Malformed, empty, or incomplete policy outputs are invalid. Do not repair or
 preferentially regenerate their content. Retry infrastructure failures at most
 three times under the same parameters, recording all attempts; exhausted failures

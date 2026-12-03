@@ -26,7 +26,8 @@ The active collection and gate rules are in `docs/study_collection_plan.md`.
 - [x] Record Huzaifa's conservative exclusions for all three clause concerns without inventing consensus.
 - [x] Freeze 67 training pairs across 38 contexts and export all six matched datasets without length exclusions.
 - [ ] Pass the actual-workload BF16 smoke on Modal L4 and execute the six bounded jobs.
-- [ ] Complete live policy-generation and evaluation orchestration from the fixed inventory.
+- [x] Prepare the 420-output generation inventory and strict raw-output-preserving inference path; verify all 60 test prompts fit without truncation.
+- [ ] Verify live policy generation and complete judge orchestration from the fixed inventory.
 - [ ] Run six DPO jobs, followed by the fixed policy-evaluation and human-audit grids.
 
 The user requested an evidence-grounded draft by tonight on 2026-12-03. Prior pilot labels do not replace
@@ -59,8 +60,9 @@ record 99/100 candidate-validity agreements, one validity disagreement, and thre
 preference disagreements among the 44 jointly rankable pairs. A three-case
 objective adjudication packet is preserved. Huzaifa approved all three conservative
 exclusions, removing nine pairs before constructing every arm. The data freeze and
-six 67-row training datasets are complete. AI comparisons and GPU execution remain
-pending; subjective disagreements are preserved. Modal authentication is configured;
+six 67-row training datasets are complete. The descriptive author/AI comparison
+retains ties and nonrankable cases; subjective disagreements are preserved. GPU
+execution remains pending. Modal authentication is configured;
 the first launch awaits explicit approval of the unpublished payload upload.
 
 ## Completed foundation

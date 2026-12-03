@@ -84,6 +84,19 @@ labels to match an author or forcing a profile reversal.
 
 All six matched datasets have been exported with 67 training pairs each and no
 length exclusions. GPU qualification and actual training remain next. Original
-labels and agreement counts are unchanged; no AI agreement report has been
-produced from these submissions. The study remains exploratory under its saved
+labels and agreement counts are unchanged. The subsequent descriptive comparison
+with the synthetic winner retains all 50 items per author:
+
+| Reviewer | Same winner | Other winner | Tie | Uncertain preference | Not rankable |
+| --- | --- | --- | --- | --- | --- |
+| Huzaifa | 36 | 2 | 6 | 0 | 6 |
+| Alex | 35 | 4 | 6 | 0 | 5 |
+
+Among strict human choices only, this is 36/38 and 35/39 respectively; those
+conditional denominators must not conceal ties or nonrankable cases. See
+[`collection/study_v4_author_ai_agreement.json`](collection/study_v4_author_ai_agreement.json).
+These are selected-sample descriptive comparisons with disclosed wording
+assistance, not population accuracy estimates or unassisted validation. The
+comparison does not relabel any subjective preference or change the separately
+approved objective exclusions. The study remains exploratory under its saved
 calibration rule.

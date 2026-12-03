@@ -86,7 +86,10 @@ Three distinct clause concerns span six items; T41 A is the sole validity
 disagreement. T18, T34 and T48 retain their preference disagreements. See
 [`annotation_review_06.md`](annotation_review_06.md) for the findings and
 `study_review.md` for preservation and adjudication requirements. No individual
-AI comparison has been made. Huzaifa authorized conservative exclusion of all
+AI comparison was used for author adjudication. The subsequent descriptive
+comparison of the preserved originals records 36 same/2 other/6 tie/6 nonrankable
+outcomes for Huzaifa and 35 same/4 other/6 tie/5 nonrankable outcomes for Alex;
+all 50 items remain in each denominator. Huzaifa authorized conservative exclusion of all
 three source candidates, including T41 without resolving the original disagreement.
 The exact decision and nine affected pairs are preserved in the reviewed freeze.
 

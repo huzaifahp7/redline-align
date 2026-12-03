@@ -1,0 +1,12 @@
+{
+  "context_budget": 3072,
+  "distinct_test_prompts": 60,
+  "inventory_sha256": "8b9b706140c87caad086cbb0790eacc5e326f3270a17e8000bc75560fef0403d",
+  "kind": "pre_generation_context_budget_check",
+  "max_budgeted_total_tokens": 2145,
+  "max_new_tokens": 768,
+  "max_prompt_tokens": 1377,
+  "outputs": 420,
+  "policy_outputs_generated": 0,
+  "truncation_applied": false
+}
