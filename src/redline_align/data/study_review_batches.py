@@ -106,6 +106,18 @@ def assemble_batches(
         result["clarifications"].append(
             {"source": str(path), "sha256": sha256(path), "record": clarification}
         )
+        if "resolution" in clarification:
+            previous = {entry["sha256"] for entry in result["clarifications"][:-1]}
+            if (
+                not previous
+                or set(clarification.get("resolves_clarification_sha256", [])) != previous
+            ):
+                raise ValueError(
+                    "An exposure resolution must reference every earlier clarification"
+                )
+            if "exposure_resolution" in result:
+                raise ValueError("Preserve a new version before replacing an exposure resolution")
+            result["exposure_resolution"] = clarification["resolution"]
         exposure_records.append(clarification)
     for key in ("prior_ai_assisted_overlap", "exposure_scope_unresolved"):
         values = [row[key] for row in exposure_records if key in row]
@@ -113,6 +125,8 @@ def assemble_batches(
             if any(type(value) is not bool for value in values):
                 raise ValueError(f"Record an explicit yes/no for {key}")
             result[key] = any(values)
+    if result.get("exposure_resolution", {}).get("scope_resolved_by_conservative_marking") is True:
+        result["exposure_scope_unresolved"] = False
     validate_review(packet, result)
     return result
 

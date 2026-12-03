@@ -8,16 +8,21 @@ records remain separate. The complete receipt and source hashes are in
 [`collection/study_v4_audit_complete_submissions.json`](collection/study_v4_audit_complete_submissions.json).
 The subsequent item-level exposure clarification is preserved in
 [`collection/study_v4_audit_exposure_items.json`](collection/study_v4_audit_exposure_items.json).
+The final wording-only clarification is preserved in
+[`collection/study_v4_audit_wording_assistance.json`](collection/study_v4_audit_wording_assistance.json).
 
 Completeness does not establish a fully independent blind audit. Both authors
 reported reviewing separately without seeing the other author's current labels
 or individual AI verdicts. Huzaifa subsequently clarified: “Some exact clauses
 were reviewed with AI earlier—I’ll identify the items”, then identified T19, T27,
-T41 and T50. Candidate letters and kind of assistance are still unknown. Exact
+T41 and T50, then confirmed “Only help interpreting the wording”, with no validity
+or preference judgments. Exact
 clause/context matching also links T50 to T01 and T09, and T41 to T20. These three
 additional items are possible shared-text overlaps, not additional self-reported
-AI reviews. Both clarifications are recorded separately
-and prevents the assembled submission from passing the blind-review gate. The
+AI reviews. All candidates in these seven items are conservatively flagged,
+without guessing individual candidate exposure. All clarifications are preserved.
+The judgment-blinding check now passes with this disclosed limitation; it does
+not establish fully unassisted review. The
 original no-individual-AI-verdicts declarations are retained; the clarification
 does not establish access to the private audit mapping. Alex's disclosures are
 unchanged. Candidate rationales were available to both reviewers.
@@ -41,7 +46,7 @@ pairs; repeated contexts and candidate texts mean these are not independent
 observations. The fixed coverage sample and disclosed exposure do not support
 an unqualified blind-validation or population-accuracy claim.
 
-## Objective findings awaiting disposition
+## Original objective findings and recorded disposition
 
 The six occurrences reduce to three exact clause/context combinations:
 
@@ -56,9 +61,13 @@ The local adjudication packet at
 includes the original
 context, exact clauses and both authors' reasons. Its JSON and blank response
 template preserve the grouping and source hashes. No decision has been filled
-in. A prospective exclusion needs recorded author disposition and consistent
-application to every affected training arm; original source data and annotations
-must remain intact. Agreement on a concern is not itself an implemented exclusion.
+in the original template. Huzaifa subsequently authorized all three conservative
+exclusions on 2026-12-03. T41's original disagreement remains unresolved; no new
+consensus is attributed to Alex. The frozen pair file removes all nine existing
+pairs containing those three source candidates, leaving 67 training pairs across
+38 contexts and all 19 validation pairs. The original pair file, decisions and
+reviews are preserved. See
+[`collection/study_v4_objective_freeze.json`](collection/study_v4_objective_freeze.json).
 
 ## Subjective differences remain observations
 
@@ -73,8 +82,8 @@ wording. Both authors marked both candidates valid. No consensus is required to
 erase these preference differences, and they do not justify changing synthetic
 labels to match an author or forcing a profile reversal.
 
-Next, clarify Huzaifa's candidate scope and assistance type, resolve how the
-required independent review will be satisfied, and record the objective
-dispositions. The actual-workload GPU report is also outstanding. No AI agreement
-report, label edit, exclusion, data freeze or DPO run has been performed from these
-submissions. The study remains exploratory under its saved calibration rule.
+All six matched datasets have been exported with 67 training pairs each and no
+length exclusions. GPU qualification and actual training remain next. Original
+labels and agreement counts are unchanged; no AI agreement report has been
+produced from these submissions. The study remains exploratory under its saved
+calibration rule.

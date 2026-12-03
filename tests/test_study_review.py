@@ -5,6 +5,7 @@ import pytest
 
 from redline_align.artifacts import write_json
 from redline_align.data.preferences import build_pairs
+from redline_align.data.study_adjudication import apply_disposition
 from redline_align.data.study_review import (
     import_review,
     sample_training_pairs,
@@ -282,3 +283,100 @@ def test_human_only_report_accepts_disclosures_but_never_unblinds(review_case, t
     with pytest.raises(ValueError, match="blind reviews"):
         review_report(tmp_path / "absent", tmp_path, paths, tmp_path / "ai.json")
     assert not (tmp_path / "ai.json").exists()
+
+
+def test_wording_help_requires_explicit_no_judgments_and_recorded_scope(review_case):
+    packet, reviews = review_case
+    assisted = reviews[0]
+    assisted.update(prior_ai_assisted_overlap=True, exposure_scope_unresolved=False)
+    with pytest.raises(ValueError, match="blind reviews"):
+        validate_reviews(packet, reviews)
+    assisted["exposure_resolution"] = {
+        "ai_assistance_type": "wording_interpretation_only",
+        "saw_ai_validity_or_preference_judgments": False,
+        "scope_policy": "all_candidates_in_reported_and_possible_items",
+        "conservative_item_ids": ["T00"],
+    }
+    validate_reviews(packet, reviews)
+    assisted["saw_ai_verdicts"] = True
+    with pytest.raises(ValueError, match="blind reviews"):
+        validate_reviews(packet, reviews)
+    assisted["saw_ai_verdicts"] = False
+    assisted["exposure_resolution"]["saw_ai_validity_or_preference_judgments"] = True
+    with pytest.raises(ValueError, match="blind reviews"):
+        validate_reviews(packet, reviews)
+
+
+def test_objective_disposition_filters_all_affected_pairs_without_relabeling(
+    corpus, study, tmp_path
+):
+    from redline_align.artifacts import write_jsonl
+    from redline_align.prompts import context_payload
+
+    scenarios, candidates, assessments = corpus
+    pairs, _ = build_pairs(scenarios, candidates, assessments, study, 0.05)
+    source = tmp_path / "source"
+    source.mkdir()
+    for name, rows in (("scenarios", scenarios), ("candidates", candidates), ("pairs", pairs)):
+        write_jsonl(source / f"{name}.jsonl", rows)
+    pair = pairs[0]
+    scenario = next(s for s in scenarios if s.id == pair.scenario_id)
+    candidate = next(c for c in candidates if c.id == pair.chosen_id)
+    packet_path = tmp_path / "packet.json"
+    write_json(
+        packet_path,
+        {
+            "items": [
+                {
+                    "item_id": "T01",
+                    "context": context_payload(scenario),
+                    "A": candidate.revision.model_dump(),
+                }
+            ]
+        },
+    )
+    review_paths = []
+    for name, label in (("Huzaifa", "U"), ("Alex", "V")):
+        path = tmp_path / f"{name}.json"
+        write_json(
+            path,
+            {
+                "reviewer": name,
+                "items": [{"item_id": "T01", "scenario": "C", "A": label, "B": "V"}],
+            },
+        )
+        review_paths.append(path)
+    original_hashes = {path: sha256(path) for path in [source / "pairs.jsonl", *review_paths]}
+    decision = {
+        "kind": "author_objective_disposition",
+        "status": "approved",
+        "decision_maker": "Huzaifa",
+        "decision_date": "2026-12-03",
+        "answer": "Apply the conservative exclusion; preserve the disagreement.",
+        "packet_sha256": sha256(packet_path),
+        "source_pairs_sha256": sha256(source / "pairs.jsonl"),
+        "review_sha256": [sha256(path) for path in review_paths],
+        "cases": [
+            {
+                "case_id": "O01",
+                "candidate_ids": [candidate.id],
+                "disposition": "exclude_candidate",
+                "reason": "Unresolved validity disagreement.",
+            }
+        ],
+    }
+    path = tmp_path / "decision.json"
+    write_json(path, decision)
+    retained, removed = apply_disposition(source, packet_path, review_paths, path)
+    assert {p.id for p in retained} | {p["pair_id"] for p in removed} == {p.id for p in pairs}
+    assert all(candidate.id not in {p.chosen_id, p.rejected_id} for p in retained)
+    assert all(p.model_dump() in [original.model_dump() for original in pairs] for p in retained)
+    assert all(sha256(p) == expected for p, expected in original_hashes.items())
+    decision["cases"][0]["candidate_ids"].append(pair.rejected_id)
+    write_json(path, decision)
+    with pytest.raises(ValueError, match="exactly the objective concerns"):
+        apply_disposition(source, packet_path, review_paths, path)
+    decision["status"] = "proposed"
+    write_json(path, decision)
+    with pytest.raises(ValueError, match="explicit recorded"):
+        apply_disposition(source, packet_path, review_paths, path)

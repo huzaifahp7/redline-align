@@ -13,11 +13,12 @@ not run.
 
 The T4 FP16 engineering smoke passed. A separate [workload check](docs/gpu_training.md)
 now covers the observed longer completions and still needs its GPU result. Both
-authors' [50-item submissions are preserved](docs/annotation_review_06.md).
-Disclosed prior AI-assisted clause review and three objective clause concerns
-still need resolution before the [main audit](docs/study_review.md) and data
-freeze can pass. The [task list](docs/tasks.md) distinguishes these gates from
-completed engineering work. Manuscript writing is paused.
+authors' [50-item submissions and wording-only assistance disclosures are preserved](docs/annotation_review_06.md).
+Huzaifa approved three conservative candidate exclusions, leaving **67 training
+pairs across 38 contexts**. The reviewed freeze and all six matched datasets are
+ready; no pairs were removed by the common length filter. The [task list](docs/tasks.md)
+tracks the Modal L4 workload check and actual experiments. The user requested a
+draft by tonight; empirical claims remain limited to completed evidence.
 
 As of 2026-12-01, [v4](docs/pilot_v4_results.md) has 12/12 audit-accepted structured
 scenarios, 45 parsed candidates, and 90 assessments. Three candidate transport

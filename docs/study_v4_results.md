@@ -1,9 +1,10 @@
 # Main collection results — 2026-12-02
 
-Collection and synthetic scoring are complete. The study remains exploratory and
-unfrozen pending review-provenance resolution, adjudication and GPU qualification.
-No study policy has been
-trained or evaluated. Manuscript work remains paused.
+Collection and synthetic scoring are complete. The study remains exploratory.
+The reviewed data freeze and all six matched datasets are now ready after the
+2026-12-03 author dispositions. GPU qualification and actual training remain
+pending; no study policy has been trained or evaluated. The user has requested
+an evidence-grounded draft by tonight.
 
 ## What was collected
 
@@ -39,9 +40,12 @@ selected set; it does not establish certainty or repair the evidence shortfall.
 | Train | 553 | 380 (68.7%) | 76: 26 Protect, 50 Close | 40/140 |
 | Validation | 120 | 86 (71.7%) | 19: 4 Protect, 15 Close | 7/30 |
 
-The 100 training and 23 validation contexts yielding no pairs remain reported.
-The 76 training rows are not 76 independent contexts. Human review and the shared
-tokenizer filter have not yet finalized the six matched training datasets.
+The 100 training and 23 validation contexts yielding no original pairs remain
+reported. The 76 original training rows are not 76 independent contexts. The
+subsequent author-approved objective exclusions remove nine rows, leaving 67
+across 38 contexts (102 training contexts now have no retained pair). The shared
+tokenizer filter removes no further pairs, and all six datasets contain those
+same 67 training pair IDs. Validation retains all 19 pairs across seven contexts.
 
 ## What the trade-off measurements show
 
@@ -71,16 +75,20 @@ Both authors have now submitted all 50 items, dated 2026-12-02. The original
 batch-one receipt/date clarification remain preserved; the complete receipt is
 `collection/study_v4_audit_complete_submissions.json`. Huzaifa identified prior
 AI-assisted review in T19, T27, T41 and T50. Exact text also links to T01, T09 and
-T20; these are possible additional overlaps. Candidate scope and assistance type
-remain pending in `collection/study_v4_audit_exposure_items.json`. The submitted
-reviews therefore do not yet satisfy the blind-audit
-gate. Descriptive human agreement is 50/50 for scenarios, 99/100 for candidate
+T20; these are possible additional overlaps. Huzaifa subsequently confirmed
+wording-only help without validity/preference judgments. All candidates in those
+seven items are conservatively flagged; this permits the reported judgment-blinding
+check with assistance disclosed, not a fully unassisted review claim. See
+`collection/study_v4_audit_wording_assistance.json`. Descriptive human agreement
+is 50/50 for scenarios, 99/100 for candidate
 validity, and 41/44 for preferences where both authors found the pair rankable.
 Three distinct clause concerns span six items; T41 A is the sole validity
 disagreement. T18, T34 and T48 retain their preference disagreements. See
 [`annotation_review_06.md`](annotation_review_06.md) for the findings and
 `study_review.md` for preservation and adjudication requirements. No individual
-AI comparison or final disposition has been made.
+AI comparison has been made. Huzaifa authorized conservative exclusion of all
+three source candidates, including T41 without resolving the original disagreement.
+The exact decision and nine affected pairs are preserved in the reviewed freeze.
 
 The actual candidate/profile views all fit 3,072 tokens. Their maximum prompt is
 1,496 tokens and maximum completion is 480. The new synthetic workload has measured
@@ -88,9 +96,9 @@ prompt/chosen/rejected lengths 1,539/518/513. Its GPU pass is still pending. Mat
 T4 FP16 and L4 BF16 notebooks and ZIPs are available; see `gpu_training.md`.
 The study config remains BF16 until one shared precision is recorded before training.
 
-Next: resolve review exposure and the independent-audit requirement; obtain the
-workload report; adjudicate objective findings;
-freeze and export matched data; run all six jobs. Complete the live generation and
+Next: pass the actual-workload smoke on rented Modal L4 and run all six jobs.
+The initial USD 22 GPU stage is bounded inside the user's new USD 200 overall ceiling.
+Complete the live generation and
 judging orchestration for the already-fixed 420 outputs, 864 judge calls and
 30-output human audit. No test-output selection may depend on observed outcomes.
 

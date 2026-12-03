@@ -22,13 +22,14 @@ The active collection and gate rules are in `docs/study_collection_plan.md`.
 - [x] Measure all candidate/profile token lengths and prepare matching workload smoke notebooks.
 - [x] Implement readable blind-review batches and original-review summaries with explicit denominators.
 - [x] Preserve both complete 50-item author submissions and describe human agreement without AI comparisons.
-- [ ] Resolve prior AI-assisted candidate scope, assistance type and the independent-audit requirement.
-- [ ] Record author dispositions for the three distinct objective clause concerns.
-- [ ] Freeze matched data and qualify actual completion lengths and shared precision.
+- [x] Record wording-only assistance, preserve judgment-blinding declarations and flag all possibly affected candidates.
+- [x] Record Huzaifa's conservative exclusions for all three clause concerns without inventing consensus.
+- [x] Freeze 67 training pairs across 38 contexts and export all six matched datasets without length exclusions.
+- [ ] Pass the actual-workload BF16 smoke on Modal L4 and execute the six bounded jobs.
 - [ ] Complete live policy-generation and evaluation orchestration from the fixed inventory.
 - [ ] Run six DPO jobs, followed by the fixed policy-evaluation and human-audit grids.
 
-Manuscript work is paused at the user's request. Prior pilot labels do not replace
+The user requested an evidence-grounded draft by tonight on 2026-12-03. Prior pilot labels do not replace
 the main-study audits, and a passing engineering smoke is not a policy result.
 
 The original v4 batch accepted 192/200 slots. The separately recorded refill
@@ -50,13 +51,17 @@ preserved; both review dates are 2026-12-02. The complete receipt is
 `collection/study_v4_audit_complete_submissions.json`; earlier receipts remain
 unchanged. Huzaifa identified T19, T27, T41 and T50 as containing clauses previously
 reviewed with AI; exact text also links to T01, T09 and T20 as possible overlaps.
-Candidate scope and assistance type remain pending; see
-`collection/study_v4_audit_exposure_items.json`. These submissions do not yet meet the
-blind-audit gate. [The descriptive review findings](annotation_review_06.md)
+The user clarified wording-only assistance without validity/preference judgments;
+all candidates in those seven items are conservatively flagged. The judgment-blinding
+check passes with the assistance disclosed, not as fully unassisted review.
+[The descriptive review findings](annotation_review_06.md)
 record 99/100 candidate-validity agreements, one validity disagreement, and three
 preference disagreements among the 44 jointly rankable pairs. A three-case
-objective adjudication packet is ready. AI comparisons, exclusions and freeze
-remain pending; subjective disagreements are preserved.
+objective adjudication packet is preserved. Huzaifa approved all three conservative
+exclusions, removing nine pairs before constructing every arm. The data freeze and
+six 67-row training datasets are complete. AI comparisons and GPU execution remain
+pending; subjective disagreements are preserved. Modal authentication is configured;
+the first launch awaits explicit approval of the unpublished payload upload.
 
 ## Completed foundation
 

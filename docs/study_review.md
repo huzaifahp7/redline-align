@@ -119,9 +119,13 @@ When all five batches are received, `assemble_batches` takes exactly one origina
 per batch and verifies the packet and raw-message hashes. It preserves each
 segment's date and exposure metadata and attaches subsequent exposure
 clarifications separately. It never turns a missing disclosure into a negative
-answer. A disclosed prior AI-assisted overlap or unresolved exposure scope blocks
-the blind-review gate even when the original individual-AI-verdict declaration
-was negative. Completeness and independence are separate checks.
+answer. Prior AI-assisted overlap blocks the review gate unless a hash-linked
+clarification explicitly establishes wording-only assistance without validity or
+preference judgments, and records conservative scope. All candidates in reported
+and possibly overlapping items are then flagged; this avoids inventing missing
+candidate-level details. Original disclosures remain intact. Report judgment
+blinding separately from unassisted review; wording assistance remains a limitation.
+The dated pretraining clarification in `pre_analysis_plan.md` records this handling.
 
 After both full records are assembled, descriptive human-human agreement may be
 reported without opening the private AI mapping. Add `--human-only` to the command
@@ -151,7 +155,14 @@ does not justify a random-sample estimate of population accuracy.
 Freeze verifies the original reviews, all source hashes, and calibration/screen
 artifacts. Objective concerns require explicit recorded adjudication and a new
 version before exclusion decisions are applied consistently to all arms. The
-current freeze path cannot silently resolve such concerns. Subjective preferences
+freeze path accepts an explicit author disposition bound to the exact packet,
+review versions and source pair file. Its exclusion-only path resolves each
+reviewed clause to one source candidate, requires coverage of exactly the objective
+concerns, and removes every existing pair containing those candidates before any
+arm is built. It preserves `pairs.before_objective_review.jsonl`, the decision
+record, original clauses and reviews. No replacement pairs are introduced, no
+re-ranking occurs, and the deciding author's action is not attributed to the other
+reviewer. The freeze path cannot silently resolve concerns. Subjective preferences
 are never changed to agree with the AI labeler. Passing the author audit alone
 does not qualify GPU memory: actual completion lengths and one shared training
 precision must also be checked before the six matched jobs.

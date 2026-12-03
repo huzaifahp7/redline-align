@@ -9,7 +9,7 @@ from pathlib import Path
 
 import yaml
 
-from redline_align.artifacts import canonical_json, digest, read_jsonl, write_json
+from redline_align.artifacts import canonical_json, digest, read_jsonl, write_json, write_jsonl
 from redline_align.config import load_study
 from redline_align.prompts import context_payload
 from redline_align.schemas import Candidate, PreferencePair, Scenario
@@ -274,18 +274,34 @@ def validate_review(packet: dict, review: dict) -> None:
 
 
 def validate_reviews(packet: dict, reviews: list[dict]) -> None:
-    """Require two separately attributed, complete submissions; never synthesize votes."""
+    """Require separate complete reviews blinded to judgments; disclose wording assistance."""
     names = {str(r.get("reviewer", "")).strip().casefold() for r in reviews}
     if len(reviews) != 2 or len(names) != 2:
         raise ValueError("Two distinct author submissions are required")
     for review in reviews:
         validate_review(packet, review)
+        resolution = review.get("exposure_resolution", {})
+        # Wording assistance is not an unassisted review, but does not imply exposure
+        # to a verdict. Require the explicit clarification and conservative scope.
+        wording_only = (
+            resolution.get("ai_assistance_type") == "wording_interpretation_only"
+            and resolution.get("saw_ai_validity_or_preference_judgments") is False
+            and resolution.get("scope_policy") == "all_candidates_in_reported_and_possible_items"
+            and bool(resolution.get("conservative_item_ids"))
+            and set(resolution["conservative_item_ids"])
+            <= {item["item_id"] for item in packet["items"]}
+        )
         if (
             not review["reviewed_separately"]
             or review["saw_ai_verdicts"]
             or review["saw_other_reviewer_labels"]
-            or review.get("prior_ai_assisted_overlap", False) is not False
-            or review.get("exposure_scope_unresolved", False) is not False
+            or (
+                (
+                    review.get("prior_ai_assisted_overlap", False) is not False
+                    or review.get("exposure_scope_unresolved", False) is not False
+                )
+                and not wording_only
+            )
         ):
             raise ValueError(
                 "Preserve exposed submissions separately; freeze requires blind reviews"
@@ -308,7 +324,15 @@ def import_review(audit: Path, source: Path) -> Path:
     return target
 
 
-def freeze_study(root: Path, source: Path, audit: Path, review_paths: list[Path], output: Path):
+def freeze_study(
+    root: Path,
+    source: Path,
+    audit: Path,
+    review_paths: list[Path],
+    output: Path,
+    *,
+    disposition: Path | None = None,
+):
     """Freeze only objective-clear reviewed data; unresolved findings require adjudication."""
     packet = json.loads((audit / "packet.json").read_text())
     reviews = [json.loads(path.read_text()) for path in review_paths]
@@ -322,12 +346,20 @@ def freeze_study(root: Path, source: Path, audit: Path, review_paths: list[Path]
             raise ValueError("Collection changed after author-audit sampling")
     # The initial freeze path accepts no unresolved objective issue. Any exclusions
     # require an explicit documented disposition and a newly reviewed freeze version.
-    if any(
+    has_concerns = any(
         row["scenario"] != "C" or row["A"] != "V" or row["B"] != "V"
         for review in reviews
         for row in review["items"]
-    ):
+    )
+    retained, exclusions = None, []
+    if has_concerns and disposition is None:
         raise ValueError("Objective findings need recorded author adjudication before freeze")
+    if disposition is not None:
+        from redline_align.data.study_adjudication import apply_disposition
+
+        retained, exclusions = apply_disposition(
+            source, audit / "packet.json", review_paths, disposition
+        )
     calibration = json.loads((source / "calibration.json").read_text())
     screen = json.loads((source / "scenario_screen.json").read_text())
     if not screen["label_collection_allowed"]:
@@ -354,6 +386,10 @@ def freeze_study(root: Path, source: Path, audit: Path, review_paths: list[Path]
     ]
     for name in names:
         shutil.copyfile(source / name, output / name)
+    if disposition is not None:
+        shutil.copyfile(source / "pairs.jsonl", output / "pairs.before_objective_review.jsonl")
+        shutil.copyfile(disposition, output / "author-objective-disposition.json")
+        write_jsonl(output / "pairs.jsonl", retained)
     for index, path in enumerate(review_paths, 1):
         shutil.copyfile(path, output / f"author-review-{index}.json")
     shutil.copyfile(audit / "packet.json", output / "audit-packet.json")
@@ -362,7 +398,16 @@ def freeze_study(root: Path, source: Path, audit: Path, review_paths: list[Path]
         "interpretation": calibration["interpretation"],
         "files_sha256": {p.name: sha256(p) for p in output.iterdir()},
         "reviewer_ids": [r["reviewer"] for r in reviews],
-        "objective_exclusions": [],
+        "objective_exclusions": exclusions,
+        "review_exposure": [
+            {
+                "reviewer": review["reviewer"],
+                "prior_exposure": review["prior_exposure"],
+                "resolution": review.get("exposure_resolution"),
+            }
+            for review in reviews
+        ],
+        "unassisted_review_claim": False,
         "subjective_preferences_relabelled": False,
         "protocol_inputs_sha256": {
             str(p.relative_to(root)): sha256(p)

@@ -197,6 +197,37 @@ professional legal validation.
 
 ## Training and checkpoint policy
 
+### Pretraining review clarification and objective disposition — 2026-12-03
+
+After both original 50-item records were complete, Huzaifa disclosed earlier AI
+help interpreting wording in T19, T27, T41 and T50, and explicitly stated that
+the help did not include validity or preference judgments. Exact text repeats
+in T01, T09 and T20 are conservatively flagged too. Both authors reported separate
+review without the other author's current labels or individual AI verdicts.
+Treat these as separately completed, judgment-blinded author reviews with
+disclosed wording assistance, not as fully unassisted validation. This clarifies
+the operational exposure gate after review observations and before any DPO or
+test-policy outcomes; preserve the earlier pending versions and report the
+assistance as a limitation. It does not change any original label or agreement
+denominator. Candidate rationales were also available in the packet.
+
+Huzaifa authorized the prepared conservative exclusion of three source candidates:
+the uncertain internal-use clause, the unselected-cap clause, and the disputed
+lawsuit-scope clause. Preserve Alex's valid label and Huzaifa's uncertain label on
+T41; no consensus verdict is manufactured. Remove every existing training pair
+containing one of those candidates, with no refilling or re-ranking. This removes
+nine of 76 training pairs, leaving 67 across 38 contexts; all 19 validation pairs
+and the test assignment remain. Apply the identical exclusions before constructing
+all arms and seeds. The original pair file and all reviews remain in the freeze.
+The saved calibration margin and exploratory interpretation are unchanged.
+
+The execution provider may be Modal L4 instead of Colab. The shared BF16 training
+settings remain unchanged; the actual-workload smoke must pass on the rented
+environment before the six jobs. The user increased the total project ceiling to
+USD 200; the first bounded GPU stage remains within the existing USD 22 allocation.
+
+### Fixed training settings
+
 Use Qwen/Qwen3-4B-Instruct-2507 with an exact revision and chat template. Fix sigmoid
 DPO, beta 0.1, learning rate 5e-6, two epochs, and the final checkpoint. Use NF4
 four-bit QLoRA, double quantization, bfloat16 compute, rank 16, alpha 32, all-linear

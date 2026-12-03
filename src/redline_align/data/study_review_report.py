@@ -57,6 +57,7 @@ def summarize_human_reviews(packet: dict, reviews: list[dict]) -> dict:
                         "prior_exposure",
                         "prior_ai_assisted_overlap",
                         "exposure_scope_unresolved",
+                        "exposure_resolution",
                     )
                 },
                 "scenario_labels": dict(Counter(row["scenario"] for row in review["items"])),
@@ -110,6 +111,7 @@ def summarize_human_reviews(packet: dict, reviews: list[dict]) -> dict:
             rid for rid in rankable if left[rid]["preference"] != right[rid]["preference"]
         ),
         "private_mapping_opened": False,
+        "unassisted_review_claim": False,
         "ai_comparison_performed": False,
         "adjudication_performed": False,
         "labels_modified": False,
@@ -169,13 +171,15 @@ def summarize_reviews(packet: dict, mapping: list[dict], reviews: list[dict]) ->
             }
         )
     return {
-        "kind": "independent_main_training_review_summary",
+        "kind": "main_training_review_summary",
         "reviewed_profile_pairs": len(expected),
         "distinct_contexts": len({row["scenario_id"] for row in mapping}),
         "distinct_unordered_pairs": len(
             {(row["scenario_id"], *sorted((row["A"], row["B"]))) for row in mapping}
         ),
         "authors": authors,
+        "review_exposure": [author["reported_exposure"] for author in human["authors"]],
+        "unassisted_review_claim": False,
         "agreement": human["agreement"],
         "objective_concern_item_ids": human["objective_concern_item_ids"],
         "adjudication_performed": False,
