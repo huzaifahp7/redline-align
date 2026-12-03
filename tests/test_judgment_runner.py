@@ -1,0 +1,97 @@
+import json
+
+import pytest
+from pydantic import ValidationError
+
+from redline_align.evaluation.runner import JudgeResponse, JudgmentStore, canonicalize, displayed
+from redline_align.schemas import PolicyOutput, Revision
+
+
+def output(identity, *, malformed=False):
+    return PolicyOutput(
+        id=identity,
+        scenario_id="s",
+        profile="protect",
+        arm="conditional",
+        seed=17,
+        run_id="conditional-seed-17",
+        raw_text="raw",
+        revision=None
+        if malformed
+        else Revision(replacement_clause="Pay in 30 days.", rationale="Fixed deadline."),
+        status="malformed" if malformed else "ok",
+    )
+
+
+def row(swapped=False):
+    return dict(
+        id="j",
+        comparison_id="primary",
+        transaction_id="tx",
+        profile="protect",
+        seed=17,
+        left_output_id="left",
+        right_output_id="right",
+        order="original",
+        swapped=swapped,
+        judge_role="evaluation_judge",
+    )
+
+
+class Client:
+    def __init__(self, responses):
+        self.responses, self.calls = responses, []
+
+    def complete_json(self, **kwargs):
+        self.calls.append(kwargs)
+        return {"content": self.responses[len(self.calls) - 1], "usage": {}}
+
+
+def store(tmp_path, client):
+    return JudgmentStore(
+        tmp_path,
+        client,
+        {"roles": {"evaluation_judge": "model"}},
+        {"parameters": {"evaluation_judge": {"max_tokens": 2048}}},
+    )
+
+
+def test_malformed_and_order_override_a_judges_preference():
+    left, right = output("left", malformed=True), output("right")
+    response = JudgeResponse(a_valid=True, b_valid=True, winner="B", evidence="Judge chose B.")
+    result = canonicalize(row(swapped=True), "model", response, left, right)
+    assert result.winner == "right" and not result.left_valid and result.right_valid
+    assert set(displayed(right)) == {"replacement_clause", "rationale"}
+    assert set(displayed(left)) == {"parse_status", "raw_text"}
+
+
+def test_strict_bool_and_extra_metadata_rejected():
+    with pytest.raises(ValidationError):
+        JudgeResponse(a_valid="false", b_valid=True, winner="A", evidence="x")
+    with pytest.raises(ValidationError):
+        JudgeResponse(a_valid=True, b_valid=True, winner="A", evidence="x", model="guessed")
+
+
+def test_schema_retry_is_bounded_and_valid_verdict_is_reused(tmp_path):
+    client = Client(
+        [{"winner": "wrong"}, dict(a_valid=True, b_valid=True, winner="B", evidence="Prefer B.")]
+    )
+    target = store(tmp_path, client)
+    args = (row(), [{"role": "user", "content": "fixed"}], output("left"), output("right"))
+    assert target.run(*args).winner == "right"
+    assert target.run(*args).winner == "right"
+    assert len(client.calls) == 2
+    assert client.calls[0]["messages"] == client.calls[1]["messages"]
+    assert client.calls[0]["request_id"] != client.calls[1]["request_id"]
+    # Simulate a disconnect between saving a valid raw verdict and its final canonical record.
+    (tmp_path / "tasks/j/result.json").unlink()
+    assert target.run(*args).winner == "right"
+    assert len(client.calls) == 2
+
+
+def test_exhausted_schema_failure_is_missing_never_a_tie(tmp_path):
+    client = Client([{}, {}, {}])
+    result = store(tmp_path, client).run(row(), [], output("left"), output("right"))
+    assert result.status == "missing" and result.winner is None
+    assert len(client.calls) == 3
+    assert json.loads((tmp_path / "tasks/j/result.json").read_text())["judgment"]["winner"] is None

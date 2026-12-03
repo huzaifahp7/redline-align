@@ -289,6 +289,14 @@ not establish correctness; different model families may share biases.
 
 Judge transport/schema failures receive at most three recorded attempts, with
 no retry based on an unfavorable preference. Exhausted judgments remain missing.
+The 2026-12-03 execution configuration, prepared before any policy output or test
+judgment was observed, uses the declared Opus primary judge and Gemini audit judge
+with `max_tokens=2048` and low reasoning effort. Neither judge is sent a seed or
+temperature parameter; the primary model's catalog does not support them. Each
+logical judgment has at most three total HTTP attempts, including schema retries,
+with identical messages and no feedback on failed content. Four requests may run
+concurrently against the shared durable USD 30 allowance. Provider fallback is
+disabled; price ceilings, raw responses and serving metadata are retained.
 The primary analysis requires the complete expected grid. Otherwise report
 completion counts and worst/best-case outcome bounds; do not silently perform
 complete-case significance testing or convert missing judgments to ties.
