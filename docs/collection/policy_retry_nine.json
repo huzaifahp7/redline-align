@@ -1,0 +1,36 @@
+{
+  "additional_attempts_per_judgment": 1,
+  "author_instruction": "retry those 9",
+  "failure_categories": {
+    "non_json_response": 8
+  },
+  "http_attempts": 9,
+  "input_manifest_sha256": "d5b25c12c91bb8c0b9cba0facc0ff8f11454380b609c9b94fa099878970028de",
+  "kind": "posthoc_missing_judgment_retry",
+  "original_result_hashes_verified": true,
+  "original_result_sha256": {
+    "5e4281c505e923dcd351bc9b": "dfcbe84e6b893bc2f973e4a34f2da04f4d5288c5d82df890c582d30333b78a61",
+    "65e274c77b2d3430146a9b82": "dc176b9a9959cde69caa4246f9d60fcd26bb5627f1fc924299c6f841c00c89a1",
+    "71d9dd1afc73a01f24232677": "6461c17374829a0c094bb3414f5575b304b7c28044076752b97554179e4e5d08",
+    "7317977b999bbf10542a8333": "e568f26746e63fd5c39c1d609d42860cd60a8017341ca5c522d83f4b8dba6e72",
+    "7e8743095432110aa5970d90": "ae8e6f994e8a6042adb90958489cad6d77da43a6a4150880006a61e3314dbd06",
+    "8a013f22f1f779c01e48eeab": "627e7c8724782e8d772130f8c4fe735069d804af836025446088abc4264a59ff",
+    "b70c60f7697bf671d8dca9de": "b5a9bfafe89d31af9f93d79b3758c705a1523706be9fa61ec5f487817d0793ed",
+    "c69f3a76405ee3c117216774": "b49e20065261906908ca313331ae419306b588defdfbf5d84bc4b2045974495a",
+    "deaa6ed1657eb46d9e77b5cd": "34275379b415825f06064d0f8891b3b1eea04b19be1997bdabbb9d59b694e7d4"
+  },
+  "original_results_preserved": true,
+  "predeclared": false,
+  "primary_input_manifest_sha256": "b06f05b13e3ac351f23bb5fefeceff7a3766f17b92ec8ec188898d1ed8dfc18c",
+  "recorded": 9,
+  "recorded_utc": "2026-12-03T19:27:01.522407+00:00",
+  "recovered": 1,
+  "reported_cost_usd": 0.222592,
+  "request_equivalence_sha256": "7fff9372c3407c8112ce4abff2cbe0dd93be86df580a4708689455659b628ac6",
+  "selection_sha256": "6c15323e77548852ea0a645a941290d323129d8e00a4919e9ca2e17db9ef3439",
+  "shared_budget_usd": 30,
+  "status": "complete",
+  "status_snapshot_utc": "2026-12-03T19:25:05.356132+00:00",
+  "still_missing": 8,
+  "unsettled_reservations_usd": 0
+}

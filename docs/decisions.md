@@ -21,6 +21,7 @@ unfrozen pending pilot and data checks.
 
 | Version | Date | Change | Available outcome information |
 | --- | --- | --- | --- |
+| Nine-judgment supplemental retry | 2026-12-03 | At the author's request, give the exact nine missing judgments in the 376-result status snapshot one additional attempt each, with identical inputs and the shared USD 30 cap; preserve the original analysis and report recovered outcomes as a post hoc sensitivity analysis | All training and generated outputs, the completed external check, and 376 recorded main judgments including nine missing; selection uses missing status only; no supplemental retry outcomes at selection time |
 | Main collection completion | 2026-12-02 | Preserve 679 parsed candidates, 673 usable first assessments, 48 repeats, 76 training pairs and 19 validation pairs; prepare the fixed blind 50-pair audit | All construction and synthetic training/validation labels; 43 pre-margin training reversals but none retained jointly under both profiles; calibration coverage insufficient; no main human reviews, trained policies or test outputs |
 | Transport recovery | 2026-12-02 | Preserve all received results and reservations; grant 64 unreturned first-pass requests one additional attempt, use one attempt for undispatched requests, halt on transport error; move USD 8 from GPU to data inside USD 100 | User reported laptop closure; all candidates and calibration completed, 143 assessments saved, 188 unreturned transport attempts; no trained policies or test outputs |
 | Workload qualification prepared | 2026-12-02 | Add a synthetic 1,536-prompt/512-per-completion smoke and require a tested shape covering every frozen row; leave study BF16 and old smoke intact | All 679 raw candidates measured under three profile views: maxima 1,496 prompt and 480 completion tokens; earlier T4 short-completion pass; new workload GPU result pending |
@@ -47,6 +48,6 @@ unfrozen pending pilot and data checks.
 | Pilot v2 | 2026-11-29 | Add scenario coherence/scope audit after initial pilot inspection; preserve first run | Initial fictional scenarios only; no candidate labels or policy outputs |
 | 0.2 draft | 2026-11-25 | Repository foundation and tightened protocol | Designed offline fixtures only here; prior work elsewhere unconfirmed |
 
-Pilot data collection is separate from study labeling. No policy training or
-substantive test evaluation has been performed here. Record any work outside this
-repository before freeze.
+Pilot records remain separate from the frozen study. The completed six-run training
+and current held-out evaluation are documented in `modal_execution.md` and
+`policy_evaluation.md`. The original protocol and dispatched snapshots remain preserved.

@@ -39,7 +39,37 @@ def agreement(rows, judgments, first, second):
     }
 
 
-def build_report(root, collection, design, bundle, execution):
+def apply_supplement(judgments, execution, supplement):
+    selection = json.loads((supplement / "selection.json").read_text())
+    if selection["primary_input_manifest_sha256"] != sha256(execution / "input_manifest.json"):
+        raise ValueError("Supplement refers to a different primary execution")
+    original = {j.id: j for j in judgments}
+    replacements, result_hashes = {}, {}
+    for task, expected in selection["original_result_sha256"].items():
+        if sha256(execution / "tasks" / task / "result.json") != expected:
+            raise ValueError("Original missing judgment changed")
+        if original[task].status != "missing":
+            raise ValueError("Supplement can only replace a missing judgment")
+        path = supplement / "tasks" / task / "result.json"
+        result = json.loads(path.read_text())
+        if result["judgment_id"] != task or result["predeclared"] is not False:
+            raise ValueError("Supplement metadata differs from its selection")
+        if result["status"] == "ok":
+            replacement = Judgment.model_validate(result["judgment"])
+            if replacement.id != task or replacement.status != "ok":
+                raise ValueError("Recovered judgment identity or status differs")
+            replacements[task] = replacement
+        result_hashes[task] = sha256(path)
+    return [replacements.get(j.id, j) for j in judgments], {
+        "selected": len(result_hashes),
+        "recovered": len(replacements),
+        "selection_sha256": sha256(supplement / "selection.json"),
+        "result_sha256": result_hashes,
+        "predeclared": False,
+    }
+
+
+def build_report(root, collection, design, bundle, execution, supplement=None):
     plan = json.loads(design.read_text())
     for name, expected in plan["protocol_sha256"].items():
         if sha256(root / name) != expected:
@@ -58,6 +88,9 @@ def build_report(root, collection, design, bundle, execution):
     scenarios = {s.id: s for s in read_jsonl(collection / "scenarios.jsonl", Scenario)}
     rows = {row["id"]: row for row in plan["judgments"]}
     judgments = read_jsonl(execution / "judgments.private.jsonl", Judgment)
+    supplemental = None
+    if supplement is not None:
+        judgments, supplemental = apply_supplement(judgments, execution, supplement)
     for judgment in judgments:
         row = rows[judgment.id]
         for key in (
@@ -120,6 +153,8 @@ def build_report(root, collection, design, bundle, execution):
         "kind": "fixed_policy_evaluation_report",
         "interpretation": frozen["study_interpretation"],
         "confirmatory": False,
+        "analysis_variant": "posthoc_extra_attempt" if supplemental else "original_attempt_limit",
+        "supplemental_retry": supplemental,
         "reason": "The predeclared calibration evidence requirement did not pass.",
         "comparisons": comparisons,
         "audit": {
@@ -238,6 +273,7 @@ def main():
         parser.add_argument(f"--{name}", type=Path, required=True)
     for name in ("bundle", "execution", "generations"):
         parser.add_argument(f"--{name}", type=Path)
+    parser.add_argument("--supplement", type=Path)
     args = parser.parse_args()
     if args.mode == "human-packet":
         if args.generations is None:
@@ -247,7 +283,9 @@ def main():
         return
     if args.bundle is None or args.execution is None:
         parser.error("report requires --bundle and --execution")
-    report = build_report(args.root, args.collection, args.design, args.bundle, args.execution)
+    report = build_report(
+        args.root, args.collection, args.design, args.bundle, args.execution, args.supplement
+    )
     write_json(args.output, report)
     print(
         json.dumps(

@@ -2,7 +2,7 @@
 
 The prospective design is `runs/study-v4-recovery/evaluation-design/plan.private.json`:
 420 unique policy outputs, 480 original comparisons, 384 additional judge/order
-audit calls, and 30 human-reviewed outputs. The human sample spans 19 distinct
+audit calls, and 30 outputs selected for human review. The human sample spans 19 distinct
 transactions and covers marginal arm/profile/issue/seed categories. It is a
 coverage sample, not a uniform probability sample. No output content selected it.
 
@@ -79,6 +79,33 @@ Analysis resamples transactions, retaining matched seeds and profiles together.
 Original primary judgments stay separate from every audit pass. Report missingness,
 ties, validity, order flips and cross-judge agreement with their full denominators.
 All policy results remain exploratory because the calibration coverage gate failed.
+
+## Author-requested supplemental retries
+
+After the status update at 376 recorded judgments, the author requested retries of
+its nine missing judgments. Each receives one additional attempt with the original
+payload. The selection is fixed in `retry-nine/selection.json` under the execution
+directory. The separate cache and results preserve every original missing record.
+Both passes share the USD 30 ledger. Any recovered labels are reported in a post hoc
+sensitivity analysis alongside the original three-attempt analysis.
+The extra pass recovered one judgment. Eight responses were still non-JSON.
+All nine calls cost USD 0.222592, with no unsettled reservation in this pass.
+The receipt is `collection/policy_retry_nine.json`.
+
+```bash
+.venv/bin/python scripts/retry_missing_judgments.py \
+  --collection runs/study-v4-recovery \
+  --design runs/study-v4-recovery/evaluation-design/plan.private.json \
+  --generations runs/policy-outputs-20261203 \
+  --execution runs/policy-evaluation-20261203 \
+  --destination runs/policy-evaluation-20261203/retry-nine
+# Add --execute for the authorized one-attempt supplemental pass.
+```
+
+To derive the sensitivity report, repeat the report command with
+`--supplement runs/policy-evaluation-20261203/retry-nine` and a separate
+`--output runs/policy-evaluation-20261203/retry-nine/report.json`. The original
+report and canonical judgments remain unchanged.
 
 ## Host sleep recovery
 

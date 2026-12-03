@@ -44,6 +44,16 @@ def build(report_path, destination):
         "Win score | Interval or bounds | Invalid left / right |",
         "| --- | ---: | ---: | ---: | ---: | --- | ---: |",
     ]
+    if report.get("analysis_variant") == "posthoc_extra_attempt":
+        r = report["supplemental_retry"]
+        markdown[0] = "# Supplemental retry sensitivity"
+        markdown.insert(
+            2,
+            (
+                f"Post hoc analysis: one additional attempt recovered {r['recovered']} of "
+                f"{r['selected']} selected missing judgments. The original analysis is preserved.\n"
+            ),
+        )
     for key, label in LABELS.items():
         r = results[key]
         complete = r["status"] == "complete"
@@ -142,7 +152,10 @@ def build(report_path, destination):
     ax.set(yticks=range(4), yticklabels=LABELS.values(), xlim=(0, 1))
     ax.invert_yaxis()
     ax.set_xlabel("Win score with half credit for ties")
-    ax.set_title("Points: 95% transaction-bootstrap intervals. Dashes: missing-outcome bounds.")
+    title = "Points: 95% transaction-bootstrap intervals. Dashes: missing-outcome bounds."
+    if report.get("analysis_variant") == "posthoc_extra_attempt":
+        title = "Post hoc retry sensitivity\n" + title
+    ax.set_title(title)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(destination / "policy_comparisons.pdf", metadata={"CreationDate": None})
