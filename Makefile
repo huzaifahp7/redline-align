@@ -1,4 +1,4 @@
-.PHONY: setup check test quickstart plan requirements verify-training
+.PHONY: setup check test quickstart plan requirements verify-training paper
 
 setup:
 	uv sync --locked
@@ -24,4 +24,8 @@ verify-training:
 	uv run --locked python scripts/verify_training.py \
 	  --bundle runs/frozen-training-20261203 \
 	  --artifacts runs/modal-training-20261203 \
-	  --receipt docs/collection/modal_training_results.json
+	  --receipt data/study/training.json
+
+paper:
+	uv run --locked python scripts/build_paper_assets.py
+	cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex

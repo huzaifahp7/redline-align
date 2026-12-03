@@ -1,30 +1,4 @@
 {
-  "api_calls": 0,
-  "source_sha256": {
-    "configs/study.yaml": "dc56d605887183f646b6607c710617d38682dd26e186140b4f6e11bd43513752",
-    "data/release/pilot-v2/assessments.jsonl": "f050568b733309b64a2eba8f6f9bfab04cb124a097bb355f61b34d1cc43f6134",
-    "data/release/pilot-v2/candidates.jsonl": "c7f9883337827bfb9c626ab92df42d6e10701449268ef4d5a05251c85308f756",
-    "data/release/pilot-v2/provenance.json": "192079935c2fbcfe31cb464f9a9b57b937208beba287d986479580e1372f41c6",
-    "data/release/pilot-v2/report.json": "986cd52f751045c806aafec5ee2e803989701f5e3ab314a1c6f310063d9bb3ee",
-    "data/release/pilot-v2/scenario_audits.jsonl": "7173f7c9c9fb63a76fdb11119e80c87d3fa0decd0d289dad5b346da6e02170e0",
-    "data/release/pilot-v2/scenarios.jsonl": "58b959a7e8eb4e3994ea7d27b074a304a297da332137cfd88037700f98f06318",
-    "data/release/pilot-v3/assessments.jsonl": "5e52e898ecb5dd3e0be512d94ad597cd9f2d6d20a9bdc243cfc55a7977faa4f2",
-    "data/release/pilot-v3/candidates.jsonl": "48aa2b27cdc3278ae0a2c51d8d38fadeae58ed6975c914ad60e8da9cc24d4e75",
-    "data/release/pilot-v3/provenance.json": "471f749c4579a2a8f247d996d9b361fc657d3bb1e860428c254f6e09837d08df",
-    "data/release/pilot-v3/report.json": "4ab26770e41af30257ad7d48d1ac98e93517723918c4daf1eb24d2ee4d653df3",
-    "data/release/pilot-v3/scenario_audits.jsonl": "f548bd42de09396a082ff7b28048a686f56d0273cc6da0642e386e9604c3cc23",
-    "data/release/pilot-v3/scenarios.jsonl": "d4012c7f96838fb7954ae1a9de65253435cefd9d8d0b64dc0066656664035920",
-    "data/release/pilot-v4/assessments.jsonl": "16d9b96f1a3fea2ff8ba6e604559f1540f2e5973fa47e12e2bb148380bfc5b1a",
-    "data/release/pilot-v4/candidates.jsonl": "f5287ba2a128b5930183b7f99e41ac8deea84361928362d483fd8179a98fb11b",
-    "data/release/pilot-v4/provenance.json": "53c36c2ca6d0e229724dc8fdc579670bcb5f22419d715d052d6ae22c9d000593",
-    "data/release/pilot-v4/report.json": "33b771c9c030541c2c80b997e97c7bef184c41a680938d50f70bafc8f4dcf737",
-    "data/release/pilot-v4/scenario_audits.jsonl": "630bdc34b49179d8c04551ce60aea52cd91f4ef823ebf54fd5c7085be6ce3d33",
-    "data/release/pilot-v4/scenarios.jsonl": "f6f70dbd24fe1daa6b704817db3cd43783e56e0bbeb0da1fc7b9175f4bb85e17",
-    "docs/annotation_review_02.json": "101593a7c9cddcbc7f6dea0585727e28bf988b99de7e0f7ff2ab4abb105e1fa7",
-    "docs/annotation_review_03.json": "9c7f3fd012b983a836d2ddea082e2618132735431340142b405a0da836bd98ad",
-    "scripts/build_paper_assets.py": "fedaac9243dd97cc4a501a6203b0e0a0b2ba0414cf8e4f005c6665cd0df6c8cf",
-    "src/redline_align/analysis/geometry.py": "938eccb8755ca36109118afcef9cf908a42f73392d6f23bcc81c8b6aeb207015",
-    "src/redline_align/analysis/precision.py": "6b024f95441d745b04aca1062a7b9f58b9b0f90a0dea1ffa0d7edadbe361dae1",
-    "src/redline_align/pilot_report.py": "40a3d7bffceb4cbcb209faaeff921608bc8c10846505e272a1e443e094af45e2"
-  }
+  "builder_sha256": "c07ad3c8d3df4b9a251f968333dc8d4b23012654c21a0db25f0664c7c6b7b184",
+  "results_sha256": "0dfaaf0878acd85a8949d508f6cacd51c48b0b8f01ed84d8600eff6c789a9db1"
 }

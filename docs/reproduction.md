@@ -1,6 +1,6 @@
-# Reproduction guide
+# Reproduction
 
-## Environment and offline checks
+## Offline manuscript and demonstration
 
 Use Python 3.12 from the repository root:
 
@@ -9,89 +9,101 @@ uv sync --locked
 make check
 make quickstart
 make plan
+make paper
 ```
 
-`uv.lock` pins the local dependencies. The quickstart uses committed fictional
-fixtures and needs no account, GPU or model download. It writes deterministic
-splits, matched datasets and simulated results under `runs/quickstart/`.
-Manifest timestamps can differ between runs.
+`uv.lock` pins local dependencies. The quickstart uses committed fictional fixtures.
+The manuscript build reads `data/study/results.json` and requires LaTeX/latexmk.
+Both run without accounts, GPUs or model downloads. Demonstration manifests may
+have different timestamps. Study tables and figures derive from the saved results.
 
-The GPU environment is separate. `training/requirements.txt` pins Python-side
-training packages. The executed Modal image used Python 3.12.10, CUDA 12.8,
-BF16, an L4, and the base revision in `configs/training.yaml`. The image digest,
-resource limits and launch commands are recorded in [Modal execution](modal_execution.md).
+## Full study artifacts
 
-## Study artifacts
+A clean clone contains code, fixtures and numerical results. Replaying the full
+study requires the frozen artifact bundle; its public packaging and licensing
+remain pending. Local artifact locations are:
 
-| Local path | Contents |
+| Path | Contents |
 | --- | --- |
-| `runs/study-v4-recovery/` | Completed synthetic collection, scores and prospective evaluation design |
-| `runs/study-frozen-20261203/` | Reviewed data freeze and recorded objective exclusions |
-| `runs/frozen-training-20261203/` | Six 67-pair training views, validation views and hashes |
-| `dist/modal-input-20261203/` | Exact source, configuration and data snapshot used on L4 |
-| `runs/modal-execution-20261203/` | Smoke report, remote call IDs and training reservations |
-| `runs/modal-training-20261203/` | Downloaded adapters, trainer state, manifests and logs |
-| `runs/policy-generation-20261203/` | Frozen 420-output inventory |
-| `runs/policy-outputs-20261203/` | Generated responses and their completion records |
-| `runs/policy-evaluation-20261203/` | Raw judge requests, canonical judgments and analysis |
+| `runs/study-v4-recovery/` | Collection, scores, calibration and prospective evaluation design |
+| `runs/study-frozen-20261203/` | Reviewed data freeze and objective exclusions |
+| `runs/frozen-training-20261203/` | Six matched training views and validation views |
+| `dist/modal-input-20261203/` | Exact source/configuration/data snapshot dispatched to L4 |
+| `runs/modal-training-20261203/` | Six adapters, trainer logs, manifests and file hashes |
+| `runs/policy-outputs-20261203/` | 420 generated responses and completion records |
+| `runs/policy-evaluation-20261203/` | Raw judge requests, canonical judgments and recovery records |
+| `runs/external-check-20261203/` | Fixed external inputs, outputs and rubric judgments |
 
-Generated artifacts are ignored by Git. A clean clone contains the implementation
-and fixtures. Reproducing the reported study requires the artifact bundle, whose
-public packaging and licensing remain pending. Original human submissions and
-private review mappings stay separate from any release package.
+After retrieving these artifacts, run:
 
-The original executed sources remain in the dispatched snapshot. Later readability
-edits apply to the working tree. Replay historical collection runs through
-`scripts/resume_collection_snapshot.py`, which verifies their saved source hashes.
-The Modal packager refuses to overwrite a dispatched snapshot.
-The executed training launcher is retained in `dist/modal-executed-source-20261203`
-and in Git commit `e810d66`. Use that version with the original snapshot when
-replaying the recorded cloud execution.
+```bash
+make verify-training
+uv run --locked python scripts/audit_policy_signal.py \
+  --bundle runs/frozen-training-20261203 \
+  --collection runs/study-v4-recovery \
+  --design runs/study-v4-recovery/evaluation-design/plan.private.json \
+  --generations runs/policy-outputs-20261203 \
+  --destination runs/reproduced/policy_signal.json
+```
 
-After retrieving the artifact bundle, run `make verify-training`. It checks the
-shared pair IDs, bundle hashes, completed run metadata and every adapter file
-without loading model weights or making network requests.
+The first command verifies shared pair identities and every saved adapter file
+against `data/study/training.json`. The second verifies generation hashes and
+recomputes training-label overlap and exact generated-clause equality.
 
-The [code and result review](code_review_20261203.md) includes the offline command
-for regenerating final training-label overlap and generated-clause similarity.
+## Recompute statistical results
 
-## Training
+The following command creates a fresh report from the preserved judgments:
 
-Each job uses the same retained pair IDs and final-checkpoint rule. All six jobs
-completed on 2026-12-03. The workload smoke report is tracked at
-`collection/modal_l4_smoke.json` and includes the model revision, environment,
-source hashes and reference checks.
+```bash
+uv run --locked python -m redline_align.evaluation.report \
+  --collection runs/study-v4-recovery \
+  --design runs/study-v4-recovery/evaluation-design/plan.private.json \
+  --bundle runs/frozen-training-20261203 \
+  --execution runs/policy-evaluation-20261203 \
+  --output runs/reproduced/strict.json
+```
 
-Use the commands in [Modal execution](modal_execution.md) with a new execution
-record when reproducing training. Existing call IDs and completed artifacts should
-be inspected before dispatching any retry. Keep failed attempts and their spending
-reservations until provider billing is reconciled.
+For the completed primary sensitivity, add
+`--supplement runs/policy-evaluation-20261203/primary-four-recovery` and use
+`--output runs/reproduced/completed.json`. This reuses saved verdicts and makes
+no model calls. Report both analyses. The [evaluation guide](policy_evaluation.md)
+explains their different interpretation and remaining gaps.
 
-## Generation and evaluation
+The [development archive](../archive/README.md) preserves original dated receipts,
+retired recovery tools and the earlier manuscript. The archive has an embedded
+file-hash manifest. Executed snapshots and raw experiment folders remain unchanged.
+Use the original snapshot for historical collection replay; the active
+`scripts/resume_collection_snapshot.py` verifies its source hashes.
 
-Follow [policy evaluation](policy_evaluation.md) to generate the fixed test grid,
-prepare the blind human packet, execute the judge requests and derive results.
-The runner checks all output hashes before paid judging. Generation uses the same
-prompt template, tokenizer, BF16 policy and greedy decoding for every arm.
+## Training and compute
 
-The analysis groups profiles and matched seeds within each transaction. It retains
-missing judgments, ties, invalidity and audit disagreement. Calibration did not
-meet its coverage requirement, so all policy comparisons retain exploratory status.
+The [GPU guide](modal_execution.md) describes the pinned L4 execution. Python-side
+training dependencies are in `training/requirements.txt`. The executed environment
+uses Python 3.12.10, CUDA 12.8, BF16 and the immutable base revision in
+`configs/training.yaml`. Each of the six jobs took roughly ten minutes on L4.
+The seven generation jobs took 21.6 to 36.1 minutes each. Full reproduction also
+requires synthetic-data generation and judge calls, whose timing and cost depend
+on the provider. Exact GPU billing remains unreconciled.
 
-## Credentials and recovery
+The training-specific tests require the pinned training environment. Their small
+models can run on CPU:
 
-Store `OPENROUTER_API_KEY` in `.env`. The provider loads it without printing its
-value. Use `redline-align doctor --online` for read-only authentication and catalog
-checks. Modal credentials remain in the CLI's account configuration outside this
-repository.
+```bash
+PYTHONPATH=src HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false \
+  .venv-training/bin/python -m unittest discover -s tests -p 'test_training_*.py'
+```
 
-API requests have unique attempt IDs, raw response records and durable spending
-reservations. Completed responses are reused, including malformed responses.
-Transport interruptions stop new dispatch. Inspect cached attempts and reconcile
-unknown charges before retrying. A killed process can leave a request lock, which
-must be checked against the recorded request and active processes before removal.
+The historical workload-sized L4 smoke supplies GPU reference/update/reload checks.
+A fresh GPU rerun can vary numerically across hardware and package versions.
 
-Provider responses can vary across dates even with identical inputs. Saved raw
-responses, serving metadata and immutable local parsing make the reported analysis
-replayable. GPU reruns can also differ numerically across hardware and software
-versions. Preserve the recorded environment when comparing reruns.
+## Credentials and stochastic services
+
+Store `OPENROUTER_API_KEY` in `.env`; the provider never prints it. Modal credentials
+remain outside the repository. Completed requests are cached with raw responses,
+unique attempt IDs and durable spending reservations. Unknown charges retain their
+reservations. Inspect interrupted requests before dispatching any repeat.
+
+Remote model aliases can change over time. The saved requests, serving metadata
+and original responses make the reported analysis replayable even when fresh
+service calls produce different outputs. Original human submissions and private
+review mappings stay separate from the public artifact package.

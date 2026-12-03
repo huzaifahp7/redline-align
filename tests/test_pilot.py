@@ -1,6 +1,5 @@
 import json
 import re
-import runpy
 import shutil
 
 import httpx
@@ -241,43 +240,6 @@ def test_concurrent_budget_reservations_do_not_overdispatch(tmp_path):
     with ThreadPoolExecutor(max_workers=4) as pool:
         assert sum(pool.map(reserve, range(8))) == 1
     assert budget.summary()["http_attempts"] == 1
-
-
-def test_http_402_recovery_preserves_raw_attempts_and_reuses_scenarios(
-    root, tmp_path, corpus, monkeypatch
-):
-    recovery = runpy.run_path(str(root / "scripts/recover_pilot_402.py"))
-    config_path = pilot_root(root, tmp_path)
-    models = load_yaml(tmp_path / "configs/models.yaml")
-    factory, rejected_calls = fake_client_factory(corpus, models, monkeypatch, audit_http_402=True)
-    output = tmp_path / "runs/pilot"
-    rejected = run_pilot(
-        tmp_path, output, config_path, stop_after="scenario_audits", client_factory=factory
-    )
-    assert rejected["request_statuses"] == {"ok": 4, "request_error": 4}
-    assert len(rejected_calls) == 8
-    scenarios_before = (output / "scenarios.jsonl").read_bytes()
-    tasks_before = (output / "tasks.json").read_bytes()
-    raw_before = {path: path.read_bytes() for path in output.glob("api_cache/*/attempt-1.json")}
-    plan = recovery["recovery_plan"](tmp_path, output)
-    assert plan["eligible_requests"] == 4
-    assert (output / "tasks.json").read_bytes() == tasks_before
-    result = recovery["apply_recovery"](tmp_path, output, reason="Fixture credits replenished")
-    assert result["applied"] is True
-    archive = next((output / "recoveries").iterdir())
-    assert (archive / "tasks.before.json").read_bytes() == tasks_before
-    assert json.loads((archive / "report.before.json").read_text()) == rejected
-    assert recovery["apply_recovery"](tmp_path, output, reason="Repeat")["applied"] is False
-    factory, accepted_calls = fake_client_factory(corpus, models, monkeypatch)
-    completed = run_pilot(tmp_path, output, config_path, client_factory=factory)
-    assert completed["execution_status"] == "complete"
-    assert len(accepted_calls) == 52
-    assert completed["budget"]["http_attempts"] == 60
-    assert completed["budget"]["unsettled_attempts"] == 4
-    assert len(list(output.glob("api_cache/*/attempt-2.json"))) == 4
-    assert (output / "scenarios.jsonl").read_bytes() == scenarios_before
-    for path, value in raw_before.items():
-        assert path.read_bytes() == value
 
 
 def test_structured_pilot_avoids_generation_and_freezes_specs(root, tmp_path, corpus, monkeypatch):

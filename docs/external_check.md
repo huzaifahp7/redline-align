@@ -33,7 +33,7 @@ Local records:
 
 - `runs/redlinebench-source-20261203`: downloaded sources, hashes and applicability map.
 - `runs/external-check-20261203`: fixed prompts, adaptation plan and tokenizer checks.
-- `docs/collection/external_check_preflight.json`: tracked pre-execution receipt.
+- `archive/development.zip`: original pre-execution and judging receipts.
 
 ```bash
 .venv-modal/bin/modal run --profile redline-align --detach scripts/modal_external.py
@@ -71,4 +71,4 @@ Recompute the report without API calls:
 
 The executed judging source is preserved in that judging directory and Git commit
 `55cbf8b`. The later offline report adds cross-judge agreement without changing
-any individual verdict. See `collection/external_judging_results.json`.
+any individual verdict. Current numerical results are in `data/study/results.json`; the original receipt remains in the development archive.
