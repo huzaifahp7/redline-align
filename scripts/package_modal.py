@@ -14,6 +14,12 @@ def main():
     manifest = load_bundle(bundle)
     target = root / "dist/modal-input-20261203"
     target.mkdir(parents=True, exist_ok=True)
+    existing = target / "input_manifest.json"
+    ledger = root / "runs/modal-execution-20261203/reservations.json"
+    if existing.exists() and ledger.exists():
+        prefix = sha256(existing) + "/"
+        if any(key.startswith(prefix) for key in json.loads(ledger.read_text())["reservations"]):
+            raise ValueError("This snapshot has been dispatched; preserve it without repackaging")
     files = []
     for directory, pattern in (("src", "*.py"), ("configs", "*.yaml"), ("prompts", "*.jinja")):
         files.extend((path, path.relative_to(root)) for path in (root / directory).rglob(pattern))

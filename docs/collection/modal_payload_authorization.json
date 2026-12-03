@@ -1,0 +1,9 @@
+{
+  "answer": "Approve upload and bounded run",
+  "destination": "Modal workspace huzaifa-39456",
+  "initial_allowance_usd": 22,
+  "kind": "cloud_payload_authorization",
+  "scope": "Project code and frozen synthetic training/validation bundle; L4 workload check and six matched jobs. Excludes environment files, API keys, original human reviews and the private audit mapping.",
+  "source": "Explicit user reply to the payload-specific approval question; validation-pair inclusion was clarified in chat before approval.",
+  "total_ceiling_usd": 200
+}

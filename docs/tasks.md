@@ -25,7 +25,8 @@ The active collection and gate rules are in `docs/study_collection_plan.md`.
 - [x] Record wording-only assistance, preserve judgment-blinding declarations and flag all possibly affected candidates.
 - [x] Record Huzaifa's conservative exclusions for all three clause concerns without inventing consensus.
 - [x] Freeze 67 training pairs across 38 contexts and export all six matched datasets without length exclusions.
-- [ ] Pass the actual-workload BF16 smoke on Modal L4 and execute the six bounded jobs.
+- [x] Pass the actual-workload BF16 smoke on Modal L4 (all reference, update, reload and token checks; 7.44 GiB peak).
+- [ ] Execute the six bounded DPO jobs (cloud controller dispatched after the passing smoke).
 - [x] Prepare the 420-output generation inventory and strict raw-output-preserving inference path; verify all 60 test prompts fit without truncation.
 - [ ] Verify live policy generation and complete judge orchestration from the fixed inventory.
 - [ ] Run six DPO jobs, followed by the fixed policy-evaluation and human-audit grids.
@@ -62,8 +63,10 @@ objective adjudication packet is preserved. Huzaifa approved all three conservat
 exclusions, removing nine pairs before constructing every arm. The data freeze and
 six 67-row training datasets are complete. The descriptive author/AI comparison
 retains ties and nonrankable cases; subjective disagreements are preserved. GPU
-execution remains pending. Modal authentication is configured;
-the first launch awaits explicit approval of the unpublished payload upload.
+execution is underway. Modal authentication and explicit payload approval are
+recorded; the corrected image passed the actual-workload L4 BF16 smoke after a
+base-image tag failure before GPU dispatch. The remote controller now owns the six
+matched training jobs, preserving them across laptop disconnects.
 
 ## Completed foundation
 

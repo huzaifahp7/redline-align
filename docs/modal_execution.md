@@ -39,6 +39,10 @@ with a 24-hour lifetime is stored by the CLI outside the repository under profil
 .venv-modal/bin/modal run --profile redline-align --detach scripts/modal_study.py --stage train
 ```
 
+Do not repackage a dispatched snapshot. The packager refuses to overwrite an input
+manifest already present in the reservation ledger; later evaluation code runs
+from a separate snapshot while training inputs remain immutable.
+
 The first invocation must pass the 1,536-prompt/512-per-completion synthetic workload
 with the actual pinned Qwen 4B model. Training retains the existing reference,
 adapter-update, precision, environment and source verification gates. Six independent
@@ -51,10 +55,24 @@ The named `redline-align-study-20261203` Volume stores model downloads, reports,
 logs and adapters. Each job commits to its own path keyed by the input manifest
 hash. Local reservations and returned reports are in `runs/modal-execution-20261203`.
 Failed or disconnected calls retain their reservation until billing is reconciled.
-Detached dispatch and persistent artifacts allow a laptop disconnect without
-relying on a Colab browser session. See [Modal Volumes](https://modal.com/docs/guide/volumes).
+Training dispatch uses one remote CPU controller that owns all six GPU child
+calls and persists their call IDs and results. This is necessary because a detached
+local entrypoint retains only its last triggered function after a disconnect.
+The controller is capped at 0.25 CPU cores, 512 MiB and 9,000 seconds; its small
+compute allowance is included in the setup reserve. Persistent artifacts allow a
+laptop disconnect without relying on a Colab browser session. See
+[Modal Volumes](https://modal.com/docs/guide/volumes).
 
 At preparation time, automatic approval review rejected the first launch because
 unpublished source and training data would be uploaded to Modal. No cloud job
 started. Explicit approval for that destination and payload was requested; a
-successful authenticated login alone does not record that approval.
+successful authenticated login alone does not record that approval. The user then
+explicitly approved the code and frozen synthetic training/validation bundle upload
+to workspace `huzaifa-39456`, the smoke and six jobs, and the bounded allowance.
+The approval is recorded in `collection/modal_payload_authorization.json`.
+
+The first authorized image build failed before GPU dispatch because Modal selected
+the nonexistent `python:3.12.10-slim-trixie` tag. The failure and original snapshot
+are retained under `runs/modal-execution-20261203` and `dist/archive`. The corrected
+launcher pins the official Python 3.12.10 Bookworm image by digest. This changes
+the execution image, not model, data, training settings, or study outcomes.

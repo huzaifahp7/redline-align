@@ -24,7 +24,10 @@ if modal.is_local():
     STAGING = LOCAL_ROOT / "dist/modal-input-20261203"
     input_id = hashlib.sha256((STAGING / "input_manifest.json").read_bytes()).hexdigest()
     image = (
-        modal.Image.debian_slim(python_version="3.12.10")
+        modal.Image.from_registry(
+            "python:3.12.10-slim-bookworm@"
+            "sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db"
+        )
         .apt_install("git", "libgomp1")
         .pip_install_from_requirements(str(STAGING / "training/requirements.txt"))
         .env(
@@ -177,6 +180,52 @@ def execute(run_id: str) -> dict:
         volume.commit()
 
 
+@app.function(
+    image=image,
+    cpu=(0.125, 0.25),
+    memory=(256, 512),
+    volumes={"/results": volume},
+    timeout=9000,
+    startup_timeout=600,
+    max_containers=1,
+    min_containers=0,
+    scaledown_window=2,
+    retries=0,
+    single_use_containers=True,
+    include_source=False,
+)
+def orchestrate(jobs: list[str]) -> dict:
+    """Keep all six child calls attached to a cloud parent, not a local entrypoint."""
+    record = json.loads((PROJECT / "input_manifest.json").read_text())
+    if jobs != record["jobs"]:
+        raise ValueError("The cloud controller must dispatch exactly the declared six jobs")
+    volume.reload()
+    output = Path("/results") / input_id / "orchestration"
+    output.mkdir(parents=True, exist_ok=True)
+    marker = output / "dispatch.json"
+    if marker.exists():
+        raise ValueError("This frozen batch was already dispatched; inspect recorded call IDs")
+    state = {"input_id": input_id, "calls": {}, "completed": {}, "failed": {}}
+    marker.write_text(json.dumps(state, indent=2))
+    volume.commit()
+    calls = []
+    for job in jobs:
+        call = execute.spawn(job)
+        state["calls"][job] = call.object_id
+        marker.write_text(json.dumps(state, indent=2))
+        volume.commit()
+        calls.append((job, call))
+    for job, call in calls:
+        try:
+            result = call.get()
+            state["completed"][job] = result
+        except Exception as exc:
+            state["failed"][job] = str(exc)
+        marker.write_text(json.dumps(state, indent=2))
+        volume.commit()
+    return state
+
+
 @app.local_entrypoint()
 def main(stage: str = "smoke"):
     record = json.loads((STAGING / "input_manifest.json").read_text())
@@ -208,6 +257,36 @@ def main(stage: str = "smoke"):
             "actual_billed_usd": None,
         }
     ledger_path.write_text(json.dumps(ledger, indent=2))
+    if stage == "train":
+        # Detached local entrypoints retain only their last triggered function.
+        # One remote parent owns every child, so a laptop disconnect cannot orphan five jobs.
+        call = orchestrate.spawn(jobs)
+        for key in keys:
+            ledger["reservations"][key].update(
+                status="submitted", controller_call_id=call.object_id
+            )
+        ledger_path.write_text(json.dumps(ledger, indent=2))
+        state = call.get()
+        (local / f"{input_id[:12]}-training-controller.json").write_text(
+            json.dumps(state, indent=2)
+        )
+        for key, job in zip(keys, jobs, strict=True):
+            result = state["completed"].get(job)
+            ledger["reservations"][key].update(
+                status="completed" if result else "failed_or_unknown",
+                call_id=state["calls"].get(job),
+            )
+            if result:
+                (local / f"{input_id[:12]}-{job}.json").write_text(json.dumps(result, indent=2))
+        ledger_path.write_text(json.dumps(ledger, indent=2))
+        if state["failed"]:
+            raise RuntimeError(json.dumps(state["failed"]))
+        print(
+            json.dumps(
+                {"stage": "train", "completed": len(state["completed"]), "input_id": input_id}
+            )
+        )
+        return
     calls = []
     for key, job in zip(keys, jobs, strict=True):
         call = execute.spawn(job)
