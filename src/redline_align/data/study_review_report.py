@@ -1,16 +1,130 @@
-"""Describe original independent reviews without adjudicating or changing study labels."""
+"""Describe original reviews, separating human agreement from blind-gated AI comparisons."""
 
 import argparse
 import json
 from collections import Counter
 from pathlib import Path
 
-from redline_align.data.study_review import make_packet, preserve_json, validate_reviews
+from redline_align.data.study_review import (
+    make_packet,
+    preserve_json,
+    validate_review,
+    validate_reviews,
+)
 from redline_align.training.bundle import sha256
+
+
+def summarize_human_reviews(packet: dict, reviews: list[dict]) -> dict:
+    """Describe complete originals without an AI map or an independence assumption."""
+    names = {str(review.get("reviewer", "")).strip().casefold() for review in reviews}
+    if len(reviews) != 2 or len(names) != 2:
+        raise ValueError("Two distinct author submissions are required")
+    for review in reviews:
+        validate_review(packet, review)
+    expected = {item["item_id"] for item in packet["items"]}
+    left, right = [{row["item_id"]: row for row in review["items"]} for review in reviews]
+    rankable = [
+        rid
+        for rid in expected
+        if left[rid]["preference"] != "SKIP" and right[rid]["preference"] != "SKIP"
+    ]
+    strict = [
+        rid
+        for rid in rankable
+        if left[rid]["preference"] in {"A", "B"} and right[rid]["preference"] in {"A", "B"}
+    ]
+    try:
+        validate_reviews(packet, reviews)
+        gate_reason = None
+    except ValueError as exc:
+        gate_reason = str(exc)
+    return {
+        "kind": "descriptive_human_training_review_summary",
+        "reviewed_profile_pairs": len(expected),
+        "reviewer_item_observations": sum(len(review["items"]) for review in reviews),
+        "blind_review_gate_passed": gate_reason is None,
+        "blind_review_gate_reason": gate_reason,
+        "authors": [
+            {
+                "reviewer": review["reviewer"],
+                "review_date": review["review_date"],
+                "reported_exposure": {
+                    key: review.get(key)
+                    for key in (
+                        "reviewed_separately",
+                        "saw_ai_verdicts",
+                        "saw_other_reviewer_labels",
+                        "prior_exposure",
+                        "prior_ai_assisted_overlap",
+                        "exposure_scope_unresolved",
+                    )
+                },
+                "scenario_labels": dict(Counter(row["scenario"] for row in review["items"])),
+                "candidate_labels": dict(
+                    Counter(row[key] for row in review["items"] for key in ("A", "B"))
+                ),
+                "preference_labels": dict(Counter(row["preference"] for row in review["items"])),
+            }
+            for review in reviews
+        ],
+        "agreement": {
+            "scenario": {
+                "agree": sum(left[r]["scenario"] == right[r]["scenario"] for r in expected),
+                "total": len(expected),
+            },
+            "candidate_validity": {
+                "agree": sum(left[r][key] == right[r][key] for r in expected for key in ("A", "B")),
+                "total": 2 * len(expected),
+            },
+            "preference_among_both_rankable": {
+                "agree": sum(left[r]["preference"] == right[r]["preference"] for r in rankable),
+                "total": len(rankable),
+            },
+            "preference_among_both_strict": {
+                "agree": sum(left[r]["preference"] == right[r]["preference"] for r in strict),
+                "total": len(strict),
+            },
+        },
+        "objective_concern_item_ids": sorted(
+            rid
+            for rid in expected
+            if any(
+                rows[rid]["scenario"] != "C" or rows[rid]["A"] != "V" or rows[rid]["B"] != "V"
+                for rows in (left, right)
+            )
+        ),
+        "candidate_disagreements": [
+            {
+                "item_id": rid,
+                "candidate": key,
+                "labels": {
+                    reviews[0]["reviewer"]: left[rid][key],
+                    reviews[1]["reviewer"]: right[rid][key],
+                },
+            }
+            for rid in sorted(expected)
+            for key in ("A", "B")
+            if left[rid][key] != right[rid][key]
+        ],
+        "preference_disagreement_item_ids_among_both_rankable": sorted(
+            rid for rid in rankable if left[rid]["preference"] != right[rid]["preference"]
+        ),
+        "private_mapping_opened": False,
+        "ai_comparison_performed": False,
+        "adjudication_performed": False,
+        "labels_modified": False,
+        "interpretation_note": (
+            "Descriptive agreement among submitted reviews, not verification of independence "
+            "or a population accuracy estimate. The fixed coverage sample repeats contexts and "
+            "clauses; candidate rationales were available. Prior AI-assisted overlap is retained "
+            "where disclosed. These counts do not authorize a freeze or resolve any finding."
+        ),
+    }
 
 
 def summarize_reviews(packet: dict, mapping: list[dict], reviews: list[dict]) -> dict:
     validate_reviews(packet, reviews)
+    human = summarize_human_reviews(packet, reviews)
     expected = {item["item_id"] for item in packet["items"]}
     lookup = {item["item_id"]: item for item in mapping}
     if (
@@ -21,16 +135,12 @@ def summarize_reviews(packet: dict, mapping: list[dict], reviews: list[dict]) ->
         )
     ):
         raise ValueError("The private mapping must cover the exact reviewed pair inventory")
-    authors, rows_by_author = [], []
-    concerns = set()
+    authors = []
     for review in reviews:
         rows = {row["item_id"]: row for row in review["items"]}
-        rows_by_author.append(rows)
         outcomes = Counter()
         for rid, row in rows.items():
             preference = row["preference"]
-            if row["scenario"] != "C" or row["A"] != "V" or row["B"] != "V":
-                concerns.add(rid)
             if preference in {"A", "B"}:
                 outcomes[
                     "chose_ai_winner"
@@ -58,17 +168,6 @@ def summarize_reviews(packet: dict, mapping: list[dict], reviews: list[dict]) ->
                 },
             }
         )
-    left, right = rows_by_author
-    rankable = [
-        rid
-        for rid in expected
-        if left[rid]["preference"] != "SKIP" and right[rid]["preference"] != "SKIP"
-    ]
-    strict = [
-        rid
-        for rid in rankable
-        if left[rid]["preference"] in {"A", "B"} and right[rid]["preference"] in {"A", "B"}
-    ]
     return {
         "kind": "independent_main_training_review_summary",
         "reviewed_profile_pairs": len(expected),
@@ -77,25 +176,8 @@ def summarize_reviews(packet: dict, mapping: list[dict], reviews: list[dict]) ->
             {(row["scenario_id"], *sorted((row["A"], row["B"]))) for row in mapping}
         ),
         "authors": authors,
-        "agreement": {
-            "scenario": {
-                "agree": sum(left[r]["scenario"] == right[r]["scenario"] for r in expected),
-                "total": len(expected),
-            },
-            "candidate_validity": {
-                "agree": sum(left[r][key] == right[r][key] for r in expected for key in ("A", "B")),
-                "total": 2 * len(expected),
-            },
-            "preference_among_both_rankable": {
-                "agree": sum(left[r]["preference"] == right[r]["preference"] for r in rankable),
-                "total": len(rankable),
-            },
-            "preference_among_both_strict": {
-                "agree": sum(left[r]["preference"] == right[r]["preference"] for r in strict),
-                "total": len(strict),
-            },
-        },
-        "objective_concern_item_ids": sorted(concerns),
+        "agreement": human["agreement"],
+        "objective_concern_item_ids": human["objective_concern_item_ids"],
         "adjudication_performed": False,
         "labels_modified": False,
         "interpretation_note": (
@@ -107,21 +189,34 @@ def summarize_reviews(packet: dict, mapping: list[dict], reviews: list[dict]) ->
     }
 
 
-def review_report(collection: Path, audit: Path, submissions: list[Path], output: Path) -> dict:
+def review_report(
+    collection: Path,
+    audit: Path,
+    submissions: list[Path],
+    output: Path,
+    *,
+    human_only: bool = False,
+) -> dict:
     packet = json.loads((audit / "packet.json").read_text())
     reviews = [json.loads(path.read_text()) for path in submissions]
-    # Do not reveal AI agreement to either reviewer before both original reviews are complete.
-    validate_reviews(packet, reviews)
+    # The human-only path validates completeness without certifying independence.
+    human = summarize_human_reviews(packet, reviews)
     if any(review.get("packet_sha256") != sha256(audit / "packet.json") for review in reviews):
         raise ValueError("Both submissions must identify the original reviewed packet")
-    make_packet(collection, audit)  # Reproduce selection, blinding and all source hashes.
-    mapping = json.loads((audit / "mapping.private.json").read_text())
-    result = summarize_reviews(packet, mapping, reviews)
+    if human_only:
+        result = human
+    else:
+        # Do not open the mapping until completeness and exposure checks pass.
+        validate_reviews(packet, reviews)
+        make_packet(collection, audit)  # Reproduce selection, blinding and all source hashes.
+        mapping = json.loads((audit / "mapping.private.json").read_text())
+        result = summarize_reviews(packet, mapping, reviews)
     result["source_sha256"] = {
         "packet": sha256(audit / "packet.json"),
-        "mapping": sha256(audit / "mapping.private.json"),
         "submissions": [sha256(path) for path in submissions],
     }
+    if not human_only:
+        result["source_sha256"]["mapping"] = sha256(audit / "mapping.private.json")
     preserve_json(output, result)
     return result
 
@@ -132,8 +227,13 @@ def main():
     parser.add_argument("--audit", type=Path, required=True)
     parser.add_argument("--submission", type=Path, action="append", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--human-only", action="store_true", help="Never open the private AI mapping"
+    )
     args = parser.parse_args()
-    report = review_report(args.collection, args.audit, args.submission, args.output)
+    report = review_report(
+        args.collection, args.audit, args.submission, args.output, human_only=args.human_only
+    )
     print(
         json.dumps(
             {

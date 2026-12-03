@@ -11,7 +11,7 @@ from redline_align.data.study_review import (
     validate_review,
     validate_reviews,
 )
-from redline_align.data.study_review_batches import import_batch
+from redline_align.data.study_review_batches import assemble_batches, import_batch
 from redline_align.data.study_review_report import review_report, summarize_reviews
 from redline_align.training.bundle import sha256
 
@@ -199,3 +199,86 @@ def test_partial_review_preserves_originals_without_passing_full_gate(review_cas
     raw.write_text("Changed message")
     with pytest.raises(ValueError, match="Original chat message differs"):
         import_batch(tmp_path, path, raw)
+
+
+def test_assembly_keeps_segment_disclosures_and_later_exposure(review_case, tmp_path):
+    packet, reviews = review_case
+    write_json(tmp_path / "packet.json", packet)
+    raw = tmp_path / "message.txt"
+    raw.write_text("Original message, including all original annotations and disclosures.\n")
+    paths = []
+    for batch in range(1, 6):
+        record = {
+            **reviews[0],
+            "kind": "partial_training_pair_review",
+            "batch": batch,
+            "items": reviews[0]["items"][(batch - 1) * 10 : batch * 10],
+            "packet_sha256": sha256(tmp_path / "packet.json"),
+            "original_message_sha256": sha256(raw),
+            "prior_exposure": f"Original disclosure for batch {batch}",
+        }
+        path = tmp_path / f"batch-{batch}.json"
+        write_json(path, record)
+        paths.append(import_batch(tmp_path, path, raw))
+    clarification = tmp_path / "clarification.json"
+    write_json(
+        clarification,
+        {
+            "kind": "review_exposure_clarification",
+            "reviewer": "Huzaifa",
+            "answer": "Some exact clauses were reviewed with AI earlier—I’ll identify the items",
+            "prior_ai_assisted_overlap": True,
+            "exposure_scope_unresolved": True,
+        },
+    )
+    assembled = assemble_batches(tmp_path, paths[::-1], [clarification])
+    assert assembled == assemble_batches(tmp_path, paths, [clarification])
+    assert assembled["items"] == reviews[0]["items"]
+    assert [segment["metadata"]["prior_exposure"] for segment in assembled["segments"]] == [
+        f"Original disclosure for batch {i}" for i in range(1, 6)
+    ]
+    assert assembled["saw_ai_verdicts"] is False  # Original declaration is not overwritten.
+    assert assembled["prior_ai_assisted_overlap"] is True
+    assert assembled["exposure_scope_unresolved"] is True
+    assert assembled["clarifications"][0]["sha256"] == sha256(clarification)
+    validate_review(packet, assembled)
+    with pytest.raises(ValueError, match="blind reviews"):
+        validate_reviews(packet, [assembled, reviews[1]])
+    with pytest.raises(ValueError, match="exactly one"):
+        assemble_batches(tmp_path, [paths[0], *paths[:-1]])
+    source_hash = json.loads(paths[0].read_text())["original_message_sha256"]
+    (tmp_path / "responses/raw" / f"message-{source_hash}.txt").write_text("Modified raw")
+    with pytest.raises(ValueError, match="Original chat message differs"):
+        assemble_batches(tmp_path, paths)
+
+
+def test_human_only_report_accepts_disclosures_but_never_unblinds(review_case, tmp_path):
+    packet, reviews = review_case
+    write_json(tmp_path / "packet.json", packet)
+    reviews[0].update(prior_ai_assisted_overlap=True, exposure_scope_unresolved=True)
+    reviews[0]["items"][0].update(A="U", preference="SKIP")
+    reviews[0]["items"][1]["preference"] = "A"
+    reviews[1]["items"][1]["preference"] = "B"
+    original = copy.deepcopy(reviews)
+    paths = []
+    for review in reviews:
+        path = tmp_path / f"{review['reviewer']}.json"
+        write_json(path, {**review, "packet_sha256": sha256(tmp_path / "packet.json")})
+        paths.append(path)
+    # Neither a collection nor a private mapping exists. They must not be accessed.
+    report = review_report(
+        tmp_path / "absent", tmp_path, paths, tmp_path / "human.json", human_only=True
+    )
+    assert reviews == original
+    assert report["reviewer_item_observations"] == 100
+    assert report["agreement"]["candidate_validity"] == {"agree": 99, "total": 100}
+    assert report["agreement"]["preference_among_both_rankable"] == {"agree": 48, "total": 49}
+    assert report["candidate_disagreements"] == [
+        {"item_id": "T00", "candidate": "A", "labels": {"Huzaifa": "U", "Alex": "V"}}
+    ]
+    assert not report["blind_review_gate_passed"]
+    assert not report["private_mapping_opened"] and not report["ai_comparison_performed"]
+    assert "mapping" not in report["source_sha256"]
+    with pytest.raises(ValueError, match="blind reviews"):
+        review_report(tmp_path / "absent", tmp_path, paths, tmp_path / "ai.json")
+    assert not (tmp_path / "ai.json").exists()

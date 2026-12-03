@@ -1,7 +1,8 @@
 # Main collection results — 2026-12-02
 
 Collection and synthetic scoring are complete. The study remains exploratory and
-unfrozen pending human review and GPU qualification. No study policy has been
+unfrozen pending review-provenance resolution, adjudication and GPU qualification.
+No study policy has been
 trained or evaluated. Manuscript work remains paused.
 
 ## What was collected
@@ -66,13 +67,18 @@ unordered pairs, with 19 Protect and 31 Close items. The public ZIP is
 `dist/redline-align-training-audit-1913803c8c28.zip`; it contains the full packet,
 five ten-item reading batches and a blank response template. It contains no private
 mapping or individual AI verdicts. Both authors review the same packet separately.
-At collection completion, no main-study human reviews had been received. Both
-authors subsequently submitted T01–T10; see the separate
-`collection/study_v4_audit_batch_1_receipt.json`. Both dates were subsequently
-confirmed as 2026-12-02 in `collection/study_v4_audit_batch_1_dates_confirmed.json`,
-without changing any labels or original submissions. Forty items per author
-remain; comparisons and adjudication are deferred. See `study_review.md` for labels,
-original-submission preservation and objective-adjudication requirements.
+Both authors have now submitted all 50 items, dated 2026-12-02. The original
+batch-one receipt/date clarification remain preserved; the complete receipt is
+`collection/study_v4_audit_complete_submissions.json`. Huzaifa has disclosed prior
+AI-assisted review of some exact clauses, with affected IDs and assistance type
+still pending. The submitted reviews therefore do not yet satisfy the blind-audit
+gate. Descriptive human agreement is 50/50 for scenarios, 99/100 for candidate
+validity, and 41/44 for preferences where both authors found the pair rankable.
+Three distinct clause concerns span six items; T41 A is the sole validity
+disagreement. T18, T34 and T48 retain their preference disagreements. See
+[`annotation_review_06.md`](annotation_review_06.md) for the findings and
+`study_review.md` for preservation and adjudication requirements. No individual
+AI comparison or final disposition has been made.
 
 The actual candidate/profile views all fit 3,072 tokens. Their maximum prompt is
 1,496 tokens and maximum completion is 480. The new synthetic workload has measured
@@ -80,7 +86,8 @@ prompt/chosen/rejected lengths 1,539/518/513. Its GPU pass is still pending. Mat
 T4 FP16 and L4 BF16 notebooks and ZIPs are available; see `gpu_training.md`.
 The study config remains BF16 until one shared precision is recorded before training.
 
-Next: obtain the two reviews and workload report; adjudicate objective findings;
+Next: resolve review exposure and the independent-audit requirement; obtain the
+workload report; adjudicate objective findings;
 freeze and export matched data; run all six jobs. Complete the live generation and
 judging orchestration for the already-fixed 420 outputs, 864 judge calls and
 30-output human audit. No test-output selection may depend on observed outcomes.

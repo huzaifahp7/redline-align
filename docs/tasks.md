@@ -3,7 +3,7 @@
 Work in this order. A task is complete when it produces a reproducible artifact
 and passes the relevant checks.
 
-## Current execution status — 2026-12-02
+## Current execution status — 2026-12-03
 
 The detailed early-pilot checklist below is retained as development history.
 The active collection and gate rules are in `docs/study_collection_plan.md`.
@@ -21,7 +21,9 @@ The active collection and gate rules are in `docs/study_collection_plan.md`.
 - [x] Predeclare the 420 policy outputs, 864 judge calls, eight-transaction audit and 30-output human sample.
 - [x] Measure all candidate/profile token lengths and prepare matching workload smoke notebooks.
 - [x] Implement readable blind-review batches and original-review summaries with explicit denominators.
-- [ ] Obtain both independent 50-pair training audits and adjudicate objective findings.
+- [x] Preserve both complete 50-item author submissions and describe human agreement without AI comparisons.
+- [ ] Identify prior AI-assisted overlap and resolve the independent-audit requirement.
+- [ ] Record author dispositions for the three distinct objective clause concerns.
 - [ ] Freeze matched data and qualify actual completion lengths and shared precision.
 - [ ] Complete live policy-generation and evaluation orchestration from the fixed inventory.
 - [ ] Run six DPO jobs, followed by the fixed policy-evaluation and human-audit grids.
@@ -43,12 +45,16 @@ Recovery completed all 584 requests for USD 7.249699 with no new transport failu
 The [final collection results](study_v4_results.md) record 76 training pairs from
 40 contexts, 19 validation pairs, and no opposing profile labels surviving jointly
 in the training set. The 50-pair audit covers 32 contexts. Both authors have now
-submitted T01–T10, with their original wording and exposure disclosures preserved;
-40 items per author remain. The user confirmed both review dates as 2026-12-02.
-The original receipt remains `collection/study_v4_audit_batch_1_receipt.json`;
-the metadata-only clarification is
-`collection/study_v4_audit_batch_1_dates_confirmed.json`. Comparisons and adjudication
-remain deferred until the full independent audit is complete.
+submitted T01–T50 with original wording and per-message exposure disclosures
+preserved; both review dates are 2026-12-02. The complete receipt is
+`collection/study_v4_audit_complete_submissions.json`; earlier receipts remain
+unchanged. Huzaifa confirmed prior AI-assisted review of some exact clauses, with
+item scope and assistance type pending. These submissions do not yet meet the
+blind-audit gate. [The descriptive review findings](annotation_review_06.md)
+record 99/100 candidate-validity agreements, one validity disagreement, and three
+preference disagreements among the 44 jointly rankable pairs. A three-case
+objective adjudication packet is ready. AI comparisons, exclusions and freeze
+remain pending; subjective disagreements are preserved.
 
 ## Completed foundation
 

@@ -5,7 +5,11 @@ import json
 import shutil
 from pathlib import Path
 
-from redline_align.data.study_review import validate_review_items, validate_review_metadata
+from redline_align.data.study_review import (
+    validate_review,
+    validate_review_items,
+    validate_review_metadata,
+)
 from redline_align.training.bundle import sha256
 
 
@@ -42,6 +46,75 @@ def import_batch(audit: Path, submission: Path, original: Path) -> Path:
         else:
             shutil.copyfile(source, target)
     return destination
+
+
+def assemble_batches(
+    audit: Path, submissions: list[Path], clarifications: list[Path] | None = None
+) -> dict:
+    """Assemble exact originals, retaining segment metadata and later exposure disclosures."""
+    packet = json.loads((audit / "packet.json").read_text())
+    batches = [json.loads(path.read_text()) for path in submissions]
+    if len(batches) != 5 or {row.get("batch") for row in batches} != set(range(1, 6)):
+        raise ValueError("Select exactly one original submission for each of the five batches")
+    ordered = sorted(zip(submissions, batches, strict=True), key=lambda pair: pair[1]["batch"])
+    batches = [batch for _, batch in ordered]
+    names = {row.get("reviewer", "").strip().casefold() for row in batches}
+    dates = {row.get("review_date") for row in batches}
+    if len(names) != 1 or len(dates) != 1:
+        raise ValueError("Batches must belong to one reviewer and one confirmed review date")
+    segments, items = [], []
+    for source, batch in ordered:
+        validate_review_metadata(batch)
+        raw = audit / "responses/raw" / f"message-{batch['original_message_sha256']}.txt"
+        stored = import_batch(audit, source, raw)
+        segments.append(
+            {
+                "source": str(stored),
+                "sha256": sha256(stored),
+                "item_ids": [item["item_id"] for item in batch["items"]],
+                "metadata": {key: value for key, value in batch.items() if key != "items"},
+            }
+        )
+        items.extend(batch["items"])
+    # The original per-message declarations remain above, even when later clarified.
+    result = {
+        "kind": "assembled_training_pair_review",
+        "reviewer": batches[0]["reviewer"],
+        "review_date": batches[0]["review_date"],
+        "reviewed_separately": all(row["reviewed_separately"] for row in batches),
+        "saw_ai_verdicts": any(row["saw_ai_verdicts"] for row in batches),
+        "saw_other_reviewer_labels": any(row["saw_other_reviewer_labels"] for row in batches),
+        "prior_exposure": "\n\n".join(dict.fromkeys(row["prior_exposure"] for row in batches)),
+        "packet_sha256": sha256(audit / "packet.json"),
+        "segments": segments,
+        "clarifications": [],
+        "items": sorted(items, key=lambda row: row["item_id"]),
+        "assembly_note": (
+            "Administrative assembly of original chat transcriptions; labels, reasons and "
+            "confidence are unchanged. Segment metadata preserves each original disclosure. "
+            "Completeness does not establish independence or authorize a study freeze."
+        ),
+    }
+    exposure_records = list(batches)
+    for path in clarifications or []:
+        clarification = json.loads(path.read_text())
+        if (
+            clarification.get("kind") != "review_exposure_clarification"
+            or clarification.get("reviewer", "").strip().casefold() not in names
+        ):
+            raise ValueError("Exposure clarification must identify the same reviewer")
+        result["clarifications"].append(
+            {"source": str(path), "sha256": sha256(path), "record": clarification}
+        )
+        exposure_records.append(clarification)
+    for key in ("prior_ai_assisted_overlap", "exposure_scope_unresolved"):
+        values = [row[key] for row in exposure_records if key in row]
+        if values:
+            if any(type(value) is not bool for value in values):
+                raise ValueError(f"Record an explicit yes/no for {key}")
+            result[key] = any(values)
+    validate_review(packet, result)
+    return result
 
 
 def main():

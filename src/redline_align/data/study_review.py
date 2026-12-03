@@ -284,6 +284,8 @@ def validate_reviews(packet: dict, reviews: list[dict]) -> None:
             not review["reviewed_separately"]
             or review["saw_ai_verdicts"]
             or review["saw_other_reviewer_labels"]
+            or review.get("prior_ai_assisted_overlap", False) is not False
+            or review.get("exposure_scope_unresolved", False) is not False
         ):
             raise ValueError(
                 "Preserve exposed submissions separately; freeze requires blind reviews"

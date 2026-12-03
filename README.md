@@ -2,7 +2,7 @@
 
 Codebase for preference-conditioned contract redlining. The study compares conditional DPO, profile-omitted pooled DPO, a shuffled-profile control, and the unchanged base model.
 
-**Status (2026-12-02):** all 200 main-study scenarios are constructed and screened,
+**Status (2026-12-03):** all 200 main-study scenarios are constructed and screened,
 with the declared 140/30/30 split. Candidate collection returned 679 parsed outputs
 from 680 requests. Calibration is complete but lacks the required pair/context
 coverage; the fixed 0.20 fallback and exploratory interpretation apply. Scoring is
@@ -13,8 +13,10 @@ not run.
 
 The T4 FP16 engineering smoke passed. A separate [workload check](docs/gpu_training.md)
 now covers the observed longer completions and still needs its GPU result. Both
-authors must complete the [main training-pair audit](docs/study_review.md) before
-the data freeze. The [task list](docs/tasks.md) distinguishes these gates from
+authors' [50-item submissions are preserved](docs/annotation_review_06.md).
+Disclosed prior AI-assisted clause review and three objective clause concerns
+still need resolution before the [main audit](docs/study_review.md) and data
+freeze can pass. The [task list](docs/tasks.md) distinguishes these gates from
 completed engineering work. Manuscript writing is paused.
 
 As of 2026-12-01, [v4](docs/pilot_v4_results.md) has 12/12 audit-accepted structured

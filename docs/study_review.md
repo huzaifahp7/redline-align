@@ -115,7 +115,23 @@ Prior-exposure declarations remain reviewer-specific. Partial submissions cannot
 pass the full-review report or freeze gates. Do not publish interim agreement,
 AI comparisons or adjudicated answers while other items remain under review.
 
-Only after both complete independent submissions, summarize the originals:
+When all five batches are received, `assemble_batches` takes exactly one original
+per batch and verifies the packet and raw-message hashes. It preserves each
+segment's date and exposure metadata and attaches subsequent exposure
+clarifications separately. It never turns a missing disclosure into a negative
+answer. A disclosed prior AI-assisted overlap or unresolved exposure scope blocks
+the blind-review gate even when the original individual-AI-verdict declaration
+was negative. Completeness and independence are separate checks.
+
+After both full records are assembled, descriptive human-human agreement may be
+reported without opening the private AI mapping. Add `--human-only` to the command
+below and choose a separate output path. That path accepts exposed originals,
+records whether the blind-review gate fails, and reports explicit denominators
+and unresolved findings. It does not certify independent validation, perform AI
+comparisons, adjudicate findings, or authorize a freeze. Partial records remain
+ineligible for either report path.
+
+Only after both complete independent submissions, compare with the AI mapping:
 
 ```bash
 uv run --locked python -m redline_align.data.study_review_report \
