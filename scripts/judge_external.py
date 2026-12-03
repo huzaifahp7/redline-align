@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Literal
@@ -35,6 +36,7 @@ class Response(Record):
 def summarize(plan, tasks, output):
     results = {p.parent.name: json.loads(p.read_text()) for p in output.glob("tasks/*/result.json")}
     by_judge, criteria = defaultdict(Counter), defaultdict(Counter)
+    paired = defaultdict(dict)
     for task in tasks:
         role = task["judge_role"]
         result = results.get(task["id"])
@@ -42,15 +44,30 @@ def summarize(plan, tasks, output):
             by_judge[role]["missing"] += 1
             continue
         by_judge[role][result["winner"]] += 1
+        paired[(task["case_id"], task["profile"], task["seed"])][role] = result["winner"]
         for item in result["criteria"]:
             for side in ("conditional", "pooled"):
                 criteria[(role, item["criterion_id"], side)][item[side]] += 1
+    complete_pairs = [row for row in paired.values() if len(row) == 2]
     report = {
         "kind": "adapted_external_clause_report",
         "expected_judgments": len(tasks),
         "recorded_judgments": len(results),
         "underlying_scenarios": 3,
         "judge_outcomes": dict(by_judge),
+        "cross_judge_agreement": {
+            "expected_pairs": 12,
+            "complete_pairs": len(complete_pairs),
+            "same_winner_including_ties": sum(
+                len(set(row.values())) == 1 for row in complete_pairs
+            ),
+            "opposite_strict_winners": sum(
+                set(row.values()) == {"conditional", "pooled"} for row in complete_pairs
+            ),
+            "tie_vs_strict": sum(
+                "tie" in row.values() and len(set(row.values())) == 2 for row in complete_pairs
+            ),
+        },
         "criterion_counts": [
             {"judge_role": role, "criterion_id": criterion, "arm": side, "counts": dict(count)}
             for (role, criterion, side), count in sorted(criteria.items())
@@ -59,7 +76,29 @@ def summarize(plan, tasks, output):
         "full_benchmark_score": False,
         "human_validation_complete": False,
         "input_manifest_sha256": sha256(output / "input_manifest.json"),
+        "analysis_code_sha256": sha256(Path(__file__)),
     }
+    write_json(output / "report.json", report)
+    return report
+
+
+def analyze(source, generations, output):
+    manifest = json.loads((output / "input_manifest.json").read_text())
+    if sha256(source / "plan.json") != manifest["plan_sha256"]:
+        raise ValueError("External plan changed")
+    for name, expected in manifest["outputs_sha256"].items():
+        if sha256(generations / name) != expected:
+            raise ValueError("External output changed")
+    with sqlite3.connect(output / "budget.sqlite") as db:
+        settings = json.loads(db.execute("SELECT value FROM settings WHERE id=1").fetchone()[0])
+    budget = RequestBudget(
+        output / "budget.sqlite",
+        limit_usd=settings["limit"],
+        max_attempts=settings["attempts"],
+        prices=settings["prices"],
+    )
+    report = summarize(json.loads((source / "plan.json").read_text()), manifest["tasks"], output)
+    report["budget"] = budget.summary()
     write_json(output / "report.json", report)
     return report
 
@@ -246,6 +285,20 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("source", "generations", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
-    parser.add_argument("--execute", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--execute", action="store_true")
+    mode.add_argument("--report-only", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(run(**vars(args)), indent=2))
+    if args.report_only:
+        report = analyze(args.source, args.generations, args.output)
+        print(
+            json.dumps(
+                {
+                    "recorded": report["recorded_judgments"],
+                    "agreement": report["cross_judge_agreement"],
+                },
+                indent=2,
+            )
+        )
+    else:
+        print(json.dumps(run(args.source, args.generations, args.output, args.execute), indent=2))

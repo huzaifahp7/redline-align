@@ -3,8 +3,8 @@
 Collection and synthetic scoring are complete. The study remains exploratory.
 The 2026-12-03 author dispositions produced the reviewed data freeze. GPU
 qualification and all six matched training jobs are complete. All 420 held-out
-outputs are generated and verified. Judging is running. Policy-comparison results
-remain pending.
+outputs are generated and verified. Judging is paused at 225 of 864 recorded
+results after closed-lid host sleep. Main policy-comparison results remain pending.
 
 ## What was collected
 
@@ -108,8 +108,9 @@ The initial USD 22 GPU stage is bounded inside the user's new USD 200 overall ce
 The generation, bounded judging, transaction-level reporting and blind human-packet
 paths are implemented. All 420 outputs passed exact JSON parsing and artifact-hash
 verification. The seven generation jobs took 21.6 to 36.1 minutes each. These format
-checks do not establish substantive validity. The 864-call judging grid is running,
-and the fixed 30-output packet has been delivered for separate author review.
+checks do not establish substantive validity. The judging grid has 219 usable
+judgments and six exhausted schema failures, with 639 judgments still pending.
+The fixed 30-output packet has been delivered for separate author review.
 No test-output selection may depend on observed outcomes.
 
 ## Recovery, cost and reproducibility

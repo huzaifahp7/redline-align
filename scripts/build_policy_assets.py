@@ -33,6 +33,17 @@ def build(report_path, destination):
         raise ValueError("The report must preserve the fixed comparison grid")
     destination.mkdir(parents=True, exist_ok=True)
     rows, detail = [], []
+    markdown = [
+        "# Policy evaluation results",
+        "",
+        "All results are exploratory. The evaluation contains 30 test transactions, "
+        "two priority profiles and two matched training seeds. The calibration coverage "
+        "requirement did not pass.",
+        "",
+        "| Comparison | Recorded / expected | Wins / ties / losses | Missing | "
+        "Win score | Interval or bounds | Invalid left / right |",
+        "| --- | ---: | ---: | ---: | ---: | --- | ---: |",
+    ]
     for key, label in LABELS.items():
         r = results[key]
         complete = r["status"] == "complete"
@@ -46,6 +57,11 @@ def build(report_path, destination):
             f"{label} & {r['wins']}/{r['ties']}/{r['losses']} & "
             f"{r['missing_comparisons']} & {score} & {limits} & "
             f"{r['left_invalid']}/{r['right_invalid']} \\\\"
+        )
+        markdown.append(
+            f"| {label} | {r['completed_comparisons']}/{r['expected_comparisons']} | "
+            f"{r['wins']}/{r['ties']}/{r['losses']} | {r['missing_comparisons']} | "
+            f"{score} | {limits} | {r['left_invalid']}/{r['right_invalid']} |"
         )
         if not complete:
             detail.append(f"{label} & -- & -- & -- & -- & -- \\\\")
@@ -65,6 +81,24 @@ def build(report_path, destination):
         "cross_judge_reversed": "Across judges, reversed order",
     }
     rows = []
+    markdown.extend(
+        [
+            "",
+            "Win scores give ties half credit. Complete comparisons receive 95% intervals "
+            "from 10,000 transaction-level bootstrap resamples. For an incomplete grid, "
+            "the bounds assign every missing result a loss or a win. Those bounds do not "
+            "measure sampling uncertainty. No complete-grid estimate is reported in that case.",
+            "",
+            "Invalidity counts refer to the completed pairwise judgments. An output can be "
+            "assessed more than once. These counts are separate from unique-output rates.",
+            "",
+            "## Judge sensitivity",
+            "",
+            "| Audit | Same winner / paired results | Opposite strict winners | "
+            "Tie versus strict | Missing pairs |",
+            "| --- | ---: | ---: | ---: | ---: |",
+        ]
+    )
     for key, label in audit_labels.items():
         r = report["audit"][key]
         rows.append(
@@ -72,6 +106,20 @@ def build(report_path, destination):
             f"{r['opposite_strict_winners']} & {r['tie_vs_strict']} & "
             f"{r['missing_pairs']} \\\\"
         )
+        markdown.append(
+            f"| {label} | {r['same_winner_including_ties']}/{r['completed_pairs']} | "
+            f"{r['opposite_strict_winners']} | {r['tie_vs_strict']} | {r['missing_pairs']} |"
+        )
+    markdown.extend(
+        [
+            "",
+            "The judge audit covers eight selected transactions. Agreement describes evaluator "
+            "consistency and does not establish professional correctness.",
+            "",
+            f"Numerical source SHA256: `{sha256(report_path)}`.",
+        ]
+    )
+    (destination / "policy_results.md").write_text("\n".join(markdown) + "\n")
     (destination / "judge_audit_rows.tex").write_text("\n".join(rows) + "\n")
     plt.rcParams.update({"font.size": 10, "pdf.fonttype": 42, "ps.fonttype": 42})
     fig, ax = plt.subplots(figsize=(7, 2.8))

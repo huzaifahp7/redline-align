@@ -42,3 +42,33 @@ Local records:
 The source preparation command is `scripts/prepare_external_check.py`. It verifies
 every downloaded source hash and refuses to overwrite an existing freeze. The
 external generation grid has a distinct kind and cannot replace the main study grid.
+
+## Completed results
+
+All four jobs completed, with 24 parsed outputs and verified artifact hashes.
+All 24 judge requests returned usable responses, costing USD 0.610836 as reported
+by OpenRouter. Actual GPU billing remains unreconciled.
+
+| Judge | Conditional wins | Pooled wins | Ties |
+| --- | ---: | ---: | ---: |
+| Primary | 6 | 4 | 2 |
+| Audit | 5 | 5 | 2 |
+
+The judges agree on nine of twelve matched comparisons. One comparison has
+opposite strict preferences, and two have a tie versus a strict preference.
+These are descriptive results across three source scenarios, two profiles and
+two seeds. They provide mixed evidence and do not establish a general advantage.
+All ten attorney criteria remain separate in the detailed report.
+
+Recompute the report without API calls:
+
+```bash
+.venv/bin/python scripts/judge_external.py \
+  --source runs/external-check-20261203 \
+  --generations runs/external-check-20261203/outputs \
+  --output runs/external-check-20261203/judging --report-only
+```
+
+The executed judging source is preserved in that judging directory and Git commit
+`55cbf8b`. The later offline report adds cross-judge agreement without changing
+any individual verdict. See `collection/external_judging_results.json`.

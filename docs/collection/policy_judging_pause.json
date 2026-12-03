@@ -1,0 +1,25 @@
+{
+  "budget": {
+    "http_attempts": 269,
+    "limit_usd": 30,
+    "reported_cost_usd": 5.696496,
+    "unsettled_attempts": 18,
+    "unsettled_reservations_usd": 1.569644
+  },
+  "expected_judgments": 864,
+  "external_judgments_complete": 24,
+  "gpu_jobs_active": false,
+  "input_manifest_sha256": "b06f05b13e3ac351f23bb5fefeceff7a3766f17b92ec8ec188898d1ed8dfc18c",
+  "kind": "host_sleep_pause",
+  "model_inputs_changed": false,
+  "original_responses_preserved": true,
+  "reason": "Laptop lid is closed. macOS maintenance wakes repeatedly suspend local API judging despite temporary sleep-prevention assertions. Local experiment processes were suspended to prevent further dispatch.",
+  "recorded_judgments": 225,
+  "recorded_utc": "2026-12-03T13:14:08.764546+00:00",
+  "remaining_judgments": 639,
+  "resume_requires": "Open the laptop and keep it awake on power, then verify these process identities before sending SIGCONT.",
+  "statuses": {
+    "missing": 6,
+    "ok": 219
+  }
+}

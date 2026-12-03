@@ -17,16 +17,21 @@
 - [x] Implement budget reservations, remote job recovery records and artifact hashes.
 - [x] Generate and verify all 420 held-out outputs on the base and six adapters.
 - [x] Deliver the selected 30-output packet for separate author reviews.
+- [x] Complete the 24-output external clause check and all 24 rubric judgments.
+- [x] Review the two fixed profile-switch examples with explicit AI attribution.
 
 ## In progress
 
 - [ ] Complete the fixed judgment grid and judge/order audit within its USD 30 allowance.
 
+The main grid is paused at 225 recorded judgments because the local host entered
+closed-lid sleep. Its request inputs, responses and unknown-cost reservations are
+preserved. The remaining 639 judgments require an awake host.
+
 ## Before the draft is complete
 
 - [ ] Report primary and secondary comparisons with full missingness and validity counts.
 - [ ] Preserve human test reviews, disagreements and any exposure disclosures.
-- [ ] Complete the substantive profile-switch audit and documented external rubric check.
 - [ ] Update the manuscript using completed results and their exploratory scope.
 - [ ] Verify every table and figure against its recorded input manifests.
 
