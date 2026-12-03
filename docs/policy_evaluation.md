@@ -80,6 +80,29 @@ Original primary judgments stay separate from every audit pass. Report missingne
 ties, validity, order flips and cross-judge agreement with their full denominators.
 All policy results remain exploratory because the calibration coverage gate failed.
 
+## Completed results
+
+All 864 planned judgments have a final record: 847 usable and 17 missing. The
+missing judgments all belong to the primary judge; all 256 audit-judge calls are
+usable. Each original judgment retained its three-attempt limit. Main and
+supplemental calls share USD 22.266828 in reported charges and USD 1.577432 in
+unknown-cost reservations, within the USD 30 cap. No GPU apps or judge processes
+remain active.
+
+See [policy results](policy_results.md), [retry sensitivity](policy_retry_results.md)
+and `collection/policy_evaluation_results.json`. Every comparison has missing
+judgments, so the report gives missing-outcome bounds with no complete-grid
+estimate or sampling interval. The 30-output human audit remains pending.
+
+```bash
+MPLCONFIGDIR=/tmp/redline-matplotlib-cache .venv/bin/python scripts/build_policy_assets.py \
+  --report runs/policy-evaluation-20261203/report.json \
+  --destination runs/policy-evaluation-20261203/report-assets
+```
+
+The generated Markdown and PDF derive directly from the report. The artifact
+manifest records both the report hash and the plotting source hash.
+
 ## Author-requested supplemental retries
 
 After the status update at 376 recorded judgments, the author requested retries of

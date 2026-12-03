@@ -3,8 +3,10 @@
 Collection and synthetic scoring are complete. The study remains exploratory.
 The 2026-12-03 author dispositions produced the reviewed data freeze. GPU
 qualification and all six matched training jobs are complete. All 420 held-out
-outputs are generated and verified. Judging is paused at 225 of 864 recorded
-results after closed-lid host sleep. Main policy-comparison results remain pending.
+outputs are generated and verified. All 864 planned judgments are recorded, with
+847 usable and 17 missing. The author-requested supplemental pass recovers one
+additional tie. Paid execution has stopped. See [policy results](policy_results.md)
+and the separate [retry sensitivity](policy_retry_results.md).
 
 ## What was collected
 
@@ -103,13 +105,17 @@ All six study jobs used the frozen BF16 configuration.
 All six matched jobs completed after the actual-workload smoke passed. Each ran
 18 optimizer steps with the final checkpoint retained. Their adapters and logs are
 downloaded, and every adapter file matches its recorded hash. Training loss ranges
-from 0.5891 to 0.6179. Policy-comparison results remain pending.
+from 0.5891 to 0.6179. The primary policy comparison records eight conditional wins,
+97 ties, 11 pooled wins and four missing judgments. Of those ties, 34 have both
+clauses judged invalid. This exploratory study shows no clear conditional advantage.
 The initial USD 22 GPU stage is bounded inside the user's new USD 200 overall ceiling.
 The generation, bounded judging, transaction-level reporting and blind human-packet
 paths are implemented. All 420 outputs passed exact JSON parsing and artifact-hash
 verification. The seven generation jobs took 21.6 to 36.1 minutes each. These format
-checks do not establish substantive validity. The judging grid has 219 usable
-judgments and six exhausted schema failures, with 639 judgments still pending.
+checks do not establish substantive validity. The original judging grid has 847
+usable judgments and 17 exhausted results. The extra attempt on nine selected
+missing items recovers one tie and leaves eight non-JSON responses. Original
+results and the supplemental analysis are both retained.
 The fixed 30-output packet has been delivered for separate author review.
 No test-output selection may depend on observed outcomes.
 

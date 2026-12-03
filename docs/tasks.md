@@ -19,21 +19,20 @@
 - [x] Deliver the selected 30-output packet for separate author reviews.
 - [x] Complete the 24-output external clause check and all 24 rubric judgments.
 - [x] Review the two fixed profile-switch examples with explicit AI attribution.
+- [x] Finish the 864-judgment grid and judge/order audit within its USD 30 allowance.
+- [x] Preserve 17 missing results and the separate nine-item supplemental retry pass.
+- [x] Report all comparisons, missing-outcome bounds, validity counts and judge sensitivity.
+- [x] Verify generated result tables and figures against their recorded inputs.
 
-## In progress
-
-- [ ] Complete the fixed judgment grid and judge/order audit within its USD 30 allowance.
-
-The main grid has resumed after closed-lid sleep. Its request inputs, completed
-responses and unknown-cost reservations are preserved. The host must remain awake
-until the bounded judging run finishes.
+The automated experiment is finished and paid work has stopped. The original
+analysis contains 847 usable judgments; the supplemental pass adds one recovered
+tie. Main judging and the supplemental pass share USD 22.266828 in reported charges
+and USD 1.577432 in retained unknown-cost reservations, below the USD 30 cap.
 
 ## Before the draft is complete
 
-- [ ] Report primary and secondary comparisons with full missingness and validity counts.
 - [ ] Preserve human test reviews, disagreements and any exposure disclosures.
 - [ ] Update the manuscript using completed results and their exploratory scope.
-- [ ] Verify every table and figure against its recorded input manifests.
 
 ## Before release
 

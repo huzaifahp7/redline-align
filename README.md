@@ -11,11 +11,23 @@ conditional DPO, pooled DPO, a shuffled-profile control, and the unchanged base 
 - Qwen3-4B-Instruct-2507 at a fixed revision, BF16 on Modal L4.
 - Evaluation: 420 fixed outputs, 864 judge calls and 30 blind human reviews.
 
-All 420 outputs are generated and verified. Automated judging has resumed after
-a host sleep interruption. The 30-output author packet is ready, and the separate
-three-scenario external check is complete. Calibration fell
-short of the required coverage, so the study uses the predeclared 0.20 margin and
-reports exploratory results. The training and main test data are synthetic.
+All 420 outputs are generated and verified. The 864-judgment run is complete:
+847 usable judgments and 17 missing. One additional author-requested attempt on
+nine missing judgments recovered one, giving 848 usable in the separate sensitivity
+analysis. All paid work has stopped. The 30-output human audit remains pending.
+
+Conditional DPO won 8, tied 97 and lost 11 comparisons against pooled DPO, with four
+missing. This small study shows no clear advantage from priority conditioning.
+See the [full results](docs/policy_results.md) and
+[retry sensitivity](docs/policy_retry_results.md). The separate three-scenario
+external check is complete. Calibration fell short of the required coverage, so
+the study uses the predeclared 0.20 margin and reports exploratory results.
+
+Training pairs come from AI-generated candidate clauses and fixed, profile-weighted
+AI assessments. Huzaifa and Alex reviewed 50 selected pair comparisons across 32
+briefs as a quality audit. Their approved objective exclusions removed nine pairs
+before training. The final evaluation uses the 30 held-out briefs. Public
+RedlineBench clauses appear only in the separate three-scenario external check.
 
 ## Local setup
 

@@ -40,7 +40,7 @@ def build(report_path, destination):
         "two priority profiles and two matched training seeds. The calibration coverage "
         "requirement did not pass.",
         "",
-        "| Comparison | Recorded / expected | Wins / ties / losses | Missing | "
+        "| Comparison | Usable / expected | Wins / ties / losses | Missing | "
         "Win score | Interval or bounds | Invalid left / right |",
         "| --- | ---: | ---: | ---: | ---: | --- | ---: |",
     ]
@@ -102,6 +102,10 @@ def build(report_path, destination):
             "Invalidity counts refer to the completed pairwise judgments. An output can be "
             "assessed more than once. These counts are separate from unique-output rates.",
             "",
+            f"In the primary comparison, {results['primary']['both_invalid']} of "
+            f"{results['primary']['ties']} ties have both clauses judged invalid. The remaining "
+            "ties have both clauses judged valid.",
+            "",
             "## Judge sensitivity",
             "",
             "| Audit | Same winner / paired results | Opposite strict winners | "
@@ -132,11 +136,18 @@ def build(report_path, destination):
     (destination / "policy_results.md").write_text("\n".join(markdown) + "\n")
     (destination / "judge_audit_rows.tex").write_text("\n".join(rows) + "\n")
     plt.rcParams.update({"font.size": 10, "pdf.fonttype": 42, "ps.fonttype": 42})
-    fig, ax = plt.subplots(figsize=(7, 2.8))
+    fig, ax = plt.subplots(figsize=(7, 3.2))
     for index, key in enumerate(LABELS):
         r = results[key]
         if r["status"] != "complete":
-            ax.plot(r["missing_outcome_bounds"], [index, index], "--", color="#737d87")
+            ax.plot(
+                r["missing_outcome_bounds"],
+                [index, index],
+                "--",
+                marker="|",
+                markersize=8,
+                color="#737d87",
+            )
             continue
         lo, hi = r["confidence_interval"]
         mean = r["win_rate"]
@@ -152,10 +163,12 @@ def build(report_path, destination):
     ax.set(yticks=range(4), yticklabels=LABELS.values(), xlim=(0, 1))
     ax.invert_yaxis()
     ax.set_xlabel("Win score with half credit for ties")
-    title = "Points: 95% transaction-bootstrap intervals. Dashes: missing-outcome bounds."
+    title = "Transaction-bootstrap intervals (95%)\nDashed ranges show missing-outcome bounds"
+    if all(r["status"] != "complete" for r in results.values()):
+        title = "Missing-outcome bounds\nRanges assign missing judgments a loss or a win"
     if report.get("analysis_variant") == "posthoc_extra_attempt":
         title = "Post hoc retry sensitivity\n" + title
-    ax.set_title(title)
+    ax.set_title(title, fontsize=10)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(destination / "policy_comparisons.pdf", metadata={"CreationDate": None})

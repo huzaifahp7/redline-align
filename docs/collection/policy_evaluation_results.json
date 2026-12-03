@@ -1,0 +1,925 @@
+{
+  "execution": {
+    "budget": {
+      "accounted_cost_usd": 23.84426,
+      "http_attempts": 997,
+      "limit_usd": 30,
+      "max_http_attempts": 2592,
+      "reported_cost_usd": 22.266828,
+      "unsettled_attempts": 18,
+      "unsettled_reservations_usd": 1.577432
+    },
+    "confirmatory": false,
+    "expected": 864,
+    "missing": 17,
+    "ok": 847,
+    "recorded": 864,
+    "reliability_status": "exploratory_only"
+  },
+  "human_test_review_complete": false,
+  "kind": "completed_fixed_policy_evaluation",
+  "main_assets": {
+    "code_sha256": "a784b31d4f9886d095ce9cbd92c6d6f5fac19ac111ce970c46ff137fddb4a28c",
+    "confirmatory": false,
+    "provenance": {
+      "analysis_code_sha256": "e0f15f4e551f46eaf303fdb6b6678662697e5d4a814c7c3cdacef24f208a8944",
+      "bundle_sha256": "0ccfa160184dfe4369e72befb4a045526d5c92f4392c2c66ad24ad23eb6791ce",
+      "design_sha256": "c5863ea7316d20652e444aeeb7c1524ed2a45bd226bbd57be13f1b44d42be408",
+      "execution_sha256": "b06f05b13e3ac351f23bb5fefeceff7a3766f17b92ec8ec188898d1ed8dfc18c",
+      "judgments_sha256": "7a9b478a362f7f4a40718c24277ebc820eb4b4324c979905faf01fd61ace592e",
+      "metrics_code_sha256": "e93b3fd2a60195e768ed003e30aef6fac278e6300441c6939fa5d3f840148e85"
+    },
+    "report_sha256": "c77b877fd71ce4713e63c10553e2d695c3ab6f6ef3fa4cafd87a9b6568f31cf2"
+  },
+  "main_attempt_statuses": {
+    "complete": 847,
+    "infrastructure_interruption": 18,
+    "schema_failure": 123
+  },
+  "main_http_attempts": 988,
+  "main_report_sha256": "c77b877fd71ce4713e63c10553e2d695c3ab6f6ef3fa4cafd87a9b6568f31cf2",
+  "max_attempts_per_main_judgment": 3,
+  "missing_judgments_by_judge": {
+    "anthropic/claude-opus-5.5": 17,
+    "google/gemini-4-argon": 0
+  },
+  "recorded_utc": "2026-12-03T19:48:08.892023+00:00",
+  "report": {
+    "analysis_variant": "original_attempt_limit",
+    "audit": {
+      "audit_judge_order": {
+        "completed_pairs": 128,
+        "expected_pairs": 128,
+        "left_validity_disagreements": 0,
+        "missing_pairs": 0,
+        "opposite_strict_winners": 0,
+        "right_validity_disagreements": 1,
+        "same_winner_including_ties": 123,
+        "scope": "Descriptive agreement on eight sampled transactions.",
+        "tie_vs_strict": 5
+      },
+      "cross_judge_original": {
+        "completed_pairs": 123,
+        "expected_pairs": 128,
+        "left_validity_disagreements": 5,
+        "missing_pairs": 5,
+        "opposite_strict_winners": 0,
+        "right_validity_disagreements": 7,
+        "same_winner_including_ties": 118,
+        "scope": "Descriptive agreement on eight sampled transactions.",
+        "tie_vs_strict": 5
+      },
+      "cross_judge_reversed": {
+        "completed_pairs": 121,
+        "expected_pairs": 128,
+        "left_validity_disagreements": 3,
+        "missing_pairs": 7,
+        "opposite_strict_winners": 0,
+        "right_validity_disagreements": 6,
+        "same_winner_including_ties": 112,
+        "scope": "Descriptive agreement on eight sampled transactions.",
+        "tie_vs_strict": 9
+      },
+      "primary_order": {
+        "completed_pairs": 116,
+        "expected_pairs": 128,
+        "left_validity_disagreements": 8,
+        "missing_pairs": 12,
+        "opposite_strict_winners": 0,
+        "right_validity_disagreements": 10,
+        "same_winner_including_ties": 110,
+        "scope": "Descriptive agreement on eight sampled transactions.",
+        "tie_vs_strict": 6
+      }
+    },
+    "comparisons": {
+      "conditional_vs_base": {
+        "both_invalid": 35,
+        "completed_comparisons": 118,
+        "confidence_interval": null,
+        "confidence_level": 0.95,
+        "confirmatory": false,
+        "expected_comparisons": 120,
+        "interpretation": "exploratory_only",
+        "left_invalid": 41,
+        "losses": 7,
+        "missing_comparisons": 2,
+        "missing_outcome_bounds": [
+          0.49583333333333335,
+          0.5125
+        ],
+        "n_transactions": 30,
+        "per_issue": {
+          "confidentiality": {
+            "both_invalid": 8,
+            "completed_comparisons": 28,
+            "confidence_interval": [
+              0.5,
+              0.6071428571428571
+            ],
+            "confidence_level": 0.95,
+            "expected_comparisons": 28,
+            "left_invalid": 8,
+            "left_valid_rate": 0.7142857142857143,
+            "losses": 0,
+            "missing_comparisons": 0,
+            "missing_outcome_bounds": [
+              0.5357142857142857,
+              0.5357142857142857
+            ],
+            "n_transactions": 7,
+            "per_profile": {
+              "close": 0.5714285714285714,
+              "protect": 0.5
+            },
+            "per_seed": {
+              "17": 0.5357142857142857,
+              "29": 0.5357142857142857
+            },
+            "resampling_unit": "transaction",
+            "right_invalid": 8,
+            "right_valid_rate": 0.7142857142857143,
+            "status": "complete",
+            "ties": 26,
+            "validity_rate_difference": 0.0,
+            "validity_rate_difference_confidence_interval": [
+              0.0,
+              0.0
+            ],
+            "win_rate": 0.5357142857142857,
+            "wins": 2
+          },
+          "liability": {
+            "both_invalid": 4,
+            "completed_comparisons": 27,
+            "confidence_interval": null,
+            "confidence_level": 0.95,
+            "expected_comparisons": 28,
+            "left_invalid": 5,
+            "losses": 1,
+            "missing_comparisons": 1,
+            "missing_outcome_bounds": [
+              0.5178571428571429,
+              0.5535714285714286
+            ],
+            "n_transactions": 7,
+            "per_seed": {},
+            "resampling_unit": "transaction",
+            "right_invalid": 4,
+            "status": "incomplete",
+            "ties": 23,
+            "validity_rate_difference_confidence_interval": null,
+            "win_rate": null,
+            "wins": 3
+          },
+          "payment": {
+            "both_invalid": 22,
+            "completed_comparisons": 32,
+            "confidence_interval": [
+              0.5,
+              0.609375
+            ],
+            "confidence_level": 0.95,
+            "expected_comparisons": 32,
+            "left_invalid": 22,
+            "left_valid_rate": 0.3125,
+            "losses": 0,
+            "missing_comparisons": 0,
+            "missing_outcome_bounds": [
+              0.546875,
+              0.546875
+            ],
+            "n_transactions": 8,
+            "per_profile": {
+              "close": 0.5625,
+              "protect": 0.53125
+            },
+            "per_seed": {
+              "17": 0.5,
+              "29": 0.59375
+            },
+            "resampling_unit": "transaction",
+            "right_invalid": 24,
+            "right_valid_rate": 0.25,
+            "status": "complete",
+            "ties": 29,
+            "validity_rate_difference": 0.0625,
+            "validity_rate_difference_confidence_interval": [
+              0.0,
+              0.1875
+            ],
+            "win_rate": 0.546875,
+            "wins": 3
+          },
+          "termination": {
+            "both_invalid": 1,
+            "completed_comparisons": 31,
+            "confidence_interval": null,
+            "confidence_level": 0.95,
+            "expected_comparisons": 32,
+            "left_invalid": 6,
+            "losses": 6,
+            "missing_comparisons": 1,
+            "missing_outcome_bounds": [
+              0.390625,
+              0.421875
+            ],
+            "n_transactions": 8,
+            "per_seed": {},
+            "resampling_unit": "transaction",
+            "right_invalid": 1,
+            "status": "incomplete",
+            "ties": 25,
+            "validity_rate_difference_confidence_interval": null,
+            "win_rate": null,
+            "wins": 0
+          }
+        },
+        "per_seed": {},
+        "resampling_unit": "transaction",
+        "right_invalid": 37,
+        "status": "incomplete",
+        "ties": 103,
+        "validity_rate_difference_confidence_interval": null,
+        "win_rate": null,
+        "wins": 8
+      },
+      "pooled_vs_base": {
+        "both_invalid": 37,
+        "completed_comparisons": 118,
+        "confidence_interval": null,
+        "confidence_level": 0.95,
+        "confirmatory": false,
+        "expected_comparisons": 120,
+        "interpretation": "exploratory_only",
+        "left_invalid": 38,
+        "losses": 4,
+        "missing_comparisons": 2,
+        "missing_outcome_bounds": [
+          0.5125,
+          0.5291666666666667
+        ],
+        "n_transactions": 30,
+        "per_issue": {
+          "confidentiality": {
+            "both_invalid": 8,
+            "completed_comparisons": 27,
+            "confidence_interval": null,
+            "confidence_level": 0.95,
+            "expected_comparisons": 28,
+            "left_invalid": 8,
+            "losses": 3,
+            "missing_comparisons": 1,
+            "missing_outcome_bounds": [
+              0.4642857142857143,
+              0.5
+            ],
+            "n_transactions": 7,
+            "per_seed": {},
+            "resampling_unit": "transaction",
+            "right_invalid": 8,
+            "status": "incomplete",
+            "ties": 22,
+            "validity_rate_difference_confidence_interval": null,
+            "win_rate": null,
+            "wins": 2
+          },
+          "liability": {
+            "both_invalid": 4,
+            "completed_comparisons": 27,
+            "confidence_interval": null,
+            "confidence_level": 0.95,
+            "expected_comparisons": 28,
+            "left_invalid": 4,
+            "losses": 0,
+            "missing_comparisons": 1,
+            "missing_outcome_bounds": [
+              0.5714285714285714,
+              0.6071428571428571
+            ],
+            "n_transactions": 7,
+            "per_seed": {},
+            "resampling_unit": "transaction",
+            "right_invalid": 5,
+            "status": "incomplete",
+            "ties": 22,
+            "validity_rate_difference_confidence_interval": null,
+            "win_rate": null,
+            "wins": 5
+          },
+          "payment": {
+            "both_invalid": 23,
+            "completed_comparisons": 32,
+            "confidence_interval": [
+              0.5,
+              0.578125
+            ],
+            "confidence_level": 0.95,
+            "expected_comparisons": 32,
+            "left_invalid": 23,
+            "left_valid_rate": 0.28125,
+            "losses": 0,
+            "missing_comparisons": 0,
+            "missing_outcome_bounds": [
+              0.53125,
+              0.53125
+            ],
+            "n_transactions": 8,
+            "per_profile": {
+              "close": 0.53125,
+              "protect": 0.53125
+            },
+            "per_seed": {
+              "17": 0.5,
+              "29": 0.5625
+            },
+            "resampling_unit": "transaction",
+            "right_invalid": 23,
+            "right_valid_rate": 0.28125,
+            "status": "complete",
+            "ties": 30,
+            "validity_rate_difference": 0.0,
+            "validity_rate_difference_confidence_interval": [
+              0.0,
+              0.0
+            ],
+            "win_rate": 0.53125,
+            "wins": 2
+          },
+          "termination": {
+            "both_invalid": 2,
+            "completed_comparisons": 32,
+            "confidence_interval": [
+              0.453125,
+              0.5
+            ],
+            "confidence_level": 0.95,
+            "expected_comparisons": 32,
+            "left_invalid": 3,
+            "left_valid_rate": 0.90625,
+            "losses": 1,
+            "missing_comparisons": 0,
+            "missing_outcome_bounds": [
+              0.484375,
+              0.484375
+            ],
+            "n_transactions": 8,
+            "per_profile": {
+              "close": 0.5,
+              "protect": 0.46875
+            },
+            "per_seed": {
+              "17": 0.5,
+              "29": 0.46875
+            },
+            "resampling_unit": "transaction",
+            "right_invalid": 2,
+            "right_valid_rate": 0.9375,
+            "status": "complete",
+            "ties": 31,
+            "validity_rate_difference": -0.03125,
+            "validity_rate_difference_confidence_interval": [
+              -0.09375,
+              0.0
+            ],
+            "win_rate": 0.484375,
+            "wins": 0
+          }
+        },
+        "per_seed": {},
+        "resampling_unit": "transaction",
+        "right_invalid": 38,
+        "status": "incomplete",
+        "ties": 105,
+        "validity_rate_difference_confidence_interval": null,
+        "win_rate": null,
+        "wins": 9
+      },
+      "primary": {
+        "both_invalid": 34,
+        "completed_comparisons": 116,
+        "confidence_interval": null,
+        "confidence_level": 0.95,
+        "confirmatory": false,
+        "expected_comparisons": 120,
+        "interpretation": "exploratory_only",
+        "left_invalid": 39,
+        "losses": 11,
+        "missing_comparisons": 4,
+        "missing_outcome_bounds": [
+          0.4708333333333333,
+          0.5041666666666667
+        ],
+        "n_transactions": 30,
+        "per_issue": {
+          "confidentiality": {
+            "both_invalid": 7,
+            "completed_comparisons": 26,
+            "confidence_interval": null,
+            "confidence_level": 0.95,
+            "expected_comparisons": 28,
+            "left_invalid": 7,
+            "losses": 1,
+            "missing_comparisons": 2,
+            "missing_outcome_bounds": [
+              0.5178571428571429,
+              0.5892857142857143
+            ],
+            "n_transactions": 7,
+            "per_seed": {},
+            "resampling_unit": "transaction",
+            "right_invalid": 7,
+            "status": "incomplete",
+            "ties": 21,
+            "validity_rate_difference_confidence_interval": null,
+            "win_rate": null,
+            "wins": 4
+          },
+          "liability": {
+            "both_invalid": 4,
+            "completed_comparisons": 26,
+            "confidence_interval": null,
+            "confidence_level": 0.95,
+            "expected_comparisons": 28,
+            "left_invalid": 5,
+            "losses": 6,
+            "missing_comparisons": 2,
+            "missing_outcome_bounds": [
+              0.39285714285714285,
+              0.4642857142857143
+            ],
+            "n_transactions": 7,
+            "per_seed": {},
+            "resampling_unit": "transaction",
+            "right_invalid": 5,
+            "status": "incomplete",
+            "ties": 18,
+            "validity_rate_difference_confidence_interval": null,
+            "win_rate": null,
+            "wins": 2
+          },
+          "payment": {
+            "both_invalid": 22,
+            "completed_comparisons": 32,
+            "confidence_interval": [
+              0.5,
+              0.59375
+            ],
+            "confidence_level": 0.95,
+            "expected_comparisons": 32,
+            "left_invalid": 22,
+            "left_valid_rate": 0.3125,
+            "losses": 0,
+            "missing_comparisons": 0,
+            "missing_outcome_bounds": [
+              0.53125,
+              0.53125
+            ],
+            "n_transactions": 8,
+            "per_profile": {
+              "close": 0.53125,
+              "protect": 0.53125
+            },
+            "per_seed": {
+              "17": 0.5,
+              "29": 0.5625
+            },
+            "resampling_unit": "transaction",
+            "right_invalid": 24,
+            "right_valid_rate": 0.25,
+            "status": "complete",
+            "ties": 30,
+            "validity_rate_difference": 0.0625,
+            "validity_rate_difference_confidence_interval": [
+              0.0,
+              0.1875
+            ],
+            "win_rate": 0.53125,
+            "wins": 2
+          },
+          "termination": {
+            "both_invalid": 1,
+            "completed_comparisons": 32,
+            "confidence_interval": [
+              0.34375,
+              0.5
+            ],
+            "confidence_level": 0.95,
+            "expected_comparisons": 32,
+            "left_invalid": 5,
+            "left_valid_rate": 0.84375,
+            "losses": 4,
+            "missing_comparisons": 0,
+            "missing_outcome_bounds": [
+              0.4375,
+              0.4375
+            ],
+            "n_transactions": 8,
+            "per_profile": {
+              "close": 0.40625,
+              "protect": 0.46875
+            },
+            "per_seed": {
+              "17": 0.40625,
+              "29": 0.46875
+            },
+            "resampling_unit": "transaction",
+            "right_invalid": 1,
+            "right_valid_rate": 0.96875,
+            "status": "complete",
+            "ties": 28,
+            "validity_rate_difference": -0.125,
+            "validity_rate_difference_confidence_interval": [
+              -0.3125,
+              0.0
+            ],
+            "win_rate": 0.4375,
+            "wins": 0
+          }
+        },
+        "per_seed": {},
+        "resampling_unit": "transaction",
+        "right_invalid": 37,
+        "status": "incomplete",
+        "ties": 97,
+        "validity_rate_difference_confidence_interval": null,
+        "win_rate": null,
+        "wins": 8
+      },
+      "shuffled_control": {
+        "both_invalid": 37,
+        "completed_comparisons": 118,
+        "confidence_interval": null,
+        "confidence_level": 0.95,
+        "confirmatory": false,
+        "expected_comparisons": 120,
+        "interpretation": "exploratory_only",
+        "left_invalid": 42,
+        "losses": 11,
+        "missing_comparisons": 2,
+        "missing_outcome_bounds": [
+          0.4708333333333333,
+          0.4875
+        ],
+        "n_transactions": 30,
+        "per_issue": {
+          "confidentiality": {
+            "both_invalid": 8,
+            "completed_comparisons": 28,
+            "confidence_interval": [
+              0.5,
+              0.5714285714285714
+            ],
+            "confidence_level": 0.95,
+            "expected_comparisons": 28,
+            "left_invalid": 8,
+            "left_valid_rate": 0.7142857142857143,
+            "losses": 0,
+            "missing_comparisons": 0,
+            "missing_outcome_bounds": [
+              0.5357142857142857,
+              0.5357142857142857
+            ],
+            "n_transactions": 7,
+            "per_profile": {
+              "close": 0.5357142857142857,
+              "protect": 0.5357142857142857
+            },
+            "per_seed": {
+              "17": 0.5357142857142857,
+              "29": 0.5357142857142857
+            },
+            "resampling_unit": "transaction",
+            "right_invalid": 8,
+            "right_valid_rate": 0.7142857142857143,
+            "status": "complete",
+            "ties": 26,
+            "validity_rate_difference": 0.0,
+            "validity_rate_difference_confidence_interval": [
+              0.0,
+              0.0
+            ],
+            "win_rate": 0.5357142857142857,
+            "wins": 2
+          },
+          "liability": {
+            "both_invalid": 4,
+            "completed_comparisons": 28,
+            "confidence_interval": [
+              0.375,
+              0.5357142857142857
+            ],
+            "confidence_level": 0.95,
+            "expected_comparisons": 28,
+            "left_invalid": 5,
+            "left_valid_rate": 0.8214285714285714,
+            "losses": 4,
+            "missing_comparisons": 0,
+            "missing_outcome_bounds": [
+              0.4642857142857143,
+              0.4642857142857143
+            ],
+            "n_transactions": 7,
+            "per_profile": {
+              "close": 0.5,
+              "protect": 0.42857142857142855
+            },
+            "per_seed": {
+              "17": 0.5,
+              "29": 0.42857142857142855
+            },
+            "resampling_unit": "transaction",
+            "right_invalid": 4,
+            "right_valid_rate": 0.8571428571428572,
+            "status": "complete",
+            "ties": 22,
+            "validity_rate_difference": -0.03571428571428571,
+            "validity_rate_difference_confidence_interval": [
+              -0.10714285714285714,
+              0.0
+            ],
+            "win_rate": 0.4642857142857143,
+            "wins": 2
+          },
+          "payment": {
+            "both_invalid": 19,
+            "completed_comparisons": 32,
+            "confidence_interval": [
+              0.375,
+              0.5625
+            ],
+            "confidence_level": 0.95,
+            "expected_comparisons": 32,
+            "left_invalid": 22,
+            "left_valid_rate": 0.3125,
+            "losses": 4,
+            "missing_comparisons": 0,
+            "missing_outcome_bounds": [
+              0.46875,
+              0.46875
+            ],
+            "n_transactions": 8,
+            "per_profile": {
+              "close": 0.4375,
+              "protect": 0.5
+            },
+            "per_seed": {
+              "17": 0.4375,
+              "29": 0.5
+            },
+            "resampling_unit": "transaction",
+            "right_invalid": 21,
+            "right_valid_rate": 0.34375,
+            "status": "complete",
+            "ties": 26,
+            "validity_rate_difference": -0.03125,
+            "validity_rate_difference_confidence_interval": [
+              -0.21875,
+              0.15625
+            ],
+            "win_rate": 0.46875,
+            "wins": 2
+          },
+          "termination": {
+            "both_invalid": 6,
+            "completed_comparisons": 30,
+            "confidence_interval": null,
+            "confidence_level": 0.95,
+            "expected_comparisons": 32,
+            "left_invalid": 7,
+            "losses": 3,
+            "missing_comparisons": 2,
+            "missing_outcome_bounds": [
+              0.421875,
+              0.484375
+            ],
+            "n_transactions": 8,
+            "per_seed": {},
+            "resampling_unit": "transaction",
+            "right_invalid": 6,
+            "status": "incomplete",
+            "ties": 27,
+            "validity_rate_difference_confidence_interval": null,
+            "win_rate": null,
+            "wins": 0
+          }
+        },
+        "per_seed": {},
+        "resampling_unit": "transaction",
+        "right_invalid": 39,
+        "status": "incomplete",
+        "ties": 101,
+        "validity_rate_difference_confidence_interval": null,
+        "win_rate": null,
+        "wins": 6
+      }
+    },
+    "confirmatory": false,
+    "interpretation": "exploratory_only",
+    "kind": "fixed_policy_evaluation_report",
+    "provenance": {
+      "analysis_code_sha256": "e0f15f4e551f46eaf303fdb6b6678662697e5d4a814c7c3cdacef24f208a8944",
+      "bundle_sha256": "0ccfa160184dfe4369e72befb4a045526d5c92f4392c2c66ad24ad23eb6791ce",
+      "design_sha256": "c5863ea7316d20652e444aeeb7c1524ed2a45bd226bbd57be13f1b44d42be408",
+      "execution_sha256": "b06f05b13e3ac351f23bb5fefeceff7a3766f17b92ec8ec188898d1ed8dfc18c",
+      "judgments_sha256": "7a9b478a362f7f4a40718c24277ebc820eb4b4324c979905faf01fd61ace592e",
+      "metrics_code_sha256": "e93b3fd2a60195e768ed003e30aef6fac278e6300441c6939fa5d3f840148e85"
+    },
+    "reason": "The predeclared calibration evidence requirement did not pass.",
+    "supplemental_retry": null,
+    "validity_consistency": {
+      "distinct_outputs_assessed": 418,
+      "note": "Original primary-judge assessments. Each individual label is preserved.",
+      "outputs_with_conflicting_validity": 12,
+      "outputs_with_repeated_assessment": 294
+    }
+  },
+  "served_models_for_usable_main_judgments": {
+    "anthropic/claude-opus-5.5": 591,
+    "google/gemini-4-argon": 256
+  },
+  "shared_ledger_includes_supplemental_attempts": 9,
+  "stopped": {
+    "active_apps": [],
+    "checked_utc": "2026-12-03T19:46:55.595066+00:00",
+    "local_judging_supervisor_exit_code": 0,
+    "temporary_awake_assertion_exit_code": 0
+  },
+  "supplemental_assets": {
+    "code_sha256": "a784b31d4f9886d095ce9cbd92c6d6f5fac19ac111ce970c46ff137fddb4a28c",
+    "confirmatory": false,
+    "provenance": {
+      "analysis_code_sha256": "e0f15f4e551f46eaf303fdb6b6678662697e5d4a814c7c3cdacef24f208a8944",
+      "bundle_sha256": "0ccfa160184dfe4369e72befb4a045526d5c92f4392c2c66ad24ad23eb6791ce",
+      "design_sha256": "c5863ea7316d20652e444aeeb7c1524ed2a45bd226bbd57be13f1b44d42be408",
+      "execution_sha256": "b06f05b13e3ac351f23bb5fefeceff7a3766f17b92ec8ec188898d1ed8dfc18c",
+      "judgments_sha256": "7a9b478a362f7f4a40718c24277ebc820eb4b4324c979905faf01fd61ace592e",
+      "metrics_code_sha256": "e93b3fd2a60195e768ed003e30aef6fac278e6300441c6939fa5d3f840148e85"
+    },
+    "report_sha256": "0a41f44d34b0a89e50fa64fa3f21af13ba4f38f130657fb1266ab2c0647bea7f"
+  },
+  "supplemental_missing_total": 16,
+  "supplemental_primary_comparison": {
+    "both_invalid": 34,
+    "completed_comparisons": 117,
+    "confidence_interval": null,
+    "confidence_level": 0.95,
+    "confirmatory": false,
+    "expected_comparisons": 120,
+    "interpretation": "exploratory_only",
+    "left_invalid": 39,
+    "losses": 11,
+    "missing_comparisons": 3,
+    "missing_outcome_bounds": [
+      0.475,
+      0.5
+    ],
+    "n_transactions": 30,
+    "per_issue": {
+      "confidentiality": {
+        "both_invalid": 7,
+        "completed_comparisons": 27,
+        "confidence_interval": null,
+        "confidence_level": 0.95,
+        "expected_comparisons": 28,
+        "left_invalid": 7,
+        "losses": 1,
+        "missing_comparisons": 1,
+        "missing_outcome_bounds": [
+          0.5357142857142857,
+          0.5714285714285714
+        ],
+        "n_transactions": 7,
+        "per_seed": {},
+        "resampling_unit": "transaction",
+        "right_invalid": 7,
+        "status": "incomplete",
+        "ties": 22,
+        "validity_rate_difference_confidence_interval": null,
+        "win_rate": null,
+        "wins": 4
+      },
+      "liability": {
+        "both_invalid": 4,
+        "completed_comparisons": 26,
+        "confidence_interval": null,
+        "confidence_level": 0.95,
+        "expected_comparisons": 28,
+        "left_invalid": 5,
+        "losses": 6,
+        "missing_comparisons": 2,
+        "missing_outcome_bounds": [
+          0.39285714285714285,
+          0.4642857142857143
+        ],
+        "n_transactions": 7,
+        "per_seed": {},
+        "resampling_unit": "transaction",
+        "right_invalid": 5,
+        "status": "incomplete",
+        "ties": 18,
+        "validity_rate_difference_confidence_interval": null,
+        "win_rate": null,
+        "wins": 2
+      },
+      "payment": {
+        "both_invalid": 22,
+        "completed_comparisons": 32,
+        "confidence_interval": [
+          0.5,
+          0.59375
+        ],
+        "confidence_level": 0.95,
+        "expected_comparisons": 32,
+        "left_invalid": 22,
+        "left_valid_rate": 0.3125,
+        "losses": 0,
+        "missing_comparisons": 0,
+        "missing_outcome_bounds": [
+          0.53125,
+          0.53125
+        ],
+        "n_transactions": 8,
+        "per_profile": {
+          "close": 0.53125,
+          "protect": 0.53125
+        },
+        "per_seed": {
+          "17": 0.5,
+          "29": 0.5625
+        },
+        "resampling_unit": "transaction",
+        "right_invalid": 24,
+        "right_valid_rate": 0.25,
+        "status": "complete",
+        "ties": 30,
+        "validity_rate_difference": 0.0625,
+        "validity_rate_difference_confidence_interval": [
+          0.0,
+          0.1875
+        ],
+        "win_rate": 0.53125,
+        "wins": 2
+      },
+      "termination": {
+        "both_invalid": 1,
+        "completed_comparisons": 32,
+        "confidence_interval": [
+          0.34375,
+          0.5
+        ],
+        "confidence_level": 0.95,
+        "expected_comparisons": 32,
+        "left_invalid": 5,
+        "left_valid_rate": 0.84375,
+        "losses": 4,
+        "missing_comparisons": 0,
+        "missing_outcome_bounds": [
+          0.4375,
+          0.4375
+        ],
+        "n_transactions": 8,
+        "per_profile": {
+          "close": 0.40625,
+          "protect": 0.46875
+        },
+        "per_seed": {
+          "17": 0.40625,
+          "29": 0.46875
+        },
+        "resampling_unit": "transaction",
+        "right_invalid": 1,
+        "right_valid_rate": 0.96875,
+        "status": "complete",
+        "ties": 28,
+        "validity_rate_difference": -0.125,
+        "validity_rate_difference_confidence_interval": [
+          -0.3125,
+          0.0
+        ],
+        "win_rate": 0.4375,
+        "wins": 0
+      }
+    },
+    "per_seed": {},
+    "resampling_unit": "transaction",
+    "right_invalid": 37,
+    "status": "incomplete",
+    "ties": 98,
+    "validity_rate_difference_confidence_interval": null,
+    "win_rate": null,
+    "wins": 8
+  },
+  "supplemental_recovered": 1,
+  "supplemental_report_sha256": "0a41f44d34b0a89e50fa64fa3f21af13ba4f38f130657fb1266ab2c0647bea7f",
+  "verification": {
+    "fixed_judgment_ids": 864,
+    "original_retry_records_preserved": true,
+    "output_hashes_verified": 420,
+    "request_source_hashes_verified": true,
+    "result_figures_visually_verified": true,
+    "skip_reason": "Requires the pinned GPU environment; recorded L4 smoke and six jobs completed.",
+    "tests_passed": 150,
+    "tests_skipped": 2
+  }
+}

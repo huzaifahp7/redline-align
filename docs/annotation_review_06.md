@@ -83,8 +83,9 @@ erase these preference differences, and they do not justify changing synthetic
 labels to match an author or forcing a profile reversal.
 
 All six matched datasets have been exported with 67 training pairs each and no
-length exclusions. GPU qualification and actual training remain next. Original
-labels and agreement counts are unchanged. The subsequent descriptive comparison
+length exclusions. GPU qualification and all six training runs are complete;
+see `collection/modal_training_results.json`. Original labels and agreement counts
+are unchanged. The subsequent descriptive comparison
 with the synthetic winner retains all 50 items per author:
 
 | Reviewer | Same winner | Other winner | Tie | Uncertain preference | Not rankable |
