@@ -10,7 +10,8 @@ allocations_usd:
   gpu: 22
   gpu_inference: 15
   measurement_diagnostic: 5
-  reserve: 90
+  external_check: 8
+  reserve: 82
 notes:
   - On 2026-12-03, the user authorized up to USD 200 total while requesting rented GPU execution. The extra USD 100 remains contingency reserve; the initial metered Modal L4 launch stays within the existing USD 22 GPU allocation.
   - On 2026-12-02, USD 8 of the unused GPU allowance was reassigned to bounded infrastructure recovery; all original unknown-charge reservations remain accounted and the total stays USD 100.
@@ -19,4 +20,5 @@ notes:
   - On 2026-12-03, the user approved the bounded Modal L4 rental and the explicit code and frozen synthetic training/validation payload upload to huzaifa-39456.
   - The next planned generation stage reserves USD 15 from contingency for seven L4 inference calls and setup; the original USD 22 training stage is unchanged and the overall ceiling remains USD 200.
   - Reported cost and conservative unknown-cost reservations remain separate.
+  - The adapted external clause check allocates USD 5 for four bounded L4 calls and setup, plus USD 3 for judging. It uses contingency and keeps the overall ceiling at USD 200.
   - Measurement v1 uses USD 5 from the original reserve; the total allowance is unchanged.

@@ -57,6 +57,11 @@ Prepare the local evaluation without paid calls, then execute the identical inpu
 The runner enforces a USD 30 allowance and at most 2,592 HTTP attempts, including
 schema retries. A valid verdict never retries. Transport interruptions stop new
 dispatch and preserve unknown-cost reservations; inspect them before recovery.
+An inspected interruption can use its next remaining attempt through a
+`recovery.json` record binding the unchanged attempt hash and retained reservation.
+The first recovery preserves the original input manifest and executed runner in
+`runs/policy-evaluation-20261203/recovery-01`. Its tracked receipt records the
+source change and identical request settings.
 Resume verifies input hashes and reuses completed judgments. Raw responses remain
 separate from canonical left/right outcomes. Malformed policy text stays invalid,
 jointly invalid responses tie, and exhausted judge responses remain missing.

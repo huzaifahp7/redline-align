@@ -11,7 +11,8 @@ conditional DPO, pooled DPO, a shuffled-profile control, and the unchanged base 
 - Qwen3-4B-Instruct-2507 at a fixed revision, BF16 on Modal L4.
 - Evaluation: 420 fixed outputs, 864 judge calls and 30 blind human reviews.
 
-Generation is underway. Policy-comparison results are pending. Calibration fell
+All 420 outputs are generated and verified. Automated judging is running, and the
+30-output author packet is ready. Policy-comparison results are pending. Calibration fell
 short of the required coverage, so the study uses the predeclared 0.20 margin and
 reports exploratory results. The dataset is synthetic. RedlineBench is reserved
 for a separate external check.

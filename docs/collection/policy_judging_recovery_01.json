@@ -1,0 +1,20 @@
+{
+  "attempt_limit": 3,
+  "budget_usd": 30,
+  "implementation_change": "Require a hash-bound inspection record before skipping a preserved infrastructure interruption and using its next remaining attempt.",
+  "individual_judgment_verdicts_inspected": false,
+  "input_manifest_after_sha256": "b06f05b13e3ac351f23bb5fefeceff7a3766f17b92ec8ec188898d1ed8dfc18c",
+  "input_manifest_before_sha256": "d2739877d09684f380b9d291ccb35e02089deb1e007a96724ec7228023dce280",
+  "interrupted_tasks": 1,
+  "kind": "policy_judging_infrastructure_recovery",
+  "messages_changed": false,
+  "reason": "One OpenRouter ReadTimeout halted dispatch. Original attempts and responses are preserved.",
+  "recorded_judgments_reused": 101,
+  "recorded_utc": "2026-12-03T09:57:26.423446+00:00",
+  "request_parameters_changed": false,
+  "runner_after_sha256": "8a16dc6704d5dae66d3a88db69fb99a882cbe354db8b169028202e514b51b1e3",
+  "runner_before_sha256": "78107716ab6345099dc5251e91579022392923315e4a38c5afae7da34abd0a9e",
+  "schema_exhausted_missing_preserved": 2,
+  "successful_judgments_reused": 99,
+  "unknown_cost_reservation_retained_usd": 0.082476
+}

@@ -143,9 +143,20 @@ class JudgmentStore:
                     write_json(final, {"input_hash": identity, "judgment": judgment.model_dump()})
                     return judgment
                 if prior["status"] != "schema_failure":
-                    raise ProviderError(
-                        "Inspect the preserved interrupted judgment before recovery"
+                    recovery_path = folder / "recovery.json"
+                    recovery = (
+                        json.loads(recovery_path.read_text()) if recovery_path.exists() else {}
                     )
+                    inspected = (
+                        prior["status"] == "infrastructure_interruption"
+                        and recovery.get("kind") == "infrastructure_retry_disposition"
+                        and recovery.get("preserve_unknown_cost") is True
+                        and recovery.get("attempt_sha256", {}).get(path.name) == sha256(path)
+                    )
+                    if not inspected:
+                        raise ProviderError(
+                            "Inspect the preserved interrupted judgment before recovery"
+                        )
                 continue
             item = {"input_hash": identity, "attempt": attempt, "status": "started"}
             write_json(path, item)

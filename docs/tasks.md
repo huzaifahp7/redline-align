@@ -15,12 +15,12 @@
 - [x] Fix 420 output identities, 864 judge requests and the 30-output human sample.
 - [x] Implement raw-output preservation, blinded judging and transaction-level analysis.
 - [x] Implement budget reservations, remote job recovery records and artifact hashes.
+- [x] Generate and verify all 420 held-out outputs on the base and six adapters.
+- [x] Deliver the selected 30-output packet for separate author reviews.
 
 ## In progress
 
-- [ ] Finish generation of 420 held-out outputs on the unchanged base and six adapters.
 - [ ] Complete the fixed judgment grid and judge/order audit within its USD 30 allowance.
-- [ ] Deliver the selected 30-output packet for separate author reviews.
 
 ## Before the draft is complete
 

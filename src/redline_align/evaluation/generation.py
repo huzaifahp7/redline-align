@@ -61,6 +61,31 @@ def parse_output(row: dict, raw: str, *, finish_reason: str) -> PolicyOutput:
     )
 
 
+def inventory_rows(record: dict, run_id: str) -> list[dict]:
+    kind = record.get("kind")
+    rows = record["outputs"]
+    selected = [row for row in rows if row["run_id"] == run_id]
+    if kind == "frozen_policy_generation_inventory":
+        total, per_run = 420, 60
+    elif kind == "frozen_external_generation_inventory":
+        total, per_run = 24, 6
+        runs = {f"{arm}-seed-{seed}" for arm in ("conditional", "pooled") for seed in (17, 29)}
+        expected = {
+            (case, profile, run)
+            for case in ("RB01", "RB02", "RB03")
+            for profile in ("protect", "close")
+            for run in runs
+        }
+        actual = {(r["scenario_id"], r["profile"], r["run_id"]) for r in rows}
+        if actual != expected:
+            raise ValueError("External generation must preserve all three cases and matched runs")
+    else:
+        raise ValueError("Use a declared frozen generation inventory")
+    if len(rows) != total or len({r["id"] for r in rows}) != total or len(selected) != per_run:
+        raise ValueError("Generation inventory differs from its declared grid")
+    return selected
+
+
 def generate_job(
     root: Path,
     bundle: Path,
@@ -83,17 +108,10 @@ def generate_job(
     if evaluation["decoding"] != {"do_sample": False, "max_new_tokens": 768}:
         raise ValueError("Do not change decoding after freezing the evaluation design")
     inventory_record = json.loads(inventory.read_text())
-    if inventory_record.get("kind") != "frozen_policy_generation_inventory":
-        raise ValueError("Use the frozen generation inventory")
+    rows = inventory_rows(inventory_record, run_id)
     for name, expected in inventory_record["protocol_sha256"].items():
         if sha256(root / name) != expected:
             raise ValueError(f"Generation protocol changed: {name}")
-    all_rows = inventory_record["outputs"]
-    if len(all_rows) != 420 or len({row["id"] for row in all_rows}) != 420:
-        raise ValueError("The generation inventory must preserve all 420 declared outputs")
-    rows = [row for row in all_rows if row["run_id"] == run_id]
-    if len(rows) != 60 or len({row["id"] for row in rows}) != 60:
-        raise ValueError("Each run must generate the exact 30-transaction, two-profile grid")
     declared = {job["run_id"]: job for job in manifest["jobs"]}
     if run_id != "base" and run_id not in declared:
         raise ValueError("Unknown policy run")
@@ -141,7 +159,7 @@ def generate_job(
                 "input_fingerprint": fingerprint,
                 "run_id": run_id,
                 "environment": environment,
-                "rows": 60,
+                "rows": len(rows),
                 "decoding": evaluation["decoding"],
                 "context_budget": 3072,
                 "repair": False,
@@ -248,7 +266,7 @@ def generate_job(
     result = {
         "run_id": run_id,
         "status": "complete",
-        "outputs": 60,
+        "outputs": len(rows),
         "input_fingerprint": fingerprint,
         "output_sha256": {row["id"]: sha256(output / f"{row['id']}.json") for row in rows},
         "peak_cuda_memory_bytes": torch.cuda.max_memory_allocated(),

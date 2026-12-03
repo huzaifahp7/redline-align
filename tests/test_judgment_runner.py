@@ -10,7 +10,9 @@ from redline_align.evaluation.runner import (
     displayed,
     judge_messages,
 )
+from redline_align.providers import ProviderError, ProviderTransportError
 from redline_align.schemas import PolicyOutput, Revision
+from redline_align.training.bundle import sha256
 
 
 def output(identity, *, malformed=False):
@@ -121,3 +123,33 @@ def test_missing_policy_skips_the_judge_and_preserves_missingness(tmp_path):
     assert result.status == "missing" and result.winner is None
     assert result.left_valid is None and result.right_valid is None
     assert client.calls == []
+
+
+def test_inspected_transport_recovery_preserves_original_and_attempt_limit(tmp_path):
+    class Interrupted:
+        def complete_json(self, **kwargs):
+            raise ProviderTransportError("Engineering timeout fixture")
+
+    args = (row(), [], output("left"), output("right"))
+    with pytest.raises(ProviderTransportError):
+        store(tmp_path, Interrupted()).run(*args)
+    path = tmp_path / "tasks/j/attempt-1.json"
+    original = path.read_bytes()
+    client = Client([{}, {}])
+    with pytest.raises(ProviderError):
+        store(tmp_path, client).run(*args)
+    assert client.calls == []
+    (path.parent / "recovery.json").write_text(
+        json.dumps(
+            {
+                "kind": "infrastructure_retry_disposition",
+                "preserve_unknown_cost": True,
+                "attempt_sha256": {path.name: sha256(path)},
+            }
+        )
+    )
+    result = store(tmp_path, client).run(*args)
+    assert result.status == "missing"
+    assert len(client.calls) == 2
+    assert path.read_bytes() == original
+    assert not (path.parent / "attempt-4.json").exists()

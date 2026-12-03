@@ -1,0 +1,33 @@
+{
+  "budget_usd": 3,
+  "code_sha256": "77533b79d5e962ae05bd528da97c57b46596c2f1b7688af7ef08699f26bb13a1",
+  "criterion_handling": "Score all ten applicable attorney criteria separately across their cases. Preserve uncertainty and conflicting variants. No overall benchmark score.",
+  "expected_comparisons": 12,
+  "expected_judgments": 24,
+  "external_judge_outcomes_observed": false,
+  "external_output_text_inspected": false,
+  "judges_per_comparison": 2,
+  "kind": "prospective_external_judging",
+  "main_individual_judge_outcomes_inspected": false,
+  "max_total_http_attempts": 72,
+  "order": "Alternate A/B within the fixed case, profile and seed enumeration. Both judges receive the same order.",
+  "parameters": {
+    "audit_judge": {
+      "max_tokens": 2048,
+      "reasoning": {
+        "effort": "low"
+      }
+    },
+    "evaluation_judge": {
+      "max_tokens": 2048,
+      "reasoning": {
+        "effort": "low"
+      }
+    }
+  },
+  "recorded_utc": "2026-12-03T09:55:35.217277+00:00",
+  "roles": {
+    "audit_judge": "google/gemini-4-argon",
+    "evaluation_judge": "anthropic/claude-opus-5.5"
+  }
+}

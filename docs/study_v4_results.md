@@ -1,10 +1,10 @@
-# Main collection results — 2026-12-02
+# Main collection and training results
 
 Collection and synthetic scoring are complete. The study remains exploratory.
-The reviewed data freeze and all six matched datasets are now ready after the
-2026-12-03 author dispositions. GPU qualification and actual training remain
-pending; no study policy has been trained or evaluated. The user has requested
-an evidence-grounded draft by tonight.
+The 2026-12-03 author dispositions produced the reviewed data freeze. GPU
+qualification and all six matched training jobs are complete. All 420 held-out
+outputs are generated and verified. Judging is running. Policy-comparison results
+remain pending.
 
 ## What was collected
 
@@ -98,7 +98,7 @@ The actual candidate/profile views all fit 3,072 tokens. Their maximum prompt is
 prompt/chosen/rejected lengths 1,539/518/513. It passed on Modal L4 BF16 with all
 reference, update, frozen-state and reload checks and 7.44 GiB peak allocated memory. Matching
 T4 FP16 and L4 BF16 notebooks and ZIPs are available; see `gpu_training.md`.
-The study config remains BF16 until one shared precision is recorded before training.
+All six study jobs used the frozen BF16 configuration.
 
 All six matched jobs completed after the actual-workload smoke passed. Each ran
 18 optimizer steps with the final checkpoint retained. Their adapters and logs are
@@ -106,8 +106,11 @@ downloaded, and every adapter file matches its recorded hash. Training loss rang
 from 0.5891 to 0.6179. Policy-comparison results remain pending.
 The initial USD 22 GPU stage is bounded inside the user's new USD 200 overall ceiling.
 The generation, bounded judging, transaction-level reporting and blind human-packet
-paths are implemented; live evaluation remains pending. Execute the already-fixed 420 outputs, 864 judge calls and
-30-output human audit. No test-output selection may depend on observed outcomes.
+paths are implemented. All 420 outputs passed exact JSON parsing and artifact-hash
+verification. The seven generation jobs took 21.6 to 36.1 minutes each. These format
+checks do not establish substantive validity. The 864-call judging grid is running,
+and the fixed 30-output packet has been delivered for separate author review.
+No test-output selection may depend on observed outcomes.
 
 ## Recovery, cost and reproducibility
 
@@ -120,7 +123,7 @@ failures. There were no new transport failures or unsettled recovery reservation
 Across study-data runs v1–v4 and the refill/recovery, reported charges total
 USD 13.671783792. Historical unknown-charge reservations total USD 18.518439 and
 have not been released. Conservative accounted spend is USD 32.190222792 of the
-USD 33 data allocation, inside the user's overall USD 100 plan. Separate pilot,
+USD 33 data allocation. The current overall project ceiling is USD 200. Separate pilot,
 measurement, GPU and policy-evaluation allocations are not included in these
 data-only totals. Reservations are not asserted to be actual provider charges.
 

@@ -1,0 +1,24 @@
+{
+  "applicable_criteria": 10,
+  "external_policy_outputs_observed": false,
+  "files_sha256": {
+    "runs/external-check-20261203/inventory.json": "cb7d341b9270ed4b0817b56a480346b3c26188702040979021c55d206fd6775f",
+    "runs/external-check-20261203/plan.json": "68505ca2394d5497838b03401f0ee79f8cb2d770a89f573c3fc6439c776646c6",
+    "runs/external-check-20261203/tokenizer_preflight.json": "66f524edf37576a8b27f2135239ba87ae734bb8114dee37f9ff532ebfebff2f0",
+    "scripts/modal_external.py": "3a44029f3700f214b2b19488b03a825fe7aef0eb68421dd0545b22b756364849",
+    "scripts/prepare_external_check.py": "8afa00ff1e62d8c668d0bad5107e391585bea115be5984b054575b0c4e0a2693",
+    "src/redline_align/evaluation/generation.py": "79dfbe5048615162f3d6a9674b672a76cdbcb720be63b453b461bee608009e27"
+  },
+  "gpu_allowance_usd": 5,
+  "input_groups": 3,
+  "judge_allowance_usd": 3,
+  "kind": "external_clause_check_preflight",
+  "main_individual_judge_verdicts_inspected": false,
+  "main_judging_in_progress": true,
+  "outputs": 24,
+  "project_ceiling_usd": 200,
+  "recorded_utc": "2026-12-03T09:52:16.441586+00:00",
+  "source_revision": "eee1b6790982ed1279e86bec7616b662a61993e6",
+  "total_source_criteria": 199,
+  "underlying_scenarios": 3
+}
