@@ -24,9 +24,9 @@
 
 - [ ] Complete the fixed judgment grid and judge/order audit within its USD 30 allowance.
 
-The main grid is paused at 225 recorded judgments because the local host entered
-closed-lid sleep. Its request inputs, responses and unknown-cost reservations are
-preserved. The remaining 639 judgments require an awake host.
+The main grid has resumed after closed-lid sleep. Its request inputs, completed
+responses and unknown-cost reservations are preserved. The host must remain awake
+until the bounded judging run finishes.
 
 ## Before the draft is complete
 

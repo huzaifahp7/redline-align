@@ -80,20 +80,22 @@ Original primary judgments stay separate from every audit pass. Report missingne
 ties, validity, order flips and cross-judge agreement with their full denominators.
 All policy results remain exploratory because the calibration coverage gate failed.
 
-## Current host pause
+## Host sleep recovery
 
 Local judging was suspended at 225 recorded results when the laptop entered
 closed-lid sleep. Of these, 219 are usable and six exhausted their schema attempts.
-The remaining 639 judgments have not completed. All GPU jobs and the separate
+Judging resumed after the laptop reopened on power. All GPU jobs and the separate
 external check have finished.
 
 `runs/policy-evaluation-20261203/host-sleep-pause.json` records the suspended process
-IDs and retained reservations. Once the laptop is open and awake on power, verify
-those process identities and resume the existing supervisor and child with SIGCONT.
-Avoid starting another runner while they exist. If the processes have ended,
-inspect their cached attempts before recovery. The bounded supervisor accepts only
-verified ReadTimeout records and preserves the original three-attempt and USD 30
-limits. Its receipts remain in the run's numbered recovery directories.
+IDs and retained reservations. The matching resume record preserves the verified
+process identities and unchanged limits. The first wake produced a remote protocol
+interruption. Its original supervisor and log are saved in `recovery-host-wake/`.
+The updated supervisor verifies read timeouts and remote protocol interruptions,
+requires an absent response and a retained unknown-cost reservation, and records
+the original attempt hashes before resuming. The original three-attempt and USD 30
+limits remain in force. Receipts remain in the numbered recovery directories.
+Inspect cached attempts before recovery and keep one runner active at a time.
 
 Two profile-switch examples were fixed before reading output text or judge verdicts.
 The metadata-only selection covers conditional seeds 17 and 29 with different

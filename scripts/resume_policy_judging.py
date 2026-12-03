@@ -1,4 +1,4 @@
-"""Resume inspected read timeouts while preserving the original request and cost limits."""
+"""Resume inspected transport interruptions within the original request and cost limits."""
 
 import argparse
 import json
@@ -12,7 +12,7 @@ from redline_align.artifacts import write_json
 from redline_align.training.bundle import sha256
 
 
-def inspect_timeouts(output):
+def inspect_interruptions(output):
     root = Path.cwd()
     manifest = json.loads((output / "input_manifest.json").read_text())
     for name, expected in manifest["code_sha256"].items():
@@ -22,7 +22,7 @@ def inspect_timeouts(output):
         json.loads(path.read_text())["request_id"]: path
         for path in (output / "cache").glob("*/request.json")
     }
-    inspected = []
+    pending = []
     for path in sorted(output.glob("tasks/*/attempt-*.json")):
         if (path.parent / "result.json").exists():
             continue
@@ -46,9 +46,9 @@ def inspect_timeouts(output):
         transport = json.loads((request.parent / "attempt-1.json").read_text())
         if (request.parent / "response.json").exists() or (
             transport.get("status") != "transport_failure"
-            or transport.get("error_type") != "ReadTimeout"
+            or transport.get("error_type") not in {"ReadTimeout", "RemoteProtocolError"}
         ):
-            raise ValueError("Automatic recovery is restricted to inspected ReadTimeout records")
+            raise ValueError("Recovery requires a read timeout or remote protocol interruption")
         with sqlite3.connect(output / "budget.sqlite") as db:
             cost = db.execute(
                 "SELECT reserved,actual,status FROM attempts WHERE id=?",
@@ -56,6 +56,12 @@ def inspect_timeouts(output):
             ).fetchone()
         if cost is None or cost[1] is not None or cost[2] != "transport_failure":
             raise ValueError("The unknown-cost reservation must remain unchanged")
+        pending.append((path, record_path, recovery, request, transport, cost))
+    if not pending:
+        raise ValueError("No new eligible interruption was found. Inspect the run.")
+    inspected = []
+    # Check every interrupted request before writing any recovery markers.
+    for path, record_path, recovery, request, transport, cost in pending:
         if record_path.exists():
             history = path.parent / "recovery-history"
             history.mkdir(exist_ok=True)
@@ -63,8 +69,8 @@ def inspect_timeouts(output):
         recovery["attempt_sha256"][path.name] = sha256(path)
         recovery["recorded_utc"] = datetime.now(UTC).isoformat()
         recovery["reason"] = (
-            "ReadTimeout with no returned response. Preserve the original attempt and unknown "
-            "charge reservation. Use only the remaining attempts with identical request inputs."
+            f"{transport['error_type']} with no returned response. Preserve the attempt and "
+            "unknown charge reservation. Use the remaining attempts with identical request inputs."
         )
         write_json(record_path, recovery)
         inspected.append(
@@ -73,11 +79,10 @@ def inspect_timeouts(output):
                 "attempt_sha256": sha256(path),
                 "request_sha256": sha256(request),
                 "reserved_usd_retained": cost[0],
-                "attempt": attempt["attempt"],
+                "attempt": json.loads(path.read_text())["attempt"],
+                "error_type": transport["error_type"],
             }
         )
-    if not inspected:
-        raise ValueError("No new eligible timeout was found. Inspect the interruption.")
     number = 1
     while (output / f"recovery-{number:02d}").exists():
         number += 1
@@ -89,7 +94,7 @@ def inspect_timeouts(output):
     write_json(
         folder / "receipt.json",
         {
-            "kind": "inspected_read_timeout_recovery",
+            "kind": "inspected_transport_recovery",
             "recorded_utc": datetime.now(UTC).isoformat(),
             "input_manifest_sha256": sha256(output / "input_manifest.json"),
             "supervisor_sha256": sha256(Path(__file__)),
@@ -106,7 +111,7 @@ def inspect_timeouts(output):
 
 def resume(output, collection, design, generations, max_recoveries):
     for _ in range(max_recoveries):
-        number = inspect_timeouts(output)
+        number = inspect_interruptions(output)
         print(json.dumps({"recovery": number, "status": "inspected"}), flush=True)
         command = [
             sys.executable,
