@@ -60,6 +60,7 @@ def summarize_comparison(
         "both_invalid": sum(not j.left_valid and not j.right_valid for j in completed),
         "win_rate": None,
         "confidence_interval": None,
+        "validity_rate_difference_confidence_interval": None,
         "confidence_level": analysis.confidence_level,
         "resampling_unit": "transaction",
         "per_seed": {},
@@ -81,11 +82,28 @@ def summarize_comparison(
     samples = rng.choice(context_means, size=(analysis.bootstrap_replicates, len(context_means)))
     alpha = (1 - analysis.confidence_level) / 2
     interval = np.quantile(samples.mean(axis=1), [alpha, 1 - alpha]).tolist()
+    validity_differences = np.array(
+        [
+            np.mean(
+                [
+                    int(lookup[(tx, p, s)].left_valid) - int(lookup[(tx, p, s)].right_valid)
+                    for p in profiles
+                    for s in seeds
+                ]
+            )
+            for tx in sorted(transaction_ids)
+        ]
+    )
+    validity_samples = np.random.default_rng(analysis.bootstrap_seed).choice(
+        validity_differences, size=(analysis.bootstrap_replicates, len(validity_differences))
+    )
+    validity_interval = np.quantile(validity_samples.mean(axis=1), [alpha, 1 - alpha]).tolist()
     result.update(
         {
             "status": "complete",
             "win_rate": float(context_means.mean()),
             "confidence_interval": interval,
+            "validity_rate_difference_confidence_interval": validity_interval,
             "per_seed": {
                 str(s): float(
                     np.mean([scores[(tx, p, s)] for tx in transaction_ids for p in profiles])

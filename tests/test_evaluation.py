@@ -70,8 +70,24 @@ def test_missing_judgments_cannot_turn_into_ties_or_complete_case_estimates(stud
     assert result["status"] == "incomplete"
     assert result["win_rate"] is None
     assert result["confidence_interval"] is None
+    assert result["validity_rate_difference_confidence_interval"] is None
     assert result["ties"] == 0
     assert result["missing_outcome_bounds"] == [0.5, 1.0]
+
+
+def test_validity_interval_keeps_all_repeats_within_their_transaction(study):
+    txs, profiles, seeds = ["tx-1", "tx-2"], ["protect", "close"], [17, 29]
+    rows = [
+        judgment(tx, profile, seed, a_valid=tx == "tx-1", b_valid=tx == "tx-2")
+        for tx in txs
+        for profile in profiles
+        for seed in seeds
+    ]
+    result = summarize_comparison(
+        rows, transaction_ids=txs, profiles=profiles, seeds=seeds, analysis=study.analysis
+    )
+    assert result["validity_rate_difference"] == 0
+    assert result["validity_rate_difference_confidence_interval"] == [-1.0, 1.0]
 
 
 def test_duplicate_or_mixed_judges_fail(study):
