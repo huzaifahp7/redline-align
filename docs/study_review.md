@@ -98,6 +98,23 @@ two independent blind reviews required by the initial freeze path. If labels are
 submitted in chat, also preserve the original message and exposure disclosures;
 structured transcription must not invent missing labels, reasons or metadata.
 
+Ten-item chat submissions can be preserved before the full packet is complete:
+
+```bash
+uv run --locked python -m redline_align.data.study_review_batches \
+  --audit runs/study-v4-recovery/author-audit \
+  --submission /path/to/batch-transcription.json --original /path/to/original-chat.txt
+```
+
+The partial record identifies its batch, original packet hash and original-message
+hash. Item IDs must match that batch exactly. The importer preserves both files
+under content-addressed names without opening the private map. Missing review
+dates stay null with `review_date_status: unconfirmed`; preserve wording such as
+"same" separately and obtain the actual date before assembling the final review.
+Prior-exposure declarations remain reviewer-specific. Partial submissions cannot
+pass the full-review report or freeze gates. Do not publish interim agreement,
+AI comparisons or adjudicated answers while other items remain under review.
+
 Only after both complete independent submissions, summarize the originals:
 
 ```bash

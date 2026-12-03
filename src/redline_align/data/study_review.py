@@ -229,10 +229,7 @@ def make_packet(source: Path, output: Path) -> dict:
     return result
 
 
-def validate_review(packet: dict, review: dict) -> None:
-    expected = {item["item_id"] for item in packet["items"]}
-    if len(expected) != 50 or len(packet["items"]) != 50:
-        raise ValueError("The declared main audit requires 50 pairs")
+def validate_review_metadata(review: dict, *, require_date: bool = True) -> None:
     if any(
         not isinstance(review.get(key), str) or not review[key].strip()
         for key in ("reviewer", "prior_exposure")
@@ -241,12 +238,16 @@ def validate_review(packet: dict, review: dict) -> None:
     for key in ("reviewed_separately", "saw_ai_verdicts", "saw_other_reviewer_labels"):
         if type(review.get(key)) is not bool:
             raise ValueError(f"Record an explicit yes/no for {key}")
-    try:
-        date.fromisoformat(review.get("review_date", ""))
-    except (TypeError, ValueError) as exc:
-        raise ValueError("Record the review date as YYYY-MM-DD") from exc
+    if require_date or review.get("review_date") is not None:
+        try:
+            date.fromisoformat(review.get("review_date", ""))
+        except (TypeError, ValueError) as exc:
+            raise ValueError("Record the review date as YYYY-MM-DD") from exc
+
+
+def validate_review_items(review: dict, expected: set[str]) -> None:
     rows = review.get("items", [])
-    if len(rows) != 50 or {row.get("item_id") for row in rows} != expected:
+    if len(rows) != len(expected) or {row.get("item_id") for row in rows} != expected:
         raise ValueError("Each original review must cover the exact packet")
     for row in rows:
         if (
@@ -262,6 +263,14 @@ def validate_review(packet: dict, review: dict) -> None:
         rankable = row["scenario"] == "C" and row["A"] == row["B"] == "V"
         if (row["preference"] != "SKIP") != rankable:
             raise ValueError("Use SKIP for nonrankable cases and A/B/T/U for coherent valid pairs")
+
+
+def validate_review(packet: dict, review: dict) -> None:
+    expected = {item["item_id"] for item in packet["items"]}
+    if len(expected) != 50 or len(packet["items"]) != 50:
+        raise ValueError("The declared main audit requires 50 pairs")
+    validate_review_metadata(review)
+    validate_review_items(review, expected)
 
 
 def validate_reviews(packet: dict, reviews: list[dict]) -> None:

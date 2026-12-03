@@ -5,7 +5,13 @@ import pytest
 
 from redline_align.artifacts import write_json
 from redline_align.data.preferences import build_pairs
-from redline_align.data.study_review import import_review, sample_training_pairs, validate_reviews
+from redline_align.data.study_review import (
+    import_review,
+    sample_training_pairs,
+    validate_review,
+    validate_reviews,
+)
+from redline_align.data.study_review_batches import import_batch
 from redline_align.data.study_review_report import review_report, summarize_reviews
 from redline_align.training.bundle import sha256
 
@@ -150,3 +156,46 @@ def test_review_report_does_not_unblind_incomplete_reviews(review_case, tmp_path
     with pytest.raises(ValueError, match="Two distinct"):
         review_report(tmp_path / "absent", tmp_path, [source], tmp_path / "report.json")
     assert not (tmp_path / "report.json").exists()
+
+
+def test_partial_review_preserves_originals_without_passing_full_gate(review_case, tmp_path):
+    packet, reviews = review_case
+    write_json(tmp_path / "packet.json", packet)
+    raw = tmp_path / "chat.txt"
+    raw.write_text("Original reviewer submission, including exposure disclosures.\n")
+    partial = {
+        **reviews[0],
+        "kind": "partial_training_pair_review",
+        "batch": 1,
+        "items": reviews[0]["items"][:10],
+        "review_date": None,
+        "review_date_verbatim": "same",
+        "review_date_status": "unconfirmed",
+        "packet_sha256": sha256(tmp_path / "packet.json"),
+        "original_message_sha256": sha256(raw),
+    }
+    path = tmp_path / "partial.json"
+    path.write_text(json.dumps(partial, indent=3) + "\n")
+    stored = import_batch(tmp_path, path, raw)
+    assert stored.read_bytes() == path.read_bytes()
+    assert next((tmp_path / "responses/raw").iterdir()).read_bytes() == raw.read_bytes()
+    assert import_batch(tmp_path, path, raw) == stored
+    assert not (tmp_path / "mapping.private.json").exists()
+    with pytest.raises(ValueError, match="review date"):
+        validate_review(packet, partial)
+    dated = {**partial, "review_date": "2026-12-02"}
+    with pytest.raises(ValueError, match="exact packet"):
+        validate_review(packet, dated)
+    partial["saw_other_reviewer_labels"] = True
+    path.write_text(json.dumps(partial))
+    exposed = import_batch(tmp_path, path, raw)
+    assert exposed != stored and stored.exists()  # Preserve revisions, never merge away disclosure.
+    wrong_batch = copy.deepcopy(partial)
+    wrong_batch["items"][-1]["item_id"] = "T49"
+    write_json(path, wrong_batch)
+    with pytest.raises(ValueError, match="exact packet"):
+        import_batch(tmp_path, path, raw)
+    write_json(path, partial)
+    raw.write_text("Changed message")
+    with pytest.raises(ValueError, match="Original chat message differs"):
+        import_batch(tmp_path, path, raw)

@@ -1,0 +1,59 @@
+{
+  "adjudication_performed": false,
+  "agreement_analysis_performed": false,
+  "full_audit_complete": false,
+  "kind": "main_training_audit_batch_receipt",
+  "note": "Only T01–T10 have been submitted by both reviewers. Dates are unconfirmed; no missing responses or metadata are filled in. Comparisons and AI unblinding remain deferred until the full independent audit is complete.",
+  "packet_sha256": "1913803c8c28ad853862404cf4b7d249164b9fb4b894864a114c715a9634bad7",
+  "private_mapping_opened": false,
+  "recorded_date_local": "2026-12-02",
+  "submissions": [
+    {
+      "batch": 1,
+      "item_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "items_received": 10,
+      "items_remaining": 40,
+      "items_required_total": 50,
+      "original_message_sha256": "7d19dd7aa80c694e222e4042c84f8e078a2fe7d53ce8e62b9d008d442375474a",
+      "review_date_status": "unconfirmed",
+      "reviewer": "Huzaifa",
+      "stored_submission": "runs/study-v4-recovery/author-audit/responses/partials/batch-1-8e1921d559bfdd2fdab03f69551770cf4962720c8ba16fed3e8ac2ba665f5044.json",
+      "structured_submission_sha256": "8e1921d559bfdd2fdab03f69551770cf4962720c8ba16fed3e8ac2ba665f5044"
+    },
+    {
+      "batch": 1,
+      "item_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "items_received": 10,
+      "items_remaining": 40,
+      "items_required_total": 50,
+      "original_message_sha256": "7d19dd7aa80c694e222e4042c84f8e078a2fe7d53ce8e62b9d008d442375474a",
+      "review_date_status": "unconfirmed",
+      "reviewer": "Alex",
+      "stored_submission": "runs/study-v4-recovery/author-audit/responses/partials/batch-1-0b1c5252fa661f5adf8244ccd7a25f3c0c052d4f6230a558f4a552587f1af74d.json",
+      "structured_submission_sha256": "0b1c5252fa661f5adf8244ccd7a25f3c0c052d4f6230a558f4a552587f1af74d"
+    }
+  ],
+  "training_labels_changed": false
+}

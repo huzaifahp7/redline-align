@@ -42,8 +42,11 @@ Neither the calibration margin nor candidate content is changed by this recovery
 Recovery completed all 584 requests for USD 7.249699 with no new transport failures.
 The [final collection results](study_v4_results.md) record 76 training pairs from
 40 contexts, 19 validation pairs, and no opposing profile labels surviving jointly
-in the training set. The 50-pair audit covers 32 contexts; no main-study human
-reviews have been received yet.
+in the training set. The 50-pair audit covers 32 contexts. Both authors have now
+submitted T01–T10, with their original wording and exposure disclosures preserved;
+40 items per author remain. Review dates require clarification. The receipt is
+`collection/study_v4_audit_batch_1_receipt.json`; comparisons and adjudication remain
+deferred until the full independent audit is complete.
 
 ## Completed foundation
 
