@@ -68,8 +68,10 @@ five ten-item reading batches and a blank response template. It contains no priv
 mapping or individual AI verdicts. Both authors review the same packet separately.
 At collection completion, no main-study human reviews had been received. Both
 authors subsequently submitted T01–T10; see the separate
-`collection/study_v4_audit_batch_1_receipt.json`. Forty items per author and review-date
-clarification remain; comparisons and adjudication are deferred. See `study_review.md` for labels,
+`collection/study_v4_audit_batch_1_receipt.json`. Both dates were subsequently
+confirmed as 2026-12-02 in `collection/study_v4_audit_batch_1_dates_confirmed.json`,
+without changing any labels or original submissions. Forty items per author
+remain; comparisons and adjudication are deferred. See `study_review.md` for labels,
 original-submission preservation and objective-adjudication requirements.
 
 The actual candidate/profile views all fit 3,072 tokens. Their maximum prompt is

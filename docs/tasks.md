@@ -44,9 +44,11 @@ The [final collection results](study_v4_results.md) record 76 training pairs fro
 40 contexts, 19 validation pairs, and no opposing profile labels surviving jointly
 in the training set. The 50-pair audit covers 32 contexts. Both authors have now
 submitted T01–T10, with their original wording and exposure disclosures preserved;
-40 items per author remain. Review dates require clarification. The receipt is
-`collection/study_v4_audit_batch_1_receipt.json`; comparisons and adjudication remain
-deferred until the full independent audit is complete.
+40 items per author remain. The user confirmed both review dates as 2026-12-02.
+The original receipt remains `collection/study_v4_audit_batch_1_receipt.json`;
+the metadata-only clarification is
+`collection/study_v4_audit_batch_1_dates_confirmed.json`. Comparisons and adjudication
+remain deferred until the full independent audit is complete.
 
 ## Completed foundation
 

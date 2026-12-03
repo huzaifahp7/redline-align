@@ -1,0 +1,77 @@
+{
+  "adjudication_performed": false,
+  "agreement_analysis_performed": false,
+  "date_confirmation": {
+    "answer": "Both on December 2, 2026",
+    "batch": 1,
+    "kind": "review_date_confirmation",
+    "question": "What date did each of you complete T01–T10? Huzaifa’s date is omitted and Alex’s says “same.” I’ll preserve both submissions now and leave the review dates unconfirmed until you clarify.",
+    "review_date": "2026-12-02",
+    "reviewers": [
+      "Huzaifa",
+      "Alex"
+    ],
+    "source": "Explicit user reply to the date clarification; no labels amended."
+  },
+  "date_confirmation_sha256": "bcf40e04ad80dbf9c7999a9be6d3680f2c06e60a2e5fd82223f5c68530b41774",
+  "full_audit_complete": false,
+  "kind": "main_training_audit_batch_date_clarification",
+  "note": "Both review dates explicitly confirmed by the user as 2026-12-02. Original submissions and original receipt are unchanged; all labels, reasons, confidence and exposure declarations are unchanged. Forty items per reviewer remain and the full audit is incomplete.",
+  "original_receipt_sha256": "61c30d27fe10de612673cd8357e5e1ba48c4bbb3dca9fbf43aef697c957f72b4",
+  "packet_sha256": "1913803c8c28ad853862404cf4b7d249164b9fb4b894864a114c715a9634bad7",
+  "private_mapping_opened": false,
+  "recorded_date_local": "2026-12-02",
+  "submissions": [
+    {
+      "batch": 1,
+      "item_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "items_received": 10,
+      "items_remaining": 40,
+      "items_required_total": 50,
+      "original_message_sha256": "7d19dd7aa80c694e222e4042c84f8e078a2fe7d53ce8e62b9d008d442375474a",
+      "original_structured_submission_sha256": "8e1921d559bfdd2fdab03f69551770cf4962720c8ba16fed3e8ac2ba665f5044",
+      "review_date": "2026-12-02",
+      "review_date_status": "confirmed",
+      "reviewer": "Huzaifa",
+      "stored_submission": "runs/study-v4-recovery/author-audit/responses/partials/batch-1-56e437664bffd47d9f8c44908c7b1d6ca8ca25a0cc5374e9088f14ae68191c9a.json",
+      "structured_submission_sha256": "56e437664bffd47d9f8c44908c7b1d6ca8ca25a0cc5374e9088f14ae68191c9a"
+    },
+    {
+      "batch": 1,
+      "item_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "items_received": 10,
+      "items_remaining": 40,
+      "items_required_total": 50,
+      "original_message_sha256": "7d19dd7aa80c694e222e4042c84f8e078a2fe7d53ce8e62b9d008d442375474a",
+      "original_structured_submission_sha256": "0b1c5252fa661f5adf8244ccd7a25f3c0c052d4f6230a558f4a552587f1af74d",
+      "review_date": "2026-12-02",
+      "review_date_status": "confirmed",
+      "reviewer": "Alex",
+      "stored_submission": "runs/study-v4-recovery/author-audit/responses/partials/batch-1-1451f0869c8eb46bdad7742df4164298b36ddf895500894d1319275717fcd552.json",
+      "structured_submission_sha256": "1451f0869c8eb46bdad7742df4164298b36ddf895500894d1319275717fcd552"
+    }
+  ],
+  "training_labels_changed": false
+}
