@@ -1,0 +1,110 @@
+{
+  "additional_gpu_jobs": 0,
+  "additional_model_calls": 0,
+  "base_commit": "38bc56348868c5f26ecdf32d581e233b95ace4e9",
+  "figure_byte_identical": true,
+  "historical_receipts_preserved": true,
+  "inputs_sha256": {
+    "docs/collection/policy_signal_review.json": "28e9bc4ce198f19f6ac5a88c7bb857ab3100530c2724c67d799a77e290c277e3",
+    "runs/frozen-training-20261203/manifest.json": "0ccfa160184dfe4369e72befb4a045526d5c92f4392c2c66ad24ad23eb6791ce",
+    "runs/policy-evaluation-20261203/judgments.private.jsonl": "7a9b478a362f7f4a40718c24277ebc820eb4b4324c979905faf01fd61ace592e",
+    "runs/policy-evaluation-20261203/primary-four-recovery/report.json": "287f9e8202444f4330feabde9c9783103c0b6c8069a744e70ee5b7b6f42064a8",
+    "runs/policy-evaluation-20261203/report.json": "c77b877fd71ce4713e63c10553e2d695c3ab6f6ef3fa4cafd87a9b6568f31cf2",
+    "runs/policy-evaluation-20261203/retry-nine/report.json": "0a41f44d34b0a89e50fa64fa3f21af13ba4f38f130657fb1266ab2c0647bea7f"
+  },
+  "kind": "offline_code_and_result_review",
+  "presentation_fix": "Win score displayed with four decimals. Numerical analysis unchanged.",
+  "result_changing_defect_found": false,
+  "review_date": "2026-12-03",
+  "reviewed_source_sha256": {
+    "configs/experiments.yaml": "6acf4465d8ef87233a29f0c8998c22172ab72c82ae9b45c206d89a8c977c0ee5",
+    "configs/training.yaml": "d5da6d218e8df775f32779627de145e57205779b6c0fabee3e5d83a26bdff248",
+    "prompts/compare.jinja": "5e97ea3eb357a6989b41ced2f662568f9163f3863cee758ef29a7e7728985f35",
+    "prompts/policy.jinja": "ceb47fcc14afd06e816e1fdfd3e921ca482f6a9f0c6a22f2d88c22df69ac075c",
+    "scripts/audit_policy_signal.py": "0c209cff499273db80895b2c2d13d0ca532d6fe027de402d1e01db2074a84640",
+    "scripts/build_policy_assets.py": "f626e08e50b4a40554231319b784866ed72375739179a71ee3dfbe32e2fdf900",
+    "scripts/judge_external.py": "1d3c962a4b41b831d77a3e364e495777a52520e10bbba8ef543bc661a28b314b",
+    "scripts/verify_training.py": "27cb609003cd592e077b0b41c73d4f30c080c2cae8ef8847512cc20e8787d1e0",
+    "src/redline_align/budget.py": "709637442caf07c978ffef62581d039b1d7bc5578fbadc37917d1635f29d7369",
+    "src/redline_align/data/preferences.py": "9dd4e0d7da4d436a7f0d2f03368d7744699aeb23ac164cc06bccdae98689907a",
+    "src/redline_align/data/splits.py": "13e306151d893181a265e243a71a89eca8d4f1ba1667c9b326ba2b0cb7e7ac50",
+    "src/redline_align/data/study_adjudication.py": "9e34e6824b39852ce161a42de2ae6bb3b16baa06aaecd23fa262d7487668514e",
+    "src/redline_align/evaluation/format_recovery.py": "5973c2f06d0b01ee21c9487f49543a36fd76be5b2f681529b8b0ad58d9787023",
+    "src/redline_align/evaluation/generation.py": "79dfbe5048615162f3d6a9674b672a76cdbcb720be63b453b461bee608009e27",
+    "src/redline_align/evaluation/judging.py": "89e3a1c3eafcebd9a3ac21e1ad8ad972c7cf40338f6080ded30dbdb04b027c0e",
+    "src/redline_align/evaluation/metrics.py": "e93b3fd2a60195e768ed003e30aef6fac278e6300441c6939fa5d3f840148e85",
+    "src/redline_align/evaluation/plan.py": "79091008440b1e18002b484861b67653de95881d32f24173ee8225022e8f48ed",
+    "src/redline_align/evaluation/report.py": "89816beee99da29972c5963ddf59bd644efc4fdc19c8efc926dd20ec1066b508",
+    "src/redline_align/evaluation/runner.py": "8a16dc6704d5dae66d3a88db69fb99a882cbe354db8b169028202e514b51b1e3",
+    "src/redline_align/providers.py": "7fe34a0729cede4632b9ab69c9c40d8ca174b476e5e45ec0acec196d12264986",
+    "src/redline_align/training/bundle.py": "6ec1aa8b7e6bfe2c1f31b02e436efe68c46f5c2a7c1fdc878364899fddc51ff5",
+    "src/redline_align/training/dataset.py": "6c57b992726138af6b4d5d3be68a5944c38fd5a50f24036e8c7c80e0f0eaae46",
+    "src/redline_align/training/runtime.py": "1c488f3641e2c9dcdf4c920790c2eaaa6c6cde71bf4401fff5cfd2c4630629b9",
+    "src/redline_align/training/tokenization.py": "6447dc26a18a73fa9e6b126c0e0c4a11bdf714a17e5b175c5ae4332fbb4aa917",
+    "src/redline_align/training/train.py": "b276abc1d2934e9370ac1a11c35bd476a6297f2fffca4331b4f8fb818f9b687c"
+  },
+  "updated_table_asset_provenance": {
+    "code_sha256": "f626e08e50b4a40554231319b784866ed72375739179a71ee3dfbe32e2fdf900",
+    "confirmatory": false,
+    "provenance": {
+      "analysis_code_sha256": "89816beee99da29972c5963ddf59bd644efc4fdc19c8efc926dd20ec1066b508",
+      "bundle_sha256": "0ccfa160184dfe4369e72befb4a045526d5c92f4392c2c66ad24ad23eb6791ce",
+      "design_sha256": "c5863ea7316d20652e444aeeb7c1524ed2a45bd226bbd57be13f1b44d42be408",
+      "execution_sha256": "b06f05b13e3ac351f23bb5fefeceff7a3766f17b92ec8ec188898d1ed8dfc18c",
+      "judgments_sha256": "7a9b478a362f7f4a40718c24277ebc820eb4b4324c979905faf01fd61ace592e",
+      "metrics_code_sha256": "e93b3fd2a60195e768ed003e30aef6fac278e6300441c6939fa5d3f840148e85"
+    },
+    "report_sha256": "287f9e8202444f4330feabde9c9783103c0b6c8069a744e70ee5b7b6f42064a8"
+  },
+  "verification": {
+    "adapters_hash_verified": 6,
+    "clean_source_environment": "Reused the existing locked Python environment. Fresh dependency installation remains release work.",
+    "clean_source_plan": "passed",
+    "clean_source_quickstart": "passed",
+    "finite_nonzero_lora_b_tensors_per_adapter": 252,
+    "independent_original_canonical_mappings_checked": 847,
+    "independent_primary_recomputation": {
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261126,
+      "both_invalid_ties": 34,
+      "both_valid_ties": 67,
+      "comparisons": 120,
+      "confidence_interval": [
+        0.44583333333333336,
+        0.5291666666666667
+      ],
+      "identical_clause_strict_winners": 4,
+      "losses": 11,
+      "ties": 101,
+      "transactions": 30,
+      "win_score": 0.4875,
+      "wins": 8
+    },
+    "ordinary_tests": {
+      "passed": 156,
+      "skip_reason": "Separate pinned training environment required",
+      "skipped": 2
+    },
+    "pinned_training_checks": {
+      "test_training_logits": {
+        "device": "cpu",
+        "log_sha256": "adfdfbb43fbb4bd7b1090e5b6176136468589a5a332ce336bbba00f12f376bdf",
+        "passed": 1
+      },
+      "test_training_probes": {
+        "device": "cpu",
+        "log_sha256": "7427c7af7108a237621f4895c6443ca266e64cdb648397c989951fc85fce1c2a",
+        "passed": 1
+      }
+    },
+    "ruff_format_files": 139,
+    "ruff_lint": "passed",
+    "scope_limit": "Critical study paths and saved artifacts. No new GPU workload or provider calls.",
+    "training_modules_byte_identical_to_executed_snapshot": [
+      "runtime.py",
+      "train.py",
+      "dataset.py",
+      "tokenization.py"
+    ]
+  }
+}

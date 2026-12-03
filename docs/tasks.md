@@ -24,6 +24,8 @@
 - [x] Report all comparisons, missing-outcome bounds, validity counts and judge sensitivity.
 - [x] Verify generated result tables and figures against their recorded inputs.
 - [x] Complete the four missing primary comparisons in a separate format-recovery analysis.
+- [x] Review the critical code paths, independently check primary results and run both training tests.
+- [x] Record final training-label overlap and exact generated-clause similarity.
 
 The automated experiment is finished and paid work has stopped. The original
 analysis contains 847 usable judgments. The first supplemental pass adds one
@@ -45,6 +47,7 @@ and USD 1.577432 in retained unknown-cost reservations, below the USD 30 cap.
 - [ ] Complete data and model cards with the synthetic-data and author-review limitations.
 
 The [pre-analysis plan](pre_analysis_plan.md) defines the study rules. The
+[code and result review](code_review_20261203.md) prioritizes the remaining draft work. The
 [collection results](study_v4_results.md), [author-review report](annotation_review_06.md),
 [GPU guide](modal_execution.md) and [evaluation guide](policy_evaluation.md) contain
 the supporting records. Earlier pilot plans and unresolved development findings

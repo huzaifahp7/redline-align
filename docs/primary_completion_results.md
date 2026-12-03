@@ -6,7 +6,7 @@ All results are exploratory. The evaluation contains 30 test transactions, two p
 
 | Comparison | Usable / expected | Wins / ties / losses | Missing | Win score | Interval or bounds | Invalid left / right |
 | --- | ---: | ---: | ---: | ---: | --- | ---: |
-| Conditional vs. pooled | 120/120 | 8/101/11 | 0 | 0.487 | [0.446, 0.529] | 39/37 |
+| Conditional vs. pooled | 120/120 | 8/101/11 | 0 | 0.4875 | [0.446, 0.529] | 39/37 |
 | Conditional vs. shuffled | 118/120 | 6/101/11 | 2 | -- | [0.471, 0.487] bounds | 42/39 |
 | Conditional vs. base | 118/120 | 8/103/7 | 2 | -- | [0.496, 0.512] bounds | 41/37 |
 | Pooled vs. base | 118/120 | 9/105/4 | 2 | -- | [0.512, 0.529] bounds | 38/38 |

@@ -52,6 +52,9 @@ After retrieving the artifact bundle, run `make verify-training`. It checks the
 shared pair IDs, bundle hashes, completed run metadata and every adapter file
 without loading model weights or making network requests.
 
+The [code and result review](code_review_20261203.md) includes the offline command
+for regenerating final training-label overlap and generated-clause similarity.
+
 ## Training
 
 Each job uses the same retained pair IDs and final-checkpoint rule. All six jobs

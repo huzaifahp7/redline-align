@@ -69,7 +69,7 @@ def build(report_path, destination):
     for key, label in LABELS.items():
         r = results[key]
         complete = r["status"] == "complete"
-        score = f"{r['win_rate']:.3f}" if complete else "--"
+        score = f"{r['win_rate']:.4f}" if complete else "--"
         limits = (
             interval(r["confidence_interval"])
             if complete

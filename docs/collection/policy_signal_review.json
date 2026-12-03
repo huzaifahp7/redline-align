@@ -1,0 +1,102 @@
+{
+  "additional_model_calls": 0,
+  "confirmatory": false,
+  "interpretation": "Exact output equality and retained label overlap are descriptive. They do not establish the cause of the observed policy result. Training comparisons use normalized clause text within each scenario. Generated-clause comparisons use exact text.",
+  "kind": "posthoc_policy_signal_diagnostics",
+  "output_overlap": {
+    "conditional_vs_base": {
+      "comparisons": 120,
+      "identical_clause": 96,
+      "identical_clause_and_rationale": 16
+    },
+    "pooled_vs_base": {
+      "comparisons": 120,
+      "identical_clause": 98,
+      "identical_clause_and_rationale": 18
+    },
+    "primary": {
+      "comparisons": 120,
+      "identical_clause": 91,
+      "identical_clause_and_rationale": 14
+    },
+    "shuffled_control": {
+      "comparisons": 120,
+      "identical_clause": 89,
+      "identical_clause_and_rationale": 15
+    }
+  },
+  "provenance": {
+    "bundle_sha256": "0ccfa160184dfe4369e72befb4a045526d5c92f4392c2c66ad24ad23eb6791ce",
+    "design_sha256": "c5863ea7316d20652e444aeeb7c1524ed2a45bd226bbd57be13f1b44d42be408",
+    "output_hashes_digest": "c7e2f27474a53f61f9d2b81bed3fed4abc335387a42fcda8d399c43ce42de2c1",
+    "script_sha256": "0c209cff499273db80895b2c2d13d0ca532d6fe027de402d1e01db2074a84640"
+  },
+  "training": {
+    "conditional-seed-17": {
+      "contexts": 38,
+      "label_counts": {
+        "close": 43,
+        "protect": 24
+      },
+      "pairs_under_both_profiles": 0,
+      "pairs_with_opposing_winners": 0,
+      "rows": 67,
+      "unchanged_prompt_profiles": 67
+    },
+    "conditional-seed-29": {
+      "contexts": 38,
+      "label_counts": {
+        "close": 43,
+        "protect": 24
+      },
+      "pairs_under_both_profiles": 0,
+      "pairs_with_opposing_winners": 0,
+      "rows": 67,
+      "unchanged_prompt_profiles": 67
+    },
+    "pooled-seed-17": {
+      "contexts": 38,
+      "label_counts": {
+        "close": 43,
+        "protect": 24
+      },
+      "pairs_under_both_profiles": 0,
+      "pairs_with_opposing_winners": 0,
+      "rows": 67,
+      "unchanged_prompt_profiles": 0
+    },
+    "pooled-seed-29": {
+      "contexts": 38,
+      "label_counts": {
+        "close": 43,
+        "protect": 24
+      },
+      "pairs_under_both_profiles": 0,
+      "pairs_with_opposing_winners": 0,
+      "rows": 67,
+      "unchanged_prompt_profiles": 0
+    },
+    "shuffled-seed-17": {
+      "contexts": 38,
+      "label_counts": {
+        "close": 43,
+        "protect": 24
+      },
+      "pairs_under_both_profiles": 0,
+      "pairs_with_opposing_winners": 0,
+      "rows": 67,
+      "unchanged_prompt_profiles": 37
+    },
+    "shuffled-seed-29": {
+      "contexts": 38,
+      "label_counts": {
+        "close": 43,
+        "protect": 24
+      },
+      "pairs_under_both_profiles": 0,
+      "pairs_with_opposing_winners": 0,
+      "rows": 67,
+      "unchanged_prompt_profiles": 27
+    }
+  }
+}
