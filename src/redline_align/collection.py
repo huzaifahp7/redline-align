@@ -175,7 +175,7 @@ class RequestStore:
                 response={key: value for key, value in response.items() if key != "content"},
             )
         except BudgetExceeded:
-            # Budget blockage is terminal for this invocation, not a content outcome.
+            # Stop dispatch when the request allowance is exhausted.
             raise
         except ProviderHTTPError as exc:
             item.update(

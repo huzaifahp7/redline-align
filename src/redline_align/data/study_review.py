@@ -56,7 +56,7 @@ def render_item(item: dict) -> str:
         return "\n".join("> " + line for line in text.split("\n")) + "\n\n"
 
     blocks = [
-        f"## {item['item_id']} — {item['profile']}\n\n",
+        f"## {item['item_id']}: {item['profile']}\n\n",
         f"**Client priorities:** {item['profile_description']}\n\n",
     ]
     for key, label in fields:

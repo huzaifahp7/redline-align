@@ -1,7 +1,7 @@
 """Render fictional briefs from one validated set of actors, clocks, and terms.
 
-These checks establish structural consistency, not legal validity or semantic
-feasibility. The independent scenario audit still runs on every rendered brief.
+These checks establish structural consistency. An independent scenario audit
+checks coherence and feasibility after each brief is rendered.
 """
 
 import json

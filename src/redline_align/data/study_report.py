@@ -78,7 +78,7 @@ def pre_margin_summary(scenarios, candidates, first, assignments, study) -> dict
 
 
 def supervision_summary(scenarios, candidates, first, pairs, assignments) -> dict:
-    """Describe actual retained supervision; these are synthetic labels, not human findings."""
+    """Describe the retained AI-generated supervision."""
     outputs = {c.id: c for c in candidates}
     result = {}
     for split in ("train", "validation"):
@@ -203,7 +203,7 @@ def collection_report(source: Path) -> dict:
             "Use the same first-pass validity and normalized-clause deduplication as production. "
             "Compare every eligible unordered pair before margin filtering or the per-profile "
             "cap. Report ties separately; the strict-pair denominator requires nonzero gaps "
-            "under both profiles. This describes fixed rubric weights, not human preferences."
+            "under both profiles. These counts describe the fixed rubric weights."
         ),
         "supervision_note": (
             "Counts describe synthetic first-pass labels after the fixed margin and pair cap. "

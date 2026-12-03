@@ -12,11 +12,11 @@ class BudgetExceeded(RuntimeError):
 
 
 class RequestBudget:
-    """Reserve before sending; unknown charges retain the full reservation.
+    """Reserve each request's maximum cost before sending it.
 
     The token bound uses UTF-8 payload bytes plus framing slack, and output-token
     limits plus slack. Provider price ceilings must also be applied by the client.
-    This limits application dispatch; provider billing remains authoritative.
+    Unknown charges retain the reservation. Provider billing determines the actual cost.
     """
 
     def __init__(self, path: Path, *, limit_usd: float, max_attempts: int, prices: dict):
@@ -50,7 +50,7 @@ class RequestBudget:
         return {**self.prices[model], "request": 0}
 
     def reserve(self, attempt_id: str, payload: dict) -> None:
-        """Atomically reserve one attempt; an interrupted attempt cannot be resent."""
+        """Reserve a unique attempt atomically."""
         price = self.max_price(payload["model"])
         max_tokens = payload.get("max_tokens")
         if not isinstance(max_tokens, int) or isinstance(max_tokens, bool) or max_tokens < 1:
@@ -63,6 +63,7 @@ class RequestBudget:
                 raise BudgetExceeded(
                     "Attempt already reserved; reconcile interrupted request first"
                 )
+            # Keep the reservation when the provider has not reported the actual cost.
             count, charged = db.execute(
                 "SELECT COUNT(*), COALESCE(SUM(COALESCE(actual, reserved)), 0) FROM attempts"
             ).fetchone()

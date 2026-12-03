@@ -70,7 +70,7 @@ def stable_direction(values):
 
 
 def measurement_report(slots, pairs, assessments, rankings, study):
-    """Keep case denominators and SKIP/MISSING distinct; never infer a majority label."""
+    """Report original labels with separate skipped and missing counts."""
     scores = {a.id: a for a in assessments}
     direct = {(a.scenario_id, a.profile, a.repeat, a.order): a for a in rankings}
     if len(scores) != len(assessments) or len(direct) != len(rankings):
@@ -185,7 +185,7 @@ def measurement_report(slots, pairs, assessments, rankings, study):
             "matching_validity": sum(r["same_validity"] for r in rows),
             "both_rankable_comparisons": len(rankable),
             "matching_rankable_directions": sum(r["same_direction"] for r in rankable),
-            "unit_warning": "Dependent profile/pass/order comparisons, not independent cases.",
+            "unit_warning": "Repeated comparisons are grouped within their source cases.",
         }
 
     return {

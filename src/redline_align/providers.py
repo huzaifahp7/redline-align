@@ -1,4 +1,4 @@
-"""OpenRouter transport with bounded retries, immutable attempts, and resumable caching."""
+"""OpenRouter requests with retry limits, saved attempts and cached responses."""
 
 import json
 import os
@@ -16,7 +16,7 @@ API_BASE = "https://openrouter.ai/api/v1"
 
 
 class ProviderError(RuntimeError):
-    """Sanitized provider failure; response bodies and credentials are never printed."""
+    """Report provider failures without exposing credentials or response bodies."""
 
 
 class ProviderHTTPError(ProviderError):
@@ -38,7 +38,7 @@ def api_key_available(env_file: Path) -> bool:
 
 
 class OpenRouterClient:
-    """Sequential client; a request lock prevents concurrent duplicate cache writes.
+    """Use request locks to prevent duplicate cache writes.
 
     A distinct request_id is required for intentional repeated judgments. Timeouts
     may occur after provider billing, so each attempt is logged and retries are bounded.
@@ -86,7 +86,7 @@ class OpenRouterClient:
             raise ProviderError("OpenRouter model catalog request failed") from exc
 
     def check_key(self) -> bool:
-        """Authenticate a read-only key-status request; do not return account details."""
+        """Check authentication and return a boolean."""
         if not self._key:
             return False
         try:

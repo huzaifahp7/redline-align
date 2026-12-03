@@ -35,7 +35,7 @@ def agreement(rows, judgments, first, second):
         "tie_vs_strict": sum((a.winner == "tie") != (b.winner == "tie") for a, b in complete),
         "left_validity_disagreements": sum(a.left_valid != b.left_valid for a, b in complete),
         "right_validity_disagreements": sum(a.right_valid != b.right_valid for a, b in complete),
-        "scope": "Descriptive agreement on eight sampled transactions; not correctness.",
+        "scope": "Descriptive agreement on eight sampled transactions.",
     }
 
 
@@ -51,6 +51,8 @@ def build_report(root, collection, design, bundle, execution):
     if manifest["design_sha256"] != sha256(design):
         raise ValueError("Execution used a different evaluation design")
     frozen = load_bundle(bundle)
+    if frozen["study_interpretation"] != "exploratory_only":
+        raise ValueError("This report applies to the recorded exploratory study freeze")
     study = load_study(collection / "snapshot/configs/study.yaml")
     registry = load_yaml(root / "configs/experiments.yaml")
     scenarios = {s.id: s for s in read_jsonl(collection / "scenarios.jsonl", Scenario)}
@@ -107,7 +109,7 @@ def build_report(root, collection, design, bundle, execution):
         "audit_judge_order": (("audit_judge", "original"), ("audit_judge", "reversed")),
         "cross_judge_reversed": (("evaluation_judge", "reversed"), ("audit_judge", "reversed")),
     }
-    # These are comparison-level judgments. Reused outputs are not independent replications.
+    # Keep repeated validity assessments together for each output.
     validity_by_output = defaultdict(list)
     for row in primary_rows:
         judgment = lookup.get(row["id"])
@@ -131,7 +133,7 @@ def build_report(root, collection, design, bundle, execution):
             "outputs_with_conflicting_validity": sum(
                 len(set(v)) > 1 for v in validity_by_output.values()
             ),
-            "note": "Original primary-judge assessments only; no consensus validity is imputed.",
+            "note": "Original primary-judge assessments. Each individual label is preserved.",
         },
         "provenance": {
             "design_sha256": sha256(design),
@@ -155,9 +157,9 @@ def human_packet(root, collection, design, generations, destination):
         "",
         "Review independently before viewing the other reviewer's labels or AI judgments. "
         "Record reviewer, date, prior exposure and any assistance. These outputs were selected "
-        "before generation. Assess the clause against each constraint; a rationale is a claim, "
-        "not evidence. Do not repair the supplied output. Use V (valid), I (invalid), or U "
-        "(uncertain), cite constraint IDs, and describe how the terms serve or frustrate the "
+        "before generation. Assess the clause against each constraint. Check each rationale "
+        "against the clause wording. Preserve the supplied output. Use V (valid), I (invalid), "
+        "or U (uncertain), cite constraint IDs, and describe how the terms serve or frustrate the "
         "stated priorities. Record confidence and any ambiguity without forcing a preference.",
     ]
     mapping = []
@@ -199,7 +201,9 @@ def human_packet(root, collection, design, generations, destination):
                 output.raw_text,
                 "````",
                 "",
-                f"{label}: validity= ; confidence= ; reason and profile fit=",
+                f"{label}: validity=",
+                "Confidence:",
+                "Reason and profile fit:",
             ]
         )
     destination.mkdir(parents=True, exist_ok=True)
@@ -228,9 +232,20 @@ def human_packet(root, collection, design, generations, destination):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
-    for name in ("collection", "design", "bundle", "execution", "output"):
+    parser.add_argument("--mode", choices=["report", "human-packet"], default="report")
+    for name in ("collection", "design", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
+    for name in ("bundle", "execution", "generations"):
+        parser.add_argument(f"--{name}", type=Path)
     args = parser.parse_args()
+    if args.mode == "human-packet":
+        if args.generations is None:
+            parser.error("human-packet requires --generations")
+        human_packet(args.root, args.collection, args.design, args.generations, args.output)
+        print(json.dumps({"human_packet": str(args.output / "packet.md"), "outputs": 30}))
+        return
+    if args.bundle is None or args.execution is None:
+        parser.error("report requires --bundle and --execution")
     report = build_report(args.root, args.collection, args.design, args.bundle, args.execution)
     write_json(args.output, report)
     print(

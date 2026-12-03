@@ -90,7 +90,7 @@ def write_review_packet(
         "reasonable closure), within the same mandatory constraints. Otherwise SKIP "
         "preferences. Give low/medium/high confidence and your reasoning. Do not "
         "force profiles to disagree. Record reviewer identity and any prior exposure. "
-        "These are pilot diagnostics, not study labels or professional validation."
+        "These reviews describe pilot data quality. Professional validation remains separate."
     )
     packet = {
         "schema_version": 1,

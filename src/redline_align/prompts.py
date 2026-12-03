@@ -9,7 +9,7 @@ from redline_align.schemas import Scenario
 
 
 def render_prompt(directory: Path, name: str, **values: object) -> str:
-    """Fail on missing template variables instead of silently dropping context."""
+    """Render a prompt with every required variable present."""
     env = Environment(
         loader=FileSystemLoader(directory), undefined=StrictUndefined, autoescape=False
     )

@@ -78,8 +78,10 @@ def metadata(row, model):
 
 
 def canonicalize(row, model, response, left, right):
+    if "transport_failure" in {left.status, right.status}:
+        raise ValueError("A missing policy response requires a missing judgment")
     a, b = (right, left) if row["swapped"] else (left, right)
-    # A syntactically malformed policy never becomes valid because a judge says so.
+    # Require both a parsed response and the judge's validity check.
     return canonical_judgment(
         swapped=row["swapped"],
         a_valid=response.a_valid and a.status == "ok",
@@ -115,6 +117,17 @@ class JudgmentStore:
             if saved["input_hash"] != identity:
                 raise ValueError("Judgment inputs changed on resume")
             return Judgment.model_validate(saved["judgment"])
+        if "transport_failure" in {left.status, right.status}:
+            judgment = Judgment(
+                **metadata(row, model),
+                status="missing",
+                winner=None,
+                left_valid=None,
+                right_valid=None,
+                evidence="A policy response is missing after an infrastructure failure.",
+            )
+            write_json(final, {"input_hash": identity, "judgment": judgment.model_dump()})
+            return judgment
         for attempt in range(1, 4):
             if self.halted.is_set():
                 raise ProviderError("Judgment batch halted after an infrastructure interruption")
@@ -180,7 +193,7 @@ class JudgmentStore:
             winner=None,
             left_valid=None,
             right_valid=None,
-            evidence="Three response/schema attempts exhausted; raw records retained.",
+            evidence="Three response/schema attempts exhausted. Raw records are retained.",
         )
         write_json(final, {"input_hash": identity, "judgment": judgment.model_dump()})
         return judgment

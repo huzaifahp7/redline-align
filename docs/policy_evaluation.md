@@ -1,0 +1,76 @@
+# Fixed policy evaluation
+
+The prospective design is `runs/study-v4-recovery/evaluation-design/plan.private.json`:
+420 unique policy outputs, 480 original comparisons, 384 additional judge/order
+audit calls, and 30 human-reviewed outputs. The human sample spans 19 distinct
+transactions and covers marginal arm/profile/issue/seed categories. It is a
+coverage sample, not a uniform probability sample. No output content selected it.
+
+`scripts/modal_generate.py` uses the immutable Modal training snapshot and the
+already-hashed fictional test prompts. It waits for all six final checkpoints to
+exist, then dispatches seven independent L4 inference jobs through one remote CPU
+controller. Each job has a one-hour execution limit, no automatic retry, and a
+USD 2 reservation. USD 1 covers setup/controller overhead; USD 15 comes from the
+existing contingency, keeping the project ceiling at USD 200. Completed output
+text is never selectively regenerated. The original USD 22 training stage remains
+unchanged. Provider billing, rather than elapsed-time estimates, is authoritative.
+
+The inference payload contains source, frozen synthetic training/validation data,
+the fixed synthetic test prompts and output/run identities. It contains no keys,
+environment files, original human submissions or training-review audit mapping.
+OpenRouter judging runs locally; no OpenRouter key is installed in the GPU image.
+
+```bash
+.venv-modal/bin/modal run --profile redline-align --detach scripts/modal_generate.py
+```
+
+Retrieve each generation job's `work` directory into
+`runs/policy-outputs-20261203/<run_id>`. Preserve the remote attempt and invocation
+records separately. Validate every output hash against its completed run result.
+The unchanged base outputs are generated once and reused in every comparison.
+
+Create the blind packet before opening individual judge verdicts:
+
+```bash
+.venv/bin/python -m redline_align.evaluation.report --mode human-packet \
+  --collection runs/study-v4-recovery \
+  --design runs/study-v4-recovery/evaluation-design/plan.private.json \
+  --generations runs/policy-outputs-20261203 \
+  --output runs/policy-human-review-20261203
+```
+
+Both authors review `packet.md` independently. Keep `mapping.private.json` and AI
+verdicts separate from the review packet. Preserve original labels and any stated
+assistance; this audit cannot establish professional legal suitability.
+
+Prepare the local evaluation without paid calls, then execute the identical inputs:
+
+```bash
+.venv/bin/python -m redline_align.evaluation.runner \
+  --collection runs/study-v4-recovery \
+  --design runs/study-v4-recovery/evaluation-design/plan.private.json \
+  --generations runs/policy-outputs-20261203 \
+  --output runs/policy-evaluation-20261203
+# Repeat with --execute to make the bounded judge calls.
+```
+
+The runner enforces a USD 30 allowance and at most 2,592 HTTP attempts, including
+schema retries. A valid verdict never retries. Transport interruptions stop new
+dispatch and preserve unknown-cost reservations; inspect them before recovery.
+Resume verifies input hashes and reuses completed judgments. Raw responses remain
+separate from canonical left/right outcomes. Malformed policy text stays invalid,
+jointly invalid responses tie, and exhausted judge responses remain missing.
+
+```bash
+.venv/bin/python -m redline_align.evaluation.report \
+  --collection runs/study-v4-recovery \
+  --design runs/study-v4-recovery/evaluation-design/plan.private.json \
+  --bundle runs/frozen-training-20261203 \
+  --execution runs/policy-evaluation-20261203 \
+  --output runs/policy-evaluation-20261203/report.json
+```
+
+Analysis resamples transactions, retaining matched seeds and profiles together.
+Original primary judgments stay separate from every audit pass. Report missingness,
+ties, validity, order flips and cross-judge agreement with their full denominators.
+All policy results remain exploratory because the calibration coverage gate failed.

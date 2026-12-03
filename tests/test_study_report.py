@@ -240,7 +240,7 @@ def test_blind_packet_has_profile_guidance_and_no_ai_choice(collection_case, tmp
     assert len(batches) == 5
     combined = "".join(path.read_text() for path in batches)
     for item in packet["items"]:
-        assert combined.count(f"## {item['item_id']} —") == 1
+        assert combined.count(f"## {item['item_id']}:") == 1
         for value in item["context"].values():
             if isinstance(value, str):
                 assert all("> " + line in combined for line in value.split("\n"))

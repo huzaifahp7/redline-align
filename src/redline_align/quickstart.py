@@ -1,4 +1,4 @@
-"""Offline integration demo; no model training, API requests, or empirical claims."""
+"""Run the offline pipeline with synthetic fixtures."""
 
 import json
 from pathlib import Path
@@ -63,7 +63,7 @@ def run_quickstart(root: Path, output_dir: Path) -> dict:
                 for arm in ("conditional", "pooled"):
                     revision = Revision(
                         replacement_clause=scenario.original_clause,
-                        rationale="Fixture response only; no policy model was run.",
+                        rationale="Simulated fixture response.",
                     )
                     output = PolicyOutput(
                         id=digest([case_id, arm])[:24],
@@ -98,7 +98,7 @@ def run_quickstart(root: Path, output_dir: Path) -> dict:
                         a_valid=True,
                         b_valid=True,
                         winner=presented,
-                        evidence="Designed fixture outcome. This is not a judgment of the clause.",
+                        evidence="Designed fixture outcome for testing the analysis pipeline.",
                     )
                 )
     write_jsonl(output_dir / "policy_outputs.jsonl", outputs)

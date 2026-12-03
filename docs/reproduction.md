@@ -1,76 +1,91 @@
 # Reproduction guide
 
-## Available now
+## Environment and offline checks
 
-Install Python 3.12 dependencies with `uv sync --locked`, then run `make check`,
-`make quickstart`, and `make plan`. Commands work from the repository root; use
-the global `--root` option to run elsewhere. The demo uses no credentials or network.
+Use Python 3.12 from the repository root:
 
-Outputs under `runs/quickstart/` are derived artifacts. Re-running that command
-replaces the same demonstration outputs. Data splits, pair selection, prompt views,
-blinding, and summary statistics are deterministic for fixed inputs and seeds;
-manifest timestamps and file metadata naturally change. This overwrite behavior
-is only for demonstrations, not an immutable production-run archive.
+```bash
+uv sync --locked
+make check
+make quickstart
+make plan
+```
 
-`make check` runs formatting, static checks, and offline tests covering split
-leakage, threshold boundaries, invalidity, contradictory pooled labels, matching
-across arms, token-budget exclusions, judge order, context bootstrap, missingness,
-provider caching, intentional repeats, retry budgets, and secret-free artifacts.
+`uv.lock` pins the local dependencies. The quickstart uses committed fictional
+fixtures and needs no account, GPU or model download. It writes deterministic
+splits, matched datasets and simulated results under `runs/quickstart/`.
+Manifest timestamps can differ between runs.
 
-## Credentials and local storage
+The GPU environment is separate. `training/requirements.txt` pins Python-side
+training packages. The executed Modal image used Python 3.12.10, CUDA 12.8,
+BF16, an L4, and the base revision in `configs/training.yaml`. The image digest,
+resource limits and launch commands are recorded in [Modal execution](modal_execution.md).
 
-The project reads `OPENROUTER_API_KEY` from the explicitly selected root's `.env`
-without overriding exported variables. It reports presence/authentication only.
-Never commit `.env`, raw request caches, or credentials. Manifests contain a fixed
-allowlist of metadata and file hashes, not environment variable dumps.
+## Study artifacts
 
-The read-only online doctor uses the public catalog and authenticated key-status
-endpoint. It makes no completion requests. Selected catalog metadata and sanitized
-diagnostics are saved under `runs/preflight/`.
+| Local path | Contents |
+| --- | --- |
+| `runs/study-v4-recovery/` | Completed synthetic collection, scores and prospective evaluation design |
+| `runs/study-frozen-20261203/` | Reviewed data freeze and recorded objective exclusions |
+| `runs/frozen-training-20261203/` | Six 67-pair training views, validation views and hashes |
+| `dist/modal-input-20261203/` | Exact source, configuration and data snapshot used on L4 |
+| `runs/modal-execution-20261203/` | Smoke report, remote call IDs and training reservations |
+| `runs/modal-training-20261203/` | Downloaded adapters, trainer state, manifests and logs |
+| `runs/policy-generation-20261203/` | Frozen 420-output inventory |
+| `runs/policy-outputs-20261203/` | Generated responses and their completion records |
+| `runs/policy-evaluation-20261203/` | Raw judge requests, canonical judgments and analysis |
 
-Completion caches are keyed by endpoint, request ID, model, messages, and all
-parameters. Different repeat IDs cause independent requests even with identical
-prompts. Each raw attempt is saved; completed responses, including malformed ones,
-are replayed without another billable request. Three attempts is the maximum
-across process restarts. Transport timeouts may occur after provider billing.
+Generated artifacts are ignored by Git. A clean clone contains the implementation
+and fixtures. Reproducing the reported study requires the artifact bundle, whose
+public packaging and licensing remain pending. Original human submissions and
+private review mappings stay separate from any release package.
 
-A `request.lock` file prevents simultaneous processing of the same request. If a
-process is killed, inspect the request and attempt files and ensure no process is
-still active before removing a stale lock. A crash between response receipt and
-artifact persistence cannot guarantee exactly-once provider billing. Reconcile
-provider records before manually retrying uncertain requests.
+The original executed sources remain in the dispatched snapshot. Later readability
+edits apply to the working tree. Replay historical collection runs through
+`scripts/resume_collection_snapshot.py`, which verifies their saved source hashes.
+The Modal packager refuses to overwrite a dispatched snapshot.
 
-Current defaults require JSON response format, supported request parameters, and
-disabled provider fallback. Endpoint-specific decoding/reasoning settings must be
-verified in the pilot. The client validates transport JSON; callers must validate
-the stage-specific response schema and attach provenance locally.
+After retrieving the artifact bundle, run `make verify-training`. It checks the
+shared pair IDs, bundle hashes, completed run metadata and every adapter file
+without loading model weights or making network requests.
 
-## Live pilot
+## Training
 
-The `pilot` command now implements real scenario, candidate, and assessment
-orchestration with a persistent run budget and unchanged-input resume. See
-`docs/pilot.md` for commands, accounting, diagnostics, and recovery. These outputs
-are excluded from study partitions; pilot findings are data-quality diagnostics.
+Each job uses the same retained pair IDs and final-checkpoint rule. All six jobs
+completed on 2026-12-03. The workload smoke report is tracked at
+`collection/modal_l4_smoke.json` and includes the model revision, environment,
+source hashes and reference checks.
 
-## GPU work and actual research results
+Use the commands in [Modal execution](modal_execution.md) with a new execution
+record when reproducing training. Existing call IDs and completed artifacts should
+be inspected before dispatching any retry. Keep failed attempts and their spending
+reservations until provider billing is reconciled.
 
-The pinned Linux/CUDA trainer and separate training lock are implemented. The
-T4 FP16 engineering smoke passed all checks on 2026-12-02; its report, source
-hashes, timings and limits are recorded in `docs/gpu_training.md`. This does not
-turn fixture exports into study data or amend the BF16 study precision. Full runs
-still require the reviewed freeze, actual token-length checks and one qualified
-shared training configuration.
+## Generation and evaluation
 
-The main collector resumes verified input snapshots with a durable budget. Author
-audit and offline calibration commands are in `docs/study_review.md`. The bundle
-exporter verifies frozen source and protocol hashes, loads the tokenizer at the
-immutable base revision, records tokenizer/template content hashes, and emits six
-matched jobs with common length exclusions. It rejects an unreviewed freeze and
-fixture/pilot IDs. Required review and GPU qualification cannot be skipped by
-invoking the export command.
+Follow [policy evaluation](policy_evaluation.md) to generate the fixed test grid,
+prepare the blind human packet, execute the judge requests and derive results.
+The runner checks all output hashes before paid judging. Generation uses the same
+prompt template, tokenizer, BF16 policy and greedy decoding for every arm.
 
-No policy-comparison findings have been generated. After experiments, publish
-redistributable data/checkpoints or download
-instructions with checksums, measured runtime, and commands mapping every reported
-table and figure to its input manifest. The quickstart report code is the initial
-example of that mapping.
+The analysis groups profiles and matched seeds within each transaction. It retains
+missing judgments, ties, invalidity and audit disagreement. Calibration did not
+meet its coverage requirement, so all policy comparisons retain exploratory status.
+
+## Credentials and recovery
+
+Store `OPENROUTER_API_KEY` in `.env`. The provider loads it without printing its
+value. Use `redline-align doctor --online` for read-only authentication and catalog
+checks. Modal credentials remain in the CLI's account configuration outside this
+repository.
+
+API requests have unique attempt IDs, raw response records and durable spending
+reservations. Completed responses are reused, including malformed responses.
+Transport interruptions stop new dispatch. Inspect cached attempts and reconcile
+unknown charges before retrying. A killed process can leave a request lock, which
+must be checked against the recorded request and active processes before removal.
+
+Provider responses can vary across dates even with identical inputs. Saved raw
+responses, serving metadata and immutable local parsing make the reported analysis
+replayable. GPU reruns can also differ numerically across hardware and software
+versions. Preserve the recorded environment when comparing reruns.

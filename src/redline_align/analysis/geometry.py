@@ -12,8 +12,8 @@ from redline_align.schemas import DimensionScores
 def grade_geometry(study: Study) -> tuple[dict, np.ndarray]:
     """Enumerate all unordered grade-vector pairs using integer utility arithmetic.
 
-    Frequencies here describe a combinatorial design space, not empirical legal
-    preferences or a probability distribution over plausible revisions.
+    Counts cover every enumerated grade-vector pair. Estimating real revision
+    frequencies would require separate data.
     """
     dimensions = list(DimensionScores.model_fields)
     profiles = list(study.profiles)
@@ -45,7 +45,7 @@ def grade_geometry(study: Study) -> tuple[dict, np.ndarray]:
         )
     maximum = int(np.min(np.abs(gaps[reverses]), axis=1).max()) if reverses.any() else 0
     summary = {
-        "interpretation": "Exhaustive hypothetical grade space, not observed frequencies",
+        "interpretation": "Exhaustive hypothetical grade space",
         "dimensions": dimensions,
         "profiles": profiles,
         "grade_vectors": len(grades),
@@ -68,8 +68,8 @@ def single_grade_sensitive(
 ) -> bool:
     """Whether one legal +/-1 grade change in either candidate can erase a strict win.
 
-    This holds validity fixed and is a sensitivity scenario, not an estimated
-    annotation-error process. Ties count as erasing the strict direction.
+    This checks sensitivity to one grade change while holding validity fixed.
+    Ties count as erasing the strict direction.
     """
     a, b = chosen.model_dump(), rejected.model_dump()
     gap = sum(Decimal(str(weights[d])) * (a[d] - b[d]) / 2 for d in a)

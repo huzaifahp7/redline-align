@@ -20,6 +20,7 @@ def canonical_judgment(
     """Undo blinding, then enforce validity precedence independent of judge preference."""
     if winner not in {"A", "B", "tie"}:
         raise ValueError("Judge winner must be A, B, or tie")
+    # Apply hard constraints before comparing preferences.
     if a_valid != b_valid:
         winner = "A" if a_valid else "B"
     elif not a_valid:

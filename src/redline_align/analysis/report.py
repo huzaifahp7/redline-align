@@ -42,9 +42,7 @@ def write_report(summary: dict, output_dir: Path, *, demonstration: bool = False
     ax.errorbar(mean, 0, xerr=[[max(0, mean - low)], [max(0, high - mean)]], fmt="o", capsize=5)
     ax.axvline(0.5, color="gray", linestyle="--", linewidth=1)
     ax.set(xlim=(0, 1), yticks=[], xlabel="Conditional win rate (ties receive half credit)")
-    ax.set_title(
-        "DEMONSTRATION FIXTURES — not research findings" if demonstration else "Primary comparison"
-    )
+    ax.set_title("DEMONSTRATION FIXTURES" if demonstration else "Primary comparison")
     ax.text(
         0.02,
         0.04,

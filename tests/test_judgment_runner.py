@@ -112,3 +112,12 @@ def test_judge_presentation_hides_local_identities(root, corpus, study):
     prompt = messages[0]["content"]
     assert "Pay in 30 days." in prompt and corpus[0][0].hard_constraints[0].id in prompt
     assert all(hidden not in prompt for hidden in (left.id, right.id, left.run_id))
+
+
+def test_missing_policy_skips_the_judge_and_preserves_missingness(tmp_path):
+    client = Client([])
+    missing = output("left", malformed=True).model_copy(update={"status": "transport_failure"})
+    result = store(tmp_path, client).run(row(), [], missing, output("right"))
+    assert result.status == "missing" and result.winner is None
+    assert result.left_valid is None and result.right_valid is None
+    assert client.calls == []

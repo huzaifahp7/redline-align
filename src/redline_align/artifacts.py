@@ -30,7 +30,7 @@ def digest(value: Any) -> str:
 
 
 def atomic_write(path: Path, text: str) -> None:
-    """Replace a derived file atomically; raw request files use unique IDs."""
+    """Write a derived artifact atomically."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(
         mode="w", encoding="utf-8", dir=path.parent, delete=False

@@ -116,10 +116,10 @@ def summarize_human_reviews(packet: dict, reviews: list[dict]) -> dict:
         "adjudication_performed": False,
         "labels_modified": False,
         "interpretation_note": (
-            "Descriptive agreement among submitted reviews, not verification of independence "
-            "or a population accuracy estimate. The fixed coverage sample repeats contexts and "
-            "clauses; candidate rationales were available. Prior AI-assisted overlap is retained "
-            "where disclosed. These counts do not authorize a freeze or resolve any finding."
+            "Agreement summarizes the submitted labels. Independence is self-reported. "
+            "The fixed coverage sample repeats contexts and clauses and supports descriptive "
+            "comparisons. Candidate rationales were available. Disclosed AI-assisted overlap "
+            "is retained. These counts do not authorize a freeze or resolve any finding."
         ),
     }
 

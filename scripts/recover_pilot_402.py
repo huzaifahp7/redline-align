@@ -169,7 +169,7 @@ def main() -> int:
             if args.apply
             else recovery_plan(root, run)
         )
-        # Full task/evidence details are saved in the archive, not the terminal.
+        # Keep full task and evidence details in the archive.
         print(json.dumps({k: v for k, v in result.items() if k != "verified_requests"}, indent=2))
         return 0
     except (OSError, ValueError, KeyError, sqlite3.Error) as exc:

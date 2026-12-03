@@ -96,7 +96,7 @@ def generate(run_id: str):
     destination.mkdir(parents=True, exist_ok=True)
     marker = destination / "attempt.json"
     if marker.exists():
-        raise ValueError("An attempt already exists; inspect before any identical recovery")
+        raise ValueError("An attempt already exists. Inspect it before recovery.")
     attempt = {
         "run_id": run_id,
         "training_id": training_id,
@@ -139,7 +139,7 @@ def generate(run_id: str):
                 log.write(line)
                 log.flush()
             if process.wait():
-                raise RuntimeError(f"Generation failed for {run_id}; preserve raw artifacts")
+                raise RuntimeError(f"Generation failed for {run_id}. Raw artifacts are preserved.")
         return json.loads((work / "result.json").read_text())
     finally:
         (destination / "invocation.json").write_text(
@@ -213,7 +213,7 @@ def main():
     local.mkdir(parents=True, exist_ok=True)
     ledger = local / "reservation.json"
     if ledger.exists():
-        raise ValueError("Already reserved; inspect the recorded controller instead of redispatch")
+        raise ValueError("Already reserved. Inspect the recorded controller.")
     reservation = {
         "reserved_usd": 15,
         "actual_billed_usd": None,
@@ -222,6 +222,7 @@ def main():
         "launcher_sha256": launcher_sha,
         "status": "dispatching",
     }
+    # Save the reservation before starting any GPU calls.
     ledger.write_text(json.dumps(reservation, indent=2))
     call = orchestrate.spawn()
     reservation.update(status="submitted", controller_call_id=call.object_id)

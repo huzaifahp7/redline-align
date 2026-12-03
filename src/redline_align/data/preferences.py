@@ -10,7 +10,7 @@ from redline_align.schemas import Assessment, Candidate, PreferencePair, Scenari
 
 
 def weighted_score(assessment: Assessment, profile: Profile) -> Decimal:
-    """Normalize 0/1/2 grades; decimals make the strict margin boundary exact."""
+    """Normalize ordinal grades with exact decimal arithmetic."""
     return sum(
         Decimal(str(profile.weights[name])) * Decimal(grade) / 2
         for name, grade in assessment.scores.model_dump().items()
