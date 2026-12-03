@@ -74,3 +74,21 @@ Analysis resamples transactions, retaining matched seeds and profiles together.
 Original primary judgments stay separate from every audit pass. Report missingness,
 ties, validity, order flips and cross-judge agreement with their full denominators.
 All policy results remain exploratory because the calibration coverage gate failed.
+
+Two profile-switch examples were fixed before reading output text or judge verdicts.
+The metadata-only selection covers conditional seeds 17 and 29 with different
+transactions and issue families. See `collection/profile_switch_selection.json`.
+Export the preserved profile pairs and exact-clause equality counts with:
+
+```bash
+.venv/bin/python scripts/profile_switch_audit.py \
+  --collection runs/study-v4-recovery \
+  --design runs/study-v4-recovery/evaluation-design/plan.private.json \
+  --generations runs/policy-outputs-20261203 \
+  --selection docs/collection/profile_switch_selection.json \
+  --destination runs/policy-profile-review-20261203
+```
+
+Review whether the changed terms follow the priorities while satisfying the shared
+constraints. Exact text differences alone do not establish substantive control.
+These examples are descriptive and cannot replace the full policy comparison.
