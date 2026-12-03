@@ -7,7 +7,7 @@ transactions and covers marginal arm/profile/issue/seed categories. It is a
 coverage sample, not a uniform probability sample. No output content selected it.
 
 `scripts/modal_generate.py` uses the immutable Modal training snapshot and the
-already-hashed fictional test prompts. It waits for all six final checkpoints to
+already-hashed fictional test prompts. It requires all six final checkpoints to
 exist, then dispatches seven independent L4 inference jobs through one remote CPU
 controller. Each job has a one-hour execution limit, no automatic retry, and a
 USD 2 reservation. USD 1 covers setup/controller overhead; USD 15 comes from the

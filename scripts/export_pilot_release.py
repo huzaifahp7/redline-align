@@ -46,9 +46,7 @@ def export_run(source: Path, destination: Path) -> None:
     for name in names:
         target = destination / name
         if target.exists() and target.read_bytes() != (source / name).read_bytes():
-            raise ValueError(
-                "Existing release differs; create a new version rather than overwriting"
-            )
+            raise ValueError("Existing release differs. Create a new version.")
         shutil.copyfile(source / name, target)
     serialized = json.dumps(metadata, indent=2, sort_keys=True) + "\n"
     provenance = destination / "provenance.json"

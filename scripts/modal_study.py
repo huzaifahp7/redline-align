@@ -1,4 +1,4 @@
-"""Metered L4 smoke and six matched DPO jobs; no credentials or private reviews uploaded.
+"""Run the L4 workload check and six matched DPO jobs.
 
 Use .venv-modal/bin/modal run --detach scripts/modal_study.py --stage smoke
 Then, after reviewing the successful report, use the same command with --stage train.
@@ -195,7 +195,7 @@ def execute(run_id: str) -> dict:
     include_source=False,
 )
 def orchestrate(jobs: list[str]) -> dict:
-    """Keep all six child calls attached to a cloud parent, not a local entrypoint."""
+    """Keep every GPU call attached to one cloud controller."""
     record = json.loads((PROJECT / "input_manifest.json").read_text())
     if jobs != record["jobs"]:
         raise ValueError("The cloud controller must dispatch exactly the declared six jobs")

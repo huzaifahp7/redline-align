@@ -73,7 +73,7 @@ Upload the accompanying `redline-align-colab-source.zip` when prompted. This use
 Colab compute and downloads the pinned public Qwen 4B checkpoint. It needs no
 OpenRouter key and makes no OpenRouter requests.
 
-This is an engineering check using 20 synthetic fixtures, not a paper experiment.
+This engineering check uses 20 synthetic fixtures.
 It checks near-budget memory, actual LoRA updates, an unchanged reference, and
 save/reload agreement. The full study still requires the reviewed data freeze,
 then all six matched jobs. Download the report at the end and return it in chat.

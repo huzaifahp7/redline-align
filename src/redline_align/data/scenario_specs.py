@@ -198,7 +198,7 @@ class ScenarioSpec(Record):
             + ".",
             *[fill(text) for text in self.background],
             "The hard constraints are mandatory. The starting clause and counterparty edit "
-            "are negotiable proposals, not additional mandatory requirements.",
+            "are negotiable proposals.",
             "Open commercial choices, subject to every hard constraint: "
             + "; ".join(f"{c.description}: {values[c.id]}" for c in self.choices)
             + ". A revision may select one allowed alternative; there is no preferred answer.",

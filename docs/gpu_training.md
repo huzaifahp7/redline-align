@@ -9,8 +9,10 @@ datasets are ready. The user authorized rented L4 compute and a USD 200 total
 ceiling; [Modal execution](modal_execution.md) keeps the first stage within USD 22.
 The shared study precision stays BF16. The actual-workload Modal L4 smoke passed
 all update, reference, frozen-state, tokenization and save/reload checks in 208 seconds,
-with 7.44 GiB peak allocated GPU memory. Six matched training jobs are now running.
-See `collection/modal_l4_smoke.json`. The corrected T4 FP16 engineering smoke passed
+with 7.44 GiB peak allocated GPU memory. All six training jobs completed 18 steps
+in 10.1 to 10.3 minutes each, with at most 6.28 GiB peak allocated memory. Their
+downloaded adapters pass hash verification. See `collection/modal_l4_smoke.json`
+and `collection/modal_training_results.json`. The corrected T4 FP16 engineering smoke passed
 all checks. See [the archived report](gpu/t4_smoke_20261202.json) and the result
 below. No repeat of that same fixture smoke is needed. Actual completion lengths
 were covered on the BF16 L4 environment before dispatching the six matched jobs.

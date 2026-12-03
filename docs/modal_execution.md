@@ -21,6 +21,11 @@ is `runs/frozen-training-20261203`. Every job has 67 rows, with the same pair ID
 The three source candidates excluded by author disposition are absent from every
 arm. Validation retains 19 pairs. The shared precision remains BF16.
 
+All six jobs completed 18 optimizer steps on 2026-12-03. The downloaded artifacts
+are verified by `make verify-training`, using the tracked receipt at
+`collection/modal_training_results.json`. Each training run took 10.1 to 10.3
+minutes. Actual provider charges remain unreconciled.
+
 `scripts/package_modal.py` stages an explicit allowlist in `dist/modal-input-20261203`:
 Python source, configuration, prompts, pinned requirements and the frozen bundle
 (training and validation). It does not copy `.env`, credentials, raw reviewer

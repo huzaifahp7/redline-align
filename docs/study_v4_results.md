@@ -100,7 +100,10 @@ reference, update, frozen-state and reload checks and 7.44 GiB peak allocated me
 T4 FP16 and L4 BF16 notebooks and ZIPs are available; see `gpu_training.md`.
 The study config remains BF16 until one shared precision is recorded before training.
 
-The six matched jobs are now running after the actual-workload smoke passed.
+All six matched jobs completed after the actual-workload smoke passed. Each ran
+18 optimizer steps with the final checkpoint retained. Their adapters and logs are
+downloaded, and every adapter file matches its recorded hash. Training loss ranges
+from 0.5891 to 0.6179. Policy-comparison results remain pending.
 The initial USD 22 GPU stage is bounded inside the user's new USD 200 overall ceiling.
 The generation, bounded judging, transaction-level reporting and blind human-packet
 paths are implemented; live evaluation remains pending. Execute the already-fixed 420 outputs, 864 judge calls and

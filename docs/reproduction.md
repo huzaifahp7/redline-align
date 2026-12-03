@@ -44,6 +44,9 @@ The original executed sources remain in the dispatched snapshot. Later readabili
 edits apply to the working tree. Replay historical collection runs through
 `scripts/resume_collection_snapshot.py`, which verifies their saved source hashes.
 The Modal packager refuses to overwrite a dispatched snapshot.
+The executed training launcher is retained in `dist/modal-executed-source-20261203`
+and in Git commit `e810d66`. Use that version with the original snapshot when
+replaying the recorded cloud execution.
 
 After retrieving the artifact bundle, run `make verify-training`. It checks the
 shared pair IDs, bundle hashes, completed run metadata and every adapter file

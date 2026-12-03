@@ -572,7 +572,7 @@ def _write_pilot_report(output, records, state, config, study, budget, status, s
         "See report.json for denominators, missingness, margin sensitivity, and reliability.",
         "",
         "Human review must examine factual coherence, realistic trade-offs, and rubric evidence.",
-        "A completed pilot is not a frozen study or evidence that post-training improves outputs.",
+        "Pilot results describe data quality. Policy improvement requires held-out evaluation.",
     ]
     atomic_write(output / "report.md", "\n".join(lines) + "\n")
     if complete and not (output / "human_review.csv").exists():

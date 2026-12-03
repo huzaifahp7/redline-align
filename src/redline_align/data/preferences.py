@@ -105,7 +105,7 @@ def calibrate_margin(
     """Check first-pass retained pairs against a separate repeat without reselection.
 
     A repeat tie or validity failure is disagreement. Repeats need not exceed the
-    margin; the agreement target concerns direction, not repeated selection.
+    margin. The agreement target concerns repeated preference direction.
     """
     repeats = {a.candidate_id: a for a in repeat}
     if {a.provenance.request_id for a in first} & {a.provenance.request_id for a in repeat}:

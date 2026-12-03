@@ -64,6 +64,6 @@ def simulate_precision(
         "coverage": float(np.mean(covered)),
         "fraction_lower_bound_above_half": float(np.mean(np.array(lower_bounds) > 0.5)),
         "interpretation": (
-            "Simulation under stated assumptions; not a study outcome or calibration gate"
+            "Simulation under stated assumptions for prospective precision planning"
         ),
     }

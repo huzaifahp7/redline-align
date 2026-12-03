@@ -133,7 +133,7 @@ def evaluation_design(test: list[Scenario], study, registry: dict, evaluation: d
         "human_sampling_note": (
             "Cover arm/profile/issue/seed categories greedily with a fixed shuffled tie order; "
             "then retain that order. No output content enters selection. This covers marginal "
-            "categories, not every combination; it is not a uniform probability sample."
+            "categories. Category combinations can remain uncovered. Sampling favors coverage."
         ),
         "pooled_prompt_note": (
             "Every arm receives the target profile at evaluation; pooled saw unspecified "

@@ -11,13 +11,13 @@
 - [x] Export six matched datasets with the pinned tokenizer and zero length exclusions.
 - [x] Pass the workload-sized L4 BF16 smoke, including reference and reload checks.
 - [x] Complete all six DPO jobs with final-checkpoint selection and 18 optimizer steps.
+- [x] Verify local copies of all six adapters against their remote result hashes.
 - [x] Fix 420 output identities, 864 judge requests and the 30-output human sample.
 - [x] Implement raw-output preservation, blinded judging and transaction-level analysis.
 - [x] Implement budget reservations, remote job recovery records and artifact hashes.
 
 ## In progress
 
-- [x] Verify local copies of all six adapters against their remote result hashes.
 - [ ] Finish generation of 420 held-out outputs on the unchanged base and six adapters.
 - [ ] Complete the fixed judgment grid and judge/order audit within its USD 30 allowance.
 - [ ] Deliver the selected 30-output packet for separate author reviews.

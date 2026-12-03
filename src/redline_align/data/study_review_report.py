@@ -185,8 +185,8 @@ def summarize_reviews(packet: dict, mapping: list[dict], reviews: list[dict]) ->
         "adjudication_performed": False,
         "labels_modified": False,
         "interpretation_note": (
-            "Descriptive audit of a fixed category-coverage sample, not a random-sample estimate "
-            "of population accuracy. Repeated profile pairs may share contexts/candidates. "
+            "Sampling favors category coverage. Results apply to the reviewed packet. "
+            "Repeated profile pairs may share contexts and candidates. "
             "All 50 items remain in each author's outcome counts, including ties, uncertainty "
             "and nonrankable cases. Human disagreements and AI disagreements are preserved."
         ),

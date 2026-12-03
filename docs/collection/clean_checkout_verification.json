@@ -1,0 +1,29 @@
+{
+  "artifact_source": "tracked files from git archive",
+  "checks": [
+    {
+      "command": [
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "stdout": "........................................................................ [ 50%]\n....................................................ss................   [100%]\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_training_logits.py:15: requires pinned training environment\nSKIPPED [1] tests/test_training_probes.py:84: requires pinned training environment\n140 passed, 2 skipped in 17.68s\n"
+    },
+    {
+      "command": [
+        "-m",
+        "redline_align.cli",
+        "quickstart",
+        "--output",
+        "runs/quickstart"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"kind\": \"offline_demonstration\",\n  \"output_dir\": \"/private/var/folders/dl/6dvd01h171d7bw5gkxt5vtx80000gn/T/redline-clean-checkout-tygbeqn4/runs/quickstart\",\n  \"training_pairs\": 8,\n  \"test_comparisons\": 16,\n  \"api_calls\": 0\n}\n"
+    }
+  ],
+  "commit": "a0341b9f4c5bd5cea5e9aefd879a792ee121d4cf",
+  "environment": "existing uv-locked local environment with PYTHONPATH set to the extracted checkout",
+  "kind": "clean_git_archive_verification",
+  "network_requests": 0
+}

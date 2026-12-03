@@ -62,7 +62,7 @@ def export_run(source: Path, destination: Path):
         "file_sha256": {name: hashlib.sha256(data).hexdigest() for name, data in contents.items()},
         "report_reproduced": True,
         "raw_request_archive": (
-            "Retained locally in the source run; not included in this processed release."
+            "Retained locally in the source run. This release contains processed observations."
         ),
     }
     contents["provenance.json"] = (json.dumps(metadata, indent=2, sort_keys=True) + "\n").encode()
