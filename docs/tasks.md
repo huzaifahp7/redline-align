@@ -23,10 +23,13 @@
 - [x] Preserve 17 missing results and the separate nine-item supplemental retry pass.
 - [x] Report all comparisons, missing-outcome bounds, validity counts and judge sensitivity.
 - [x] Verify generated result tables and figures against their recorded inputs.
+- [x] Complete the four missing primary comparisons in a separate format-recovery analysis.
 
 The automated experiment is finished and paid work has stopped. The original
-analysis contains 847 usable judgments; the supplemental pass adds one recovered
-tie. Main judging and the supplemental pass share USD 22.266828 in reported charges
+analysis contains 847 usable judgments. The first supplemental pass adds one
+recovered tie, and the targeted format recovery adds three more. The completed
+primary comparison has 120 usable judgments; 13 gaps remain elsewhere in the full
+grid. Main judging and the supplemental pass share USD 22.266828 in reported charges
 and USD 1.577432 in retained unknown-cost reservations, below the USD 30 cap.
 
 ## Before the draft is complete

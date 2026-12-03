@@ -12,13 +12,17 @@ conditional DPO, pooled DPO, a shuffled-profile control, and the unchanged base 
 - Evaluation: 420 fixed outputs, 864 judge calls and 30 blind human reviews.
 
 All 420 outputs are generated and verified. The 864-judgment run is complete:
-847 usable judgments and 17 missing. One additional author-requested attempt on
-nine missing judgments recovered one, giving 848 usable in the separate sensitivity
-analysis. All paid work has stopped. The 30-output human audit remains pending.
+847 usable judgments and 17 missing under strict parsing. The author-requested
+primary completion now covers all 120 conditional-versus-pooled comparisons: one
+prior retry and three saved verdicts recovered from surrounding text. This separate
+post hoc analysis has 851 usable judgments overall. All paid work has stopped.
+The 30-output human audit remains pending.
 
-Conditional DPO won 8, tied 97 and lost 11 comparisons against pooled DPO, with four
-missing. This small study shows no clear advantage from priority conditioning.
-See the [full results](docs/policy_results.md) and
+The completed supplemental primary comparison has 8 conditional wins, 101 ties
+and 11 pooled wins. Its tie-adjusted score is 48.75%, with a 95% transaction-bootstrap
+interval of 44.58% to 52.92%. This small study shows no clear conditional advantage.
+See the [original strict-parsing results](docs/policy_results.md),
+[primary completion](docs/primary_completion_results.md) and earlier
 [retry sensitivity](docs/policy_retry_results.md). The separate three-scenario
 external check is complete. Calibration fell short of the required coverage, so
 the study uses the predeclared 0.20 margin and reports exploratory results.

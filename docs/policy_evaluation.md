@@ -90,9 +90,10 @@ unknown-cost reservations, within the USD 30 cap. No GPU apps or judge processes
 remain active.
 
 See [policy results](policy_results.md), [retry sensitivity](policy_retry_results.md)
-and `collection/policy_evaluation_results.json`. Every comparison has missing
-judgments, so the report gives missing-outcome bounds with no complete-grid
-estimate or sampling interval. The 30-output human audit remains pending.
+and `collection/policy_evaluation_results.json`. Every comparison in the original
+strict-parsing analysis has missing judgments, so that report gives missing-outcome
+bounds with no complete-grid estimate or sampling interval. The separate primary
+completion below supplies a post hoc estimate. The 30-output human audit remains pending.
 
 ```bash
 MPLCONFIGDIR=/tmp/redline-matplotlib-cache .venv/bin/python scripts/build_policy_assets.py \
@@ -129,6 +130,42 @@ To derive the sensitivity report, repeat the report command with
 `--supplement runs/policy-evaluation-20261203/retry-nine` and a separate
 `--output runs/policy-evaluation-20261203/retry-nine/report.json`. The original
 report and canonical judgments remain unchanged.
+
+## Author-requested primary completion
+
+The author subsequently requested completion of the four originally missing
+conditional-versus-pooled judgments. One already had a usable retry. Each of the
+other three first original responses contains exactly one complete JSON verdict
+after explanatory text. A separate parser accepts that terminal object only when
+it matches the full schema, the response ended normally, and the trailing content
+is whitespace or a closing Markdown fence. Multiple verdicts and substantive
+trailing text fail. No labels or evidence are edited, and no model calls are made.
+
+The four recovered outcomes are ties. The completed primary comparison has eight
+conditional wins, 101 ties and 11 pooled wins: a score of 48.75% with a 95%
+transaction-bootstrap interval of 44.58% to 52.92%. This is post hoc and exploratory.
+The three other comparisons and the remaining audit gaps retain their original
+missingness. The original strict report and the earlier nine-item retry report
+remain byte-for-byte unchanged. Their executed analysis source is preserved in
+Git commit `2405778`.
+
+The source-selection plan and results are in
+`collection/primary_four_recovery_plan.json` and
+`collection/primary_four_recovery_results.json`. See the
+[completed primary analysis](primary_completion_results.md).
+
+```bash
+.venv/bin/python -m redline_align.evaluation.format_recovery \
+  --collection runs/study-v4-recovery \
+  --design runs/study-v4-recovery/evaluation-design/plan.private.json \
+  --generations runs/policy-outputs-20261203 \
+  --execution runs/policy-evaluation-20261203 \
+  --destination runs/policy-evaluation-20261203/primary-four-recovery
+```
+
+Repeat the report command with
+`--supplement runs/policy-evaluation-20261203/primary-four-recovery` and a separate
+`--output runs/policy-evaluation-20261203/primary-four-recovery/report.json`.
 
 ## Host sleep recovery
 

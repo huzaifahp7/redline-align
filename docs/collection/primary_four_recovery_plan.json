@@ -1,0 +1,44 @@
+{
+  "additional_model_calls": 0,
+  "author_instruction": "can you please complete those missing 4",
+  "kind": "primary_four_format_recovery",
+  "method": "format_recovery_with_prior_retry",
+  "original_result_sha256": {
+    "71d9dd1afc73a01f24232677": "6461c17374829a0c094bb3414f5575b304b7c28044076752b97554179e4e5d08",
+    "7317977b999bbf10542a8333": "e568f26746e63fd5c39c1d609d42860cd60a8017341ca5c522d83f4b8dba6e72",
+    "b70c60f7697bf671d8dca9de": "b5a9bfafe89d31af9f93d79b3758c705a1523706be9fa61ec5f487817d0793ed",
+    "c69f3a76405ee3c117216774": "b49e20065261906908ca313331ae419306b588defdfbf5d84bc4b2045974495a"
+  },
+  "predeclared": false,
+  "primary_input_manifest_sha256": "b06f05b13e3ac351f23bb5fefeceff7a3766f17b92ec8ec188898d1ed8dfc18c",
+  "recorded_utc": "2026-12-03T19:52:22.358268+00:00",
+  "rule": "Retain an already valid supplemental verdict. Otherwise extract exactly one schema-valid terminal JSON object from the first original response, allowing only whitespace or a closing Markdown fence afterward. Reject multiple objects, truncation or substantive trailing text. Preserve the entire raw response and original strict result.",
+  "sources": {
+    "71d9dd1afc73a01f24232677": {
+      "method": "terminal_json_from_first_response",
+      "path": "cache/38c6bfa761188f0122b8756947fb6e6891c12038dabebd21307933b7148982a8/response.json",
+      "request_path": "cache/38c6bfa761188f0122b8756947fb6e6891c12038dabebd21307933b7148982a8/request.json",
+      "request_sha256": "bcf20580b86a26ac8eacbeb426eb8f2b1a0f89ae547921bbceb523915e0fb1c9",
+      "sha256": "627e4e14d4f298b62a19a2d3f90426b973e4ac8a0f0b7d5362d1a7c6e6270e37"
+    },
+    "7317977b999bbf10542a8333": {
+      "method": "terminal_json_from_first_response",
+      "path": "cache/8c4691921c2d5ddbf4218715dd68be1664aecef583fca7c1fab9c698477f260d/response.json",
+      "request_path": "cache/8c4691921c2d5ddbf4218715dd68be1664aecef583fca7c1fab9c698477f260d/request.json",
+      "request_sha256": "23109175298eaa39eeff2be8d24728f7cf40b18f80107200bf1224fa5cb15d7a",
+      "sha256": "cc1e7e40ebe1f2417b50f7e99cc4920a5aa2a02f8554fd64755491593d6ae524"
+    },
+    "b70c60f7697bf671d8dca9de": {
+      "method": "prior_valid_retry",
+      "path": "retry-nine/tasks/b70c60f7697bf671d8dca9de/result.json",
+      "sha256": "65de17cd3a1e27915d1bda7e728d3bd8f662dbb0edcc662c793846a9c98c17c9"
+    },
+    "c69f3a76405ee3c117216774": {
+      "method": "terminal_json_from_first_response",
+      "path": "cache/f7b3ecaa70d22f687f13da24f2329e6cf495cf0684db5b89fa6885f92c450ae1/response.json",
+      "request_path": "cache/f7b3ecaa70d22f687f13da24f2329e6cf495cf0684db5b89fa6885f92c450ae1/request.json",
+      "request_sha256": "61328bbd8b2eda8f21e1fd6053f02873bf03ee860b29e9aef54cf842d1b56f79",
+      "sha256": "614e20e97b8db21248ff6d7aaf4bdb16e6a66523d56f12a7ce6dfd8d12cddbaf"
+    }
+  }
+}

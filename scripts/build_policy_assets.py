@@ -54,6 +54,18 @@ def build(report_path, destination):
                 f"{r['selected']} selected missing judgments. The original analysis is preserved.\n"
             ),
         )
+    elif report.get("analysis_variant") == "posthoc_format_recovery":
+        r = report["supplemental_retry"]["source_methods"]
+        markdown[0] = "# Primary comparison format-recovery sensitivity"
+        markdown.insert(
+            2,
+            (
+                f"Post hoc analysis: retain {r.get('prior_valid_retry', 0)} prior valid retry and "
+                f"extract {r.get('terminal_json_from_first_response', 0)} complete terminal JSON "
+                "verdicts from preserved first responses. This pass makes no model calls. "
+                "The original strict-parsing analysis is preserved.\n"
+            ),
+        )
     for key, label in LABELS.items():
         r = results[key]
         complete = r["status"] == "complete"
@@ -168,6 +180,8 @@ def build(report_path, destination):
         title = "Missing-outcome bounds\nRanges assign missing judgments a loss or a win"
     if report.get("analysis_variant") == "posthoc_extra_attempt":
         title = "Post hoc retry sensitivity\n" + title
+    elif report.get("analysis_variant") == "posthoc_format_recovery":
+        title = "Post hoc format-recovery sensitivity\n" + title
     ax.set_title(title, fontsize=10)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()

@@ -4,9 +4,12 @@ Collection and synthetic scoring are complete. The study remains exploratory.
 The 2026-12-03 author dispositions produced the reviewed data freeze. GPU
 qualification and all six matched training jobs are complete. All 420 held-out
 outputs are generated and verified. All 864 planned judgments are recorded, with
-847 usable and 17 missing. The author-requested supplemental pass recovers one
-additional tie. Paid execution has stopped. See [policy results](policy_results.md)
-and the separate [retry sensitivity](policy_retry_results.md).
+847 usable and 17 missing under strict parsing. The author-requested supplemental
+primary completion retains one retry tie and recovers three more from saved first
+responses, completing all 120 primary comparisons. Paid execution has stopped.
+See [original policy results](policy_results.md),
+[primary completion](primary_completion_results.md) and the earlier
+[retry sensitivity](policy_retry_results.md).
 
 ## What was collected
 
@@ -108,6 +111,10 @@ downloaded, and every adapter file matches its recorded hash. Training loss rang
 from 0.5891 to 0.6179. The primary policy comparison records eight conditional wins,
 97 ties, 11 pooled wins and four missing judgments. Of those ties, 34 have both
 clauses judged invalid. This exploratory study shows no clear conditional advantage.
+The separate completed primary analysis adds four valid-clause ties. Its score is
+48.75%, with a 95% transaction-bootstrap interval of 44.58% to 52.92%, preserving
+the interpretation. Three verdicts required post hoc extraction from surrounding
+text, so this analysis retains that explicit qualification.
 The initial USD 22 GPU stage is bounded inside the user's new USD 200 overall ceiling.
 The generation, bounded judging, transaction-level reporting and blind human-packet
 paths are implemented. All 420 outputs passed exact JSON parsing and artifact-hash

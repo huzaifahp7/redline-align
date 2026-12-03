@@ -44,7 +44,7 @@ def apply_supplement(judgments, execution, supplement):
     if selection["primary_input_manifest_sha256"] != sha256(execution / "input_manifest.json"):
         raise ValueError("Supplement refers to a different primary execution")
     original = {j.id: j for j in judgments}
-    replacements, result_hashes = {}, {}
+    replacements, result_hashes, methods = {}, {}, Counter()
     for task, expected in selection["original_result_sha256"].items():
         if sha256(execution / "tasks" / task / "result.json") != expected:
             raise ValueError("Original missing judgment changed")
@@ -59,6 +59,7 @@ def apply_supplement(judgments, execution, supplement):
             if replacement.id != task or replacement.status != "ok":
                 raise ValueError("Recovered judgment identity or status differs")
             replacements[task] = replacement
+            methods[result.get("method", "additional_attempt")] += 1
         result_hashes[task] = sha256(path)
     return [replacements.get(j.id, j) for j in judgments], {
         "selected": len(result_hashes),
@@ -66,6 +67,8 @@ def apply_supplement(judgments, execution, supplement):
         "selection_sha256": sha256(supplement / "selection.json"),
         "result_sha256": result_hashes,
         "predeclared": False,
+        "method": selection.get("method", "additional_attempt"),
+        "source_methods": dict(methods),
     }
 
 
@@ -153,7 +156,13 @@ def build_report(root, collection, design, bundle, execution, supplement=None):
         "kind": "fixed_policy_evaluation_report",
         "interpretation": frozen["study_interpretation"],
         "confirmatory": False,
-        "analysis_variant": "posthoc_extra_attempt" if supplemental else "original_attempt_limit",
+        "analysis_variant": (
+            "posthoc_format_recovery"
+            if supplemental and supplemental["method"] == "format_recovery_with_prior_retry"
+            else "posthoc_extra_attempt"
+            if supplemental
+            else "original_attempt_limit"
+        ),
         "supplemental_retry": supplemental,
         "reason": "The predeclared calibration evidence requirement did not pass.",
         "comparisons": comparisons,
@@ -168,7 +177,7 @@ def build_report(root, collection, design, bundle, execution, supplement=None):
             "outputs_with_conflicting_validity": sum(
                 len(set(v)) > 1 for v in validity_by_output.values()
             ),
-            "note": "Original primary-judge assessments. Each individual label is preserved.",
+            "note": "Primary-judge original-presentation assessments. Each label is preserved.",
         },
         "provenance": {
             "design_sha256": sha256(design),
