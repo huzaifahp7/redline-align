@@ -1,0 +1,10 @@
+schema_version: 1
+budget_usd: 30
+max_http_attempts: 2592
+workers: 4
+parameters:
+  evaluation_judge: {max_tokens: 2048, reasoning: {effort: low}}
+  audit_judge: {max_tokens: 2048, reasoning: {effort: low}}
+price_limits:
+  anthropic/claude-opus-5.5: {prompt: 4.0, completion: 20.0}
+  google/gemini-4-argon: {prompt: 4.0, completion: 20.0}

@@ -1,0 +1,25 @@
+schema_version: 1
+run_id: measurement-v1
+seed: 20261211
+budget_usd: 5.0
+max_http_attempts: 240
+models_config: configs/collection_models.yaml
+request_config: configs/collection.yaml
+comparison_corpora:
+  - runs/measurement-v1/snapshot/data/release/pilot-v2/scenarios.jsonl
+  - runs/measurement-v1/snapshot/data/release/pilot-v3/scenarios.jsonl
+  - runs/measurement-v1/snapshot/data/release/pilot-v4/scenarios.jsonl
+  - runs/measurement-v1/snapshot/runs/study-v4/scenarios.jsonl
+coverage:
+  - {id: confidentiality-01, issue_family: confidentiality, topic: mutual protection duration, represented_role: supplier, variant: 11}
+  - {id: confidentiality-02, issue_family: confidentiality, topic: permitted adviser disclosure and reciprocal duties, represented_role: customer, variant: 12}
+  - {id: confidentiality-03, issue_family: confidentiality, topic: return and deletion timing, represented_role: supplier, variant: 13}
+  - {id: liability-01, issue_family: liability, topic: documented software restoration reimbursement ceiling, represented_role: customer, variant: 11}
+  - {id: liability-02, issue_family: liability, topic: aggregate direct-damage cap, represented_role: supplier, variant: 12}
+  - {id: liability-03, issue_family: liability, topic: allocation of third-party IP defense expenses, represented_role: customer, variant: 13}
+  - {id: payment-01, issue_family: payment, topic: disputed overage interim payment, represented_role: supplier, variant: 11}
+  - {id: payment-02, issue_family: payment, topic: undisputed invoice deadline, represented_role: customer, variant: 12}
+  - {id: payment-03, issue_family: payment, topic: documented billing-error credit timing, represented_role: supplier, variant: 13}
+  - {id: termination-01, issue_family: termination, topic: post-termination verification access duration, represented_role: customer, variant: 11}
+  - {id: termination-02, issue_family: termination, topic: convenience termination notice, represented_role: supplier, variant: 12}
+  - {id: termination-03, issue_family: termination, topic: unused prepaid software fee refund, represented_role: customer, variant: 13}

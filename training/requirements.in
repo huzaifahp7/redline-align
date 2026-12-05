@@ -1,0 +1,12 @@
+# Tested separately from the lightweight offline/data environment.
+-r ../requirements.txt
+torch==2.8.0
+transformers==4.56.2
+trl==0.24.0
+peft==0.17.1
+accelerate==1.10.1
+datasets==4.2.0
+huggingface-hub==0.35.3
+tokenizers==0.22.1
+safetensors==0.6.2
+bitsandbytes==0.48.1 ; platform_system == 'Linux'

@@ -1,0 +1,85 @@
+kind: external_clause_expansion
+source_revision: eee1b6790982ed1279e86bec7616b662a61993e6
+selection_rule: >-
+  Purposively add four clauses from each of the same three clean first-turn contracts.
+  Cover definitions and duties of confidentiality, disposal, payments, indemnities,
+  termination and liability caps. Require an intact supplied paragraph or adjacent
+  paragraphs and at least one localized attorney criterion. Exclude the three clauses
+  already evaluated. Freeze these selections before generating any additional output.
+  This expands clause coverage within three negotiations. It does not add independent
+  negotiations or provide the original document-level benchmark score.
+prior_external_results_observed: true
+new_outputs_observed: false
+analysis: >-
+  Report the extension separately, with conditional wins, pooled wins, ties, missing
+  judgments, criterion-level outcomes and cross-judge agreement. Break down outcomes
+  by source negotiation and profile. Preserve conflicting rubric variants. Show the
+  original three-case check separately. Use no clause-independent significance test
+  and make no confirmatory claim after the original results were observed.
+budget:
+  allocation: external_expansion
+  gpu_usd: 8
+  judging_usd: 6
+  max_attempts_per_judgment: 3
+  gpu_timeout_seconds: 1800
+cases:
+  - id: RB04
+    underlying_scenario: 1
+    issue_family: confidentiality
+    paragraphs: [P010]
+    criteria: [rubric_1778198691619_m8xr6]
+  - id: RB05
+    underlying_scenario: 1
+    issue_family: confidentiality
+    paragraphs: [P056]
+    criteria: [rubric_1778198692482_cwr7z]
+  - id: RB06
+    underlying_scenario: 1
+    issue_family: payment
+    paragraphs: [P059]
+    criteria: [rubric_1778112740104_1107r]
+  - id: RB07
+    underlying_scenario: 1
+    issue_family: liability
+    paragraphs: [P082]
+    criteria: [rubric_1778198693075_ww4r7, rubric_1778491607701_xpnot, rubric_1778157763181_51gp1]
+  - id: RB08
+    underlying_scenario: 2
+    issue_family: payment
+    paragraphs: [P037]
+    criteria: [rubric_1780425825597_vmb70, rubric_1779824208084_y6umh]
+  - id: RB09
+    underlying_scenario: 2
+    issue_family: termination
+    paragraphs: [P039, P040]
+    criteria: [rubric_1780425826260_f83sc, rubric_1779824208752_teo13, rubric_1779750083573_9wekw]
+  - id: RB10
+    underlying_scenario: 2
+    issue_family: termination
+    paragraphs: [P041]
+    criteria: [rubric_1778771353009_a69bz]
+  - id: RB11
+    underlying_scenario: 2
+    issue_family: liability
+    paragraphs: [P054]
+    criteria: [rubric_1780427575266_e4onm, rubric_1779824210101_pte4y, rubric_1778773369168_wkg38]
+  - id: RB12
+    underlying_scenario: 3
+    issue_family: liability
+    paragraphs: [P158]
+    criteria: [rubric_1779838738125_91fyt, rubric_1779901254759_6kloy, rubric_1779898664754_0ere7, rubric_1780007724634_dhvzx, rubric_1780025282597_l8e2a]
+  - id: RB13
+    underlying_scenario: 3
+    issue_family: confidentiality
+    paragraphs: [P161]
+    criteria: [rubric_1779901254921_yj392]
+  - id: RB14
+    underlying_scenario: 3
+    issue_family: confidentiality
+    paragraphs: [P177]
+    criteria: [rubric_1780025876298_l92w7]
+  - id: RB15
+    underlying_scenario: 3
+    issue_family: termination
+    paragraphs: [P189]
+    criteria: [rubric_1779838803669_eh2mh]

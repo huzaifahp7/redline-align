@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "redline-align"
+version = "0.1.0"
+description = "Reproducible experiments in preference-conditioned contract redlining"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "httpx>=0.28,<1",
+  "jinja2>=3.1,<4",
+  "matplotlib>=3.10,<4",
+  "numpy>=2.2,<3",
+  "pydantic>=2.11,<3",
+  "python-dotenv>=1.1,<2",
+  "pyyaml>=6.0,<7",
+]
+
+[project.scripts]
+redline-align = "redline_align.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3,<10", "ruff>=0.12,<1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/redline_align"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["runs", "dist", ".venv-*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+

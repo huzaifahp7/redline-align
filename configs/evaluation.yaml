@@ -1,0 +1,19 @@
+profiles: [protect, close]
+primary_comparison: [conditional, pooled]
+seeds: [17, 29]
+decoding:
+  do_sample: false
+  max_new_tokens: 768
+presentation_seed: 20261127
+audit_sampling_seed: 20261128
+audit_fraction: 0.25
+audit_unit: transaction
+audit_rounding: ceiling
+audit_judges: [evaluation_judge, audit_judge]
+audit_orders: [original, reversed]
+human_audit_outputs: 30
+human_audit_sampling_seed: 20261210
+human_audit_selection: greedy_category_coverage_then_fixed_shuffle
+policy_output_repair: false
+max_judge_attempts: 3
+primary_complete_grid_required: true

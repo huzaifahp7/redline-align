@@ -1,0 +1,33 @@
+# Exact GPU settings; a successful L4 smoke report is required before study training.
+base_model: Qwen/Qwen3-4B-Instruct-2507
+base_revision: cdbee75f17c01a7cc42f958dc650907174af0554
+loss_type: sigmoid
+beta: 0.1
+learning_rate: 0.000005
+num_train_epochs: 2
+checkpoint_selection: final
+max_sequence_length: 3072
+truncation: reject_pair_in_all_arms
+seed_values: [17, 29]
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+disable_dropout: true
+optimizer: adamw_torch
+lr_scheduler_type: linear
+warmup_ratio: 0.1
+weight_decay: 0.0
+max_grad_norm: 1.0
+attn_implementation: sdpa
+use_logits_to_keep: true
+precompute_ref_log_probs: false
+quantization:
+  load_in_4bit: true
+  quant_type: nf4
+  use_double_quant: true
+  compute_dtype: bfloat16
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.0
+  target_modules: all-linear
