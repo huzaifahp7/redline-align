@@ -1,0 +1,246 @@
+"""Export study figures and numerical tables from preserved analysis results."""
+
+import argparse
+import csv
+import json
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+from redline_align.analysis.workflow import draw
+from redline_align.artifacts import write_json
+from redline_align.training.bundle import sha256
+
+LABELS = {
+    "primary": "Conditional vs. pooled",
+    "shuffled_control": "Conditional vs. shuffled",
+    "conditional_vs_base": "Conditional vs. base",
+    "pooled_vs_base": "Pooled vs. base",
+}
+
+
+def table(path, columns, rows):
+    """Write explicit column names and unrounded numerical observations."""
+    with path.open("w", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(columns)
+        writer.writerows(rows)
+
+
+def export(root: Path, output: Path):
+    """Regenerate tables and both figures without model calls."""
+    source = root / "data/study/results.json"
+    study = json.loads(source.read_text())
+    strict = study["strict_evaluation"]["comparisons"]
+    completed = study["completed_evaluation"]["comparisons"]
+    if study["provenance"]["confirmatory"] or completed["primary"]["status"] != "complete":
+        raise ValueError("Expected the completed exploratory primary analysis")
+    output.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for key, label in LABELS.items():
+        row = strict[key]
+        rows.append(
+            [
+                label,
+                row["wins"],
+                row["ties"],
+                row["losses"],
+                row["missing_comparisons"],
+                None,
+                *row["missing_outcome_bounds"],
+                "missing-outcome bounds",
+            ]
+        )
+    row = completed["primary"]
+    rows.append(
+        [
+            "Primary, recovered",
+            row["wins"],
+            row["ties"],
+            row["losses"],
+            0,
+            row["win_rate"],
+            *row["confidence_interval"],
+            "95% bootstrap interval",
+        ]
+    )
+    table(
+        output / "policy_comparisons.csv",
+        [
+            "comparison",
+            "wins",
+            "ties",
+            "losses",
+            "missing",
+            "win_score",
+            "lower",
+            "upper",
+            "interval",
+        ],
+        rows,
+    )
+    table(
+        output / "calibration.csv",
+        ["margin", "agree", "compared", "distinct_pairs", "contexts", "qualifies"],
+        [
+            [
+                row["margin"],
+                counts["agree"],
+                counts["total"],
+                row["distinct_pairs"],
+                row["contexts"],
+                row["qualifies"],
+            ]
+            for row, counts in zip(
+                study["calibration"]["thresholds"],
+                study["calibration"]["repeat_direction_counts"],
+                strict=True,
+            )
+        ],
+    )
+    menu = study["pretraining"]["pre_margin_directions_by_split"]["train"]
+    filtered = study["pretraining"]["supervision_by_split"]["train"]
+    final = study["signal"]["training"]["conditional-seed-17"]
+    table(
+        output / "training_signal.csv",
+        ["stage", "distinct_pairs", "both_profiles", "opposing"],
+        [
+            [
+                "Valid menu, before margin",
+                menu["valid_distinct_unordered_pairs"],
+                menu["strict_under_both_profiles"],
+                menu["opposite_winners"],
+            ],
+            [
+                "Margin 0.20 and pair cap",
+                filtered["distinct_unordered_pairs"],
+                filtered["unordered_pairs_retained_under_both_profiles"],
+                filtered["opposite_winners_under_both_profiles"],
+            ],
+            [
+                "After author exclusions",
+                final["rows"] - final["pairs_under_both_profiles"],
+                final["pairs_under_both_profiles"],
+                final["pairs_with_opposing_winners"],
+            ],
+        ],
+    )
+    table(
+        output / "judge_audit.csv",
+        ["comparison", "same_winner", "complete_pairs", "opposite_strict", "tie_vs_strict"],
+        [
+            [
+                name,
+                row["same_winner_including_ties"],
+                row["completed_pairs"],
+                row["opposite_strict_winners"],
+                row["tie_vs_strict"],
+            ]
+            for name, row in study["completed_evaluation"]["audit"].items()
+            if name
+            in {
+                "primary_order",
+                "cross_judge_original",
+                "audit_judge_order",
+                "cross_judge_reversed",
+            }
+        ],
+    )
+    table(
+        output / "human_validity.csv",
+        ["reviewer", "valid", "invalid", "uncertain"],
+        [
+            [name, counts["V"], counts["I"], counts["U"]]
+            for name, counts in study["human_test_review"]["reviewer_counts"].items()
+        ],
+    )
+    inputs = {str(source.relative_to(root)): sha256(source)}
+    external = [("original", study["external"])]
+    extension = root / "data/study/external_expansion.json"
+    clauses = 3
+    if extension.exists():
+        report = json.loads(extension.read_text())
+        external.append(("extension", report))
+        clauses += report["clause_cases"]
+        inputs[str(extension.relative_to(root))] = sha256(extension)
+    table(
+        output / "external_comparisons.csv",
+        ["scope", "judge", "conditional_wins", "ties", "pooled_wins", "missing"],
+        [
+            [
+                scope,
+                role,
+                counts.get("conditional", 0),
+                counts.get("tie", 0),
+                counts.get("pooled", 0),
+                counts.get("missing", 0),
+            ]
+            for scope, report in external
+            for role, counts in report["judge_outcomes"].items()
+        ],
+    )
+    plt.rcParams.update(
+        {
+            "font.size": 8,
+            "font.family": "DejaVu Sans",
+            "font.weight": "normal",
+            "svg.hashsalt": "redline-align",
+        }
+    )
+    fig, axes = plt.subplots(1, 2, figsize=(7, 2.8), gridspec_kw={"width_ratios": [1.35, 1]})
+    ax = axes[0]
+    for index, key in enumerate(LABELS):
+        r = completed[key]
+        if r["status"] == "complete":
+            lo, hi = r["confidence_interval"]
+            mean = r["win_rate"]
+            ax.errorbar(
+                mean, index, xerr=[[mean - lo], [hi - mean]], fmt="o", capsize=3, color="#385d8a"
+            )
+        else:
+            # Incomplete comparisons retain their missing-outcome bounds.
+            ax.plot(r["missing_outcome_bounds"], [index, index], "|--", color="#737d87")
+    ax.axvline(0.5, color="#b85c41", linestyle=":")
+    ax.set(
+        yticks=range(4),
+        yticklabels=["Cond./pooled*", "Cond./shuffled", "Cond./base", "Pooled/base"],
+    )
+    ax.invert_yaxis()
+    ax.set_xlim(0.40, 0.60)
+    ax.set_xlabel("Win score, ties receive half credit")
+    ax.set_title("(a) Policy comparisons")
+    ax.text(
+        0,
+        -0.37,
+        "*Post hoc primary: 95% bootstrap CI\nDashed: missing-outcome bounds",
+        transform=ax.transAxes,
+        fontsize=7,
+    )
+    ax = axes[1]
+    same = [study["signal"]["output_overlap"][key]["identical_clause"] for key in LABELS]
+    bars = ax.barh(range(4), same, color="#2e8075", height=0.6)
+    ax.bar_label(bars, labels=[f"{n}/120" for n in same], padding=3, fontsize=8)
+    ax.set(yticks=range(4), yticklabels=[], xlim=(0, 125))
+    ax.invert_yaxis()
+    ax.set_xlabel("Comparisons with identical clause text")
+    ax.set_title("(b) Exact clause overlap")
+    for ax in axes:
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(output / "study_results.svg", metadata={"Date": None}, bbox_inches="tight")
+    fig.savefig(output / "study_results.png", dpi=180, bbox_inches="tight")
+    plt.close(fig)
+    draw(output / "workflow", completed["primary"], clauses)
+    write_json(output / "sources.json", {"inputs_sha256": inputs})
+    return {"output": str(output), "model_calls": 0, "tables": 6, "figures": 2}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=Path.cwd())
+    parser.add_argument("--output", type=Path, default=Path("runs/analysis-exports"))
+    args = parser.parse_args()
+    print(json.dumps(export(args.root.resolve(), args.output.resolve()), indent=2))

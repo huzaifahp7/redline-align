@@ -30,6 +30,8 @@ AUDIT_INPUTS = (
 
 
 def preserve_json(path: Path, value) -> None:
+    """Write a new JSON record or verify an identical existing record."""
+
     if path.exists():
         if json.loads(path.read_text()) != value:
             raise ValueError(f"Use a new version; existing artifact differs: {path.name}")
@@ -128,6 +130,8 @@ def sample_training_pairs(pairs, scenarios, candidates, assignments, *, seed=202
 
 
 def make_packet(source: Path, output: Path) -> dict:
+    """Prepare a blinded training review packet with fixed item identities."""
+
     screen = json.loads((source / "scenario_screen.json").read_text())
     if not screen["complete"] or not screen["label_collection_allowed"]:
         raise ValueError("Complete the scenario screen and labels before audit sampling")
@@ -230,6 +234,8 @@ def make_packet(source: Path, output: Path) -> dict:
 
 
 def validate_review_metadata(review: dict, *, require_date: bool = True) -> None:
+    """Check reviewer identity, date and exposure declarations."""
+
     if any(
         not isinstance(review.get(key), str) or not review[key].strip()
         for key in ("reviewer", "prior_exposure")
@@ -246,6 +252,8 @@ def validate_review_metadata(review: dict, *, require_date: bool = True) -> None
 
 
 def validate_review_items(review: dict, expected: set[str]) -> None:
+    """Check item coverage, label vocabulary and preference eligibility."""
+
     rows = review.get("items", [])
     if len(rows) != len(expected) or {row.get("item_id") for row in rows} != expected:
         raise ValueError("Each original review must cover the exact packet")
@@ -266,6 +274,8 @@ def validate_review_items(review: dict, expected: set[str]) -> None:
 
 
 def validate_review(packet: dict, review: dict) -> None:
+    """Validate one original submission against the fixed review packet."""
+
     expected = {item["item_id"] for item in packet["items"]}
     if len(expected) != 50 or len(packet["items"]) != 50:
         raise ValueError("The declared main audit requires 50 pairs")
@@ -426,6 +436,8 @@ def freeze_study(
 
 
 def main():
+    """Parse command-line arguments and run this module's entry point."""
+
     parser = argparse.ArgumentParser(description="Create the blind 50-pair main training audit")
     parser.add_argument("--collection", type=Path)
     parser.add_argument("--output", type=Path, required=True)

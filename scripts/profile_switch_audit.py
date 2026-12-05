@@ -11,6 +11,8 @@ from redline_align.training.bundle import sha256
 
 
 def export(root, collection, design, generations, selection, destination):
+    """Render the two prospectively selected examples and count profile-wise clause changes."""
+
     selected = json.loads(selection.read_text())
     if selected["design_sha256"] != sha256(design):
         raise ValueError("Example selection used a different evaluation design")

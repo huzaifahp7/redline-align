@@ -61,6 +61,8 @@ if modal.is_local():
     include_source=False,
 )
 def execute(run_id: str) -> dict:
+    """Run the requested smoke or training stage against the verified cloud payload."""
+
     from redline_align.training.bundle import load_bundle, sha256
     from redline_align.training.runtime import file_hashes, smoke_code_hashes
 
@@ -228,6 +230,8 @@ def orchestrate(jobs: list[str]) -> dict:
 
 @app.local_entrypoint()
 def main(stage: str = "smoke"):
+    """Parse command-line arguments and run the selected task."""
+
     record = json.loads((STAGING / "input_manifest.json").read_text())
     if stage not in {"smoke", "train"}:
         raise ValueError("Use smoke or train")

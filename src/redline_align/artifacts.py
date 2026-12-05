@@ -97,3 +97,29 @@ def build_manifest(root: Path, inputs: list[Path], *, kind: str) -> dict:
         },
         "packages": {dist.metadata["Name"]: dist.version for dist in distributions()},
     }
+
+
+def freeze_inputs(
+    root: Path,
+    output: Path,
+    inputs: list[Path],
+    *,
+    kind: str,
+    metadata: dict,
+    lock: Path,
+) -> None:
+    """Save run inputs once and reject changed inputs when resuming."""
+    hashes = {str(path.relative_to(root)): digest(path.read_text()) for path in inputs}
+    fingerprint = digest(hashes)
+    path = output / "manifest.json"
+    if path.exists():
+        if json.loads(path.read_text())["input_fingerprint"] != fingerprint:
+            raise ValueError("Run inputs changed; use the original snapshot")
+        return
+    if any(path.name != lock.name for path in output.iterdir()):
+        raise ValueError("New run directory must be empty")
+    manifest = build_manifest(root, inputs, kind=kind)
+    manifest.update(metadata, input_fingerprint=fingerprint)
+    write_json(path, manifest)
+    for source in inputs:
+        atomic_write(output / "snapshot" / source.relative_to(root), source.read_text())

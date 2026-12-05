@@ -16,6 +16,8 @@ from redline_align.training.bundle import load_bundle, sha256
 
 
 def generation_inventory(root: Path, collection: Path, design: Path) -> list[dict]:
+    """Enumerate policy outputs required by the fixed evaluation design."""
+
     plan = json.loads(design.read_text())
     if plan.get("kind") != "pre_generation_evaluation_design" or plan["policy_outcomes_observed"]:
         raise ValueError("Use the prospective evaluation design")
@@ -62,23 +64,36 @@ def parse_output(row: dict, raw: str, *, finish_reason: str) -> PolicyOutput:
 
 
 def inventory_rows(record: dict, run_id: str) -> list[dict]:
+    """Select and validate the output inventory for one policy run."""
+
     kind = record.get("kind")
     rows = record["outputs"]
     selected = [row for row in rows if row["run_id"] == run_id]
     if kind == "frozen_policy_generation_inventory":
         total, per_run = 420, 60
-    elif kind == "frozen_external_generation_inventory":
-        total, per_run = 24, 6
+    elif kind in {"frozen_external_generation_inventory", "frozen_external_expansion_inventory"}:
+        cases = ["RB01", "RB02", "RB03"]
+        if kind == "frozen_external_expansion_inventory":
+            cases = record["case_ids"]
+            if not cases or len(set(cases)) != len(cases) or set(cases) & {"RB01", "RB02", "RB03"}:
+                raise ValueError("Declare distinct additional external cases")
+        total, per_run = len(cases) * 8, len(cases) * 2
         runs = {f"{arm}-seed-{seed}" for arm in ("conditional", "pooled") for seed in (17, 29)}
         expected = {
             (case, profile, run)
-            for case in ("RB01", "RB02", "RB03")
+            for case in cases
             for profile in ("protect", "close")
             for run in runs
         }
         actual = {(r["scenario_id"], r["profile"], r["run_id"]) for r in rows}
         if actual != expected:
-            raise ValueError("External generation must preserve all three cases and matched runs")
+            raise ValueError(
+                "External generation must preserve the declared cases and matched runs"
+            )
+        for row in rows:
+            arm, seed = row["run_id"].split("-seed-")
+            if row.get("arm", arm) != arm or row.get("seed", int(seed)) != int(seed):
+                raise ValueError("External run identity disagrees with its arm or seed")
     else:
         raise ValueError("Use a declared frozen generation inventory")
     if len(rows) != total or len({r["id"] for r in rows}) != total or len(selected) != per_run:
@@ -95,6 +110,8 @@ def generate_job(
     *,
     training_output: Path | None = None,
 ) -> dict:
+    """Generate the fixed test responses for a base or adapter policy."""
+
     import torch
     from transformers import set_seed
 
@@ -276,6 +293,8 @@ def generate_job(
 
 
 def main():
+    """Parse command-line arguments and run this module's entry point."""
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--bundle", type=Path, required=True)

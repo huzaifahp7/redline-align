@@ -10,6 +10,7 @@ from typing import Literal
 from redline_align.artifacts import canonical_json, digest, write_json
 from redline_align.budget import BudgetExceeded, RequestBudget
 from redline_align.config import load_study, load_yaml
+from redline_align.evaluation.generation import inventory_rows
 from redline_align.providers import (
     OpenRouterClient,
     ProviderError,
@@ -21,6 +22,8 @@ from redline_align.training.bundle import sha256
 
 
 class Criterion(Record):
+    """Record each displayed clause's outcome on one applicable attorney criterion."""
+
     criterion_id: Text
     a: Literal["pass", "fail", "uncertain"]
     b: Literal["pass", "fail", "uncertain"]
@@ -28,22 +31,32 @@ class Criterion(Record):
 
 
 class Response(Record):
+    """Validate the overall preference and separate criterion assessments."""
+
     winner: Literal["A", "B", "tie"]
     evidence: Text
     criteria: list[Criterion]
 
 
 def summarize(plan, tasks, output):
+    """Aggregate preserved external verdicts and paired cross-judge agreement."""
+
     results = {p.parent.name: json.loads(p.read_text()) for p in output.glob("tasks/*/result.json")}
     by_judge, criteria = defaultdict(Counter), defaultdict(Counter)
+    by_scenario, by_profile = defaultdict(Counter), defaultdict(Counter)
+    cases = {case["id"]: case for case in plan["cases"]}
     paired = defaultdict(dict)
     for task in tasks:
         role = task["judge_role"]
         result = results.get(task["id"])
         if result is None or result["status"] != "ok":
             by_judge[role]["missing"] += 1
+            by_scenario[(role, cases[task["case_id"]]["underlying_scenario"])]["missing"] += 1
+            by_profile[(role, task["profile"])]["missing"] += 1
             continue
         by_judge[role][result["winner"]] += 1
+        by_scenario[(role, cases[task["case_id"]]["underlying_scenario"])][result["winner"]] += 1
+        by_profile[(role, task["profile"])][result["winner"]] += 1
         paired[(task["case_id"], task["profile"], task["seed"])][role] = result["winner"]
         for item in result["criteria"]:
             for side in ("conditional", "pooled"):
@@ -53,10 +66,10 @@ def summarize(plan, tasks, output):
         "kind": "adapted_external_clause_report",
         "expected_judgments": len(tasks),
         "recorded_judgments": len(results),
-        "underlying_scenarios": 3,
+        "underlying_scenarios": plan["underlying_scenarios"],
         "judge_outcomes": dict(by_judge),
         "cross_judge_agreement": {
-            "expected_pairs": 12,
+            "expected_pairs": len({(t["case_id"], t["profile"], t["seed"]) for t in tasks}),
             "complete_pairs": len(complete_pairs),
             "same_winner_including_ties": sum(
                 len(set(row.values())) == 1 for row in complete_pairs
@@ -78,11 +91,28 @@ def summarize(plan, tasks, output):
         "input_manifest_sha256": sha256(output / "input_manifest.json"),
         "analysis_code_sha256": sha256(Path(__file__)),
     }
+    if plan.get("extension"):
+        report.update(
+            {
+                "extension": True,
+                "clause_cases": len(plan["cases"]),
+                "by_scenario": [
+                    {"judge_role": role, "scenario": scenario, "counts": dict(counts)}
+                    for (role, scenario), counts in sorted(by_scenario.items())
+                ],
+                "by_profile": [
+                    {"judge_role": role, "profile": profile, "counts": dict(counts)}
+                    for (role, profile), counts in sorted(by_profile.items())
+                ],
+            }
+        )
     write_json(output / "report.json", report)
     return report
 
 
 def analyze(source, generations, output):
+    """Verify fixed external inputs and rebuild the report without model calls."""
+
     manifest = json.loads((output / "input_manifest.json").read_text())
     if sha256(source / "plan.json") != manifest["plan_sha256"]:
         raise ValueError("External plan changed")
@@ -97,13 +127,38 @@ def analyze(source, generations, output):
         max_attempts=settings["attempts"],
         prices=settings["prices"],
     )
-    report = summarize(json.loads((source / "plan.json").read_text()), manifest["tasks"], output)
+    plan = json.loads((source / "plan.json").read_text())
+    report = summarize(plan, manifest["tasks"], output)
+    if plan.get("extension"):
+        parsed, pairs = defaultdict(Counter), defaultdict(dict)
+        for name in manifest["outputs_sha256"]:
+            row = json.loads((generations / name).read_text())["output"]
+            parsed[row["run_id"]][row["status"]] += 1
+            pairs[(row["scenario_id"], row["profile"], row["seed"])][row["arm"]] = row
+        complete = [
+            pair
+            for pair in pairs.values()
+            if set(pair) == {"conditional", "pooled"}
+            and all(row["status"] == "ok" for row in pair.values())
+        ]
+        report["generation_status"] = {run: dict(count) for run, count in sorted(parsed.items())}
+        report["clause_overlap"] = {
+            "expected_comparisons": len(pairs),
+            "both_parsed": len(complete),
+            "identical_after_outer_whitespace": sum(
+                pair["conditional"]["revision"]["replacement_clause"].strip()
+                == pair["pooled"]["revision"]["replacement_clause"].strip()
+                for pair in complete
+            ),
+        }
     report["budget"] = budget.summary()
     write_json(output / "report.json", report)
     return report
 
 
 def run(source, generations, output, execute):
+    """Prepare or execute bounded judging for the fixed external clause pairs."""
+
     root = Path.cwd()
     plan = json.loads((source / "plan.json").read_text())
     inventory = json.loads((source / "inventory.json").read_text())
@@ -111,11 +166,17 @@ def run(source, generations, output, execute):
     models = load_yaml(root / "configs/models.yaml")
     config = load_yaml(root / "configs/judging_execution.yaml")
     outputs, hashes = {}, {}
+    expected_counts = {run: len(inventory_rows(inventory, run)) for run in plan["runs"]}
     for row in inventory["outputs"]:
+        priorities = (
+            "\n\nClient priorities:\n" + study.profiles[row["profile"]].description + "\n\n"
+        )
+        if priorities not in row["messages"][0]["content"]:
+            raise ValueError("Judge priorities differ from the frozen generation prompts")
         folder = generations / row["run_id"]
         result = json.loads((folder / "result.json").read_text())
         path = folder / f"{row['id']}.json"
-        if result["status"] != "complete" or result["outputs"] != 6:
+        if result["status"] != "complete" or result["outputs"] != expected_counts[row["run_id"]]:
             raise ValueError("Complete every external generation run first")
         hashes[str(path.relative_to(generations))] = sha256(path)
         if sha256(path) != result["output_sha256"][row["id"]]:
@@ -146,6 +207,7 @@ def run(source, generations, output, execute):
         "outputs_sha256": hashes,
         "code_sha256": sha256(Path(__file__)),
         "provider_sha256": sha256(root / "src/redline_align/providers.py"),
+        "study_sha256": sha256(root / "configs/study.yaml"),
         "models": models,
         "parameters": config["parameters"],
         "tasks": tasks,
@@ -154,8 +216,12 @@ def run(source, generations, output, execute):
     if manifest.exists() and json.loads(manifest.read_text()) != snapshot:
         raise ValueError("External judging inputs changed on resume")
     write_json(manifest, snapshot)
+    stage = plan.get("budget", {"judging_usd": 3, "max_attempts_per_judgment": 3})
     budget = RequestBudget(
-        output / "budget.sqlite", limit_usd=3, max_attempts=72, prices=config["price_limits"]
+        output / "budget.sqlite",
+        limit_usd=stage["judging_usd"],
+        max_attempts=len(tasks) * stage["max_attempts_per_judgment"],
+        prices=config["price_limits"],
     )
     if not execute:
         return {"status": "prepared", "judgments": len(tasks), "budget": budget.summary()}
@@ -205,7 +271,7 @@ def run(source, generations, output, execute):
                     }
                 ]
                 identity = digest({"task": task, "messages": messages})
-                for attempt in range(1, 4):
+                for attempt in range(1, stage["max_attempts_per_judgment"] + 1):
                     path = folder / f"attempt-{attempt}.json"
                     if path.exists():
                         prior = json.loads(path.read_text())

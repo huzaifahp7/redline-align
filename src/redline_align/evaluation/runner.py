@@ -25,6 +25,8 @@ from redline_align.training.bundle import sha256
 
 
 class JudgeResponse(Record):
+    """Validate a blinded pairwise verdict and its constraint evidence."""
+
     a_valid: StrictBool
     b_valid: StrictBool
     winner: Literal["A", "B", "tie"]
@@ -32,12 +34,16 @@ class JudgeResponse(Record):
 
 
 def displayed(output: PolicyOutput) -> dict:
+    """Expose revision content or parsing status without policy provenance."""
+
     if output.status == "ok":
         return output.revision.model_dump()
     return {"parse_status": output.status, "raw_text": output.raw_text}
 
 
 def judge_messages(root, scenario, profile, left, right, *, swapped):
+    """Render a blinded comparison with its brief and target priorities."""
+
     a, b = (right, left) if swapped else (left, right)
     prompt = render_prompt(
         root / "prompts",
@@ -59,6 +65,8 @@ def judge_messages(root, scenario, profile, left, right, *, swapped):
 
 
 def metadata(row, model):
+    """Attach the fixed comparison identity to a stored judgment."""
+
     return {
         **{
             key: row[key]
@@ -78,6 +86,8 @@ def metadata(row, model):
 
 
 def canonicalize(row, model, response, left, right):
+    """Map displayed A/B verdicts back to the fixed policy ordering."""
+
     if "transport_failure" in {left.status, right.status}:
         raise ValueError("A missing policy response requires a missing judgment")
     a, b = (right, left) if row["swapped"] else (left, right)
@@ -93,6 +103,8 @@ def canonicalize(row, model, response, left, right):
 
 
 class JudgmentStore:
+    """Persist judgment attempts and their canonical outcomes."""
+
     def __init__(self, output, client, models, config):
         self.output, self.client, self.models, self.config = output, client, models, config
         self.halted = Event()
@@ -211,6 +223,8 @@ class JudgmentStore:
 
 
 def load_inputs(root, collection, design, generations):
+    """Verify the evaluation design, generated responses and their identities."""
+
     plan = json.loads(design.read_text())
     if plan.get("kind") != "pre_generation_evaluation_design" or plan["policy_outcomes_observed"]:
         raise ValueError("Use the prospective evaluation plan")
@@ -250,6 +264,8 @@ def load_inputs(root, collection, design, generations):
 
 
 def run_evaluation(root, collection, design, generations, output, *, execute=False):
+    """Execute the bounded judging schedule while preserving completed requests."""
+
     plan, outputs, scenarios, study, hashes = load_inputs(root, collection, design, generations)
     config = load_yaml(root / "configs/judging_execution.yaml")
     models = load_yaml(root / "configs/models.yaml")
@@ -350,6 +366,8 @@ def run_evaluation(root, collection, design, generations, output, *, execute=Fal
 
 
 def main():
+    """Parse command-line arguments and run this module's entry point."""
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
     for name in ("collection", "design", "generations", "output"):

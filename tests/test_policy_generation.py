@@ -42,3 +42,32 @@ def test_external_inventory_cannot_shrink_or_replace_the_main_grid():
     wrong = [{**row, "scenario_id": "RB01"} for row in rows]
     with pytest.raises(ValueError):
         inventory_rows({**external, "outputs": wrong}, runs[0])
+
+
+def test_expansion_preserves_the_frozen_case_grid_and_policy_identity():
+    cases = [f"RB{i:02d}" for i in range(4, 16)]
+    rows = [
+        {
+            "id": f"{case}-{profile}-{arm}-{seed}",
+            "scenario_id": case,
+            "profile": profile,
+            "run_id": f"{arm}-seed-{seed}",
+            "arm": arm,
+            "seed": seed,
+        }
+        for case, profile, arm, seed in product(
+            cases, ("protect", "close"), ("conditional", "pooled"), (17, 29)
+        )
+    ]
+    record = {"kind": "frozen_external_expansion_inventory", "case_ids": cases, "outputs": rows}
+    assert len(inventory_rows(record, "conditional-seed-17")) == 24
+    for broken in (
+        {**record, "case_ids": cases + [cases[0]]},
+        {**record, "case_ids": ["RB01", *cases[1:]]},
+        {**record, "outputs": rows[:-1]},
+        {**record, "outputs": [{**rows[0], "seed": 29}, *rows[1:]]},
+        {**record, "kind": "frozen_external_generation_inventory"},
+        {**record, "kind": "frozen_policy_generation_inventory"},
+    ):
+        with pytest.raises(ValueError):
+            inventory_rows(broken, "conditional-seed-17")

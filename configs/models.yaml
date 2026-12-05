@@ -1,5 +1,5 @@
 # Requested provider model IDs. Catalog checks record current availability;
-# serving versions and endpoint support must be frozen in a pilot manifest.
+# Serving versions and endpoint support are recorded in each run manifest.
 provider: openrouter
 roles:
   scenario_generator: qwen/qwen3.5-397b-a17b

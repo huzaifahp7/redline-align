@@ -11,6 +11,8 @@ from redline_align.training.bundle import sha256
 
 
 def parse_review(text):
+    """Parse the thirty original output labels and confidence values."""
+
     header, *blocks = re.split(r"(?=^H\d{2}:)", text, flags=re.MULTILINE)
     reviewer = re.search(r"^Reviewer: (.+)$", header, re.MULTILINE)
     date = re.search(r"^Review date: (.+)$", header, re.MULTILINE)
@@ -38,6 +40,8 @@ def parse_review(text):
 
 
 def summarize(reviews, mapping):
+    """Count original author labels and preserve unresolved disagreements."""
+
     expected = {row["display_id"] for row in mapping}
     if len(expected) != len(mapping) or not expected:
         raise ValueError("Expected a nonempty mapping with unique display IDs")
@@ -85,6 +89,8 @@ def summarize(reviews, mapping):
 
 
 def build_report(packet_dir):
+    """Recompute the report from preserved inputs and validate their provenance."""
+
     metadata_path = packet_dir / "reviews/metadata.json"
     metadata = json.loads(metadata_path.read_text())
     manifest = json.loads((packet_dir / "manifest.json").read_text())
@@ -110,6 +116,8 @@ def build_report(packet_dir):
 
 
 def main():
+    """Parse command-line arguments and run this module's entry point."""
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--packet", type=Path, required=True)
     parser.add_argument("--results", type=Path, required=True)

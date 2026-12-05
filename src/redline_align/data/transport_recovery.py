@@ -15,6 +15,8 @@ from redline_align.training.bundle import sha256
 
 
 def transport_only_caches(parent: Path) -> dict[str, dict]:
+    """Locate request caches containing only unresolved transport failures."""
+
     recoverable = {}
     for directory in sorted((parent / "api_cache").iterdir()):
         request = directory / "request.json"
@@ -162,6 +164,8 @@ def prepare_recovery(parent: Path, source: Path, output: Path, root: Path) -> di
 
 
 def main():
+    """Parse command-line arguments and run this module's entry point."""
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--parent", type=Path, required=True)

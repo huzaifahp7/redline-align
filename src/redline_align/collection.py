@@ -7,33 +7,27 @@ import random
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from threading import Event
 
 from dotenv import load_dotenv
 
 from redline_align.artifacts import (
-    atomic_write,
-    build_manifest,
-    canonical_json,
-    digest,
+    freeze_inputs,
     write_json,
     write_jsonl,
 )
-from redline_align.budget import BudgetExceeded, RequestBudget
+from redline_align.budget import RequestBudget
 from redline_align.config import load_study, load_yaml
 from redline_align.data.collection_handoff import load_precollected_scenarios
 from redline_align.data.preferences import build_pairs, calibrate_margin
 from redline_align.data.scenario_specs import ScenarioSpec
 from redline_align.data.splits import assign_splits, find_near_duplicates, scenario_fingerprint
-from redline_align.pilot import ScenarioAudit
 from redline_align.prompts import context_payload, render_prompt
 from redline_align.providers import (
     OpenRouterClient,
-    ProviderError,
-    ProviderHTTPError,
-    ProviderTransportError,
+    RequestStore,
+    check_model_support,
 )
-from redline_align.schemas import Assessment, Candidate, Revision
+from redline_align.schemas import Assessment, Candidate, Revision, ScenarioAudit
 
 TOPICS = {
     "liability": [
@@ -102,100 +96,6 @@ def coverage_slots() -> list[dict]:
     ]
 
 
-class RequestStore:
-    """One immutable task file per logical call; no retries based on its verdict."""
-
-    def __init__(self, output: Path, client, models: dict, config: dict):
-        self.output, self.client, self.models, self.config = output, client, models, config
-        self.halted = Event()
-
-    def request(
-        self, request_id: str, role: str, schema, prompt: str, local: dict, seed: int
-    ) -> dict:
-        if self.halted.is_set():
-            raise ProviderError("Collection halted after an infrastructure error")
-        wire = schema.model_json_schema()
-        supplied = {**local}
-        if "provenance" in schema.model_fields:
-            supplied["provenance"] = None
-        for name in supplied:
-            wire["properties"].pop(name, None)
-        wire["required"] = [key for key in wire.get("required", []) if key not in supplied]
-        messages = [
-            {
-                "role": "user",
-                "content": prompt
-                + "\n\nReturn exactly one JSON object matching this JSON schema:\n"
-                + canonical_json(wire),
-            }
-        ]
-        provenance = {
-            "model": self.models["roles"][role],
-            "request_id": request_id,
-            "prompt_hash": digest(messages),
-            "seed": seed,
-        }
-        identity = digest(
-            {
-                "messages": messages,
-                "local": local,
-                "provenance": provenance,
-                "parameters": self.config["parameters"][role],
-            }
-        )
-        path = self.output / "tasks" / f"{digest(request_id)}.json"
-        if path.exists():
-            saved = json.loads(path.read_text())
-            if saved["input_hash"] != identity:
-                raise ValueError("Logical task inputs changed on resume")
-            if saved.get("permanent_http_error"):
-                self.halted.set()
-                raise ProviderHTTPError(saved["permanent_http_error"])
-            if saved.get("transport_interruption"):
-                self.halted.set()
-                raise ProviderTransportError("Preserved transport interruption requires recovery")
-            return saved
-        item = {"request_id": request_id, "input_hash": identity, "provenance": provenance}
-        try:
-            response = self.client.complete_json(
-                model=provenance["model"],
-                messages=messages,
-                request_id=request_id,
-                parameters={**self.config["parameters"][role], "seed": seed},
-            )
-            content = response["content"]
-            if set(content) & set(supplied):
-                raise ValueError("Response supplied locally controlled metadata")
-            if "provenance" in supplied:
-                supplied["provenance"] = provenance
-            record = schema.model_validate({**content, **supplied})
-            item.update(
-                status="ok",
-                record=record.model_dump(mode="json"),
-                response={key: value for key, value in response.items() if key != "content"},
-            )
-        except BudgetExceeded:
-            # Stop dispatch when the request allowance is exhausted.
-            raise
-        except ProviderHTTPError as exc:
-            item.update(
-                status="failed", error_type=type(exc).__name__, permanent_http_error=exc.status_code
-            )
-            write_json(path, item)
-            self.halted.set()
-            raise
-        except ProviderTransportError as exc:
-            item.update(status="failed", error_type=type(exc).__name__, transport_interruption=True)
-            write_json(path, item)
-            self.halted.set()
-            raise
-        except (ValueError, ProviderError) as exc:
-            # Pydantic errors can echo model content; retain raw data in the cache only.
-            item.update(status="failed", error_type=type(exc).__name__)
-        write_json(path, item)
-        return item
-
-
 def collect_scenarios(
     root: Path,
     output: Path,
@@ -206,7 +106,10 @@ def collect_scenarios(
     limit: int | None = None,
     inherited_slots: dict | None = None,
 ) -> list:
+    """Fill construction slots within their attempt bounds and preserve accepted briefs."""
+
     slots = coverage_slots()[:limit]
+    slot_indices = {slot["id"]: index for index, slot in enumerate(slots)}
 
     def collect(slot):
         disposition = output / "scenario_slots" / f"{slot['id']}.json"
@@ -219,7 +122,7 @@ def collect_scenarios(
         attempts = []
         for attempt in range(1, config["max_scenario_attempts_per_slot"] + 1):
             sid = f"{config['collection_id']}-{slot['id']}-a{attempt}"
-            seed = config["seed"] + coverage_slots().index(slot) * 10 + attempt
+            seed = config["seed"] + slot_indices[slot["id"]] * 10 + attempt
             prompt = render_prompt(root / "prompts", "scenario_spec.jinja", slot=slot)
             generated = store.request(
                 sid + "/specification",
@@ -277,6 +180,8 @@ def collect_scenarios(
 
 
 def split_and_screen(output: Path, scenarios: list, study) -> dict | None:
+    """Assign transaction partitions and check duplicate leakage."""
+
     exact = Counter(scenario_fingerprint(s) for s in scenarios)
     flags = find_near_duplicates(scenarios)
     complete = len(scenarios) == sum(study.split_counts.values())
@@ -300,6 +205,8 @@ def split_and_screen(output: Path, scenarios: list, study) -> dict | None:
 
 
 def calibration_ids(scenarios: list, assignments: dict, study) -> list[str]:
+    """Select validation contexts with the declared stratified seed."""
+
     count = study.preferences.calibration_contexts // len(study.issue_families)
     if count * len(study.issue_families) != study.preferences.calibration_contexts:
         raise ValueError("Calibration contexts must be balanced across issue families")
@@ -315,6 +222,8 @@ def calibration_ids(scenarios: list, assignments: dict, study) -> list[str]:
 
 
 def collect_labels(root, output, store, config, study, scenarios, assignments, *, workers):
+    """Generate candidates, assess them and construct calibrated preference pairs."""
+
     selected = calibration_ids(scenarios, assignments, study)
     write_json(output / "calibration_ids.json", selected)
     contexts = {s.id: s for s in scenarios}
@@ -460,6 +369,8 @@ def run_collection(
     client_factory=OpenRouterClient,
     initialize_only=False,
 ):
+    """Resume the frozen collection stages with durable request accounting."""
+
     if stage not in {"scenarios", "labels"} or not 1 <= workers <= 4:
         raise ValueError("Unknown collection stage or worker count")
     if limit is not None and (stage != "scenarios" or not 1 <= limit <= 200):
@@ -506,24 +417,18 @@ def run_collection(
             *sorted((root / "prompts").glob("*.jinja")),
             *import_inputs,
         ]
-        hashes = {str(p.relative_to(root)): digest(p.read_text()) for p in inputs}
-        manifest_path = output / "manifest.json"
-        if manifest_path.exists():
-            if json.loads(manifest_path.read_text())["input_fingerprint"] != digest(hashes):
-                raise ValueError("Collection inputs changed; resume the saved snapshot")
-        else:
-            if any(p.name != lock.name for p in output.iterdir()):
-                raise ValueError("New collection directory must be empty")
-            manifest = build_manifest(root, inputs, kind="study_collection")
-            manifest.update(
-                input_fingerprint=digest(hashes),
-                configuration=config,
-                config_path=str(config_path.relative_to(root)),
-                study=study.model_dump(),
-            )
-            write_json(manifest_path, manifest)
-            for path in inputs:
-                atomic_write(output / "snapshot" / path.relative_to(root), path.read_text())
+        freeze_inputs(
+            root,
+            output,
+            inputs,
+            kind="study_collection",
+            metadata={
+                "configuration": config,
+                "config_path": str(config_path.relative_to(root)),
+                "study": study.model_dump(),
+            },
+            lock=lock,
+        )
         budget = RequestBudget(
             output / "budget.sqlite3",
             limit_usd=config["budget_usd"],
@@ -547,19 +452,7 @@ def run_collection(
             halt_on_transport_error=True,
             timeout_seconds=models["transport"]["timeout_seconds"],
         ) as client:
-            if not (output / "catalog.json").exists():
-                catalog = {m["id"]: m for m in client.catalog()}
-                selected = {}
-                for role, parameters in config["parameters"].items():
-                    model = catalog[models["roles"][role]]
-                    if (set(parameters) | {"seed", "response_format"}) - set(
-                        model["supported_parameters"]
-                    ):
-                        raise ValueError(f"Unsupported request parameters: {role}")
-                    selected[role] = model
-                if not client.check_key():
-                    raise ProviderError("Authentication failed")
-                write_json(output / "catalog.json", selected)
+            check_model_support(client, output / "catalog.json", models, config["parameters"])
             store = RequestStore(output, client, models, config)
             try:
                 if imported is None:
@@ -591,6 +484,8 @@ def run_collection(
 
 
 def main():
+    """Parse command-line arguments and run this module's entry point."""
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--output", type=Path, default=Path("runs/study-v4"))

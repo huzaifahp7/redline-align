@@ -1,0 +1,915 @@
+{
+  "analysis_code_sha256": "f2a2f90dc2f0872b5f448e76cd8c21e8aa7dd97724b71eb28ba6c454e1bae212",
+  "budget": {
+    "accounted_cost_usd": 2.3772936,
+    "http_attempts": 97,
+    "limit_usd": 6,
+    "max_http_attempts": 288,
+    "reported_cost_usd": 2.3772936,
+    "unsettled_attempts": 0,
+    "unsettled_reservations_usd": 0
+  },
+  "by_profile": [
+    {
+      "counts": {
+        "conditional": 7,
+        "pooled": 7,
+        "tie": 10
+      },
+      "judge_role": "audit_judge",
+      "profile": "close"
+    },
+    {
+      "counts": {
+        "conditional": 14,
+        "pooled": 5,
+        "tie": 5
+      },
+      "judge_role": "audit_judge",
+      "profile": "protect"
+    },
+    {
+      "counts": {
+        "conditional": 8,
+        "pooled": 7,
+        "tie": 9
+      },
+      "judge_role": "evaluation_judge",
+      "profile": "close"
+    },
+    {
+      "counts": {
+        "conditional": 10,
+        "pooled": 10,
+        "tie": 4
+      },
+      "judge_role": "evaluation_judge",
+      "profile": "protect"
+    }
+  ],
+  "by_scenario": [
+    {
+      "counts": {
+        "conditional": 8,
+        "pooled": 3,
+        "tie": 5
+      },
+      "judge_role": "audit_judge",
+      "scenario": 1
+    },
+    {
+      "counts": {
+        "conditional": 8,
+        "pooled": 5,
+        "tie": 3
+      },
+      "judge_role": "audit_judge",
+      "scenario": 2
+    },
+    {
+      "counts": {
+        "conditional": 5,
+        "pooled": 4,
+        "tie": 7
+      },
+      "judge_role": "audit_judge",
+      "scenario": 3
+    },
+    {
+      "counts": {
+        "conditional": 7,
+        "pooled": 6,
+        "tie": 3
+      },
+      "judge_role": "evaluation_judge",
+      "scenario": 1
+    },
+    {
+      "counts": {
+        "conditional": 6,
+        "pooled": 7,
+        "tie": 3
+      },
+      "judge_role": "evaluation_judge",
+      "scenario": 2
+    },
+    {
+      "counts": {
+        "conditional": 5,
+        "pooled": 4,
+        "tie": 7
+      },
+      "judge_role": "evaluation_judge",
+      "scenario": 3
+    }
+  ],
+  "clause_cases": 12,
+  "clause_overlap": {
+    "both_parsed": 48,
+    "expected_comparisons": 48,
+    "identical_after_outer_whitespace": 10
+  },
+  "criterion_counts": [
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778112740104_1107r",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778112740104_1107r",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778157763181_51gp1",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778157763181_51gp1",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778198691619_m8xr6",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778198691619_m8xr6",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778198692482_cwr7z",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778198692482_cwr7z",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778198693075_ww4r7",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778198693075_ww4r7",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778491607701_xpnot",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778491607701_xpnot",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778771353009_a69bz",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778771353009_a69bz",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 1,
+        "pass": 3
+      },
+      "criterion_id": "rubric_1778773369168_wkg38",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 1,
+        "pass": 3
+      },
+      "criterion_id": "rubric_1778773369168_wkg38",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779750083573_9wekw",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779750083573_9wekw",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "pass": 4
+      },
+      "criterion_id": "rubric_1779824208084_y6umh",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "pass": 4
+      },
+      "criterion_id": "rubric_1779824208084_y6umh",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 1,
+        "pass": 3
+      },
+      "criterion_id": "rubric_1779824208752_teo13",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 2,
+        "pass": 2
+      },
+      "criterion_id": "rubric_1779824208752_teo13",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779824210101_pte4y",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779824210101_pte4y",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779838738125_91fyt",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779838738125_91fyt",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779838803669_eh2mh",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779838803669_eh2mh",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779898664754_0ere7",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779898664754_0ere7",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779901254759_6kloy",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779901254759_6kloy",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779901254921_yj392",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779901254921_yj392",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1780007724634_dhvzx",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1780007724634_dhvzx",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1780025282597_l8e2a",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1780025282597_l8e2a",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "pass": 4
+      },
+      "criterion_id": "rubric_1780025876298_l92w7",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "pass": 4
+      },
+      "criterion_id": "rubric_1780025876298_l92w7",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "pass": 4
+      },
+      "criterion_id": "rubric_1780425825597_vmb70",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "pass": 4
+      },
+      "criterion_id": "rubric_1780425825597_vmb70",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 1,
+        "pass": 3
+      },
+      "criterion_id": "rubric_1780425826260_f83sc",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 2,
+        "pass": 2
+      },
+      "criterion_id": "rubric_1780425826260_f83sc",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 1,
+        "pass": 2,
+        "uncertain": 1
+      },
+      "criterion_id": "rubric_1780427575266_e4onm",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 1,
+        "pass": 2,
+        "uncertain": 1
+      },
+      "criterion_id": "rubric_1780427575266_e4onm",
+      "judge_role": "audit_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778112740104_1107r",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778112740104_1107r",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778157763181_51gp1",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778157763181_51gp1",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778198691619_m8xr6",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778198691619_m8xr6",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778198692482_cwr7z",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778198692482_cwr7z",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778198693075_ww4r7",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778198693075_ww4r7",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778491607701_xpnot",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778491607701_xpnot",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778771353009_a69bz",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1778771353009_a69bz",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "pass": 3,
+        "uncertain": 1
+      },
+      "criterion_id": "rubric_1778773369168_wkg38",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "pass": 3,
+        "uncertain": 1
+      },
+      "criterion_id": "rubric_1778773369168_wkg38",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 3,
+        "uncertain": 1
+      },
+      "criterion_id": "rubric_1779750083573_9wekw",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779750083573_9wekw",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "pass": 4
+      },
+      "criterion_id": "rubric_1779824208084_y6umh",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "pass": 4
+      },
+      "criterion_id": "rubric_1779824208084_y6umh",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 1,
+        "pass": 2,
+        "uncertain": 1
+      },
+      "criterion_id": "rubric_1779824208752_teo13",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 2,
+        "pass": 1,
+        "uncertain": 1
+      },
+      "criterion_id": "rubric_1779824208752_teo13",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779824210101_pte4y",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779824210101_pte4y",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779838738125_91fyt",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779838738125_91fyt",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779838803669_eh2mh",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779838803669_eh2mh",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779898664754_0ere7",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779898664754_0ere7",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779901254759_6kloy",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779901254759_6kloy",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779901254921_yj392",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1779901254921_yj392",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1780007724634_dhvzx",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1780007724634_dhvzx",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1780025282597_l8e2a",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 4
+      },
+      "criterion_id": "rubric_1780025282597_l8e2a",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "pass": 4
+      },
+      "criterion_id": "rubric_1780025876298_l92w7",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "pass": 4
+      },
+      "criterion_id": "rubric_1780025876298_l92w7",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "pass": 4
+      },
+      "criterion_id": "rubric_1780425825597_vmb70",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "pass": 4
+      },
+      "criterion_id": "rubric_1780425825597_vmb70",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "fail": 1,
+        "pass": 2,
+        "uncertain": 1
+      },
+      "criterion_id": "rubric_1780425826260_f83sc",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "fail": 2,
+        "pass": 1,
+        "uncertain": 1
+      },
+      "criterion_id": "rubric_1780425826260_f83sc",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "conditional",
+      "counts": {
+        "pass": 3,
+        "uncertain": 1
+      },
+      "criterion_id": "rubric_1780427575266_e4onm",
+      "judge_role": "evaluation_judge"
+    },
+    {
+      "arm": "pooled",
+      "counts": {
+        "pass": 3,
+        "uncertain": 1
+      },
+      "criterion_id": "rubric_1780427575266_e4onm",
+      "judge_role": "evaluation_judge"
+    }
+  ],
+  "cross_judge_agreement": {
+    "complete_pairs": 48,
+    "expected_pairs": 48,
+    "opposite_strict_winners": 8,
+    "same_winner_including_ties": 38,
+    "tie_vs_strict": 2
+  },
+  "expected_judgments": 96,
+  "extension": true,
+  "full_benchmark_score": false,
+  "generation_status": {
+    "conditional-seed-17": {
+      "ok": 24
+    },
+    "conditional-seed-29": {
+      "ok": 24
+    },
+    "pooled-seed-17": {
+      "ok": 24
+    },
+    "pooled-seed-29": {
+      "ok": 24
+    }
+  },
+  "human_validation_complete": false,
+  "input_manifest_sha256": "3b62c98410604f10a564215a05dd0c7d5465637164a3876b42be5ce9c9f3d16c",
+  "judge_outcomes": {
+    "audit_judge": {
+      "conditional": 21,
+      "pooled": 12,
+      "tie": 15
+    },
+    "evaluation_judge": {
+      "conditional": 18,
+      "pooled": 17,
+      "tie": 13
+    }
+  },
+  "kind": "adapted_external_clause_report",
+  "recorded_judgments": 96,
+  "scope": "Clause-level adaptation with the short commercial context. Full playbooks, other provisions, tracked-change mechanics and attorney reference redlines are omitted. Score each applicable attorney criterion separately. Preserve conflicts between variants. This check produces no full benchmark score and cannot establish professional validity.",
+  "underlying_scenarios": 3
+}

@@ -16,17 +16,23 @@ from redline_align.schemas import Constraint, IssueFamily, Record, Scenario, Tex
 
 
 class Party(Record):
+    """Name one fictional participant and its role in the transaction."""
+
     id: str = Field(pattern=r"^[a-z][a-z0-9_]*$")
     name: Text
     role: Literal["supplier", "customer"]
 
 
 class Event(Record):
+    """Define an event that can trigger a contractual duty or clock."""
+
     id: str = Field(pattern=r"^[a-z][a-z0-9_]*$")
     description: Text
 
 
 class Clock(Record):
+    """Define a duration, time unit and triggering event."""
+
     id: str = Field(pattern=r"^[a-z][a-z0-9_]*$")
     amount: int = Field(gt=0, strict=True)
     unit: Literal["calendar days", "business days", "hours", "business hours"]
@@ -35,6 +41,8 @@ class Clock(Record):
 
 
 class Bound(Record):
+    """Specify an allowed quantitative limit for a contractual term."""
+
     id: str = Field(pattern=r"^[a-z][a-z0-9_]*$")
     unit: Text
     minimum: Decimal | None = Field(default=None, ge=0, allow_inf_nan=False)
@@ -57,6 +65,8 @@ class Bound(Record):
 
 
 class NegotiableChoice(Record):
+    """List permissible alternatives for the open commercial decision."""
+
     id: str = Field(pattern=r"^[a-z][a-z0-9_]*$")
     description: Text
     options: list[Text] = Field(min_length=2, max_length=8)
@@ -70,6 +80,8 @@ class NegotiableChoice(Record):
 
 
 class Rule(Record):
+    """Bind a mandatory duty to the declared parties, events and limits."""
+
     id: Text
     obligors: list[Text] = Field(min_length=1)
     beneficiaries: list[Text] = Field(min_length=1)
@@ -78,6 +90,8 @@ class Rule(Record):
 
 
 class ScenarioSpec(Record):
+    """Validate a canonical scenario specification before rendering its brief."""
+
     id: str = Field(pattern=r"^[a-z0-9-]+$")
     issue_family: IssueFamily
     parties: list[Party] = Field(min_length=2, max_length=2)

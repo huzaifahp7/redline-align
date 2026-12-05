@@ -105,6 +105,8 @@ def measure_candidates(source: Path, tokenizer, maximum: int) -> dict:
 
 
 def main():
+    """Parse command-line arguments and run this module's entry point."""
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--collection", type=Path, required=True)

@@ -5,7 +5,6 @@ from collections import Counter
 import pytest
 
 from redline_align.collection import (
-    RequestStore,
     calibration_ids,
     collect_labels,
     coverage_slots,
@@ -14,7 +13,12 @@ from redline_align.collection import (
 from redline_align.config import load_yaml
 from redline_align.data.scenario_specs import load_specifications
 from redline_align.data.splits import assign_splits
-from redline_align.providers import ProviderError, ProviderHTTPError, ProviderTransportError
+from redline_align.providers import (
+    ProviderError,
+    ProviderHTTPError,
+    ProviderTransportError,
+    RequestStore,
+)
 from redline_align.schemas import Provenance, Revision
 
 
@@ -81,7 +85,7 @@ def test_initial_batch_is_resumable_and_does_not_label(root, tmp_path):
         shutil.copytree(root / directory, repo / directory)
     for name in ("pyproject.toml", "uv.lock"):
         shutil.copyfile(root / name, repo / name)
-    specs = load_specifications(root / "data/specs/pilot_v4.json")
+    specs = load_specifications(root / "data/fixtures/scenario_specs.json")
     models = load_yaml(root / "configs/models.yaml")
     calls = []
 
@@ -148,7 +152,10 @@ def test_initial_batch_is_resumable_and_does_not_label(root, tmp_path):
         run_collection(repo, output, repo / "configs/collection.yaml", limit=4, client_factory=Fake)
 
 
-def test_labels_never_generate_or_score_test_candidates(root, tmp_path, study, corpus):
+@pytest.mark.parametrize("missing_constraints", [False, True])
+def test_labels_never_generate_or_score_test_candidates(
+    root, tmp_path, study, corpus, missing_constraints
+):
     scenarios, assignments = [], {}
     for family in study.issue_families:
         for index in range(5):
@@ -184,6 +191,12 @@ def test_labels_never_generate_or_score_test_candidates(root, tmp_path, study, c
                     "provenance": provenance,
                 }
             row = corpus[2][0].model_copy(update={**local, "provenance": Provenance(**provenance)})
+            if missing_constraints:
+                checks = [
+                    *row.constraint_checks[:-1],
+                    row.constraint_checks[-1].model_copy(update={"constraint_id": "unrelated"}),
+                ]
+                row = row.model_copy(update={"constraint_checks": checks})
             return {"status": "ok", "record": row.model_dump()}
 
     collect_labels(root, tmp_path, FakeStore(), config, study, scenarios, assignments, workers=2)
@@ -191,6 +204,10 @@ def test_labels_never_generate_or_score_test_candidates(root, tmp_path, study, c
     calibration = json.loads((tmp_path / "calibration.json").read_text())
     assert calibration["reliability_met"] is False
     assert calibration["selected_margin"] == 0.2
+    if missing_constraints:
+        assert (tmp_path / "assessments.jsonl").read_text() == ""
+        assert (tmp_path / "pairs.jsonl").read_text() == ""
+        assert len(list((tmp_path / "invalid_assessments").glob("*.json"))) == 112
 
 
 def test_permanent_request_error_stops_new_scenario_attempts(tmp_path):

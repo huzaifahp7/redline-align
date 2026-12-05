@@ -4,13 +4,14 @@ import json
 import os
 import time
 from pathlib import Path
+from threading import Event
 from typing import Any
 
 import httpx
 from dotenv import load_dotenv
 
-from redline_align.artifacts import digest, write_json
-from redline_align.budget import RequestBudget
+from redline_align.artifacts import canonical_json, digest, write_json
+from redline_align.budget import BudgetExceeded, RequestBudget
 
 API_BASE = "https://openrouter.ai/api/v1"
 
@@ -35,6 +36,22 @@ def api_key_available(env_file: Path) -> bool:
     """Load only the requested dotenv file and report presence, never its value."""
     load_dotenv(env_file, override=False)
     return bool(os.getenv("OPENROUTER_API_KEY", "").strip())
+
+
+def check_model_support(client, path: Path, models: dict, parameters: dict) -> None:
+    """Check request parameters and authentication once per run."""
+    if path.exists():
+        return
+    catalog = {model["id"]: model for model in client.catalog()}
+    selected = {}
+    for role, settings in parameters.items():
+        model = catalog[models["roles"][role]]
+        if (set(settings) | {"seed", "response_format"}) - set(model["supported_parameters"]):
+            raise ValueError(f"Unsupported request parameters: {role}")
+        selected[role] = model
+    if not client.check_key():
+        raise ProviderError("Authentication failed")
+    write_json(path, selected)
 
 
 class OpenRouterClient:
@@ -223,3 +240,97 @@ class OpenRouterClient:
             "request_hash": request_hash,
             "cached": cached,
         }
+
+
+class RequestStore:
+    """One immutable task file per logical call; no retries based on its verdict."""
+
+    def __init__(self, output: Path, client, models: dict, config: dict):
+        self.output, self.client, self.models, self.config = output, client, models, config
+        self.halted = Event()
+
+    def request(
+        self, request_id: str, role: str, schema, prompt: str, local: dict, seed: int
+    ) -> dict:
+        if self.halted.is_set():
+            raise ProviderError("Collection halted after an infrastructure error")
+        wire = schema.model_json_schema()
+        supplied = {**local}
+        if "provenance" in schema.model_fields:
+            supplied["provenance"] = None
+        for name in supplied:
+            wire["properties"].pop(name, None)
+        wire["required"] = [key for key in wire.get("required", []) if key not in supplied]
+        messages = [
+            {
+                "role": "user",
+                "content": prompt
+                + "\n\nReturn exactly one JSON object matching this JSON schema:\n"
+                + canonical_json(wire),
+            }
+        ]
+        provenance = {
+            "model": self.models["roles"][role],
+            "request_id": request_id,
+            "prompt_hash": digest(messages),
+            "seed": seed,
+        }
+        identity = digest(
+            {
+                "messages": messages,
+                "local": local,
+                "provenance": provenance,
+                "parameters": self.config["parameters"][role],
+            }
+        )
+        path = self.output / "tasks" / f"{digest(request_id)}.json"
+        if path.exists():
+            saved = json.loads(path.read_text())
+            if saved["input_hash"] != identity:
+                raise ValueError("Logical task inputs changed on resume")
+            if saved.get("permanent_http_error"):
+                self.halted.set()
+                raise ProviderHTTPError(saved["permanent_http_error"])
+            if saved.get("transport_interruption"):
+                self.halted.set()
+                raise ProviderTransportError("Preserved transport interruption requires recovery")
+            return saved
+        item = {"request_id": request_id, "input_hash": identity, "provenance": provenance}
+        try:
+            response = self.client.complete_json(
+                model=provenance["model"],
+                messages=messages,
+                request_id=request_id,
+                parameters={**self.config["parameters"][role], "seed": seed},
+            )
+            content = response["content"]
+            if set(content) & set(supplied):
+                raise ValueError("Response supplied locally controlled metadata")
+            if "provenance" in supplied:
+                supplied["provenance"] = provenance
+            record = schema.model_validate({**content, **supplied})
+            item.update(
+                status="ok",
+                record=record.model_dump(mode="json"),
+                response={key: value for key, value in response.items() if key != "content"},
+            )
+        except BudgetExceeded:
+            # Stop dispatch when the request allowance is exhausted.
+            raise
+        except ProviderHTTPError as exc:
+            item.update(
+                status="failed", error_type=type(exc).__name__, permanent_http_error=exc.status_code
+            )
+            write_json(path, item)
+            self.halted.set()
+            raise
+        except ProviderTransportError as exc:
+            item.update(status="failed", error_type=type(exc).__name__, transport_interruption=True)
+            write_json(path, item)
+            self.halted.set()
+            raise
+        except (ValueError, ProviderError) as exc:
+            # Pydantic errors can echo model content; retain raw data in the cache only.
+            item.update(status="failed", error_type=type(exc).__name__)
+        write_json(path, item)
+        return item

@@ -9,6 +9,8 @@ from redline_align.training.runtime import file_hashes
 
 
 def verify(bundle_path: Path, artifacts: Path, receipt_path: Path) -> dict:
+    """Verify matched pair identities and every saved adapter file."""
+
     bundle = load_bundle(bundle_path)
     receipt = json.loads(receipt_path.read_text())
     recorded = {row["run_id"]: row for row in receipt["jobs"]}
@@ -45,6 +47,8 @@ def verify(bundle_path: Path, artifacts: Path, receipt_path: Path) -> dict:
 
 
 def main():
+    """Parse command-line arguments and run the selected task."""
+
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("bundle", "artifacts", "receipt"):
         parser.add_argument(f"--{name}", type=Path, required=True)

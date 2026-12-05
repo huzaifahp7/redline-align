@@ -30,6 +30,8 @@ def train_job(
     *,
     resume: Path | None = None,
 ) -> dict:
+    """Run one frozen training job and save its adapter and execution receipt."""
+
     import torch
     from transformers import set_seed
 
@@ -134,6 +136,8 @@ def train_job(
 
 
 def main():
+    """Parse command-line arguments and run this module's entry point."""
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--bundle", type=Path, required=True)

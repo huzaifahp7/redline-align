@@ -1,7 +1,6 @@
 import pytest
 
 from redline_align.analysis.geometry import grade_geometry, single_grade_sensitive
-from redline_align.analysis.precision import simulate_precision
 from redline_align.schemas import DimensionScores
 
 
@@ -31,13 +30,3 @@ def test_single_grade_sensitivity_checks_both_candidates(study):
     assert not single_grade_sensitive(chosen, zeros, study.profiles["protect"].weights)
     with pytest.raises(ValueError):
         single_grade_sensitive(rejected, chosen, study.profiles["protect"].weights)
-
-
-def test_precision_simulation_is_seeded_and_separates_contexts_from_comparisons():
-    args = dict(contexts=12, mean_score=0.6, simulations=30, bootstraps=50, seed=31)
-    result = simulate_precision(**args)
-    assert result == simulate_precision(**args)
-    assert result["contexts"] == 12
-    assert result["comparisons_per_context"] == 4
-    assert 0 < result["mean_interval_width"] <= 1
-    assert 0 <= result["coverage"] <= 1

@@ -9,9 +9,9 @@ from pathlib import Path
 from redline_align.artifacts import read_jsonl, write_json
 from redline_align.collection import calibration_ids
 from redline_align.config import load_study
+from redline_align.data.calibration_report import calibration_report
 from redline_align.data.preferences import build_pairs, calibrate_margin, weighted_score
 from redline_align.data.splits import normalize_text, validate_partitions
-from redline_align.pilot_report import pilot_report
 from redline_align.schemas import Assessment, Candidate, PreferencePair, Scenario
 from redline_align.training.bundle import sha256
 
@@ -167,8 +167,7 @@ def collection_report(source: Path) -> dict:
             raise ValueError("Saved margin decision does not reproduce from the original labels")
     elif saved.get("reliability_met") or saved.get("interpretation") != "exploratory_only":
         raise ValueError("Incomplete calibration must retain exploratory status")
-    # The shared diagnostic is a pure function; its original caller is the pilot runner.
-    diagnostics = pilot_report(contexts, chosen, first, repeat, study)
+    diagnostics = calibration_report(contexts, chosen, first, repeat, study)
     if not complete:
         # Do not present partial-grid repeatability as the declared calibration result.
         diagnostics["margin_diagnostics"] = []
@@ -220,6 +219,8 @@ def collection_report(source: Path) -> dict:
 
 
 def main():
+    """Parse command-line arguments and run this module's entry point."""
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--collection", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)

@@ -1,7 +1,8 @@
 # Study results
 
 All comparisons are exploratory because calibration coverage failed.
-The automated experiment is complete and paid work has stopped.
+The main automated experiment and separately frozen RedlineBench clause extension
+are complete. All paid work has stopped.
 
 | Comparison | Wins / ties / losses | Missing | Score or missing-outcome bounds |
 | --- | ---: | ---: | --- |
@@ -47,6 +48,35 @@ The three-scenario external check gives primary-judge outcomes of 6 conditional
 wins, 4 pooled wins and 2 ties; the second judge gives 5, 5 and 2. It supplies mixed
 descriptive evidence, with no full benchmark score.
 
+## Expanded external clause check
+
+The extension adds 12 clauses, four from each of the same three underlying
+negotiations. Together with the original check, coverage is 15 clauses across
+three negotiations. Selection followed the original check's results but preceded
+the extension's generations. It remains a purposive exploratory sample.
+
+All 96 additional outputs parsed successfully. Both judges completed all 48
+matched comparisons, with the following outcomes reported separately from the
+original check:
+
+| Judge | Conditional wins | Ties | Pooled wins | Tie-half win score |
+| --- | ---: | ---: | ---: | ---: |
+| Primary | 18 | 13 | 17 | 51.04% |
+| Audit | 21 | 15 | 12 | 59.38% |
+
+Judges agree on 38/48 comparisons. Eight have opposite strict winners and two
+have a tie versus a strict preference. The primary result is nearly even; the
+audit favors conditioning more, especially under Protect (14 wins, five ties,
+five losses). Exact clause text matches after outer whitespace removal in 10/48
+comparisons. Different inputs and reduced context prevent attributing the lower
+overlap to a particular mechanism. These dependent observations provide mixed,
+judge-sensitive evidence with no full-document benchmark score.
+
+The [extension report](../data/study/external_expansion.json) includes counts by
+negotiation and profile and the separate applicable attorney-criterion outcomes.
+Reported judging cost is USD 2.3772936; all verdicts are usable and no requests
+remain pending. Actual GPU billing remains unreconciled.
+
 ## Grading versus direct ranking
 
 A separate development diagnostic completed 11 of 12 planned fresh pairs, with
@@ -62,17 +92,15 @@ Method differences can reflect lost score resolution or changed interpretation
 of the dimensions. Direct rankings have no established accuracy advantage.
 These model-assessed development cases are excluded from the main study.
 
-The [processed report](../data/release/measurement-v1/report.json) reproduces
-from its saved observations using the frozen source snapshot. The
-[prospective plan](measurement_v1_plan.md) preserves the original counting rules.
+The diagnostic is included in [results.json](../data/study/results.json) and
+reproduces from its saved observations using the frozen source snapshot.
 
 ## Generated-output author audit
 
 Both authors returned H01-H30. Alex labels 20 valid, seven invalid and three
 uncertain; Huzaifa labels 19 valid, ten invalid and one uncertain. Exact agreement
 is 26/30, comprising 19 jointly valid and seven jointly invalid. H06, H08, H19 and
-H24 remain unresolved disagreements. The comments identify omitted safeguards,
-poor priority fit in some valid clauses, and inaccurate rationale claims.
+H24 are genuine disagreements.
 
 This coverage sample spans 19 transactions with repeated clauses. Profile-fit
 comments remain qualitative; no arm-level estimate or population validity rate
@@ -83,8 +111,8 @@ These annotations change no frozen test output or automated judgment.
 ## Sources and code review
 
 [results.json](../data/study/results.json) consolidates the numerical reports and
-source hashes. `make paper` regenerates the manuscript assets offline.
-The [development archive](../archive/README.md) preserves the original individual
+source hashes.
+The [evidence archive](../data/study/artifacts.zip) preserves the original individual
 receipts and code-review record. The review verified all six adapters, all 847
 usable original judgment mappings and an independent primary bootstrap calculation.
 Both training-specific CPU checks passed in their pinned environment. No

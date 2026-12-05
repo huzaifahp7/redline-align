@@ -13,6 +13,8 @@ from redline_align.training.bundle import load_bundle, sha256
 
 
 def training_signal(bundle):
+    """Count retained profile labels and opposing winners in each frozen training view."""
+
     manifest = load_bundle(bundle)
     summaries = {}
     for job in manifest["jobs"]:
@@ -48,6 +50,8 @@ def training_signal(bundle):
 
 
 def audit(root, bundle, collection, design, generations, destination):
+    """Verify generated responses and write clause-level overlap diagnostics."""
+
     training = training_signal(bundle)
     plan, outputs, _, _, hashes = load_inputs(root, collection, design, generations)
     if any(output.status != "ok" for output in outputs.values()):

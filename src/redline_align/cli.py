@@ -24,18 +24,6 @@ def main(argv: list[str] | None = None) -> int:
     quickstart = commands.add_parser("quickstart", help="Run the offline fixture pipeline")
     quickstart.add_argument("--output", type=Path, default=Path("runs/quickstart"))
     commands.add_parser("plan", help="Validate study settings and derive run/call counts")
-    pilot = commands.add_parser("pilot", help="Run the isolated live pilot with a bounded budget")
-    pilot.add_argument("--config", type=Path, default=Path("configs/pilot_v3.yaml"))
-    pilot.add_argument("--output", type=Path, help="Defaults to runs/<pilot_id> from configuration")
-    pilot.add_argument(
-        "--dry-run", action="store_true", help="Print planned counts without API calls"
-    )
-    pilot.add_argument(
-        "--stop-after",
-        choices=["scenarios", "scenario_audits", "candidates", "assessments"],
-        default="assessments",
-    )
-    pilot.add_argument("--workers", type=int, choices=range(1, 5), default=3)
     doctor = commands.add_parser("doctor", help="Inspect environment without revealing secrets")
     doctor.add_argument(
         "--online", action="store_true", help="Read-only model catalog and key check"
@@ -61,30 +49,6 @@ def main(argv: list[str] | None = None) -> int:
 
             output = args.output if args.output.is_absolute() else root / args.output
             result = run_quickstart(root, output)
-        elif args.command == "pilot":
-            from redline_align.pilot import PilotConfig, pilot_plan, run_pilot
-
-            config = args.config if args.config.is_absolute() else root / args.config
-            pilot_config = PilotConfig.model_validate(load_yaml(config))
-            destination = args.output or Path("runs") / pilot_config.pilot_id
-            output = destination if destination.is_absolute() else root / destination
-            if args.dry_run:
-                result = pilot_plan(pilot_config)
-            else:
-
-                def progress(item):
-                    print(json.dumps(item), flush=True)
-
-                result = run_pilot(
-                    root,
-                    output,
-                    config,
-                    stop_after=args.stop_after,
-                    workers=args.workers,
-                    progress=progress,
-                )
-                print(json.dumps(result, indent=2))
-                return 0 if result["execution_status"] == "complete" else 1
         elif args.command == "plan":
             study = load_study(root / "configs/study.yaml")
             result = experiment_plan(

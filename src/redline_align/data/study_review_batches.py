@@ -14,6 +14,8 @@ from redline_align.training.bundle import sha256
 
 
 def import_batch(audit: Path, submission: Path, original: Path) -> Path:
+    """Merge an identified annotation batch without replacing earlier submissions."""
+
     packet = json.loads((audit / "packet.json").read_text())
     review = json.loads(submission.read_text())
     batch = review.get("batch")
@@ -132,6 +134,8 @@ def assemble_batches(
 
 
 def main():
+    """Parse command-line arguments and run this module's entry point."""
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audit", type=Path, required=True)
     parser.add_argument("--submission", type=Path, required=True)

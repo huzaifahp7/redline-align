@@ -13,6 +13,8 @@ from redline_align.training.bundle import sha256
 def apply_disposition(
     source: Path, packet_path: Path, review_paths: list[Path], decision_path: Path
 ) -> tuple[list[PreferencePair], list[dict]]:
+    """Apply recorded objective exclusions while preserving original labels."""
+
     decision = json.loads(decision_path.read_text())
     if (
         decision.get("kind") != "author_objective_disposition"

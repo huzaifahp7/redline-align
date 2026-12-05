@@ -1,4 +1,4 @@
-"""Run the fixed 24-output external clause check with the saved final adapters."""
+"""Run a frozen external clause check with the saved final adapters."""
 
 import hashlib
 import json
@@ -14,19 +14,26 @@ PROJECT = Path("/opt/redline-align")
 app = modal.App("redline-align-external-20261203")
 volume = modal.Volume.from_name("redline-align-study-20261203")
 image = None
+gpu_timeout = int(os.environ.get("REDLINE_EXTERNAL_TIMEOUT", "900"))
 
 
 def sha(path):
+    """Return a staged file's SHA-256 digest."""
+
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 if modal.is_local():
     ROOT = Path(__file__).resolve().parents[1]
     STAGING = ROOT / "dist/modal-input-20261203"
-    EXTERNAL = ROOT / "runs/external-check-20261203"
-    SOURCE = ROOT / "src/redline_align/evaluation/generation.py"
+    EXTERNAL = ROOT / os.environ.get("REDLINE_EXTERNAL_DIR", "runs/external-check-20261203")
+    SOURCE_NAME = "src/redline_align/evaluation/generation.py"
+    SOURCE = EXTERNAL / "generation.py"
+    if not SOURCE.exists():
+        SOURCE = ROOT / SOURCE_NAME
     plan = json.loads((EXTERNAL / "plan.json").read_text())
-    if sha(SOURCE) != plan["source_override_sha256"][str(SOURCE.relative_to(ROOT))]:
+    gpu_timeout = plan.get("budget", {}).get("gpu_timeout_seconds", 900)
+    if sha(SOURCE) != plan["source_override_sha256"][SOURCE_NAME]:
         raise ValueError("External generation code changed after its freeze")
     image = (
         modal.Image.from_registry(
@@ -46,16 +53,19 @@ if modal.is_local():
                 "REDLINE_EXTERNAL_ID": sha(EXTERNAL / "inventory.json"),
                 "REDLINE_EXTERNAL_SOURCE": sha(SOURCE),
                 "REDLINE_EXTERNAL_LAUNCHER": sha(Path(__file__)),
+                "REDLINE_EXTERNAL_TIMEOUT": str(gpu_timeout),
             }
         )
         .add_local_dir(STAGING, str(PROJECT), copy=True)
-        .add_local_file(SOURCE, str(PROJECT / SOURCE.relative_to(ROOT)), copy=True)
+        .add_local_file(SOURCE, str(PROJECT / SOURCE_NAME), copy=True)
         .add_local_file(EXTERNAL / "inventory.json", str(PROJECT / "external.json"), copy=True)
         .add_local_file(Path(__file__), "/root/modal_external.py", copy=True)
     )
 
 
 def verify():
+    """Validate the frozen external generation payload."""
+
     if sha(PROJECT / "input_manifest.json") != os.environ["REDLINE_TRAINING_ID"]:
         raise ValueError("Training snapshot changed")
     record = json.loads((PROJECT / "input_manifest.json").read_text())
@@ -79,7 +89,7 @@ def verify():
     cpu=(2, 4),
     memory=(16384, 32768),
     volumes={"/results": volume},
-    timeout=900,
+    timeout=gpu_timeout,
     startup_timeout=600,
     max_containers=4,
     scaledown_window=2,
@@ -88,12 +98,16 @@ def verify():
     include_source=False,
 )
 def generate(run_id):
+    """Generate the external clauses with one declared adapter."""
+
     source, output = verify()
     folder = output / run_id
     folder.mkdir(parents=True, exist_ok=True)
     attempt = folder / "attempt.json"
     with attempt.open("x") as handle:
-        json.dump({"run_id": run_id, "started_unix": time.time(), "reservation_usd": 1}, handle)
+        json.dump(
+            {"run_id": run_id, "started_unix": time.time(), "timeout_seconds": gpu_timeout}, handle
+        )
     volume.commit()
     started = time.monotonic()
     command = [
@@ -136,7 +150,7 @@ def generate(run_id):
     cpu=(0.125, 0.25),
     memory=(256, 512),
     volumes={"/results": volume},
-    timeout=2400,
+    timeout=3600,
     startup_timeout=600,
     max_containers=1,
     scaledown_window=2,
@@ -145,6 +159,8 @@ def generate(run_id):
     include_source=False,
 )
 def orchestrate():
+    """Dispatch the four fixed external generation jobs with bounded retries."""
+
     _, output = verify()
     output.mkdir(parents=True, exist_ok=True)
     marker = output / "dispatch.json"
@@ -173,15 +189,22 @@ def orchestrate():
 
 @app.local_entrypoint()
 def main():
+    """Parse command-line arguments and run the selected task."""
+
     import yaml
 
     budget = yaml.safe_load((ROOT / "configs/execution_budget.yaml").read_text())
-    if budget["allocations_usd"].get("external_check", 0) < 8:
-        raise ValueError("Allocate USD 8 for external generation and judging before dispatch")
+    stage = plan.get("budget", {"allocation": "external_check", "gpu_usd": 5, "judging_usd": 3})
+    needed = stage["gpu_usd"] + stage["judging_usd"]
+    if (
+        budget["allocations_usd"].get(stage["allocation"], 0) < needed
+        or sum(budget["allocations_usd"].values()) > budget["total_limit_usd"]
+    ):
+        raise ValueError("The external stage must fit its allocation and the project ceiling")
     ledger = EXTERNAL / "reservation.json"
     reservation = {
-        "gpu_reserved_usd": 5,
-        "judge_allowance_usd": 3,
+        "gpu_reserved_usd": stage["gpu_usd"],
+        "judge_allowance_usd": stage["judging_usd"],
         "actual_billed_usd": None,
         "inventory_sha256": sha(EXTERNAL / "inventory.json"),
         "launcher_sha256": sha(Path(__file__)),

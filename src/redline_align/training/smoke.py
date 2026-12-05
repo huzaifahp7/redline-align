@@ -22,6 +22,8 @@ from redline_align.training.runtime import (
 
 
 def fixture_rows(n: int = 20) -> list[dict]:
+    """Create synthetic preference fixtures for the engineering smoke test."""
+
     return [
         {
             "pair_id": f"engineering-fixture-{i:02d}",
@@ -82,6 +84,8 @@ def memory_fixture_rows(tokenizer, maximum: int, *, prompt_tokens=None, completi
 
 
 def tiny_model():
+    """Construct a small random model for CPU training checks."""
+
     from tokenizers import Tokenizer
     from tokenizers.models import WordLevel
     from tokenizers.pre_tokenizers import Whitespace
@@ -146,6 +150,8 @@ def run_smoke(
     prompt_tokens: int | None = None,
     completion_tokens: int | None = None,
 ) -> dict:
+    """Check updates, reference isolation, memory and adapter save/reload agreement."""
+
     import torch
     from peft import PeftModel
     from transformers import TrainerCallback, set_seed
@@ -305,6 +311,8 @@ def run_smoke(
 
 
 def main():
+    """Parse command-line arguments and run this module's entry point."""
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--output", type=Path, required=True)

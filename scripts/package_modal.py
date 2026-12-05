@@ -9,6 +9,8 @@ from redline_align.training.bundle import load_bundle, sha256
 
 
 def main():
+    """Parse command-line arguments and run the selected task."""
+
     root = Path(__file__).resolve().parents[1]
     bundle = root / "runs/frozen-training-20261203"
     manifest = load_bundle(bundle)

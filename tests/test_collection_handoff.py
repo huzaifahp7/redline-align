@@ -218,7 +218,7 @@ def test_refill_retains_accepted_cases_and_requests_only_exhausted_slots(handoff
     assert len(inherited) == 196
     assert study.split_counts == {"train": 140, "validation": 30, "test": 30}
     assert amendment["additional_attempts_per_exhausted_slot"] == 3
-    specs = load_specifications(root / "data/specs/pilot_v4.json")
+    specs = load_specifications(root / "data/fixtures/scenario_specs.json")
     calls = []
 
     class Store:

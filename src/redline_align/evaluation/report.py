@@ -13,6 +13,8 @@ from redline_align.training.bundle import load_bundle, sha256
 
 
 def agreement(rows, judgments, first, second):
+    """Compare paired judge outcomes, separating reversals from tie disagreements."""
+
     cases = defaultdict(dict)
     for row in rows:
         cases[row["case_id"]][(row["judge_role"], row["order"])] = judgments.get(row["id"])
@@ -40,6 +42,8 @@ def agreement(rows, judgments, first, second):
 
 
 def apply_supplement(judgments, execution, supplement):
+    """Add verified recovered judgments while preserving the strict originals."""
+
     selection = json.loads((supplement / "selection.json").read_text())
     if selection["primary_input_manifest_sha256"] != sha256(execution / "input_manifest.json"):
         raise ValueError("Supplement refers to a different primary execution")
@@ -73,6 +77,8 @@ def apply_supplement(judgments, execution, supplement):
 
 
 def build_report(root, collection, design, bundle, execution, supplement=None):
+    """Recompute the report from preserved inputs and validate their provenance."""
+
     plan = json.loads(design.read_text())
     for name, expected in plan["protocol_sha256"].items():
         if sha256(root / name) != expected:
@@ -191,6 +197,8 @@ def build_report(root, collection, design, bundle, execution, supplement=None):
 
 
 def human_packet(root, collection, design, generations, destination):
+    """Create the preselected blinded output-review packet and separate mapping."""
+
     from redline_align.evaluation.runner import load_inputs
 
     plan, outputs, scenarios, study, hashes = load_inputs(root, collection, design, generations)
@@ -275,6 +283,8 @@ def human_packet(root, collection, design, generations, destination):
 
 
 def main():
+    """Parse command-line arguments and run this module's entry point."""
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--mode", choices=["report", "human-packet"], default="report")

@@ -18,8 +18,7 @@ labels: 19 jointly valid, seven jointly invalid and four unresolved disagreement
 Both rounds have a corrected author-reported review date of November 30, 2026;
 the [review record](docs/human_review.md) preserves the conflicting chronology.
 
-Read the [results](docs/results.md), [data description](docs/data.md),
-[pre-analysis plan](docs/pre_analysis_plan.md) and [manuscript](paper/main.tex).
+Read the [results](docs/results.md) and [data description](docs/data.md).
 
 ## Run locally
 
@@ -29,14 +28,12 @@ Use Python 3.12 and uv:
 uv sync --locked
 make check
 make quickstart
-make plan
-make paper
+make reproduce
 ```
 
-The quickstart and manuscript build use committed inputs and make no model calls.
-The PDF build requires LaTeX with `latexmk`. For actual model runs, follow the
-[reproduction guide](docs/reproduction.md). Store `OPENROUTER_API_KEY` in `.env`;
-credentials and generated experiment folders are ignored by Git.
+The quickstart and analysis replay use included inputs and make no model calls.
+For actual model runs, follow the [reproduction guide](docs/reproduction.md). Store `OPENROUTER_API_KEY` in `.env`.
+Credentials and generated experiment folders are ignored by Git.
 
 ## Layout
 
@@ -46,15 +43,13 @@ credentials and generated experiment folders are ignored by Git.
 | `configs/`, `prompts/` | Experiment definitions and templates |
 | `scripts/` | Packaging, execution and offline analysis entry points |
 | `tests/`, `data/fixtures/` | Tests and offline demonstration inputs |
-| `data/study/` | Current results and training artifact hashes |
-| `paper/` | Manuscript, bibliography and generated tables/figure |
+| `data/study/` | Results, training hashes and compressed study evidence |
 | `docs/` | Methods, results and reproduction guides |
-| `archive/` | Dated development records and retired tools |
-| `runs/`, `dist/` | Ignored raw experiment records, weights and local packages |
+| `runs/` | Ignored experiment records and outputs |
 
-Six QLoRA jobs used Qwen3-4B-Instruct-2507 on L4, with seeds 17 and 29.
+We ran six QLoRA jobs using Qwen3-4B-Instruct-2507 on an NVIDIA L4 GPU, with seeds 17 and 29.
 The dataset contains 200 synthetic SaaS briefs split 140/30/30. Public RedlineBench
 inputs appear only in a separate three-scenario external check. See the
 [human-review record](docs/human_review.md) for assistance disclosures and exclusions.
-Public packaging and artifact licensing remain pending. The [checklist](docs/tasks.md)
-tracks the remaining submission work.
+Original code is MIT-licensed. Synthetic data and annotations are CC BY 4.0.
+The compact evidence archive supports offline result replay. See the [license notice](licenses/NOTICE.md).

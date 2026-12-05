@@ -1,4 +1,6 @@
-.PHONY: setup check test quickstart plan requirements verify-training paper
+.PHONY: setup check test quickstart plan requirements verify-training reproduce analyze
+
+export MPLCONFIGDIR := $(CURDIR)/.cache/matplotlib
 
 setup:
 	uv sync --locked
@@ -26,6 +28,8 @@ verify-training:
 	  --artifacts runs/modal-training-20261203 \
 	  --receipt data/study/training.json
 
-paper:
-	uv run --locked python scripts/build_paper_assets.py
-	cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+reproduce:
+	uv run --locked python scripts/reproduce.py
+
+analyze:
+	uv run --locked python -m redline_align.analysis.export

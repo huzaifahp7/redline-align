@@ -16,6 +16,8 @@ from redline_align.schemas import Scenario
 
 
 def sha256(path: Path) -> str:
+    """Return the SHA-256 digest of a file."""
+
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
@@ -220,6 +222,8 @@ def prepare_handoff(
 
 
 def main():
+    """Parse command-line arguments and run this module's entry point."""
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--origin", type=Path, required=True)
     parser.add_argument("--destination", type=Path, required=True)

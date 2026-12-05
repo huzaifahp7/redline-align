@@ -30,7 +30,7 @@ The strict three-attempt records, nine-item extra-attempt selection and determin
 format recovery remain in the original execution folder. Recovery accepts exactly
 one schema-valid terminal object from a stopped response and changes no verdict
 field. The historical utilities and individual receipts are preserved in the
-[archive](../archive/README.md).
+[evidence archive](../data/study/artifacts.zip).
 
 ## Human packet
 

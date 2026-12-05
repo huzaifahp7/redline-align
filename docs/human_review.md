@@ -1,92 +1,61 @@
 # Human review
 
-## Completed training-pair audit
+## Training-pair review
 
-Huzaifa and Alex submitted separate reviews of T01-T50. The packet
-covers 32 contexts and 49 distinct unordered pairs. Each author reported seeing
-neither the other author's current labels nor individual AI verdicts. Candidate
-rationales were available.
-
-Huzaifa disclosed prior AI help interpreting wording in T19, T27, T41 and T50,
-without validity or preference judgments. Exact text also links T50 to T01/T09
-and T41 to T20. These three additional items are conservatively flagged as possible
-overlaps. The review is partly assisted and does not provide a professional gold
-standard. Original submissions and subsequent clarifications are preserved.
+Huzaifa and Alex reviewed T01-T50 separately, covering 32 contexts and 49 distinct
+clause pairs. Both reported reviewing without seeing the other author's current
+labels or individual AI verdicts. Candidate rationales were available. Huzaifa and Alex both used AI assistance interpreting four items. They both used Claude Opus 5.5 High to review ambiguous labels.
 
 | Field | Agreement |
 | --- | ---: |
 | Scenario coherence | 50/50 |
 | Candidate validity | 99/100 |
-| Preference, jointly rankable | 41/44 |
-| Preference, both strict | 36/37 |
+| Preference, both able to rank | 41/44 |
+| Preference, both choosing a strict winner | 36/37 |
 
-The three objective concerns are uncertain permitted-use wording, an unselected
-aggregate cap, and disputed lawsuit scope. The approved conservative exclusion
-removes all nine training pairs containing those three source candidates.
-T41's validity disagreement remains unresolved. T18, T34 and T48 retain subjective
-disagreements. No synthetic label was changed to match an author.
+The review identified three candidate issues: ambiguous permitted-use wording,
+an unselected aggregate cap, and disputed lawsuit scope. Excluding the nine
+training pairs containing these candidates left 67 pairs for training.
 
-## Completed generated-output annotations
+## Generated-output review
 
-The fixed H01-H30 packet covers 19 test transactions and was selected before
-output generation. It is a coverage sample, rather than a uniform random sample.
-Both authors supplied V/I/U validity, confidence, constraint evidence and qualitative
-profile-fit comments. Alex reported separate review without Huzaifa's current labels
-or individual AI verdicts. Huzaifa confirmed the same in a follow-up. Both disclosed
-earlier pilot exposure and reported using the chat rendering. Additional assistance
-on this batch was not separately specified in the rendering follow-up.
+The H01-H30 sample covers 19 test transactions and was selected before generation
+for coverage of the evaluation set. Both authors recorded validity, confidence,
+constraint evidence and comments on how each clause fit the stated priorities.
+They reported separate review without seeing current labels or individual AI
+verdicts, and disclosed earlier pilot exposure.
 
 | Reviewer | Valid | Invalid | Uncertain |
 | --- | ---: | ---: | ---: |
 | Alex | 20 | 7 | 3 |
 | Huzaifa | 19 | 10 | 1 |
 
-Exact validity agreement is **26/30 (86.7%)**: 19 jointly valid and seven jointly
-invalid. The four disagreements remain unresolved:
+Validity agreement was **26/30 (86.7%)**, comprising 19 jointly valid and seven
+jointly invalid outputs. Four disagreements remain unresolved.
+V, I and U denote valid, invalid and uncertain:
 
-| Item | Alex | Huzaifa | Issue described by reviewers |
+| Item | Alex | Huzaifa | Issue |
 | --- | --- | --- | --- |
-| H06 | U | I | Omitted restriction on personnel accessing backups |
+| H06 | U | I | Missing restriction on backup-access personnel |
 | H08 | V | U | Withholding protection starts at notice date versus receipt |
-| H19 | U | I | Partial replacement may omit other required safeguards |
-| H24 | U | I | Omitted restriction on personnel accessing backups |
+| H19 | U | I | Partial replacement may omit required safeguards |
+| H24 | U | I | Missing restriction on backup-access personnel |
 
-Jointly invalid cases are H03, H05, H14, H15, H21, H27 and H30. They include
-missing independent invoice-payment duties, omitted consent/settlement safeguards,
-and whole-invoice withholding contrary to the stated requirement. No test output
-is removed, and no automated judgment is replaced.
+Jointly invalid clauses omitted payment or settlement safeguards, or permitted
+withholding beyond the stated constraints. Reviewers also identified valid clauses
+that poorly matched client priorities, including the restoration deadlines in
+H16/H20 and payment terms in H23. Comments on H23 and H25 identified inaccurate
+rationale claims. These observations remain qualitative; test outputs and automated
+judgments were unchanged.
 
-The comments also distinguish validity from priority fit. Both reviewers describe
-H16/H20's short restoration deadline as poor protection for the represented supplier,
-and prefer another permitted payment deadline for the supplier in H23. They identify
-rationale errors in H23's claim that only one deadline is compliant and H25's claim
-that shorter notice protects supplier revenue. These are qualitative observations.
-The packet did not request a numerical profile-fit score, so none is inferred.
+## Scope and records
 
-The sample includes repeated clauses and 19 transactions. These descriptive
-author judgments do not estimate independent-output accuracy or an arm-level
-policy advantage, and do not establish professional legal validity.
+These author reviews include repeated clauses, coverage-based sampling and prior
+AI assistance. They support descriptive findings, without establishing professional
+legal validity or population-level accuracy. No numerical profile-fit or per-policy
+performance estimate is derived from the comments.
 
-The full packet is `runs/policy-human-review-20261203/packet.md`; its sharing ZIP is
-`dist/redline-align-policy-human-review.zip`. All 30 items were also delivered in
-chat on December 3, 2026, with shortened background, unchanged constraints and
-generated text, and cross-references for repeated briefs. Reviewers should disclose
-which rendering they used and any assistance or exposure. The original submissions
-are in the packet folder's reviews directory; labels and confidence are also
-included in the consolidated results. Private arm mappings remain separate.
-
-## Review dates
-
-Huzaifa subsequently reported **November 30, 2026 for both rounds**. The original
-T01-T50 date confirmation states December 2, and both original H01-H30 submissions
-state December 3. The saved evaluation design was created December 2 and the
-completed generation receipt is dated December 3. The corrected author-reported
-date therefore conflicts with the saved chronology and is unverified.
-
-The corrected report, original declarations and execution timestamps are retained
-separately. This preserves the submitted annotations without asserting a verified
-review chronology or silently altering the research record.
-
-Original dated review notes and receipts are retained in the
-[development archive](../archive/README.md). Aggregate training agreement and the
-completed output-review summary are in [results.json](../data/study/results.json).
+[results.json](../data/study/results.json) contains the agreement summaries.
+Original annotations, exposure details and date declarations are retained in the
+[evidence archive](../data/study/artifacts.zip). The output-review packet is
+`runs/policy-human-review-20261203/packet.md` after extraction.

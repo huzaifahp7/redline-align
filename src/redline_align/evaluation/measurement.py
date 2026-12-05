@@ -11,6 +11,8 @@ from redline_align.schemas import ConstraintCheck, ProfileId, Provenance, Record
 
 
 class CandidateValidity(Record):
+    """Represent the direct-ranking judge's validity assessment of a candidate."""
+
     constraint_checks: list[ConstraintCheck] = Field(min_length=2)
     factual_support: bool
     well_formed: bool
@@ -32,6 +34,8 @@ class CandidateValidity(Record):
 
 
 class DirectRanking(Record):
+    """Store a direct profile preference with order and repeat identity."""
+
     id: Text
     scenario_id: Text
     profile: ProfileId
@@ -64,6 +68,8 @@ class DirectRanking(Record):
 
 
 def stable_direction(values):
+    """Return a direction only when the repeated observations agree."""
+
     if len(values) != 4 or "MISSING" in values:
         return "MISSING"
     return values[0] if len(set(values)) == 1 else "MIXED"

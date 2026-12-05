@@ -20,6 +20,8 @@ launcher_sha = os.environ.get("REDLINE_GENERATION_LAUNCHER_SHA", "")
 
 
 def sha(path):
+    """Return a staged file's SHA-256 digest."""
+
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
@@ -58,6 +60,8 @@ if modal.is_local():
 
 
 def verify_snapshot():
+    """Verify the staged generation snapshot before starting a cloud task."""
+
     if sha(PROJECT / "input_manifest.json") != training_id:
         raise ValueError("Training snapshot changed")
     record = json.loads((PROJECT / "input_manifest.json").read_text())
@@ -88,6 +92,8 @@ def verify_snapshot():
     include_source=False,
 )
 def generate(run_id: str):
+    """Run one declared policy generation job on the allocated GPU."""
+
     verify_snapshot()
     volume.reload()
     source = Path("/results") / training_id
@@ -170,6 +176,8 @@ def generate(run_id: str):
     include_source=False,
 )
 def orchestrate():
+    """Dispatch the fixed generation jobs and persist their call identities."""
+
     record = verify_snapshot()
     volume.reload()
     source = Path("/results") / training_id
@@ -204,6 +212,8 @@ def orchestrate():
 
 @app.local_entrypoint()
 def main():
+    """Parse command-line arguments and run the selected task."""
+
     import yaml
 
     budget = yaml.safe_load((ROOT / "configs/execution_budget.yaml").read_text())

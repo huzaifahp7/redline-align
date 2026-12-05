@@ -10,6 +10,8 @@ from redline_align.schemas import Scenario, Split
 
 
 def normalize_text(text: str) -> str:
+    """Normalize clause text for deterministic duplicate screening."""
+
     return re.sub(r"\s+", " ", text.casefold()).strip()
 
 

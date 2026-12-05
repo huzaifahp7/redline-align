@@ -6,10 +6,10 @@ max_http_attempts: 240
 models_config: configs/collection_models.yaml
 request_config: configs/collection.yaml
 comparison_corpora:
-  - data/release/pilot-v2/scenarios.jsonl
-  - data/release/pilot-v3/scenarios.jsonl
-  - data/release/pilot-v4/scenarios.jsonl
-  - runs/study-v4/scenarios.jsonl
+  - runs/measurement-v1/snapshot/data/release/pilot-v2/scenarios.jsonl
+  - runs/measurement-v1/snapshot/data/release/pilot-v3/scenarios.jsonl
+  - runs/measurement-v1/snapshot/data/release/pilot-v4/scenarios.jsonl
+  - runs/measurement-v1/snapshot/runs/study-v4/scenarios.jsonl
 coverage:
   - {id: confidentiality-01, issue_family: confidentiality, topic: mutual protection duration, represented_role: supplier, variant: 11}
   - {id: confidentiality-02, issue_family: confidentiality, topic: permitted adviser disclosure and reciprocal duties, represented_role: customer, variant: 12}

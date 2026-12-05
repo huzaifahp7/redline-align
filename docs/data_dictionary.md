@@ -27,9 +27,9 @@ training exporter requires train or validation membership and rejects test rows.
 Provenance names model, request ID, prompt hash, and seed when supported. Model
 and generator identities never enter blinded judge-facing content.
 
-Training exports retain metadata columns for traceability. A future TRL adapter
-must explicitly select `prompt`, `chosen`, and `rejected`, preserve the recorded
-chat template, and run actual tokenizer length validation before training.
+Training exports retain metadata columns for traceability. The training loader
+selects `prompt`, `chosen`, and `rejected`, applies the recorded chat template,
+and validates token lengths before training.
 
 `Judgment.order` identifies original or reversed presentation passes; the actual
 A/B swap mapping is stored separately. Analyze each comparison/judge/pass separately

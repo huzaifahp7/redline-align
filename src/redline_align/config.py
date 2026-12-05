@@ -10,6 +10,8 @@ from redline_align.schemas import DimensionScores, IssueFamily, ProfileId, Recor
 
 
 class Profile(Record):
+    """Define a priority description and its five utility weights."""
+
     description: str = Field(min_length=1)
     weights: dict[str, float]
 
@@ -25,6 +27,8 @@ class Profile(Record):
 
 
 class Preferences(Record):
+    """Validate margin selection, repeat agreement and pair limits."""
+
     margin_options: list[float]
     selected_margin: float | None
     fallback_margin: float
@@ -53,6 +57,8 @@ class Preferences(Record):
 
 
 class Analysis(Record):
+    """Specify transaction bootstrap and minimum reporting coverage."""
+
     confidence_level: float = Field(gt=0, lt=1)
     bootstrap_replicates: int = Field(ge=100)
     bootstrap_seed: int
@@ -71,6 +77,8 @@ class Analysis(Record):
 
 
 class Study(Record):
+    """Validate the shared study design and priority profiles."""
+
     schema_version: int
     study_id: str
     status: str
@@ -105,4 +113,6 @@ def load_yaml(path: Path) -> dict:
 
 
 def load_study(path: Path) -> Study:
+    """Load and validate the study configuration from YAML."""
+
     return Study.model_validate(load_yaml(path))

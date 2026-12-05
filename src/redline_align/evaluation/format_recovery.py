@@ -10,6 +10,8 @@ from redline_align.training.bundle import sha256
 
 
 def terminal_verdict(raw):
+    """Extract one unambiguous schema-valid terminal verdict from stopped text."""
+
     choices = raw.get("choices", [])
     if len(choices) != 1 or choices[0].get("finish_reason") != "stop":
         raise ValueError("Require one complete response")
@@ -35,6 +37,8 @@ def terminal_verdict(raw):
 
 
 def recover(root, collection, design, generations, execution, destination):
+    """Recover selected format failures without changing their verdict fields."""
+
     selection = json.loads((destination / "selection.json").read_text())
     manifest = json.loads((execution / "input_manifest.json").read_text())
     if selection["primary_input_manifest_sha256"] != sha256(execution / "input_manifest.json"):

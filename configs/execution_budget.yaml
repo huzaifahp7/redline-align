@@ -11,7 +11,8 @@ allocations_usd:
   gpu_inference: 15
   measurement_diagnostic: 5
   external_check: 8
-  reserve: 82
+  external_expansion: 14
+  reserve: 68
 notes:
   - On 2026-12-03, the user authorized up to USD 200 total while requesting rented GPU execution. The extra USD 100 remains contingency reserve; the initial metered Modal L4 launch stays within the existing USD 22 GPU allocation.
   - On 2026-12-02, USD 8 of the unused GPU allowance was reassigned to bounded infrastructure recovery; all original unknown-charge reservations remain accounted and the total stays USD 100.
@@ -22,3 +23,4 @@ notes:
   - Reported cost and conservative unknown-cost reservations remain separate.
   - The adapted external clause check allocates USD 5 for four bounded L4 calls and setup, plus USD 3 for judging. It uses contingency and keeps the overall ceiling at USD 200.
   - Measurement v1 uses USD 5 from the original reserve; the total allowance is unchanged.
+  - The requested RedlineBench expansion reserves USD 8 for four bounded L4 calls and setup, plus USD 6 for judging. The total ceiling remains USD 200 and all earlier reservations remain intact.

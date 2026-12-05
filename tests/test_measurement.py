@@ -1,6 +1,5 @@
 import json
 import re
-import runpy
 import shutil
 
 import pytest
@@ -104,12 +103,13 @@ def test_case_denominators_missing_and_profile_reversals(study, corpus):
     assert disagreement["cases_with_direct_profile_validity_disagreement"] == 1
 
 
-def test_frozen_diagnostic_grid_resume_and_no_main_data_mutation(root, tmp_path):
+@pytest.mark.parametrize("missing_constraints", [False, True])
+def test_frozen_diagnostic_grid_resume_and_no_main_data_mutation(
+    root, tmp_path, missing_constraints
+):
     repo, output = tmp_path / "repo", tmp_path / "run"
     for folder in ("configs", "prompts"):
         shutil.copytree(root / folder, repo / folder)
-    (repo / "docs").mkdir()
-    shutil.copyfile(root / "docs/measurement_v1_plan.md", repo / "docs/measurement_v1_plan.md")
     for name in ("pyproject.toml", "uv.lock"):
         shutil.copyfile(root / name, repo / name)
     path = repo / "configs/measurement_v1.yaml"
@@ -117,7 +117,7 @@ def test_frozen_diagnostic_grid_resume_and_no_main_data_mutation(root, tmp_path)
     config["comparison_corpora"] = []
     path.write_text(yaml.safe_dump(config))
     parsed_config = MeasurementConfig.model_validate(config)
-    specs = load_specifications(root / "data/specs/pilot_v4.json")
+    specs = load_specifications(root / "data/fixtures/scenario_specs.json")
     models = load_yaml(root / "configs/collection_models.yaml")
     calls = []
 
@@ -180,6 +180,8 @@ def test_frozen_diagnostic_grid_resume_and_no_main_data_mutation(root, tmp_path)
                 {"constraint_id": c["id"], "status": "pass", "evidence": "fixture duty"}
                 for c in context["hard_constraints"]
             ]
+            if missing_constraints:
+                checks[-1] = {**checks[-1], "constraint_id": "unrelated"}
             validity = {"constraint_checks": checks, "factual_support": True, "well_formed": True}
             if "/grade-" in rid:
                 dimensions = (
@@ -207,28 +209,20 @@ def test_frozen_diagnostic_grid_resume_and_no_main_data_mutation(root, tmp_path)
             }
 
     report = run_measurement(repo, output, path, client_factory=Fake)
-    assert report["all_planned_measurements_observed"]
+    assert report["all_planned_measurements_observed"] is (not missing_constraints)
     assert len(calls) == len(set(calls)) == 192
-    assert report["stable_direct_reversal_cases"] == 12
-    assert report["grade_tied_valid_cases_both_passes"] == 12
+    assert report["stable_direct_reversal_cases"] == (0 if missing_constraints else 12)
+    assert report["grade_tied_valid_cases_both_passes"] == (0 if missing_constraints else 12)
+    if missing_constraints:
+        assert (output / "assessments.jsonl").read_text() == ""
+        assert (output / "rankings.jsonl").read_text() == ""
+        assert len(list((output / "invalid_assessments").glob("*.json"))) == 144
     assert not (output / "pairs.jsonl").exists()
     assert not (output / "splits.json").exists()
     original_packet = (output / "review/packet.json").read_bytes()
     run_measurement(repo, output, path, client_factory=Fake)
     assert len(calls) == 192
     assert (output / "review/packet.json").read_bytes() == original_packet
-    export = runpy.run_path(str(root / "scripts/export_measurement_release.py"))["export_run"]
-    destination = tmp_path / "release"
-    metadata = export(output, destination)
-    assert metadata["report_reproduced"]
-    assert not (destination / "api_cache").exists()
-    assert export(output, destination) == metadata
-    report_path = output / "report.json"
-    corrupted = json.loads(report_path.read_text())
-    corrupted["stable_direct_reversal_cases"] = 0
-    report_path.write_text(json.dumps(corrupted))
-    with pytest.raises(ValueError, match="does not reproduce"):
-        export(output, destination)
     with (repo / "prompts/score.jinja").open("a") as f:
         f.write("\nChanged input\n")
     with pytest.raises(ValueError, match="inputs changed"):

@@ -15,6 +15,8 @@ from redline_align.training.bundle import sha256
 
 
 def evaluation_design(test: list[Scenario], study, registry: dict, evaluation: dict) -> dict:
+    """Fix outputs, paired comparisons and audit samples before generation."""
+
     expected = experiment_plan(study, registry, evaluation)
     if len(test) != expected["test_transactions"] or len({s.transaction_id for s in test}) != len(
         test
@@ -143,6 +145,8 @@ def evaluation_design(test: list[Scenario], study, registry: dict, evaluation: d
 
 
 def save_design(root: Path, collection: Path, output: Path) -> dict:
+    """Preserve the prospective evaluation design and its source digests."""
+
     scenarios = read_jsonl(collection / "scenarios.jsonl", Scenario)
     assignments = json.loads((collection / "splits.json").read_text())
     validate_partitions(scenarios, assignments)
@@ -198,6 +202,8 @@ def save_design(root: Path, collection: Path, output: Path) -> dict:
 
 
 def main():
+    """Parse command-line arguments and run this module's entry point."""
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--collection", type=Path, required=True)

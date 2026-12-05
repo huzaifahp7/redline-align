@@ -13,25 +13,33 @@ from pydantic import Field, model_validator
 
 from redline_align.artifacts import (
     atomic_write,
-    build_manifest,
     digest,
+    freeze_inputs,
     read_jsonl,
     write_json,
     write_jsonl,
 )
 from redline_align.budget import RequestBudget
-from redline_align.collection import RequestStore
 from redline_align.config import load_study, load_yaml
 from redline_align.data.scenario_specs import ScenarioSpec
 from redline_align.data.splits import find_near_duplicates, scenario_fingerprint
 from redline_align.evaluation.measurement import DirectRanking, measurement_report
-from redline_align.pilot import ScenarioAudit
 from redline_align.prompts import context_payload, render_prompt
-from redline_align.providers import OpenRouterClient, ProviderError
-from redline_align.schemas import Assessment, Candidate, IssueFamily, Record, Revision, Scenario
+from redline_align.providers import OpenRouterClient, RequestStore, check_model_support
+from redline_align.schemas import (
+    Assessment,
+    Candidate,
+    IssueFamily,
+    Record,
+    Revision,
+    Scenario,
+    ScenarioAudit,
+)
 
 
 class Slot(Record):
+    """Specify a development case before its measurement outcomes are observed."""
+
     id: str = Field(pattern=r"^[a-z0-9-]+$")
     issue_family: IssueFamily
     topic: str = Field(min_length=1)
@@ -40,6 +48,8 @@ class Slot(Record):
 
 
 class MeasurementConfig(Record):
+    """Validate the fixed development diagnostic schedule."""
+
     schema_version: Literal[1]
     run_id: str = Field(pattern=r"^measurement-[a-z0-9-]+$")
     seed: int
@@ -361,6 +371,8 @@ def _measure(root, output, store, config, study, scenarios, candidates, pairs, w
 
 
 def run_measurement(root, output, config_path, *, workers=3, client_factory=OpenRouterClient):
+    """Resume the bounded diagnostic using its frozen inputs and cached requests."""
+
     if not 1 <= workers <= 4:
         raise ValueError("Choose one to four workers")
     config = MeasurementConfig.model_validate(load_yaml(config_path))
@@ -371,7 +383,6 @@ def run_measurement(root, output, config_path, *, workers=3, client_factory=Open
         root / config.models_config,
         root / config.request_config,
         root / "configs/execution_budget.yaml",
-        root / "docs/measurement_v1_plan.md",
         root / "pyproject.toml",
         root / "uv.lock",
         *[root / p for p in config.comparison_corpora],
@@ -393,26 +404,20 @@ def run_measurement(root, output, config_path, *, workers=3, client_factory=Open
     descriptor = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     os.close(descriptor)
     try:
-        hashes = {str(p.relative_to(root)): digest(p.read_text()) for p in inputs}
-        path = output / "manifest.json"
-        if path.exists():
-            if json.loads(path.read_text())["input_fingerprint"] != digest(hashes):
-                raise ValueError("Measurement inputs changed; use the original snapshot")
-        else:
-            if any(p.name != lock.name for p in output.iterdir()):
-                raise ValueError("New diagnostic directory must be empty")
-            manifest = build_manifest(root, inputs, kind="measurement_diagnostic")
-            manifest.update(
-                configuration=config.model_dump(),
-                study=study.model_dump(),
-                config_path=str(config_path.relative_to(root)),
-                input_fingerprint=digest(hashes),
-                excluded_from_study=True,
-                logical_request_ceiling=192,
-            )
-            write_json(path, manifest)
-            for source in inputs:
-                atomic_write(output / "snapshot" / source.relative_to(root), source.read_text())
+        freeze_inputs(
+            root,
+            output,
+            inputs,
+            kind="measurement_diagnostic",
+            metadata={
+                "configuration": config.model_dump(),
+                "study": study.model_dump(),
+                "config_path": str(config_path.relative_to(root)),
+                "excluded_from_study": True,
+                "logical_request_ceiling": 192,
+            },
+            lock=lock,
+        )
         budget = RequestBudget(
             output / "budget.sqlite3",
             limit_usd=config.budget_usd,
@@ -427,19 +432,9 @@ def run_measurement(root, output, config_path, *, workers=3, client_factory=Open
                 max_attempts=3,
                 timeout_seconds=models["transport"]["timeout_seconds"],
             ) as client:
-                if not (output / "catalog.json").exists():
-                    catalog = {m["id"]: m for m in client.catalog()}
-                    selected = {}
-                    for role, parameters in request_config["parameters"].items():
-                        model = catalog[models["roles"][role]]
-                        if (set(parameters) | {"seed", "response_format"}) - set(
-                            model["supported_parameters"]
-                        ):
-                            raise ValueError(f"Unsupported parameters: {role}")
-                        selected[role] = model
-                    if not client.check_key():
-                        raise ProviderError("Authentication failed")
-                    write_json(output / "catalog.json", selected)
+                check_model_support(
+                    client, output / "catalog.json", models, request_config["parameters"]
+                )
                 store = RequestStore(output, client, models, request_config)
                 slots, scenarios = _scenarios(root, output, store, config, workers)
                 candidates, pairs = _candidates(root, output, store, config, scenarios, workers)
@@ -482,6 +477,8 @@ def run_measurement(root, output, config_path, *, workers=3, client_factory=Open
 
 
 def main():
+    """Parse command-line arguments and run this module's entry point."""
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--output", type=Path, default=Path("runs/measurement-v1"))

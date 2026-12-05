@@ -22,11 +22,15 @@ class Record(BaseModel):
 
 
 class Constraint(Record):
+    """Identify a mandatory requirement within one negotiation brief."""
+
     id: Text
     text: Text
 
 
 class Scenario(Record):
+    """Represent a fictional transaction, clause decision and mandatory requirements."""
+
     id: Text
     transaction_id: Text
     duplicate_group: Text
@@ -47,12 +51,32 @@ class Scenario(Record):
         return self
 
 
+class ScenarioAudit(Record):
+    """Record coherence, feasibility and evidence from scenario screening."""
+
+    id: str
+    scenario_id: str
+    coherent: bool
+    in_scope: bool
+    feasible: bool
+    concerns: list[str]
+    provenance: dict
+
+    @property
+    def accepted(self) -> bool:
+        return self.coherent and self.in_scope and self.feasible
+
+
 class Revision(Record):
+    """Store the operative replacement clause and its supporting rationale."""
+
     replacement_clause: Text
     rationale: Text
 
 
 class Provenance(Record):
+    """Record the serving model, request identity and prompt digest."""
+
     model: Text
     request_id: Text
     prompt_hash: Text
@@ -60,6 +84,8 @@ class Provenance(Record):
 
 
 class Candidate(Record):
+    """Associate a generated revision with its scenario and construction strategy."""
+
     id: Text
     scenario_id: Text
     revision: Revision
@@ -68,12 +94,16 @@ class Candidate(Record):
 
 
 class ConstraintCheck(Record):
+    """Record pass, fail or uncertainty with supporting clause evidence."""
+
     constraint_id: Text
     status: Literal["pass", "fail", "uncertain"]
     evidence: Text
 
 
 class DimensionScores(Record):
+    """Store the five ordinal grades used by both priority profiles."""
+
     client_protection: Grade
     commercial_alignment: Grade
     negotiation_quality: Grade
@@ -112,6 +142,8 @@ class Assessment(Record):
 
 
 class PreferencePair(Record):
+    """Identify the chosen and rejected revisions under one priority profile."""
+
     id: Text
     scenario_id: Text
     transaction_id: Text
@@ -132,6 +164,8 @@ class PreferencePair(Record):
 
 
 class PolicyOutput(Record):
+    """Record a policy response, its identity and parsing outcome."""
+
     id: Text
     scenario_id: Text
     profile: ProfileId

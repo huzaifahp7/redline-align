@@ -12,6 +12,8 @@ from redline_align.training.tokenization import sequence_length
 
 
 def sha256(path: Path) -> str:
+    """Return the SHA-256 digest of a file."""
+
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
@@ -115,6 +117,8 @@ def export_bundle(root: Path, source: Path, output: Path) -> dict:
 
 
 def main():
+    """Parse command-line arguments and run this module's entry point."""
+
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -127,6 +131,8 @@ def main():
 
 
 def load_bundle(bundle: Path) -> dict:
+    """Verify the frozen bundle manifest and every referenced dataset digest."""
+
     manifest = json.loads((bundle / "manifest.json").read_text())
     if manifest.get("kind") != "frozen_training_bundle":
         raise ValueError("A frozen study training bundle is required")

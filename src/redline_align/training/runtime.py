@@ -20,6 +20,8 @@ PINNED_PACKAGES = {
 
 
 def compute_dtype_name(settings: dict) -> str:
+    """Validate the requested training compute precision."""
+
     name = settings["quantization"]["compute_dtype"]
     if name not in {"bfloat16", "float16"}:
         raise ValueError(f"Unsupported training compute dtype: {name}")
@@ -27,6 +29,8 @@ def compute_dtype_name(settings: dict) -> str:
 
 
 def check_environment(*, cuda: bool, compute_dtype: str = "bfloat16") -> dict:
+    """Verify pinned packages and the requested CUDA precision support."""
+
     import torch
 
     expected = {**PINNED_PACKAGES, **({"bitsandbytes": "0.48.1"} if cuda else {})}
@@ -56,6 +60,8 @@ def check_environment(*, cuda: bool, compute_dtype: str = "bfloat16") -> dict:
 
 
 def load_base(settings: dict):
+    """Load the pinned quantized checkpoint and its matching tokenizer."""
+
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
@@ -88,6 +94,8 @@ def load_base(settings: dict):
 
 
 def lora_config(settings: dict):
+    """Build the declared PEFT adapter configuration."""
+
     from peft import LoraConfig
 
     config = settings["lora"]
@@ -102,6 +110,8 @@ def lora_config(settings: dict):
 
 
 def dpo_config(settings: dict, output: Path, seed: int, *, cuda: bool, smoke: bool = False):
+    """Build matched TRL settings with explicit seeds and update limits."""
+
     from trl import DPOConfig
 
     compute_dtype = compute_dtype_name(settings)
@@ -160,6 +170,8 @@ def make_trainer(
     cuda: bool,
     smoke: bool = False,
 ):
+    """Construct the DPO trainer with adapter-disabled reference evaluation."""
+
     from datasets import Dataset
     from trl import DPOTrainer
 
@@ -228,6 +240,8 @@ def probe_logits(model, inputs: dict, accelerator):
 
 
 def file_hashes(directory: Path) -> dict:
+    """Hash each saved file using paths relative to its artifact directory."""
+
     return {
         str(path.relative_to(directory)): hashlib.sha256(path.read_bytes()).hexdigest()
         for path in sorted(directory.rglob("*"))
@@ -236,6 +250,8 @@ def file_hashes(directory: Path) -> dict:
 
 
 def smoke_code_hashes(root: Path) -> dict:
+    """Identify the source files covered by a training smoke report."""
+
     paths = [
         root / "training/requirements.txt",
         *[

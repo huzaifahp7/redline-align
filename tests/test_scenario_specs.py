@@ -9,11 +9,11 @@ from redline_align.data.scenario_specs import ScenarioSpec, load_specifications
 
 @pytest.fixture
 def specification(root):
-    return json.loads((root / "data/specs/pilot_v4.json").read_text())[1]
+    return json.loads((root / "data/fixtures/scenario_specs.json").read_text())[1]
 
 
 def test_structured_briefs_share_values_and_preserve_actor_roles(root):
-    specs = load_specifications(root / "data/specs/pilot_v4.json")
+    specs = load_specifications(root / "data/fixtures/scenario_specs.json")
     assert len(specs) == 12
     assert {s.issue_family for s in specs} == {
         "liability",

@@ -125,6 +125,8 @@ def summarize_human_reviews(packet: dict, reviews: list[dict]) -> dict:
 
 
 def summarize_reviews(packet: dict, mapping: list[dict], reviews: list[dict]) -> dict:
+    """Summarize eligible author reviews against the private preference mapping."""
+
     validate_reviews(packet, reviews)
     human = summarize_human_reviews(packet, reviews)
     expected = {item["item_id"] for item in packet["items"]}
@@ -201,6 +203,8 @@ def review_report(
     *,
     human_only: bool = False,
 ) -> dict:
+    """Validate original reviews and write their descriptive agreement report."""
+
     packet = json.loads((audit / "packet.json").read_text())
     reviews = [json.loads(path.read_text()) for path in submissions]
     # The human-only path validates completeness without certifying independence.
@@ -226,6 +230,8 @@ def review_report(
 
 
 def main():
+    """Parse command-line arguments and run this module's entry point."""
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--collection", type=Path, required=True)
     parser.add_argument("--audit", type=Path, required=True)

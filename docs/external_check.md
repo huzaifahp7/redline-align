@@ -1,74 +1,76 @@
-# Adapted external clause check
+# RedlineBench clause evaluation
 
-This small check uses three first-turn input states from the
-[official RedlineBench dataset](https://huggingface.co/datasets/crosbylegal/RedlineBench),
-revision `eee1b6790982ed1279e86bec7616b662a61993e6`, licensed CC-BY-4.0.
-The source files remain separate from study training, validation and test inputs.
+We evaluated the saved conditional and pooled adapters on 15 clause cases from
+three negotiations in the [public RedlineBench dataset](https://huggingface.co/datasets/crosbylegal/RedlineBench).
+The source is licensed CC BY 4.0 and pinned to revision
+`eee1b6790982ed1279e86bec7616b662a61993e6`. These inputs were excluded from training.
 
-Selection uses clause applicability: one clean input state per underlying scenario,
-with a self-contained clause and at least one localized attorney criterion.
-The selected clauses address confidentiality injunctions, invoice terms and liability.
-All attorney variants are preserved. Ten of 199 criteria apply to these selected
-clauses; the remaining criteria are marked unassessable. This is a purposive sample
-of three input groups and three underlying scenarios.
+## Method
 
-The adaptation supplies the selected clause and the short commercial context.
-Full playbooks, other provisions, tracked changes and reference redlines are omitted.
-The study Protect and Close instructions are added to each input. Original commercial
-priorities remain visible and may limit the distinction between those instructions.
-This is a clause-level diagnostic with no full benchmark score.
+The initial check selected three self-contained clauses covering confidentiality
+injunctions, invoice terms and liability. An extension added four clauses per
+negotiation, covering confidentiality, data disposal, payment, termination,
+indemnities and liability caps. The extension was selected after the initial
+results. Its prompts and criterion mapping were fixed before generation.
 
-Both conditional and pooled adapters use seeds 17 and 29, giving 24 outputs.
-The unchanged generation settings use BF16, greedy decoding, a 3,072-token total
-budget and 768 output tokens. The longest prompt uses 1,473 tokens. The four L4
-calls have 15-minute execution limits and no automatic retries. USD 5 covers GPU
-calls and setup. USD 3 covers local judging, within the USD 200 project ceiling.
+Each input contains the selected clause, a short commercial context and either
+the Protect or Close profile. The adaptation omits full playbooks, other contract
+provisions, tracked changes and reference redlines. Ten attorney criteria apply
+to the initial clauses and 23 to the extension. Criteria are assessed separately,
+with those outside each clause's scope marked unassessable.
 
-The inference upload contains the approved frozen source/bundle plus a versioned
-generation extension and 24 external prompt records. Attorney rubrics, reference
-redlines, credentials, human reviews and private review mappings stay outside it.
-The original 420-output generation source remains preserved in its executed snapshot.
+Both policy arms use seeds 17 and 29, BF16 computation, greedy decoding, a 3,072-token
+total budget and up to 768 output tokens. The initial check contains 24 outputs
+and the extension 96, giving 12 and 48 matched comparisons per judge. The primary
+judge is Claude Opus 5.5 and Gemini 4 Argon provides the audit.
 
-Local records:
+## Results
 
-- `runs/redlinebench-source-20261203`: downloaded sources, hashes and applicability map.
-- `runs/external-check-20261203`: fixed prompts, adaptation plan and tokenizer checks.
-- `archive/development.zip`: original pre-execution and judging receipts.
+| Clause set | Judge | Conditional wins | Ties | Pooled wins |
+| --- | --- | ---: | ---: | ---: |
+| Initial 3 | Primary | 6 | 2 | 4 |
+| Initial 3 | Audit | 5 | 2 | 5 |
+| Additional 12 | Primary | 18 | 13 | 17 |
+| Additional 12 | Audit | 21 | 15 | 12 |
 
-```bash
-.venv-modal/bin/modal run --profile redline-align --detach scripts/modal_external.py
-```
+For the extension, counting ties as half a win gives conditional scores of 51.04%
+under the primary judge and 59.38% under the audit judge. Judges agree on 9/12
+initial comparisons and 38/48 extension comparisons. The extension includes eight
+opposite strict preferences and two tie-versus-strict disagreements. Conditional
+and pooled clause text is identical after trimming outer whitespace in 10/48
+extension comparisons.
 
-The source preparation command is `scripts/prepare_external_check.py`. It verifies
-every downloaded source hash and refuses to overwrite an existing freeze. The
-external generation grid has a distinct kind and cannot replace the main study grid.
+The primary extension result is nearly even, while the audit favors conditioning
+more. These exploratory findings remain sensitive to the evaluator. Cases share
+three underlying negotiations and use shortened contexts, so the results are
+descriptive and do not constitute a full RedlineBench score.
 
-## Completed results
+## Reproduction
 
-All four jobs completed, with 24 parsed outputs and verified artifact hashes.
-All 24 judge requests returned usable responses, costing USD 0.610836 as reported
-by OpenRouter. Actual GPU billing remains unreconciled.
-
-| Judge | Conditional wins | Pooled wins | Ties |
-| --- | ---: | ---: | ---: |
-| Primary | 6 | 4 | 2 |
-| Audit | 5 | 5 | 2 |
-
-The judges agree on nine of twelve matched comparisons. One comparison has
-opposite strict preferences, and two have a tie versus a strict preference.
-These are descriptive results across three source scenarios, two profiles and
-two seeds. They provide mixed evidence and do not establish a general advantage.
-All ten attorney criteria remain separate in the detailed report.
-
-Recompute the report without API calls:
+Run the saved analyses and export their tables and figures without model calls:
 
 ```bash
-.venv/bin/python scripts/judge_external.py \
-  --source runs/external-check-20261203 \
-  --generations runs/external-check-20261203/outputs \
-  --output runs/external-check-20261203/judging --report-only
+make reproduce
+make analyze
 ```
 
-The executed judging source is preserved in that judging directory and Git commit
-`55cbf8b`. The later offline report adds cross-judge agreement without changing
-any individual verdict. Current numerical results are in `data/study/results.json`; the original receipt remains in the development archive.
+The initial results are in [results.json](../data/study/results.json), and the
+extension is reported separately in [external_expansion.json](../data/study/external_expansion.json).
+The [reproduction guide](reproduction.md) covers setup and the evidence archive.
+Extracted sources, outputs and judgments are under `runs/redlinebench-source-20261203`,
+`runs/external-check-20261203` and `runs/external-expansion-20261203`.
+
+To prepare and generate a fresh extension using the saved adapters in Modal:
+
+```bash
+uv run --locked python scripts/prepare_external_check.py \
+  --source runs/redlinebench-source-20261203 \
+  --selection configs/redlinebench_expansion.yaml \
+  --destination runs/new-external-expansion
+REDLINE_EXTERNAL_DIR=runs/new-external-expansion \
+  .venv-modal/bin/modal run --profile redline-align --detach scripts/modal_external.py
+```
+
+`scripts/judge_external.py` evaluates the generated outputs against the selected
+attorney criteria. See its `--help` options and the [reproduction guide](reproduction.md#modal-execution)
+for execution setup.

@@ -2,16 +2,10 @@
 
 The main dataset consists of 200 AI-generated fictional SaaS negotiation briefs:
 50 each for liability, termination, confidentiality and payment. The split is
-140 training, 30 validation and 30 test contexts. These are research scenarios,
-with no claim to sample executed commercial agreements.
-
-The initial bounded construction accepted 192 scenarios. A separately documented
-construction amendment filled eight remaining slots before labeling. The existing
-accepted records were preserved. Structural validation, an automated semantic
+140 training, 30 validation and 30 test contexts.Structural validation, an automated semantic
 audit and duplicate screening preceded candidate generation.
 
 Two generators produced four proposed revisions per training/validation context.
-There were 680 requests, 679 parsed candidates and 673 usable first assessments.
 Twelve validation contexts supplied 48 candidates with two assessments each.
 The complete 96-response calibration grid failed the minimum coverage requirement
 at every declared margin:
@@ -34,7 +28,35 @@ the same pair identities, with zero tokenizer-length exclusions. The 30 test bri
 are used only for final policy generation and evaluation.
 
 Model identities, utility weights, sources and outcome counts are recorded in
-`configs/`, `data/study/` and the [pre-analysis plan](pre_analysis_plan.md).
+`configs/` and `data/study/`.
 Raw scenarios, scores, original reviews and source snapshots remain under `runs/`.
-The [archive](../archive/README.md) retains detailed construction and review history.
+The [evidence archive](../data/study/artifacts.zip) retains detailed construction and review history.
 The [external check](external_check.md) uses separate public RedlineBench inputs.
+
+
+## Data card and model card
+
+The original synthetic data and annotations are CC BY 4.0, attributed to Huzaifa
+Pardawala and Alexander Qu (2026). The completed evidence archive includes JSONL
+scenarios, candidates, assessments and preference pairs, schema definitions,
+construction/configuration snapshots and licenses. `make reproduce` verifies and
+extracts it. Original records retain their timestamps, including the disclosed
+review-date conflict. These generated texts contain fictional parties and are
+intended for research on clause-level preferences. They do not establish legal
+correctness, jurisdictional coverage or population representativeness.
+
+The six adapters derive from Qwen3-4B-Instruct-2507 at immutable revision
+`cdbee75f17c01a7cc42f958dc650907174af0554`, under Apache 2.0. Conditional, pooled and
+shuffled arms use identical pairs, two seeds and the fixed final checkpoint.
+The input is a negotiation brief and target priority; the output is JSON containing
+`replacement_clause` and `rationale`. The model card's supported use is reproducing
+this exploratory experiment. Generated clauses can omit mandatory safeguards,
+misidentify the represented party's interests or explain a decision incorrectly.
+Professional review would be necessary before using any output in a real agreement.
+
+Training metadata, exact package versions, run settings and adapter hashes are in
+`configs/training.yaml`, `training/requirements.txt` and `data/study/training.json`.
+The [results guide](results.md) reports the null primary comparison and limitations.
+The unchanged base, pooled arm and shuffled arm are all implemented in the same
+pipeline. Model-specific serving behavior and stochastic API labels limit external
+reproduction from newly generated data.
