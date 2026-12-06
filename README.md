@@ -1,24 +1,31 @@
 # RedlineAlign
 
-A study of preference-conditioned DPO for fictional contract redlining.
-Conditional, pooled and shuffled-profile policies use the same preference pairs.
+A study of preference-conditioned DPO for fictional contract redlining. We compare
+conditional, pooled and shuffled-profile policies using matched data and training settings.
 
-## Result
+## Main results
 
-The completed exploratory primary comparison has 8 conditional wins, 101 ties
-and 11 pooled wins: **48.75%**, with a 95% transaction-bootstrap interval of
-**44.58% to 52.92%**. This includes a disclosed post hoc format recovery.
-The original strict analysis is preserved alongside it.
+Reducing the preference margin retains more training examples and restores opposing
+profile labels. **Neither training set establishes a clear conditioning advantage.**
 
-The final 67 training pairs contain no opposing labels for the same clause pair.
-Conditional and pooled models produce identical clauses in 91/120 comparisons,
-and 34 primary ties have both clauses judged invalid. The automated experiments
-are complete. Both authors reviewed 30 test outputs, agreeing on 26 validity
-labels: 19 jointly valid, seven jointly invalid and four unresolved disagreements.
-Both rounds have a corrected author-reported review date of November 30, 2026;
-the [review record](docs/human_review.md) preserves the conflicting chronology.
+| Training set | Contexts | Pairs with opposing labels | Conditional vs. pooled win score | 95% CI |
+| --- | ---: | ---: | ---: | ---: |
+| 67 pairs, margin 0.20 | 38 | 0 | 48.75% | [44.58%, 52.92%] |
+| 229 pairs, margin 0.05 | 82 | 9 | 51.67% | [48.33%, 55.00%] |
 
-Read the [results](docs/results.md) and [data description](docs/data.md).
+The larger-data follow-up reuses the original 30 test transactions. All results
+are exploratory because calibration did not meet the required coverage. The
+follow-up changes the margin, data composition and number of updates together.
+
+We also evaluate 15 RedlineBench clauses from three negotiations and compare
+rubric grading with direct ranking. Read the [results](docs/results.md) for these
+findings, baseline comparisons and human review.
+
+## Original study workflow
+
+![RedlineAlign workflow](docs/figures/workflow.png)
+
+*Completed workflow. Calibration coverage failed, so all analyses are exploratory. The starred score is the recovered primary sensitivity estimate with a 95% transaction-bootstrap interval. The external check covers 15 clauses from three RedlineBench negotiations and reports no full benchmark score.*
 
 ## Run locally
 
@@ -47,9 +54,7 @@ Credentials and generated experiment folders are ignored by Git.
 | `docs/` | Methods, results and reproduction guides |
 | `runs/` | Ignored experiment records and outputs |
 
-We ran six QLoRA jobs using Qwen3-4B-Instruct-2507 on an NVIDIA L4 GPU, with seeds 17 and 29.
-The dataset contains 200 synthetic SaaS briefs split 140/30/30. Public RedlineBench
-inputs appear only in a separate three-scenario external check. See the
-[human-review record](docs/human_review.md) for assistance disclosures and exclusions.
-Original code is MIT-licensed. Synthetic data and annotations are CC BY 4.0.
-The compact evidence archive supports offline result replay. See the [license notice](licenses/NOTICE.md).
+Each training set uses six QLoRA jobs with Qwen3-4B-Instruct-2507, NVIDIA L4 GPUs
+and seeds 17 and 29. The [dataset](docs/data.md) contains 200 synthetic SaaS briefs
+split 140/30/30. Original code uses the MIT license; original synthetic data and
+annotations use CC BY 4.0. See the [license notice](licenses/NOTICE.md).

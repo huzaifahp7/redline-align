@@ -1,5 +1,6 @@
 """Stage an explicit credential-free Modal input snapshot from a reviewed bundle."""
 
+import argparse
 import json
 import shutil
 from pathlib import Path
@@ -12,12 +13,17 @@ def main():
     """Parse command-line arguments and run the selected task."""
 
     root = Path(__file__).resolve().parents[1]
-    bundle = root / "runs/frozen-training-20261203"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--bundle", type=Path, default=root / "runs/frozen-training-20261203")
+    parser.add_argument("--output", type=Path, default=root / "dist/modal-input-20261203")
+    parser.add_argument("--execution", type=Path, default=root / "runs/modal-execution-20261203")
+    args = parser.parse_args()
+    bundle = args.bundle.resolve()
     manifest = load_bundle(bundle)
-    target = root / "dist/modal-input-20261203"
+    target = args.output.resolve()
     target.mkdir(parents=True, exist_ok=True)
     existing = target / "input_manifest.json"
-    ledger = root / "runs/modal-execution-20261203/reservations.json"
+    ledger = args.execution / "reservations.json"
     if existing.exists() and ledger.exists():
         prefix = sha256(existing) + "/"
         if any(key.startswith(prefix) for key in json.loads(ledger.read_text())["reservations"]):

@@ -90,6 +90,26 @@ def reproduce(root):
             compare(report[key], saved[f"{name}_evaluation"][key], f"{name}.{key}")
         write_json(output / f"{name}.json", report)
     print("Verified strict and recovered comparisons, intervals and judge audits", flush=True)
+    followup = root / "runs/training-expansion-20261205"
+    for name, supplement in (("strict", None), ("completed", followup / "format-recovery")):
+        report = build_report(
+            root, collection, design, followup / "bundle", followup / "evaluation", supplement
+        )
+        for key in ("comparisons", "audit", "validity_consistency"):
+            compare(report[key], saved["followup"][name][key], f"followup.{name}.{key}")
+        write_json(output / f"followup_{name}.json", report)
+    audit(
+        root,
+        followup / "bundle",
+        collection,
+        design,
+        followup / "outputs",
+        output / "followup_signal.json",
+    )
+    followup_signal = json.loads((output / "followup_signal.json").read_text())
+    for key in ("training", "output_overlap"):
+        compare(followup_signal[key], saved["followup"]["signal"][key], f"followup.signal.{key}")
+    print("Verified larger-data comparisons, judge audits and retained preferences", flush=True)
     audit(
         root,
         bundle,

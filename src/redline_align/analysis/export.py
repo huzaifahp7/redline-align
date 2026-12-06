@@ -83,6 +83,21 @@ def export(root: Path, output: Path):
         rows,
     )
     table(
+        output / "followup_comparisons.csv",
+        ["comparison", "wins", "ties", "losses", "win_score", "lower", "upper"],
+        [
+            [
+                LABELS[key],
+                row["wins"],
+                row["ties"],
+                row["losses"],
+                row["win_rate"],
+                *row["confidence_interval"],
+            ]
+            for key, row in study["followup"]["completed"]["comparisons"].items()
+        ],
+    )
+    table(
         output / "calibration.csv",
         ["margin", "agree", "compared", "distinct_pairs", "contexts", "qualifies"],
         [
@@ -104,6 +119,7 @@ def export(root: Path, output: Path):
     menu = study["pretraining"]["pre_margin_directions_by_split"]["train"]
     filtered = study["pretraining"]["supervision_by_split"]["train"]
     final = study["signal"]["training"]["conditional-seed-17"]
+    followup = study["followup"]["signal"]["training"]["conditional-seed-17"]
     table(
         output / "training_signal.csv",
         ["stage", "distinct_pairs", "both_profiles", "opposing"],
@@ -125,6 +141,12 @@ def export(root: Path, output: Path):
                 final["rows"] - final["pairs_under_both_profiles"],
                 final["pairs_under_both_profiles"],
                 final["pairs_with_opposing_winners"],
+            ],
+            [
+                "Margin 0.05 follow-up",
+                followup["rows"] - followup["pairs_under_both_profiles"],
+                followup["pairs_under_both_profiles"],
+                followup["pairs_with_opposing_winners"],
             ],
         ],
     )
@@ -235,7 +257,7 @@ def export(root: Path, output: Path):
     plt.close(fig)
     draw(output / "workflow", completed["primary"], clauses)
     write_json(output / "sources.json", {"inputs_sha256": inputs})
-    return {"output": str(output), "model_calls": 0, "tables": 6, "figures": 2}
+    return {"output": str(output), "model_calls": 0, "tables": 7, "figures": 2}
 
 
 if __name__ == "__main__":

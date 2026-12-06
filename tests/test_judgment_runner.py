@@ -1,4 +1,5 @@
 import json
+import shutil
 
 import pytest
 from pydantic import ValidationError
@@ -13,6 +14,24 @@ from redline_align.evaluation.runner import (
 from redline_align.providers import ProviderError, ProviderTransportError
 from redline_align.schemas import PolicyOutput, Revision
 from redline_align.training.bundle import sha256
+
+
+def test_followup_judging_uses_separate_budget_allocation(root, tmp_path, monkeypatch):
+    from redline_align.evaluation import runner
+
+    repo = tmp_path / "repo"
+    shutil.copytree(root / "configs", repo / "configs")
+    monkeypatch.setattr(runner, "load_inputs", lambda *args: ({}, {}, {}, None, {}))
+    with pytest.raises(ValueError, match="exceeds its project allocation"):
+        runner.run_evaluation(
+            repo,
+            tmp_path,
+            tmp_path,
+            tmp_path,
+            tmp_path / "evaluation",
+            budget_allocation="reserve",
+        )
+    assert not (tmp_path / "evaluation").exists()
 
 
 def output(identity, *, malformed=False):

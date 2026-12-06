@@ -1,14 +1,35 @@
 """Verify the matched datasets and downloaded training artifacts offline."""
 
 import argparse
+import hashlib
 import json
+import zipfile
 from pathlib import Path
 
 from redline_align.training.bundle import load_bundle, sha256
 from redline_align.training.runtime import file_hashes
 
 
-def verify(bundle_path: Path, artifacts: Path, receipt_path: Path) -> dict:
+def archived_adapter_hashes(archive_path: Path, run_id: str) -> dict:
+    """Verify adapter bytes directly in the archive to avoid duplicate model copies."""
+    prefix = f"{run_id}/adapter/"
+    with zipfile.ZipFile(archive_path) as archive:
+        names = archive.namelist()
+        if len(names) != len(set(names)):
+            raise ValueError("Adapter archive contains duplicate entries")
+        hashes = {}
+        for name in names:
+            if name.startswith(prefix) and not name.endswith("/"):
+                with archive.open(name) as handle:
+                    hashes[name.removeprefix(prefix)] = hashlib.file_digest(
+                        handle, "sha256"
+                    ).hexdigest()
+        return hashes
+
+
+def verify(
+    bundle_path: Path, artifacts: Path, receipt_path: Path, adapter_archive: Path | None = None
+) -> dict:
     """Verify matched pair identities and every saved adapter file."""
 
     bundle = load_bundle(bundle_path)
@@ -40,7 +61,11 @@ def verify(bundle_path: Path, artifacts: Path, receipt_path: Path) -> dict:
         if result["status"] != "complete" or result["global_step"] != recorded[run_id]["steps"]:
             raise ValueError(f"Incomplete training result: {run_id}")
         # Compare every saved adapter file with both recorded hash lists.
-        actual = file_hashes(folder / "adapter")
+        actual = (
+            archived_adapter_hashes(adapter_archive, run_id)
+            if adapter_archive is not None
+            else file_hashes(folder / "adapter")
+        )
         if actual != result["artifact_sha256"] or actual != recorded[run_id]["artifact_sha256"]:
             raise ValueError(f"Changed adapter files: {run_id}")
     return {"status": "verified", "jobs": len(expected), "pairs_per_job": len(pair_ids or [])}
@@ -52,8 +77,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("bundle", "artifacts", "receipt"):
         parser.add_argument(f"--{name}", type=Path, required=True)
+    parser.add_argument("--adapter-archive", type=Path)
     args = parser.parse_args()
-    print(json.dumps(verify(args.bundle, args.artifacts, args.receipt), indent=2))
+    print(
+        json.dumps(
+            verify(args.bundle, args.artifacts, args.receipt, args.adapter_archive), indent=2
+        )
+    )
 
 
 if __name__ == "__main__":

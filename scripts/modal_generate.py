@@ -11,7 +11,7 @@ from pathlib import Path
 import modal
 
 PROJECT = Path("/opt/redline-align")
-app = modal.App("redline-align-generation-20261203")
+app = modal.App(os.environ.get("REDLINE_APP_NAME", "redline-align-generation-20261203"))
 volume = modal.Volume.from_name("redline-align-study-20261203")
 image = None
 training_id = os.environ.get("REDLINE_INPUT_ID", "")
@@ -27,8 +27,12 @@ def sha(path):
 
 if modal.is_local():
     ROOT = Path(__file__).resolve().parents[1]
-    STAGING = ROOT / "dist/modal-input-20261203"
-    INVENTORY = ROOT / "runs/policy-generation-20261203/inventory.private.json"
+    STAGING = Path(os.environ.get("REDLINE_STAGING", ROOT / "dist/modal-input-20261203"))
+    INVENTORY = Path(
+        os.environ.get(
+            "REDLINE_INVENTORY", ROOT / "runs/policy-generation-20261203/inventory.private.json"
+        )
+    )
     training_id, inventory_sha, launcher_sha = (
         sha(STAGING / "input_manifest.json"),
         sha(INVENTORY),
@@ -217,9 +221,12 @@ def main():
     import yaml
 
     budget = yaml.safe_load((ROOT / "configs/execution_budget.yaml").read_text())
-    if budget["allocations_usd"].get("gpu_inference", 0) < 15:
+    allocation = os.environ.get("REDLINE_BUDGET_ALLOCATION", "gpu_inference")
+    if sum(budget["allocations_usd"].values()) > budget["total_limit_usd"]:
+        raise ValueError("Project allocations exceed the authorized total")
+    if budget["allocations_usd"].get(allocation, 0) < 15:
         raise ValueError("Allocate USD 15 before dispatch: seven USD 2 calls plus USD 1 setup")
-    local = ROOT / "runs/modal-generation-20261203"
+    local = Path(os.environ.get("REDLINE_EXECUTION", ROOT / "runs/modal-generation-20261203"))
     local.mkdir(parents=True, exist_ok=True)
     ledger = local / "reservation.json"
     if ledger.exists():

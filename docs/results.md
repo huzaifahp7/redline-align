@@ -1,119 +1,95 @@
-# Study results
+# Results
 
-All comparisons are exploratory because calibration coverage failed.
-The main automated experiment and separately frozen RedlineBench clause extension
-are complete. All paid work has stopped.
+**Lowering the score-gap threshold preserves more profile-dependent preferences,
+but we find no clear conditioning advantage in either training setting.** All
+results are exploratory because calibration did not meet the required coverage.
 
-| Comparison | Wins / ties / losses | Missing | Score or missing-outcome bounds |
-| --- | ---: | ---: | --- |
-| Conditional vs. pooled, strict | 8 / 97 / 11 | 4 | [47.08%, 50.42%] bounds |
-| Conditional vs. shuffled | 6 / 101 / 11 | 2 | [47.08%, 48.75%] bounds |
-| Conditional vs. base | 8 / 103 / 7 | 2 | [49.58%, 51.25%] bounds |
-| Pooled vs. base | 9 / 105 / 4 | 2 | [51.25%, 52.92%] bounds |
-| Conditional vs. pooled, recovered | 8 / 101 / 11 | 0 | 48.75%, 95% CI [44.58%, 52.92%] |
+## Training data and main comparison
 
-Ties receive half credit. The completed interval resamples 30 transactions,
-keeping both profiles and seeds together. Missing-outcome bounds assign every
-missing judgment a win or a loss and do not measure sampling uncertainty.
+| Training set | Contexts | Protect / Close labels | Opposing clause pairs | Conditional wins / ties / pooled wins | Win score | 95% CI |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 67 pairs, margin 0.20 | 38 | 24 / 43 | 0 | 8 / 101 / 11 | 48.75% | [44.58%, 52.92%] |
+| 229 pairs, margin 0.05 | 82 | 116 / 113 | 9 | 11 / 102 / 7 | 51.67% | [48.33%, 55.00%] |
 
-## Recovery and remaining gaps
+Each comparison covers 30 test transactions, two profiles and two seeds, giving
+120 outcomes. Ties receive half credit. We bootstrap whole transactions to keep
+related profiles and seeds together.
 
-The original grid has 847 usable judgments and 17 missing. A separate nine-item
-extra-attempt pass recovers one primary tie. Deterministic extraction of complete
-terminal JSON from three preserved first responses completes the primary grid.
-The original reports and every raw response remain unchanged. This recovery is
-post hoc and does not change the exploratory interpretation.
+The larger-data experiment is a post hoc follow-up using the same test set. It
+retains all 67 original training pairs and adds 162. We keep the validation set,
+model, optimizer settings and two-epoch schedule fixed. The larger dataset increases
+optimizer steps from 18 to 58. Since selection, composition and training effort
+change together, these results do not isolate the effect of dataset size.
 
-The 13 remaining missing responses comprise two each for conditional/shuffled,
-conditional/base and pooled/base, plus seven reversed-order primary-judge checks.
-All 420 generated clauses and all six training runs are complete. Additional paid
-attempts are unnecessary for reporting these bounds and limitations.
+The original primary score includes four post hoc recovered judgments. Two saved
+responses complete secondary/audit judgments in the follow-up; its primary comparison
+needs no recovery. The evidence preserves the strict and completed analyses.
 
-## Retained preference signal
+## Baseline comparisons
 
-Before the margin and cap, 43 of 183 valid training clause pairs with strict
-rankings under both profiles reverse direction. After filtering, two pairs occur
-under both profiles with the same winner. After the approved objective exclusions,
-none of the final 67 pairs occurs under both profiles. The dataset therefore
-contains no direct opposing-pair supervision for the conditional policy.
+The 229-pair follow-up gives:
 
-Conditional and pooled clauses are identical in 91/120 comparisons, while their
-complete clause-and-rationale responses match in only 14/120. Among 101 primary
-ties, 34 have both clauses judged invalid and 67 have both judged valid. These
-observations support a limited effect on operative clauses. They do not isolate
-why that effect is small. Data quantity, update budget, decoding and the joint
-clause/rationale objective remain possible contributors.
+| Comparison | Wins / ties / losses | Win score | 95% CI |
+| --- | ---: | ---: | ---: |
+| Conditional vs. pooled | 11 / 102 / 7 | 51.67% | [48.33%, 55.00%] |
+| Conditional vs. shuffled | 9 / 102 / 9 | 50.00% | [47.08%, 53.33%] |
+| Conditional vs. base | 10 / 105 / 5 | 52.08% | [48.33%, 55.83%] |
+| Pooled vs. base | 13 / 103 / 4 | 53.75% | [48.75%, 59.17%] |
 
-The three-scenario external check gives primary-judge outcomes of 6 conditional
-wins, 4 pooled wins and 2 ties; the second judge gives 5, 5 and 2. It supplies mixed
-descriptive evidence, with no full benchmark score.
+All intervals include 50%. Conditional and pooled policies produce identical
+clauses in 88/120 follow-up comparisons, compared with 91/120 originally. Both
+clauses are invalid in 35 follow-up ties and 34 original ties. A tie therefore
+does not necessarily indicate an acceptable revision.
 
-## Expanded external clause check
+The original secondary comparisons retain two missing outcomes each. Assigning
+every missing outcome a win or a loss gives bounds of [47.08%, 48.75%] for
+conditional vs. shuffled, [49.58%, 51.25%] for conditional vs. base and
+[51.25%, 52.92%] for pooled vs. base. These bounds describe the possible effect
+of missing outcomes and provide no estimate of sampling uncertainty.
 
-The extension adds 12 clauses, four from each of the same three underlying
-negotiations. Together with the original check, coverage is 15 clauses across
-three negotiations. Selection followed the original check's results but preceded
-the extension's generations. It remains a purposive exploratory sample.
+## Preference supervision
 
-All 96 additional outputs parsed successfully. Both judges completed all 48
-matched comparisons, with the following outcomes reported separately from the
-original check:
+Before filtering, 43 of 183 valid training clause pairs with strict rankings under
+both profiles have opposite winners. The 0.20 margin and candidate exclusions
+leave no pair with both opposing labels. The 0.05 margin retains nine such pairs
+across six contexts. This shows how pair selection changes the direct evidence
+of differing priorities available for training.
 
-| Judge | Conditional wins | Ties | Pooled wins | Tie-half win score |
+In a separate development diagnostic, direct ranking identifies six stable profile
+reversals among 11 pairs. Weighted rubric grades identify three; only one clears
+both profiles' 0.05 and 0.10 margins, and none clears 0.20. These results suggest
+that scoring and filtering can lose preference distinctions. They do not establish
+that direct rankings are more accurate. These cases remain outside training.
+
+## External clause evaluation
+
+We evaluate the original adapters on 15 clauses from three RedlineBench negotiations.
+The additional 12 clauses produce the following results:
+
+| Judge | Conditional wins | Ties | Pooled wins | Win score |
 | --- | ---: | ---: | ---: | ---: |
 | Primary | 18 | 13 | 17 | 51.04% |
 | Audit | 21 | 15 | 12 | 59.38% |
 
-Judges agree on 38/48 comparisons. Eight have opposite strict winners and two
-have a tie versus a strict preference. The primary result is nearly even; the
-audit favors conditioning more, especially under Protect (14 wins, five ties,
-five losses). Exact clause text matches after outer whitespace removal in 10/48
-comparisons. Different inputs and reduced context prevent attributing the lower
-overlap to a particular mechanism. These dependent observations provide mixed,
-judge-sensitive evidence with no full-document benchmark score.
+Judges agree on 38/48 comparisons, with eight opposite strict preferences and two
+tie-versus-strict disagreements. The initial three clauses give 6/2/4 under the
+primary judge and 5/2/5 under the audit judge. The evidence remains sensitive to
+the evaluator. These selected clauses share three source negotiations and use
+shortened context, so they provide an adapted clause check rather than a full
+RedlineBench score. See [external evaluation](external_check.md).
 
-The [extension report](../data/study/external_expansion.json) includes counts by
-negotiation and profile and the separate applicable attorney-criterion outcomes.
-Reported judging cost is USD 2.3772936; all verdicts are usable and no requests
-remain pending. Actual GPU billing remains unreconciled.
+## Human review
 
-## Grading versus direct ranking
+The authors agree on 99/100 candidate-validity labels and 41/44 jointly rankable
+preferences in the training audit. Their review of 30 original-model outputs
+gives **26/30 validity agreement**: 19 jointly valid and seven jointly invalid.
+Four disagreements remain unresolved. They also identify valid clauses that poorly
+fit client priorities and rationales that misstate the requirements.
 
-A separate development diagnostic completed 11 of 12 planned fresh pairs, with
-44 grading assessments and 88 direct judgments. Direct rankings identify six
-stable profile reversals, requiring agreement across both repeats and orders.
-Weighted grades identify three reversals with matching directions in both passes.
-Only one clears both profiles' 0.05 and 0.10 margins, and none clears 0.20.
+These descriptive author reviews include repeated clauses and prior assistance.
+They do not establish professional legal validity or evaluate the follow-up models.
+See [human review](human_review.md) for the labels and scope.
 
-The narrower primary hypothesis has limited support: among two pairs with
-identical full grade vectors in both passes, one has a stable direct preference
-for at least one profile, and neither has a stable direct profile reversal.
-Method differences can reflect lost score resolution or changed interpretation
-of the dimensions. Direct rankings have no established accuracy advantage.
-These model-assessed development cases are excluded from the main study.
-
-The diagnostic is included in [results.json](../data/study/results.json) and
-reproduces from its saved observations using the frozen source snapshot.
-
-## Generated-output author audit
-
-Both authors returned H01-H30. Alex labels 20 valid, seven invalid and three
-uncertain; Huzaifa labels 19 valid, ten invalid and one uncertain. Exact agreement
-is 26/30, comprising 19 jointly valid and seven jointly invalid. H06, H08, H19 and
-H24 are genuine disagreements.
-
-This coverage sample spans 19 transactions with repeated clauses. Profile-fit
-comments remain qualitative; no arm-level estimate or population validity rate
-is inferred. The [human-review record](human_review.md) preserves the reported
-separate review, chat rendering, prior exposure and conflicting review chronology.
-These annotations change no frozen test output or automated judgment.
-
-## Sources and code review
-
-[results.json](../data/study/results.json) consolidates the numerical reports and
-source hashes.
-The [evidence archive](../data/study/artifacts.zip) preserves the original individual
-receipts and code-review record. The review verified all six adapters, all 847
-usable original judgment mappings and an independent primary bootstrap calculation.
-Both training-specific CPU checks passed in their pinned environment. No
-result-changing defect was found in the reviewed critical study paths.
+All numerical reports are in [results.json](../data/study/results.json) and
+[external_expansion.json](../data/study/external_expansion.json).
+`make reproduce` recalculates the results from saved observations without model calls.

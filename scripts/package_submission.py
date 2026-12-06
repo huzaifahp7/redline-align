@@ -50,6 +50,34 @@ SKIP_SUFFIXES = {".pyc", ".aux", ".bbl", ".blg", ".fdb_latexmk", ".fls", ".out",
 SECRET = re.compile(rb"(?:sk-or-v1-[A-Za-z0-9]{20,}|Bearer\s+[A-Za-z0-9_-]{25,})")
 
 
+def followup_evidence(root):
+    """Keep final follow-up inputs, observations and training metadata."""
+    base = root / "runs/training-expansion-20261205"
+    paths = [
+        base / "training-receipt.json",
+        base / "evaluation/input_manifest.json",
+        base / "evaluation/judgments.private.jsonl",
+        base / "format-recovery/protocol.json",
+        base / "format-recovery/selection.json",
+    ]
+    paths.extend((base / "bundle").glob("*.json*"))
+    for folder in ("outputs", "training"):
+        for name in ("manifest.json", "result.json"):
+            paths.extend((base / folder).glob(f"*/{name}"))
+    paths.extend((base / "evaluation/tasks").glob("*/result.json"))
+    paths.extend((base / "format-recovery/tasks").glob("*/result.json"))
+    design = json.loads(
+        (root / "runs/study-v4-recovery/evaluation-design/plan.private.json").read_text()
+    )
+    paths.extend(
+        base / "outputs" / row["run_id"] / f"{row['id']}.json" for row in design["outputs"]
+    )
+    selection = json.loads((base / "format-recovery/selection.json").read_text())
+    for source in selection["sources"].values():
+        paths.extend(base / "evaluation" / source[key] for key in ("path", "request_path"))
+    return paths
+
+
 def files_under(root, folders):
     """Select ordinary files while excluding caches and local credentials."""
     selected = []
@@ -104,6 +132,7 @@ def package(root, kind):
     """Build one local package without changing or publishing the source records."""
     if kind == "evidence":
         paths = files_under(root, EVIDENCE)
+        paths += followup_evidence(root)
         paths += [
             p
             for p in files_under(root, ("runs/modal-training-20261203",))

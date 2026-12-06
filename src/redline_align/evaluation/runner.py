@@ -263,7 +263,16 @@ def load_inputs(root, collection, design, generations):
     return plan, outputs, scenarios, study, hashes
 
 
-def run_evaluation(root, collection, design, generations, output, *, execute=False):
+def run_evaluation(
+    root,
+    collection,
+    design,
+    generations,
+    output,
+    *,
+    execute=False,
+    budget_allocation="policy_evaluation",
+):
     """Execute the bounded judging schedule while preserving completed requests."""
 
     plan, outputs, scenarios, study, hashes = load_inputs(root, collection, design, generations)
@@ -272,10 +281,10 @@ def run_evaluation(root, collection, design, generations, output, *, execute=Fal
     evaluation = load_yaml(root / "configs/evaluation.yaml")
     if evaluation["max_judge_attempts"] != 3 or config["max_http_attempts"] != 864 * 3:
         raise ValueError("Preserve the three-attempt judgment bound")
-    if (
-        config["budget_usd"]
-        > load_yaml(root / "configs/execution_budget.yaml")["allocations_usd"]["policy_evaluation"]
-    ):
+    project_budget = load_yaml(root / "configs/execution_budget.yaml")
+    if sum(project_budget["allocations_usd"].values()) > project_budget["total_limit_usd"]:
+        raise ValueError("Project allocations exceed the authorized total")
+    if config["budget_usd"] > project_budget["allocations_usd"].get(budget_allocation, 0):
         raise ValueError("Evaluation budget exceeds its project allocation")
     source_files = [
         "configs/judging_execution.yaml",
@@ -292,6 +301,8 @@ def run_evaluation(root, collection, design, generations, output, *, execute=Fal
         "execution": config,
         "models": models,
     }
+    if budget_allocation != "policy_evaluation":
+        snapshot["budget_allocation"] = budget_allocation
     path = output / "input_manifest.json"
     if path.exists() and json.loads(path.read_text()) != snapshot:
         raise ValueError("Evaluation inputs changed on resume")
@@ -373,6 +384,7 @@ def main():
     for name in ("collection", "design", "generations", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--execute", action="store_true")
+    parser.add_argument("--budget-allocation", default="policy_evaluation")
     args = parser.parse_args()
     print(
         json.dumps(
@@ -383,6 +395,7 @@ def main():
                 args.generations,
                 args.output,
                 execute=args.execute,
+                budget_allocation=args.budget_allocation,
             ),
             indent=2,
         )

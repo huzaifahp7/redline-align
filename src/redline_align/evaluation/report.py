@@ -90,8 +90,11 @@ def build_report(root, collection, design, bundle, execution, supplement=None):
     if manifest["design_sha256"] != sha256(design):
         raise ValueError("Execution used a different evaluation design")
     frozen = load_bundle(bundle)
-    if frozen["study_interpretation"] != "exploratory_only":
-        raise ValueError("This report applies to the recorded exploratory study freeze")
+    if frozen["study_interpretation"] not in {
+        "exploratory_only",
+        "post_hoc_exploratory_sensitivity",
+    }:
+        raise ValueError("This report requires an explicitly exploratory study bundle")
     study = load_study(collection / "snapshot/configs/study.yaml")
     registry = load_yaml(root / "configs/experiments.yaml")
     scenarios = {s.id: s for s in read_jsonl(collection / "scenarios.jsonl", Scenario)}
@@ -164,7 +167,9 @@ def build_report(root, collection, design, bundle, execution, supplement=None):
         "confirmatory": False,
         "analysis_variant": (
             "posthoc_format_recovery"
-            if supplemental and supplemental["method"] == "format_recovery_with_prior_retry"
+            if supplemental
+            and supplemental["method"]
+            in {"format_recovery_with_prior_retry", "terminal_json_from_first_response"}
             else "posthoc_extra_attempt"
             if supplemental
             else "original_attempt_limit"

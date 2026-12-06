@@ -15,13 +15,13 @@ from pathlib import Path
 import modal
 
 PROJECT = Path("/opt/redline-align")
-app = modal.App("redline-align-study-20261203")
+app = modal.App(os.environ.get("REDLINE_APP_NAME", "redline-align-study-20261203"))
 volume = modal.Volume.from_name("redline-align-study-20261203", create_if_missing=True)
 image = None
 input_id = os.environ.get("REDLINE_INPUT_ID", "")
 if modal.is_local():
     LOCAL_ROOT = Path(__file__).resolve().parents[1]
-    STAGING = LOCAL_ROOT / "dist/modal-input-20261203"
+    STAGING = Path(os.environ.get("REDLINE_STAGING", LOCAL_ROOT / "dist/modal-input-20261203"))
     input_id = hashlib.sha256((STAGING / "input_manifest.json").read_bytes()).hexdigest()
     image = (
         modal.Image.from_registry(
@@ -232,11 +232,19 @@ def orchestrate(jobs: list[str]) -> dict:
 def main(stage: str = "smoke"):
     """Parse command-line arguments and run the selected task."""
 
+    import yaml
+
+    budget = yaml.safe_load((LOCAL_ROOT / "configs/execution_budget.yaml").read_text())
+    allocation = os.environ.get("REDLINE_BUDGET_ALLOCATION", "gpu")
+    if sum(budget["allocations_usd"].values()) > budget["total_limit_usd"]:
+        raise ValueError("Project allocations exceed the authorized total")
+    if budget["allocations_usd"].get(allocation, 0) < 22:
+        raise ValueError("Allocate USD 22 before dispatching smoke and training")
     record = json.loads((STAGING / "input_manifest.json").read_text())
     if stage not in {"smoke", "train"}:
         raise ValueError("Use smoke or train")
     jobs = ["smoke"] if stage == "smoke" else record["jobs"]
-    local = LOCAL_ROOT / "runs/modal-execution-20261203"
+    local = Path(os.environ.get("REDLINE_EXECUTION", LOCAL_ROOT / "runs/modal-execution-20261203"))
     local.mkdir(parents=True, exist_ok=True)
     ledger_path = local / "reservations.json"
     ledger = (

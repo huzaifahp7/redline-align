@@ -1,62 +1,64 @@
 # Data and supervision
 
-The main dataset consists of 200 AI-generated fictional SaaS negotiation briefs:
-50 each for liability, termination, confidentiality and payment. The split is
-140 training, 30 validation and 30 test contexts.Structural validation, an automated semantic
-audit and duplicate screening preceded candidate generation.
+We use 200 AI-generated fictional SaaS negotiation briefs: 50 each for liability,
+termination, confidentiality and payment. We split them by transaction into 140
+training, 30 validation and 30 test contexts. Before generating candidate revisions,
+we check required fields, screen duplicates and audit the consistency of the brief.
 
-Two generators produced four proposed revisions per training/validation context.
-Twelve validation contexts supplied 48 candidates with two assessments each.
-The complete 96-response calibration grid failed the minimum coverage requirement
-at every declared margin:
+Two generators propose four revisions per training or validation context. A common
+profile-blind judge assesses validity and grades five utility dimensions. Protect
+and Close assign different weights to those grades while sharing every hard constraint.
 
-| Margin | Direction agreement | Distinct pairs | Contexts |
+## Calibration and pair selection
+
+We repeat grading for 48 candidates from 12 validation contexts. The calibration
+rule requires at least 85% directional agreement, 30 distinct pairs and eight contexts.
+
+| Score-gap margin | Repeated agreement | Distinct pairs | Contexts |
 | --- | ---: | ---: | ---: |
 | 0.05 | 21/23 | 19 | 7 |
 | 0.10 | 12/13 | 11 | 5 |
 | 0.20 | 4/4 | 4 | 2 |
 
-The predeclared fallback margin is 0.20, with exploratory interpretation.
-First-pass valid candidates numbered 380/553 in training and 86/120 in validation.
-The original filter retained 76 training pairs across 40 contexts and 19 validation
-pairs across seven contexts. The [author audit](human_review.md) led to three
-conservative candidate exclusions, removing nine training pairs.
+Agreement exceeds 85%, but coverage falls below the requirement at every margin.
+We use the predeclared 0.20 fallback for the original experiment and treat the
+results as exploratory. The author review excludes three source candidates for
+ambiguous permitted use, an unselected cap and disputed lawsuit scope.
 
-The final freeze contains **67 training pairs across 38 contexts**, with 24 Protect
-and 43 Close labels. Validation retains all 19 pairs. All six training views use
-the same pair identities, with zero tokenizer-length exclusions. The 30 test briefs
-are used only for final policy generation and evaluation.
+| Training dataset | Contexts | Protect / Close | Opposing clause pairs |
+| --- | ---: | ---: | ---: |
+| Original, margin 0.20 | 38 | 24 / 43 | 0 |
+| Follow-up, margin 0.05 | 82 | 116 / 113 | 9 |
 
-Model identities, utility weights, sources and outcome counts are recorded in
-`configs/` and `data/study/`.
-Raw scenarios, scores, original reviews and source snapshots remain under `runs/`.
-The [evidence archive](../data/study/artifacts.zip) retains detailed construction and review history.
-The [external check](external_check.md) uses separate public RedlineBench inputs.
+The follow-up retains all 67 original pairs and adds 162 using the same candidates,
+grades and exclusions. Each setting uses identical pair identities across its six
+training jobs. Both retain the original 19 validation pairs across seven contexts;
+token-length filtering removes no pairs. The follow-up reuses the original 30 test
+transactions after observing the original results. The added pairs have no new human review.
 
+## Sources and intended use
 
-## Data card and model card
+The main briefs describe fictional negotiations and contain no executed agreements.
+They may contain ambiguous or repetitive wording and do not represent the full range
+of legal practice. RedlineBench supplies separate public inputs for the
+[external clause check](external_check.md); none enters training.
 
-The original synthetic data and annotations are CC BY 4.0, attributed to Huzaifa
-Pardawala and Alexander Qu (2026). The completed evidence archive includes JSONL
-scenarios, candidates, assessments and preference pairs, schema definitions,
-construction/configuration snapshots and licenses. `make reproduce` verifies and
-extracts it. Original records retain their timestamps, including the disclosed
-review-date conflict. These generated texts contain fictional parties and are
-intended for research on clause-level preferences. They do not establish legal
-correctness, jurisdictional coverage or population representativeness.
+Original synthetic data and annotations use CC BY 4.0, attributed to Huzaifa
+Pardawala and Alexander Qu (2026). Model identities, weights and settings appear in
+`configs/`. `make reproduce` extracts and verifies the saved observations in
+`data/study/artifacts.zip`. See the [record schema](data_dictionary.md) and
+[human review](human_review.md).
 
-The six adapters derive from Qwen3-4B-Instruct-2507 at immutable revision
-`cdbee75f17c01a7cc42f958dc650907174af0554`, under Apache 2.0. Conditional, pooled and
-shuffled arms use identical pairs, two seeds and the fixed final checkpoint.
-The input is a negotiation brief and target priority; the output is JSON containing
-`replacement_clause` and `rationale`. The model card's supported use is reproducing
-this exploratory experiment. Generated clauses can omit mandatory safeguards,
-misidentify the represented party's interests or explain a decision incorrectly.
-Professional review would be necessary before using any output in a real agreement.
+## Model
 
-Training metadata, exact package versions, run settings and adapter hashes are in
-`configs/training.yaml`, `training/requirements.txt` and `data/study/training.json`.
-The [results guide](results.md) reports the null primary comparison and limitations.
-The unchanged base, pooled arm and shuffled arm are all implemented in the same
-pipeline. Model-specific serving behavior and stochastic API labels limit external
-reproduction from newly generated data.
+The adapters derive from Qwen3-4B-Instruct-2507 at revision
+`cdbee75f17c01a7cc42f958dc650907174af0554`, under Apache 2.0. Each training set
+uses conditional, pooled and shuffled-profile arms, seeds 17 and 29, and the final
+checkpoint. Inputs contain a negotiation brief and target priority; outputs contain
+`replacement_clause` and `rationale`.
+
+These models support reproduction of this research experiment. Generated clauses
+can omit mandatory safeguards, misidentify the represented party's interests or
+give inaccurate explanations. Real agreements require professional review.
+`configs/training.yaml` and `training/requirements.txt` specify the model settings
+and software versions. The [results](results.md) cover both training sets and baselines.

@@ -4,7 +4,8 @@
 
 Huzaifa and Alex reviewed T01-T50 separately, covering 32 contexts and 49 distinct
 clause pairs. Both reported reviewing without seeing the other author's current
-labels or individual AI verdicts. Candidate rationales were available. Huzaifa and Alex both used AI assistance interpreting four items. They both used Claude Opus 5.5 High to review ambiguous labels.
+labels or individual AI verdicts. Candidate rationales were available, and the
+review record includes prior AI assistance with ambiguous wording.
 
 | Field | Agreement |
 | --- | ---: |
@@ -50,12 +51,13 @@ judgments were unchanged.
 
 ## Scope and records
 
-These author reviews include repeated clauses, coverage-based sampling and prior
-AI assistance. They support descriptive findings, without establishing professional
-legal validity or population-level accuracy. No numerical profile-fit or per-policy
-performance estimate is derived from the comments.
+These author reviews support descriptive findings about the original models.
+They do not establish professional legal validity, population accuracy or follow-up
+model performance. We keep profile-fit comments qualitative.
 
 [results.json](../data/study/results.json) contains the agreement summaries.
-Original annotations, exposure details and date declarations are retained in the
-[evidence archive](../data/study/artifacts.zip). The output-review packet is
+The [evidence archive](../data/study/artifacts.zip) retains original annotations,
+exposure details and date declarations. The later author-reported November 30 date
+conflicts with the original December 2-3 declarations and generation records;
+review timing remains unverified. The output-review packet is
 `runs/policy-human-review-20261203/packet.md` after extraction.

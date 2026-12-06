@@ -1,40 +1,29 @@
 # Policy evaluation
 
-The prospective design fixes 420 outputs, 480 original comparisons, 384 judge/order
-audit tasks and a 30-output human sample. Eight test transactions receive the
-judge/order audit. The human sample covers 19 transactions and marginal
-arm/profile/issue/seed categories. It was selected before generation as a coverage
-sample, without using response content.
+Each training setting uses the same fixed evaluation design: 420 outputs, 480
+main comparisons and 384 judge/order checks. Eight test transactions receive
+both judge and order checks. We select the 30-output human sample before generation
+to cover 19 transactions and the policy, profile, issue and seed categories.
 
 All six adapters and the base receive the same target-priority prompt and greedy
-decoding settings. The base is generated once and reused across seed comparisons.
-The evaluator sees the clause and rationale with anonymous A/B labels. One valid
-revision beats an invalid revision; two invalid revisions tie. Original judgments
-stay separate from reversed-order and second-judge assessments.
+decoding settings. We generate the base once per setting and reuse it across seed
+comparisons. Judges see the clause and rationale under anonymous A/B labels.
+A valid revision beats an invalid one; two invalid revisions tie.
 
-The completed original run has 847 usable judgments and 17 missing. All 256
-second-judge responses are usable. A separate extra-attempt pass and terminal-JSON
-recovery complete the four originally missing primary comparisons. That analysis
-has 851 usable responses, leaving six secondary-comparison and seven reversed-order
-responses missing. The primary recovery is post hoc. See [results](results.md).
+## Analysis
 
-## Offline analysis
+`make reproduce` rebuilds the [results](results.md) without model calls. We resample
+whole transactions, retaining both profiles and seeds. Incomplete comparisons receive
+missing-outcome bounds. Calibration coverage makes all comparisons exploratory;
+the larger-data follow-up also reuses the original test set.
 
-The commands in [reproduction](reproduction.md) regenerate both statistical reports
-without paid requests. Analysis resamples whole transactions, retaining both
-profiles and seeds. Incomplete grids receive missing-outcome bounds. These bounds
-are distinct from sampling intervals. The calibration shortfall makes all study
-comparisons exploratory.
+We retain strict and completed reports separately. The original primary comparison
+includes four post hoc recovered verdicts. The follow-up uses two saved-response
+format recoveries for secondary/audit judgments, leaving its primary result unchanged.
 
-The strict three-attempt records, nine-item extra-attempt selection and deterministic
-format recovery remain in the original execution folder. Recovery accepts exactly
-one schema-valid terminal object from a stopped response and changes no verdict
-field. The historical utilities and individual receipts are preserved in the
-[evidence archive](../data/study/artifacts.zip).
+## Human review
 
-## Human packet
-
-Recreate the fixed packet before consulting individual judge verdicts:
+Recreate the original blinded packet with:
 
 ```bash
 uv run --locked python -m redline_align.evaluation.report --mode human-packet \
@@ -44,19 +33,13 @@ uv run --locked python -m redline_align.evaluation.report --mode human-packet \
   --output runs/policy-human-review-20261203
 ```
 
-Keep the private arm mapping separate. Preserve each author's original labels,
-reasons, confidence and exposure declarations. See [human review](human_review.md).
+Keep arm mappings separate during review. Record labels, reasons, confidence and
+prior exposure. The [completed review](human_review.md) covers the original models.
 
-## Fresh execution
+## New evaluation
 
-The completed study needs no additional paid work. For a separately authorized
-reproduction, `scripts/modal_generate.py` dispatches seven bounded L4 jobs against
-the frozen training snapshot and fixed synthetic prompts. The payload excludes
-credentials, original human submissions and private review mappings.
-
-The local `redline_align.evaluation.runner` module prepares the judge inputs.
-Its `--execute` flag enables paid requests. It verifies input hashes, reuses cached
-responses, limits each judgment to three attempts and stops dispatch after transport
-interruptions. A successful verdict is never retried because of its outcome.
-The recorded main judging allowance was USD 30, including supplemental requests.
-Original source snapshots and budget ledgers govern historical replay.
+`scripts/modal_generate.py` generates the seven model outputs on L4 GPUs.
+`redline_align.evaluation.runner` prepares judge inputs; `--execute` enables paid
+requests. It verifies input hashes, reuses completed responses and limits each
+judgment to three attempts. Use a new execution directory for a new experiment.
+See [reproduction](reproduction.md) for environment setup and training commands.

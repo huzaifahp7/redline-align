@@ -68,12 +68,6 @@ def recover(root, collection, design, generations, execution, destination):
         ):
             raise ValueError("Preserve each original missing judgment")
         row, source = rows[task], selection["sources"][task]
-        if (row["comparison_id"], row["judge_role"], row["order"]) != (
-            "primary",
-            "evaluation_judge",
-            "original",
-        ):
-            raise ValueError("This recovery covers the primary comparison")
         source_path = execution / source["path"]
         if sha256(source_path) != source["sha256"]:
             raise ValueError("Saved response or prior retry changed")
