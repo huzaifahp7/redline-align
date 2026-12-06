@@ -1,31 +1,41 @@
 # RedlineAlign
 
-A study of preference-conditioned DPO for fictional contract redlining. We compare
-conditional, pooled and shuffled-profile policies using matched data and training settings.
+RedlineAlign examines how language models can adapt contract revisions to different
+negotiation priorities. Using 200 fictional SaaS scenarios, we compare
+profile-conditioned DPO with pooled and shuffled-profile controls under matched
+training settings.
 
 ## Main results
 
-Reducing the preference margin retains more training examples and restores opposing
-profile labels. **Neither training set establishes a clear conditioning advantage.**
+**Preference filtering shapes whether training preserves differences between client
+priorities.** The stricter score-gap threshold retains no clause pair with opposite
+winners under Protect and Close. Lowering the threshold preserves nine such pairs
+and expands training coverage from 38 to 82 contexts.
 
 | Training set | Contexts | Pairs with opposing labels | Conditional vs. pooled win score | 95% CI |
 | --- | ---: | ---: | ---: | ---: |
 | 67 pairs, margin 0.20 | 38 | 0 | 48.75% | [44.58%, 52.92%] |
 | 229 pairs, margin 0.05 | 82 | 9 | 51.67% | [48.33%, 55.00%] |
 
-The larger-data follow-up reuses the original 30 test transactions. All results
-are exploratory because calibration did not meet the required coverage. The
-follow-up changes the margin, data composition and number of updates together.
+Both confidence intervals include 50%, leaving the conditioning advantage unresolved.
+These comparisons are exploratory: calibration fell short of the planned coverage,
+and the larger-data follow-up reuses the same 30 test transactions while changing
+pair selection, data composition and training updates.
 
-We also evaluate 15 RedlineBench clauses from three negotiations and compare
-rubric grading with direct ranking. Read the [results](docs/results.md) for these
-findings, baseline comparisons and human review.
+A separate 11-pair diagnostic finds six stable profile reversals with direct ranking
+and three with weighted rubric grades. Together, these findings show why personalized
+alignment studies should check which preference differences survive both scoring
+and filtering.
+
+We also evaluate 15 RedlineBench clauses from three negotiations and review candidate
+and generated clauses. See the [results](docs/results.md) for the external evaluation,
+baseline comparisons and human review.
 
 ## Original study workflow
 
 ![RedlineAlign workflow](docs/figures/workflow.png)
 
-*Completed workflow. Calibration coverage failed, so all analyses are exploratory. The starred score is the recovered primary sensitivity estimate with a 95% transaction-bootstrap interval. The external check covers 15 clauses from three RedlineBench negotiations and reports no full benchmark score.*
+*Completed workflow. The starred score is the recovered primary sensitivity estimate with a 95% transaction-bootstrap interval. The external check covers 15 clauses from three RedlineBench negotiations and reports no full benchmark score.*
 
 ## Run locally
 
