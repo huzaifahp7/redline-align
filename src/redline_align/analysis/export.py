@@ -212,48 +212,53 @@ def export(root: Path, output: Path):
             "svg.hashsalt": "redline-align",
         }
     )
-    fig, axes = plt.subplots(1, 2, figsize=(7, 2.8), gridspec_kw={"width_ratios": [1.35, 1]})
+    followup_comparisons = study["followup"]["completed"]["comparisons"]
+    rows = [completed["primary"], *(followup_comparisons[key] for key in LABELS)]
+    fig, axes = plt.subplots(1, 2, figsize=(7, 2.65), gridspec_kw={"width_ratios": [1.7, 1]})
     ax = axes[0]
-    for index, key in enumerate(LABELS):
-        r = completed[key]
-        if r["status"] == "complete":
-            lo, hi = r["confidence_interval"]
-            mean = r["win_rate"]
-            ax.errorbar(
-                mean, index, xerr=[[mean - lo], [hi - mean]], fmt="o", capsize=3, color="#385d8a"
-            )
-        else:
-            # Incomplete comparisons retain their missing-outcome bounds.
-            ax.plot(r["missing_outcome_bounds"], [index, index], "|--", color="#737d87")
-    ax.axvline(0.5, color="#b85c41", linestyle=":")
+    for index, row in enumerate(rows):
+        mean = row["win_rate"] * 100
+        lo, hi = [value * 100 for value in row["confidence_interval"]]
+        ax.errorbar(
+            mean,
+            index,
+            xerr=[[mean - lo], [hi - mean]],
+            fmt="o" if index == 0 else "s",
+            markersize=4,
+            capsize=3,
+            color="#2e6dab" if index == 0 else "#e48625",
+        )
+    ax.axvline(50, linestyle=":", color="#666666", linewidth=1)
     ax.set(
-        yticks=range(4),
-        yticklabels=["Cond./pooled*", "Cond./shuffled", "Cond./base", "Pooled/base"],
+        yticks=range(5),
+        yticklabels=["67: Conditional / pooled"]
+        + ["229: " + label.replace(" vs. ", " / ") for label in LABELS.values()],
+        xlim=(42, 61),
+        xlabel="Win score (%) with 95% interval",
+        title="(a) Policy comparisons",
     )
     ax.invert_yaxis()
-    ax.set_xlim(0.40, 0.60)
-    ax.set_xlabel("Win score, ties receive half credit")
-    ax.set_title("(a) Policy comparisons")
-    ax.text(
-        0,
-        -0.37,
-        "*Post hoc primary: 95% bootstrap CI\nDashed: missing-outcome bounds",
-        transform=ax.transAxes,
-        fontsize=7,
-    )
     ax = axes[1]
-    same = [study["signal"]["output_overlap"][key]["identical_clause"] for key in LABELS]
-    bars = ax.barh(range(4), same, color="#2e8075", height=0.6)
-    ax.bar_label(bars, labels=[f"{n}/120" for n in same], padding=3, fontsize=8)
-    ax.set(yticks=range(4), yticklabels=[], xlim=(0, 125))
+    same = [
+        result["output_overlap"]["primary"]["identical_clause"]
+        for result in (study["signal"], study["followup"]["signal"])
+    ]
+    bars = ax.barh([0, 1], same, height=0.48, color=["#2e6dab", "#e48625"])
+    ax.bar_label(bars, labels=[f"{n} / 120" for n in same], padding=3, fontsize=8)
+    ax.set(
+        yticks=[0, 1],
+        yticklabels=["67 pairs", "229 pairs"],
+        xlim=(0, 124),
+        xlabel="Identical clauses",
+        title="(b) Conditional / pooled overlap",
+    )
     ax.invert_yaxis()
-    ax.set_xlabel("Comparisons with identical clause text")
-    ax.set_title("(b) Exact clause overlap")
     for ax in axes:
         ax.spines[["top", "right"]].set_visible(False)
-    fig.tight_layout()
+    fig.tight_layout(w_pad=1.7)
     fig.savefig(output / "study_results.svg", metadata={"Date": None}, bbox_inches="tight")
     fig.savefig(output / "study_results.png", dpi=180, bbox_inches="tight")
+    fig.savefig(output / "study_results.pdf", metadata={"CreationDate": None}, bbox_inches="tight")
     plt.close(fig)
     draw(output / "workflow", completed["primary"], clauses)
     write_json(output / "sources.json", {"inputs_sha256": inputs})
