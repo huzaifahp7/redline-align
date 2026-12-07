@@ -1,0 +1,109 @@
+{
+  "audit": {
+    "audit_order": {
+      "completed_pairs": 100,
+      "expected_pairs": 100,
+      "left_validity_disagreements": 4,
+      "missing_pairs": 0,
+      "opposite_strict_winners": 0,
+      "right_validity_disagreements": 5,
+      "same_winner_including_ties": 94,
+      "scope": "Descriptive agreement on 25 fixed fresh transactions.",
+      "tie_vs_strict": 6
+    },
+    "cross_judge_original": {
+      "completed_pairs": 100,
+      "expected_pairs": 100,
+      "left_validity_disagreements": 2,
+      "missing_pairs": 0,
+      "opposite_strict_winners": 0,
+      "right_validity_disagreements": 2,
+      "same_winner_including_ties": 95,
+      "scope": "Descriptive agreement on 25 fixed fresh transactions.",
+      "tie_vs_strict": 5
+    },
+    "cross_judge_reversed": {
+      "completed_pairs": 100,
+      "expected_pairs": 100,
+      "left_validity_disagreements": 6,
+      "missing_pairs": 0,
+      "opposite_strict_winners": 1,
+      "right_validity_disagreements": 7,
+      "same_winner_including_ties": 93,
+      "scope": "Descriptive agreement on 25 fixed fresh transactions.",
+      "tie_vs_strict": 6
+    },
+    "primary_order": {
+      "completed_pairs": 100,
+      "expected_pairs": 100,
+      "left_validity_disagreements": 4,
+      "missing_pairs": 0,
+      "opposite_strict_winners": 0,
+      "right_validity_disagreements": 2,
+      "same_winner_including_ties": 93,
+      "scope": "Descriptive agreement on 25 fixed fresh transactions.",
+      "tie_vs_strict": 7
+    }
+  },
+  "generated_outputs": 600,
+  "interpretation": "Fixed evaluation of previously trained policies on fresh synthetic contexts. Earlier results were observed before planning this extension. Training-label calibration and legal validation limitations remain.",
+  "kind": "fresh_heldout_primary_evaluation",
+  "new_test_transactions": 100,
+  "output_overlap": {
+    "available_pairs": 400,
+    "identical_clause": 334,
+    "identical_response": 74
+  },
+  "plan_sha256": "334d71e0a99b95df665cf9b6dec51b73473b0c9aa73a8b9ecad2a46fb54f5a39",
+  "planned_judgments": 700,
+  "primary": {
+    "both_invalid": 117,
+    "completed_comparisons": 400,
+    "confidence_interval": [
+      0.47,
+      0.50875
+    ],
+    "confidence_level": 0.95,
+    "expected_comparisons": 400,
+    "left_invalid": 123,
+    "left_valid_rate": 0.6925,
+    "losses": 23,
+    "missing_comparisons": 0,
+    "missing_outcome_bounds": [
+      0.49,
+      0.49
+    ],
+    "n_transactions": 100,
+    "per_profile": {
+      "close": 0.4875,
+      "protect": 0.4925
+    },
+    "per_seed": {
+      "17": 0.49,
+      "29": 0.49
+    },
+    "resampling_unit": "transaction",
+    "right_invalid": 120,
+    "right_valid_rate": 0.7,
+    "status": "complete",
+    "ties": 362,
+    "validity_rate_difference": -0.0075,
+    "validity_rate_difference_confidence_interval": [
+      -0.0275,
+      0.01
+    ],
+    "win_rate": 0.49,
+    "wins": 15
+  },
+  "primary_contrast": "conditional_vs_profile_prompted_base",
+  "protocol_sha256": "3078e795162bd9159e3ed77bcf37db049fd637fa2aa394d4d5ac1e8c1133d941",
+  "source_sha256": {
+    "prompts/compare.jinja": "5e97ea3eb357a6989b41ced2f662568f9163f3863cee758ef29a7e7728985f35",
+    "prompts/policy.jinja": "ceb47fcc14afd06e816e1fdfd3e921ca482f6a9f0c6a22f2d88c22df69ac075c",
+    "runs/heldout-extension-20261206/evaluate.py": "b56f40de62b943e368f81ad170694a8cfec319b9145e145ca645e8b3b5f2ce55",
+    "runs/heldout-extension-20261206/modal_run.py": "f320c0454c723bff258b2d9d84aceafb94d4a4a5d328edc778a130e40fdd96c6",
+    "runs/heldout-extension-20261206/prepare.py": "8ce1959502bf512575e81c7151f2f30e844eb5b1ec8f5045e8d1d62d54c13132"
+  },
+  "training_pairs": 229,
+  "usable_judgments": 700
+}

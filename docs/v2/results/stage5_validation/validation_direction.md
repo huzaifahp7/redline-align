@@ -1,6 +1,7 @@
 # stage5_validation (paired vs base, 10,000-sample bootstrap)
 
 policy | n | score | 95% CI | identical | splits(flip/tie) | vs base [95% paired CI]
+--- | --- | --- | --- | --- | --- | ---
 base | 40 | 0.675 | [0.562, 0.787] | 3 | 2/3 | +0.000 [+0.000, +0.000]
 s5_A_dpo | 40 | 0.412 | [0.275, 0.562] | 0 | 2/1 | -0.263 [-0.463, -0.050]
 s5_B_dpo | 40 | 0.412 | [0.275, 0.562] | 0 | 3/1 | -0.263 [-0.425, -0.100]

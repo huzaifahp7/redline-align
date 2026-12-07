@@ -180,6 +180,28 @@ def export(root: Path, output: Path):
         ],
     )
     inputs = {str(source.relative_to(root)): sha256(source)}
+    heldout_path = root / "data/study/heldout_extension.json"
+    heldout = None
+    if heldout_path.exists():
+        heldout = json.loads(heldout_path.read_text())
+        result = heldout["primary"]
+        if result["status"] != "complete":
+            raise ValueError("The fresh held-out primary comparison must be complete")
+        inputs[str(heldout_path.relative_to(root))] = sha256(heldout_path)
+        table(
+            output / "heldout_comparison.csv",
+            ["contexts", "wins", "ties", "losses", "win_score", "lower", "upper"],
+            [
+                [
+                    result["n_transactions"],
+                    result["wins"],
+                    result["ties"],
+                    result["losses"],
+                    result["win_rate"],
+                    *result["confidence_interval"],
+                ]
+            ],
+        )
     external = [("original", study["external"])]
     extension = root / "data/study/external_expansion.json"
     clauses = 3
@@ -214,7 +236,19 @@ def export(root: Path, output: Path):
     )
     followup_comparisons = study["followup"]["completed"]["comparisons"]
     rows = [completed["primary"], *(followup_comparisons[key] for key in LABELS)]
-    fig, axes = plt.subplots(1, 2, figsize=(7, 2.65), gridspec_kw={"width_ratios": [1.7, 1]})
+    labels = ["67: Conditional / pooled"] + [
+        "229: " + label.replace(" vs. ", " / ") for label in LABELS.values()
+    ]
+    colors = ["#2e6dab", *["#e48625"] * 4]
+    markers = ["o", *["s"] * 4]
+    if heldout:
+        rows.insert(0, heldout["primary"])
+        labels.insert(0, "229: Conditional / base†")
+        colors.insert(0, "#24836c")
+        markers.insert(0, "D")
+    fig, axes = plt.subplots(
+        1, 2, figsize=(7, 2.9 if heldout else 2.65), gridspec_kw={"width_ratios": [1.7, 1]}
+    )
     ax = axes[0]
     for index, row in enumerate(rows):
         mean = row["win_rate"] * 100
@@ -223,17 +257,19 @@ def export(root: Path, output: Path):
             mean,
             index,
             xerr=[[mean - lo], [hi - mean]],
-            fmt="o" if index == 0 else "s",
+            fmt=markers[index],
             markersize=4,
             capsize=3,
-            color="#2e6dab" if index == 0 else "#e48625",
+            color=colors[index],
         )
     ax.axvline(50, linestyle=":", color="#666666", linewidth=1)
     ax.set(
-        yticks=range(5),
-        yticklabels=["67: Conditional / pooled"]
-        + ["229: " + label.replace(" vs. ", " / ") for label in LABELS.values()],
-        xlim=(42, 61),
+        yticks=range(len(rows)),
+        yticklabels=labels,
+        xlim=(
+            min(42, min(r["confidence_interval"][0] * 100 for r in rows) - 1),
+            max(61, max(r["confidence_interval"][1] * 100 for r in rows) + 1),
+        ),
         xlabel="Win score (%) with 95% interval",
         title="(a) Policy comparisons",
     )
@@ -262,7 +298,7 @@ def export(root: Path, output: Path):
     plt.close(fig)
     draw(output / "workflow", completed["primary"], clauses)
     write_json(output / "sources.json", {"inputs_sha256": inputs})
-    return {"output": str(output), "model_calls": 0, "tables": 7, "figures": 2}
+    return {"output": str(output), "model_calls": 0, "tables": 7 + bool(heldout), "figures": 2}
 
 
 if __name__ == "__main__":

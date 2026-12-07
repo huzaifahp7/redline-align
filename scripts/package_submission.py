@@ -78,6 +78,38 @@ def followup_evidence(root):
     return paths
 
 
+def heldout_evidence(root):
+    """Include final inputs, outputs and judgments for the fresh held-out test."""
+    base = root / "runs/heldout-extension-20261206"
+    if not (root / "data/study/heldout_extension.json").exists():
+        return []
+    names = (
+        "protocol.json",
+        "plan.json",
+        "scenarios.jsonl",
+        "selection.json",
+        "construction_complete.json",
+        "construction_budget.json",
+        "judging_budget.json",
+        "construction_catalog.json",
+        "judging_catalog.json",
+        "report.json",
+        "controller.json",
+        "gpu_reservation.json",
+        "collect.py",
+        "prepare.py",
+        "modal_run.py",
+        "evaluate.py",
+        "download.py",
+    )
+    paths = [base / name for name in names]
+    paths.extend((base / "outputs").glob("*.json"))
+    paths.extend((base / "tasks").glob("*.json"))
+    paths.extend((base / "judging/tasks").glob("*/*.json"))
+    paths.extend((base / "generation").glob("*/*.json"))
+    return paths
+
+
 def files_under(root, folders):
     """Select ordinary files while excluding caches and local credentials."""
     selected = []
@@ -133,6 +165,7 @@ def package(root, kind):
     if kind == "evidence":
         paths = files_under(root, EVIDENCE)
         paths += followup_evidence(root)
+        paths += heldout_evidence(root)
         paths += [
             p
             for p in files_under(root, ("runs/modal-training-20261203",))

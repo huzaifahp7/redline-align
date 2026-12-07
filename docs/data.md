@@ -5,6 +5,11 @@ termination, confidentiality and payment. We split them by transaction into 140
 training, 30 validation and 30 test contexts. Before generating candidate revisions,
 we check required fields, screen duplicates and audit the consistency of the brief.
 
+An additional 100 briefs, 25 per issue family, form a separate held-out test of
+conditional DPO against the profile-prompted base model. These inputs receive the
+same construction checks and are screened against the earlier study inputs.
+The comparison, prompts, checkpoints and audit sample are fixed before generation.
+
 Two generators propose four revisions per training or validation context. A common
 profile-blind judge assesses validity and grades five utility dimensions. Protect
 and Close assign different weights to those grades while sharing every hard constraint.

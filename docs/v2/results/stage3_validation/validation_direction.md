@@ -1,6 +1,7 @@
 # stage3_validation (paired vs base, 10,000-sample bootstrap)
 
 policy | n | score | 95% CI | identical | splits(flip/tie) | vs base [95% paired CI]
+--- | --- | --- | --- | --- | --- | ---
 base | 40 | 0.675 | [0.562, 0.787] | 3 | 2/3 | +0.000 [+0.000, +0.000]
 s3_allpairs | 40 | 0.575 | [0.450, 0.700] | 5 | 1/1 | -0.100 [-0.275, +0.075]
 s3_clean | 40 | 0.650 | [0.512, 0.775] | 0 | 2/4 | -0.025 [-0.163, +0.113]

@@ -28,11 +28,17 @@ access; analysis can run offline afterward.
 | Grading versus direct ranking | `evaluation/measurement.py` |
 | Author reviews | `data/study_review_report.py`, `evaluation/human.py` |
 | RedlineBench clause checks | `scripts/judge_external.py` |
+| Fresh held-out primary comparison | Preserved `evaluate.py` in the held-out evidence |
 
 Reports go to `runs/reproduced/`. Replay fails if reported numerical values differ.
 `make analyze` writes CSV tables and SVG/PNG figures to `runs/analysis-exports/`,
 including `followup_comparisons.csv` for the larger-data experiment. The workflow
 figure describes the original study. Input hashes accompany the exports.
+
+The fresh test compares the two 229-pair conditional adapters with the profile-prompted
+base on 100 additional contexts. Its fixed inputs, generation code and judgments are
+included in the evidence archive; `make reproduce` checks the result and `make analyze`
+exports `heldout_comparison.csv`.
 
 Allow a few minutes for installation and analysis. The evidence archive is about
 40 MB and includes final follow-up inputs, outputs and judgments. Its neighboring

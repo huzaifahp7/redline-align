@@ -1,6 +1,7 @@
-# Stage 7 validation direction (s7: GPT-6.1 Sol ranking with unusable flags enforced, 31 contexts, 2 epochs; s7b: same ranking with flags ignored, 88 contexts, 3 epochs)
+# Validation: judge-ranked base-model drafts
 
 policy | n | score | 95% CI | identical | splits(flip/tie) | vs base [95% paired CI]
+--- | --- | --- | --- | --- | --- | ---
 base | 40 | 0.675 | [0.562, 0.787] | 3 | 2/3 | +0.000 [+0.000, +0.000]
 s7_sft_lo | 40 | 0.575 | [0.475, 0.675] | 7 | 1/4 | -0.100 [-0.225, +0.013]
 s7_dpo_lo | 40 | 0.637 | [0.525, 0.750] | 3 | 2/4 | -0.037 [-0.125, +0.037]

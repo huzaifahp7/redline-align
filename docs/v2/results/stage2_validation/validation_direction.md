@@ -1,6 +1,7 @@
 # stage2_validation (paired vs base, 10,000-sample bootstrap)
 
 policy | n | score | 95% CI | identical | splits(flip/tie) | vs base [95% paired CI]
+--- | --- | --- | --- | --- | --- | ---
 base | 16 | 0.625 | [0.406, 0.812] | 1 | 1/1 | +0.000 [+0.000, +0.000]
 lr0.0001 | 16 | 0.438 | [0.219, 0.656] | 0 | 1/1 | -0.188 [-0.438, +0.062]
 beta0.01 | 16 | 0.469 | [0.250, 0.719] | 0 | 0/0 | -0.156 [-0.500, +0.188]

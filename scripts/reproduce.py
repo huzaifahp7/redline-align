@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import runpy
 import shutil
 import zipfile
 from pathlib import Path, PurePosixPath
@@ -207,6 +208,15 @@ def reproduce(root):
         "Verified clause overlap, author audits, measurement diagnostic and RedlineBench check",
         flush=True,
     )
+    heldout = root / "data/study/heldout_extension.json"
+    if heldout.exists():
+        directory = root / "runs/heldout-extension-20261206"
+        reporter = runpy.run_path(str(directory / "evaluate.py"))
+        reporter["summarize"]()
+        report = json.loads((directory / "report.json").read_text())
+        compare(report, json.loads(heldout.read_text()), "heldout_extension")
+        write_json(output / "heldout_extension.json", report)
+        print("Verified the fresh held-out comparison and evaluator checks", flush=True)
     receipt = {
         "status": "verified",
         "artifact_files": count,

@@ -1,6 +1,7 @@
 # stage4_validation (paired vs base, 10,000-sample bootstrap)
 
 policy | n | score | 95% CI | identical | splits(flip/tie) | vs base [95% paired CI]
+--- | --- | --- | --- | --- | --- | ---
 base | 40 | 0.675 | [0.562, 0.787] | 3 | 2/3 | +0.000 [+0.000, +0.000]
 s4_axis_dpo | 40 | 0.637 | [0.500, 0.762] | 2 | 2/0 | -0.037 [-0.212, +0.125]
 s4_axis_rpo | 40 | 0.662 | [0.562, 0.762] | 7 | 1/1 | -0.013 [-0.163, +0.138]
