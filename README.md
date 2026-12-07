@@ -37,6 +37,20 @@ baseline comparisons and human review.
 
 *Completed workflow. The starred score is the recovered primary sensitivity estimate with a 95% transaction-bootstrap interval. The external check covers 15 clauses from three RedlineBench negotiations and reports no full benchmark score.*
 
+## v2 study (in progress)
+
+v2 asks why v1 found no conditioning advantage and tests fixes in stages: new labels
+chosen for Protect/Close reversals, multi-judge grading, learning-rate and beta sweeps,
+direction-based gates and SFT/RPO variants. It adds files only; the v1 pipeline and
+results above are unchanged. Start with the [stage notes](docs/v2/STAGES.md), then the
+[design](docs/v2/DESIGN.md) and [run book](docs/v2/README.md). Result tables are in
+[docs/v2/results/](docs/v2/results/) and loss curves in [docs/v2/figures/](docs/v2/figures/).
+Results are provisional until the confirmatory test is reported in the stage notes.
+
+v2 GPU runs use Modal and are locked to one workspace in `configs/v2/modal.yaml`; change
+`workspace` there before launching from another account (see [docs/v2/MODAL.md](docs/v2/MODAL.md)).
+Run only the v2 tests with `uv run --locked pytest tests/v2`; `make check` runs v1 and v2.
+
 ## Run locally
 
 Use Python 3.12 and uv:
@@ -62,6 +76,9 @@ Credentials and generated experiment folders are ignored by Git.
 | `tests/`, `data/fixtures/` | Tests and offline demonstration inputs |
 | `data/study/` | Results, training hashes and compressed study evidence |
 | `docs/` | Methods, results and reproduction guides |
+| `src/redline_align/v2/`, `tests/v2/` | v2 pipeline (`python -m redline_align.v2 <step>`) and its tests |
+| `configs/v2/`, `prompts/v2/`, `scripts/v2_*.py` | v2 settings, templates, stage and Modal scripts |
+| `docs/v2/` | v2 design, run book, Modal guide, stage notes, result tables and figures |
 | `runs/` | Ignored experiment records and outputs |
 
 Each training set uses six QLoRA jobs with Qwen3-4B-Instruct-2507, NVIDIA L4 GPUs

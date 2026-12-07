@@ -1,0 +1,103 @@
+schema_version: 2
+study_id: redline-align-v2
+split_seed: 20261207
+issue_families: [liability, termination, confidentiality, payment]
+split_counts: {train: 100, pilot: 40, validation: 40, test: 60}   # 2026-12-05: scenario audit accepted fewer than 380; q per family = 60; owner plan trains on a slice, so the train split is only a pool
+profiles:
+  protect:
+    description: Prioritize defensible downside protection within all mandatory constraints.
+    # [GUESS] draft wording for the one prespecified repair
+    sharpened_description: "Prioritize defensible downside protection for the client: when a term trades protection against speed or counterparty comfort, choose protection. All mandatory constraints still apply."
+    weights:
+      client_protection: 0.40
+      commercial_alignment: 0.25
+      negotiation_quality: 0.15
+      counterparty_acceptability: 0.10
+      deal_closing: 0.10
+  close:
+    description: Prioritize commercially reasonable deal closure within all mandatory constraints.
+    # [GUESS] draft wording for the one prespecified repair
+    sharpened_description: "Prioritize getting a commercially reasonable deal signed: when a term trades extra protection against speed or counterparty comfort, choose the concession. All mandatory constraints still apply."
+    weights:
+      client_protection: 0.10
+      commercial_alignment: 0.25
+      negotiation_quality: 0.15
+      counterparty_acceptability: 0.15
+      deal_closing: 0.35
+menu:
+  strategies: [protective, compromise, risk_allocation, speed_to_signature]   # [GUESS] last two
+  generators: [candidate_generator_a, candidate_generator_b]
+judges:
+  # Owner decision 2026-12-06: the added judges come from model families used nowhere else in the
+  # study. Whether that is one or two added judges is being confirmed; their model ids are [OPEN].
+  # deviation 2026-12-05: GLM dropped from the label panel after the pilot showed it to be the least self-consistent judge (95/160 identical grade vectors across passes; leave-one-out G1 on reversal labels 0.79 without it vs 0.62 with it); GLM grades are kept on disk for the write-up
+  training: [training_judge, training_judge_b]
+  ranking: training_judge                        # [GUESS]
+regimes:
+  regime1_min:
+    client_protection: min
+    commercial_alignment: min
+    negotiation_quality: min
+    counterparty_acceptability: min
+    deal_closing: min
+    validity: max   # owner rule 2026-12-06: a clause is dropped only when every training judge calls it invalid
+  regime2_max:
+    client_protection: max
+    commercial_alignment: max
+    negotiation_quality: max
+    counterparty_acceptability: max
+    deal_closing: max
+    validity: max
+  regime3_domain:
+    client_protection: min    # carries legal correctness (see legal_correctness below)
+    commercial_alignment: min
+    negotiation_quality: mean
+    counterparty_acceptability: min
+    deal_closing: mean
+    validity: max             # same owner rule
+  # Owner decision 2026-12-06: legal correctness = client protection x validity check. Per judge
+  # the client-protection grade (0-2) is multiplied by validity (1/0) before the judges are
+  # combined, in every regime.
+  legal_correctness: client_protection_x_validity
+  # Owner rule 2026-12-06: drop a clause only when every training judge calls it invalid (validity
+  # "max" above = valid if any judge says valid, then exclude). Otherwise it stays in the menu and
+  # an invalid verdict zeroes that judge's legal correctness.
+  invalid_clauses: exclude
+labels:
+  grade_passes: 1              # one-pass labels chosen by the pre-committed rule after the GLM drop (two-pass gave reversals in 30% of contexts < 40%); earlier: deviation of 2026-12-05 after the pilot: regime3_domain G1 = 0.786 against the prespecified 0.85; continued with labels restricted to pairs stable across two passes; see docs/v2/STAGES.md
+  ranking_repeats: 2           # x2 display orders = 4 rankings; a pair label needs 4/4
+  listwise_validity_regime: regime1_min   # [GUESS] which validity gates the ranked menu
+  max_pairs_per_context_profile: 4   # owner decision 2026-12-06: reversal pairs first; at most 1,920 training rows
+gates:
+  pilot_contexts: 20           # drawn from the pilot split; the one repair uses the other 20
+  required_source: regime3_domain   # owner decision 2026-12-06: a source failing the pilot is dropped and reported; the study stops only if this one fails
+  g1_min_agreement: 0.75       # deviation of 2026-12-05 after the pilot: regime3_domain G1 = 0.786 against the prespecified 0.85; continued with labels restricted to pairs stable across two passes; see docs/v2/STAGES.md
+  g2_min_reversals_per_context: 1.0
+  g2_min_share_contexts: 0.40
+training:
+  # Owner decision 2026-12-06: train only on a slice of the training split (never on a large final
+  # set); only the test contexts are collected in full, for evaluation. Contexts per split that get
+  # menus and labels, spread evenly over issue families. Grow train to about 100 only if a stage
+  # shows the model is data-limited.
+  slice: {train: 100, validation: 40}   # Stage 3 (2026-12-06): all train and validation contexts; Stage 2 used {train: 48, validation: 16}
+  lr_grid: [0.00002, 0.00005, 0.0001]   # owner request 2026-12-05: add 1e-4; 5e-6 (v1 rate, weakest fit in Stage 0) dropped to keep 9 sweep runs
+  # owner decision 2026-12-06, sweep beta alongside the learning rate because the v1 model barely
+  # moved; the first value must equal configs/training.yaml's beta (0.1)
+  beta_grid: [0.1, 0.03, 0.01]
+  lr_selection_seed: 17
+  seeds: [17, 29]
+  # Also the stage-one gate (owner decision 2026-12-06 to stage, 0.30 values approved):
+  # the regime3_domain conditional learning-rate sweep runs first and the rest of the matrix is
+  # released only if, on validation contexts, these two rates are met.
+  min_changed_vs_base: 0.30
+  min_profile_diff: 0.30
+evaluation:
+  # Owner decisions 2026-12-06. categorical: a side wins only if the judge picks it in both display
+  # orders; a split scores 0.5 and the split rate is reported. v1 used one balanced order, so v2
+  # figures are not directly comparable with v1's.
+  order_combination: categorical
+  e1_identical_score: 0.5      # identical drafts score 0.5; identical rate and differing-only E1 are reported too
+  audit_fraction: 0.25
+  bootstrap_replicates: 10000
+  bootstrap_seed: 20261208
+  confidence_level: 0.95

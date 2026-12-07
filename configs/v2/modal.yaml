@@ -1,0 +1,9 @@
+workspace: azq-64607           # the server name of profile azq; the only workspace v2 may run in
+forbidden_workspaces: [cs312, cs312-f26]  # the course workspace and its profile; never run here
+app_name: redline-align-v2
+volume_name: redline-align-v2
+gpu: L4
+timeout_seconds: 10800         # 3 h ceiling per task: slice runs are about 100 optimizer steps (estimate 1 to 2 h)
+max_containers: 10             # the stage-two sweep is 9 runs in parallel
+# owner approved experiments on 2026-12-06; reservation ceiling, not measured spend
+gpu_budget_usd: 200

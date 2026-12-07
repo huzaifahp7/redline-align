@@ -1,0 +1,34 @@
+schema_version: 2
+collection_id: study-v5
+seed: 20261207                # [GUESS] no v2 value given; set to the v2 split seed
+budget_usd: 60.0              # [GUESS] placeholder; set from a cost estimate before any paid run. v1's limits will not cover v2's call count.
+max_http_attempts: 40000   # [GUESS] about 17,000 logical calls before retries (760 scenario+audit, 3,040 menu, 3,040 gradings per judge plus pilot repeats, 3,040+ rankings); recompute before any paid run
+max_scenario_attempts_per_slot: 5   # raised from 3 on 2026-12-06: gpt-6.1-sol audit flags about half of the specs (124 of 380 slots failed 3 attempts)
+roles:                        # same ids as configs/models.yaml
+  scenario_generator: qwen/qwen3.5-397b-a17b
+  candidate_generator_a: qwen/qwen3.5-397b-a17b
+  candidate_generator_b: deepseek/deepseek-v4.1-flash-1017
+  training_judge: openai/gpt-6.1-sol
+  training_judge_b: moonshotai/kimi-k3.1-pro   # owner decision 2026-12-06 (unused family)
+  training_judge_c: z-ai/glm-5.3              # owner decision 2026-12-06 (unused family)
+  evaluation_judge: anthropic/claude-opus-5.5
+  audit_judge: google/gemini-4-argon
+price_limits:                 # first three from configs/collection.yaml, last two from configs/judging_execution.yaml
+  qwen/qwen3.5-397b-a17b: {prompt: 1.0, completion: 5.0}
+  deepseek/deepseek-v4.1-flash-1017: {prompt: 0.5, completion: 2.0}
+  openai/gpt-6.1-sol: {prompt: 3.0, completion: 12.0}
+  anthropic/claude-opus-5.5: {prompt: 4.0, completion: 20.0}
+  google/gemini-4-argon: {prompt: 4.0, completion: 20.0}
+  # [GUESS] ceilings set above the OpenRouter page's provider-weighted averages read 2026-12-05
+  # (Kimi about 0.32 / 9.81, GLM about 0.18 / 2.71 USD per million tokens); recheck before paying.
+  moonshotai/kimi-k3.1-pro: {prompt: 1.0, completion: 12.0}
+  z-ai/glm-5.3: {prompt: 0.5, completion: 4.0}
+parameters:
+  scenario_generator: {max_tokens: 4096, reasoning: {effort: low}}
+  candidate_generator_a: {max_tokens: 2048, temperature: 0.7, reasoning: {enabled: false}}
+  candidate_generator_b: {max_tokens: 2048, temperature: 0.7, reasoning: {effort: none}}
+  training_judge: {max_tokens: 4096, reasoning: {effort: low}}
+  training_judge_b: {max_tokens: 4096, reasoning: {enabled: false}}   # 2026-12-06 live check: effort low used 3,729 output tokens and $0.031 per grade; reasoning off used 808-923 and about $0.0076, 3/3 parsed
+  training_judge_c: {max_tokens: 4096, reasoning: {effort: low}}   # same as training_judge
+  evaluation_judge: {max_tokens: 2048, reasoning: {effort: low}}   # from configs/judging_execution.yaml
+  audit_judge: {max_tokens: 2048, reasoning: {effort: low}}        # from configs/judging_execution.yaml

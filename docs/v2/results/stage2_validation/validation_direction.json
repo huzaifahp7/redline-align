@@ -1,0 +1,160 @@
+{
+  "judge": "training_judge (gpt-6.1-sol)",
+  "split": "validation",
+  "context_ids": [
+    "study-v5-confidentiality-001-a1",
+    "study-v5-confidentiality-010-a1",
+    "study-v5-confidentiality-016-a3",
+    "study-v5-confidentiality-018-a4",
+    "study-v5-liability-001-a2",
+    "study-v5-liability-006-a1",
+    "study-v5-liability-012-a2",
+    "study-v5-liability-015-a1",
+    "study-v5-payment-002-a1",
+    "study-v5-payment-006-a3",
+    "study-v5-payment-028-a4",
+    "study-v5-payment-029-a1",
+    "study-v5-termination-018-a3",
+    "study-v5-termination-020-a1",
+    "study-v5-termination-024-a2",
+    "study-v5-termination-037-a2"
+  ],
+  "policies": {
+    "base": {
+      "e1": 0.625,
+      "e1_differing_only": {
+        "e1": 0.6333333333333333,
+        "n": 15
+      },
+      "n_contexts": 16,
+      "n_failed_generation": 0,
+      "n_identical": 1,
+      "n_missing": 0,
+      "per_context": {
+        "study-v5-confidentiality-001-a1": 0.5,
+        "study-v5-confidentiality-010-a1": 1.0,
+        "study-v5-confidentiality-016-a3": 0.0,
+        "study-v5-confidentiality-018-a4": 1.0,
+        "study-v5-liability-001-a2": 0.0,
+        "study-v5-liability-006-a1": 1.0,
+        "study-v5-liability-012-a2": 1.0,
+        "study-v5-liability-015-a1": 0.0,
+        "study-v5-payment-002-a1": 1.0,
+        "study-v5-payment-006-a3": 0.5,
+        "study-v5-payment-028-a4": 1.0,
+        "study-v5-payment-029-a1": 0.0,
+        "study-v5-termination-018-a3": 1.0,
+        "study-v5-termination-020-a1": 0.5,
+        "study-v5-termination-024-a2": 1.0,
+        "study-v5-termination-037-a2": 0.5
+      },
+      "split_rate": {
+        "n_both_orders": 15,
+        "n_split_flip": 1,
+        "n_split_tie": 1
+      }
+    },
+    "regime3_domain__conditional__seed17__lr0.0001": {
+      "e1": 0.4375,
+      "e1_differing_only": {
+        "e1": 0.4375,
+        "n": 16
+      },
+      "n_contexts": 16,
+      "n_failed_generation": 0,
+      "n_identical": 0,
+      "n_missing": 0,
+      "per_context": {
+        "study-v5-confidentiality-001-a1": 0.0,
+        "study-v5-confidentiality-010-a1": 1.0,
+        "study-v5-confidentiality-016-a3": 0.0,
+        "study-v5-confidentiality-018-a4": 1.0,
+        "study-v5-liability-001-a2": 0.0,
+        "study-v5-liability-006-a1": 0.0,
+        "study-v5-liability-012-a2": 1.0,
+        "study-v5-liability-015-a1": 1.0,
+        "study-v5-payment-002-a1": 1.0,
+        "study-v5-payment-006-a3": 0.0,
+        "study-v5-payment-028-a4": 0.0,
+        "study-v5-payment-029-a1": 0.0,
+        "study-v5-termination-018-a3": 1.0,
+        "study-v5-termination-020-a1": 0.5,
+        "study-v5-termination-024-a2": 0.0,
+        "study-v5-termination-037-a2": 0.5
+      },
+      "split_rate": {
+        "n_both_orders": 16,
+        "n_split_flip": 1,
+        "n_split_tie": 1
+      }
+    },
+    "regime3_domain__conditional__seed17__lr0.0001__beta0.01": {
+      "e1": 0.46875,
+      "e1_differing_only": {
+        "e1": 0.46875,
+        "n": 16
+      },
+      "n_contexts": 16,
+      "n_failed_generation": 0,
+      "n_identical": 0,
+      "n_missing": 0,
+      "per_context": {
+        "study-v5-confidentiality-001-a1": 1.0,
+        "study-v5-confidentiality-010-a1": 1.0,
+        "study-v5-confidentiality-016-a3": 1.0,
+        "study-v5-confidentiality-018-a4": 0.0,
+        "study-v5-liability-001-a2": 0.5,
+        "study-v5-liability-006-a1": 0.0,
+        "study-v5-liability-012-a2": 0.0,
+        "study-v5-liability-015-a1": 0.0,
+        "study-v5-payment-002-a1": 1.0,
+        "study-v5-payment-006-a3": 1.0,
+        "study-v5-payment-028-a4": 1.0,
+        "study-v5-payment-029-a1": 1.0,
+        "study-v5-termination-018-a3": 0.0,
+        "study-v5-termination-020-a1": 0.0,
+        "study-v5-termination-024-a2": 0.0,
+        "study-v5-termination-037-a2": 0.0
+      },
+      "split_rate": {
+        "n_both_orders": 16,
+        "n_split_flip": 0,
+        "n_split_tie": 0
+      }
+    },
+    "regime3_domain__conditional__seed17__lr0.0001__beta0.03": {
+      "e1": 0.46875,
+      "e1_differing_only": {
+        "e1": 0.46875,
+        "n": 16
+      },
+      "n_contexts": 16,
+      "n_failed_generation": 0,
+      "n_identical": 0,
+      "n_missing": 0,
+      "per_context": {
+        "study-v5-confidentiality-001-a1": 0.0,
+        "study-v5-confidentiality-010-a1": 0.0,
+        "study-v5-confidentiality-016-a3": 0.5,
+        "study-v5-confidentiality-018-a4": 0.0,
+        "study-v5-liability-001-a2": 0.0,
+        "study-v5-liability-006-a1": 0.5,
+        "study-v5-liability-012-a2": 1.0,
+        "study-v5-liability-015-a1": 1.0,
+        "study-v5-payment-002-a1": 1.0,
+        "study-v5-payment-006-a3": 1.0,
+        "study-v5-payment-028-a4": 1.0,
+        "study-v5-payment-029-a1": 1.0,
+        "study-v5-termination-018-a3": 0.5,
+        "study-v5-termination-020-a1": 0.0,
+        "study-v5-termination-024-a2": 0.0,
+        "study-v5-termination-037-a2": 0.0
+      },
+      "split_rate": {
+        "n_both_orders": 16,
+        "n_split_flip": 3,
+        "n_split_tie": 0
+      }
+    }
+  }
+}

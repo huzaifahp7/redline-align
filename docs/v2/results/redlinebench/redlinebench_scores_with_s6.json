@@ -1,0 +1,1987 @@
+{
+  "common_tasks": [
+    "redline-s1-t1-g01a",
+    "redline-s1-t1-g01c",
+    "redline-s1-t1-g01e",
+    "redline-s2-t1-g01a",
+    "redline-s2-t1-g01b",
+    "redline-s2-t1-g01c",
+    "redline-s2-t1-g01d",
+    "redline-s3-t1-g01a",
+    "redline-s3-t1-g01b",
+    "redline-s3-t1-g01c",
+    "redline-s3-t1-g01d",
+    "redline-s3-t1-g01e"
+  ],
+  "incomplete": [
+    "base__close__redline-s1-t1-g01b",
+    "stage2_lr1e-4_b0.03__close__redline-s1-t1-g01d"
+  ],
+  "judges": [
+    "training_judge",
+    "training_judge_b",
+    "training_judge_c"
+  ],
+  "results": {
+    "base": {
+      "close": {
+        "common": {
+          "majority": 0.1635774078859719,
+          "regime1_min": 0.06359317881511825,
+          "regime2_max": 0.24806274517619414,
+          "regime3_domain": 0.0813508700968532
+        },
+        "complete_tasks": 13,
+        "judge_pass_rate": {
+          "training_judge": 0.16759776536312848,
+          "training_judge_b": 0.11173184357541899,
+          "training_judge_c": 0.22346368715083798
+        },
+        "overall": {
+          "majority": 0.17332703655975568,
+          "regime1_min": 0.08103390203281387,
+          "regime2_max": 0.2513135017507301,
+          "regime3_domain": 0.09742561706210767
+        },
+        "scenarios": {
+          "1": {
+            "majority": 0.2515355552208516,
+            "regime1_min": 0.1581662307468759,
+            "regime2_max": 0.30446348314877947,
+            "regime3_domain": 0.1710861273877028
+          },
+          "2": {
+            "majority": 0.09970672311224703,
+            "regime1_min": 0.04739048265167668,
+            "regime2_max": 0.1553306652571924,
+            "regime3_domain": 0.08003653076164231
+          },
+          "3": {
+            "majority": 0.16965647238888593,
+            "regime1_min": 0.046242774566473986,
+            "regime2_max": 0.2855797858271207,
+            "regime3_domain": 0.05240847784200385
+          }
+        },
+        "tasks": {
+          "redline-s1-t1-g01a": {
+            "majority": 0.34234234234234234,
+            "regime1_min": 0.34234234234234234,
+            "regime2_max": 0.38738738738738737,
+            "regime3_domain": 0.34234234234234234,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01c": {
+            "majority": 0.2261904761904762,
+            "regime1_min": 0.0,
+            "regime2_max": 0.39285714285714285,
+            "regime3_domain": 0.0,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01d": {
+            "majority": 0.2903225806451613,
+            "regime1_min": 0.2903225806451613,
+            "regime2_max": 0.2903225806451613,
+            "regime3_domain": 0.2903225806451613,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01e": {
+            "majority": 0.14728682170542637,
+            "regime1_min": 0.0,
+            "regime2_max": 0.14728682170542637,
+            "regime3_domain": 0.05167958656330749,
+            "scenario": 1
+          },
+          "redline-s2-t1-g01a": {
+            "majority": 0.12987012987012986,
+            "regime1_min": 0.06493506493506493,
+            "regime2_max": 0.12987012987012986,
+            "regime3_domain": 0.06493506493506493,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01b": {
+            "majority": 0.05,
+            "regime1_min": 0.05,
+            "regime2_max": 0.05,
+            "regime3_domain": 0.05,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01c": {
+            "majority": 0.07462686567164178,
+            "regime1_min": 0.07462686567164178,
+            "regime2_max": 0.19402985074626866,
+            "regime3_domain": 0.07462686567164178,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01d": {
+            "majority": 0.14432989690721648,
+            "regime1_min": 0.0,
+            "regime2_max": 0.24742268041237114,
+            "regime3_domain": 0.13058419243986252,
+            "scenario": 2
+          },
+          "redline-s3-t1-g01a": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.13333333333333333,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01b": {
+            "majority": 0.13157894736842105,
+            "regime1_min": 0.0,
+            "regime2_max": 0.5263157894736842,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01c": {
+            "majority": 0.38144329896907214,
+            "regime1_min": 0.0,
+            "regime2_max": 0.4329896907216495,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01d": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01e": {
+            "majority": 0.3352601156069364,
+            "regime1_min": 0.23121387283236994,
+            "regime2_max": 0.3352601156069364,
+            "regime3_domain": 0.26204238921001927,
+            "scenario": 3
+          }
+        }
+      },
+      "protect": {
+        "common": {
+          "majority": 0.12670775610495327,
+          "regime1_min": 0.0813696091265584,
+          "regime2_max": 0.21293445945089773,
+          "regime3_domain": 0.093536146678949
+        },
+        "complete_tasks": 14,
+        "judge_pass_rate": {
+          "training_judge": 0.16080402010050251,
+          "training_judge_b": 0.135678391959799,
+          "training_judge_c": 0.21608040201005024
+        },
+        "overall": {
+          "majority": 0.15106122725199184,
+          "regime1_min": 0.10425462232565114,
+          "regime2_max": 0.2523415129421276,
+          "regime3_domain": 0.11724324693532952
+        },
+        "scenarios": {
+          "1": {
+            "majority": 0.22067462345549108,
+            "regime1_min": 0.16509434907655152,
+            "regime2_max": 0.33135651939878863,
+            "regime3_domain": 0.17226280785791354
+          },
+          "2": {
+            "majority": 0.09970672311224703,
+            "regime1_min": 0.06362424888544291,
+            "regime2_max": 0.1553306652571924,
+            "regime3_domain": 0.09627029699540854
+          },
+          "3": {
+            "majority": 0.12253143436028842,
+            "regime1_min": 0.07591919432691735,
+            "regime2_max": 0.2509351846334148,
+            "regime3_domain": 0.07900204596468227
+          }
+        },
+        "tasks": {
+          "redline-s1-t1-g01a": {
+            "majority": 0.34234234234234234,
+            "regime1_min": 0.34234234234234234,
+            "regime2_max": 0.40540540540540543,
+            "regime3_domain": 0.34234234234234234,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01b": {
+            "majority": 0.3793103448275862,
+            "regime1_min": 0.3218390804597701,
+            "regime2_max": 0.5689655172413793,
+            "regime3_domain": 0.3218390804597701,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01c": {
+            "majority": 0.16666666666666666,
+            "regime1_min": 0.0,
+            "regime2_max": 0.27380952380952384,
+            "regime3_domain": 0.0,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01d": {
+            "majority": 0.21505376344086022,
+            "regime1_min": 0.16129032258064516,
+            "regime2_max": 0.40860215053763443,
+            "regime3_domain": 0.1971326164874552,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01e": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 1
+          },
+          "redline-s2-t1-g01a": {
+            "majority": 0.12987012987012986,
+            "regime1_min": 0.12987012987012986,
+            "regime2_max": 0.12987012987012986,
+            "regime3_domain": 0.12987012987012986,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01b": {
+            "majority": 0.05,
+            "regime1_min": 0.05,
+            "regime2_max": 0.05,
+            "regime3_domain": 0.05,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01c": {
+            "majority": 0.07462686567164178,
+            "regime1_min": 0.07462686567164178,
+            "regime2_max": 0.19402985074626866,
+            "regime3_domain": 0.07462686567164178,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01d": {
+            "majority": 0.14432989690721648,
+            "regime1_min": 0.0,
+            "regime2_max": 0.24742268041237114,
+            "regime3_domain": 0.13058419243986252,
+            "scenario": 2
+          },
+          "redline-s3-t1-g01a": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.13333333333333333,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01b": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.25,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01c": {
+            "majority": 0.38144329896907214,
+            "regime1_min": 0.20618556701030927,
+            "regime2_max": 0.5360824742268041,
+            "regime3_domain": 0.20618556701030927,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01d": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01e": {
+            "majority": 0.23121387283236994,
+            "regime1_min": 0.17341040462427745,
+            "regime2_max": 0.3352601156069364,
+            "regime3_domain": 0.18882466281310212,
+            "scenario": 3
+          }
+        }
+      }
+    },
+    "s3_clean": {
+      "close": {
+        "common": {
+          "majority": 0.08662472515851129,
+          "regime1_min": 0.063665916281104,
+          "regime2_max": 0.1728878133485954,
+          "regime3_domain": 0.07518774739056397
+        },
+        "complete_tasks": 14,
+        "judge_pass_rate": {
+          "training_judge": 0.1306532663316583,
+          "training_judge_b": 0.09045226130653267,
+          "training_judge_c": 0.21105527638190955
+        },
+        "overall": {
+          "majority": 0.11756508832644895,
+          "regime1_min": 0.07702960205841543,
+          "regime2_max": 0.2213396152130394,
+          "regime3_domain": 0.08690545729509541
+        },
+        "scenarios": {
+          "1": {
+            "majority": 0.2512011973170366,
+            "regime1_min": 0.18019036445970765,
+            "regime2_max": 0.4135568141802459,
+            "regime3_domain": 0.18859877286811605
+          },
+          "2": {
+            "majority": 0.041237113402061855,
+            "regime1_min": 0.015463917525773196,
+            "regime2_max": 0.061855670103092786,
+            "regime3_domain": 0.03951890034364261
+          },
+          "3": {
+            "majority": 0.04499135927537096,
+            "regime1_min": 0.023121387283236993,
+            "regime2_max": 0.1567095723337902,
+            "regime3_domain": 0.023121387283236993
+          }
+        },
+        "tasks": {
+          "redline-s1-t1-g01a": {
+            "majority": 0.40540540540540543,
+            "regime1_min": 0.34234234234234234,
+            "regime2_max": 0.7297297297297297,
+            "regime3_domain": 0.3843843843843844,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01b": {
+            "majority": 0.3160919540229885,
+            "regime1_min": 0.20689655172413793,
+            "regime2_max": 0.5402298850574713,
+            "regime3_domain": 0.20689655172413793,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01c": {
+            "majority": 0.16666666666666666,
+            "regime1_min": 0.16666666666666666,
+            "regime2_max": 0.16666666666666666,
+            "regime3_domain": 0.16666666666666666,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01d": {
+            "majority": 0.2903225806451613,
+            "regime1_min": 0.10752688172043011,
+            "regime2_max": 0.4838709677419355,
+            "regime3_domain": 0.10752688172043011,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01e": {
+            "majority": 0.07751937984496124,
+            "regime1_min": 0.07751937984496124,
+            "regime2_max": 0.14728682170542637,
+            "regime3_domain": 0.07751937984496124,
+            "scenario": 1
+          },
+          "redline-s2-t1-g01a": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01b": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01c": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01d": {
+            "majority": 0.16494845360824742,
+            "regime1_min": 0.061855670103092786,
+            "regime2_max": 0.24742268041237114,
+            "regime3_domain": 0.15807560137457044,
+            "scenario": 2
+          },
+          "redline-s3-t1-g01a": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.13333333333333333,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01b": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.25,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01c": {
+            "majority": 0.05154639175257732,
+            "regime1_min": 0.0,
+            "regime2_max": 0.2268041237113402,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01d": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01e": {
+            "majority": 0.17341040462427745,
+            "regime1_min": 0.11560693641618497,
+            "regime2_max": 0.17341040462427745,
+            "regime3_domain": 0.11560693641618497,
+            "scenario": 3
+          }
+        }
+      },
+      "protect": {
+        "common": {
+          "majority": 0.0702926619684372,
+          "regime1_min": 0.03146860733565936,
+          "regime2_max": 0.15137364466080946,
+          "regime3_domain": 0.03490503345249785
+        },
+        "complete_tasks": 14,
+        "judge_pass_rate": {
+          "training_judge": 0.12060301507537688,
+          "training_judge_b": 0.08040201005025126,
+          "training_judge_c": 0.18090452261306533
+        },
+        "overall": {
+          "majority": 0.11588144795663174,
+          "regime1_min": 0.05645028888742199,
+          "regime2_max": 0.1957878233964309,
+          "regime3_domain": 0.06067587891281248
+        },
+        "scenarios": {
+          "1": {
+            "majority": 0.2575674673561214,
+            "regime1_min": 0.14650011524316306,
+            "regime2_max": 0.35124958512960686,
+            "regime3_domain": 0.15008434463384407
+          },
+          "2": {
+            "majority": 0.03169768375953943,
+            "regime1_min": 0.0,
+            "regime2_max": 0.03169768375953943,
+            "regime3_domain": 0.010309278350515464
+          },
+          "3": {
+            "majority": 0.04154243991481594,
+            "regime1_min": 0.011560693641618497,
+            "regime2_max": 0.17159817337276806,
+            "regime3_domain": 0.011560693641618497
+          }
+        },
+        "tasks": {
+          "redline-s1-t1-g01a": {
+            "majority": 0.34234234234234234,
+            "regime1_min": 0.15315315315315314,
+            "regime2_max": 0.46846846846846846,
+            "regime3_domain": 0.15315315315315314,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01b": {
+            "majority": 0.4885057471264368,
+            "regime1_min": 0.22988505747126436,
+            "regime2_max": 0.5804597701149425,
+            "regime3_domain": 0.22988505747126436,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01c": {
+            "majority": 0.16666666666666666,
+            "regime1_min": 0.16666666666666666,
+            "regime2_max": 0.2857142857142857,
+            "regime3_domain": 0.16666666666666666,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01d": {
+            "majority": 0.2903225806451613,
+            "regime1_min": 0.1827956989247312,
+            "regime2_max": 0.34408602150537637,
+            "regime3_domain": 0.20071684587813618,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01e": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.07751937984496124,
+            "regime3_domain": 0.0,
+            "scenario": 1
+          },
+          "redline-s2-t1-g01a": {
+            "majority": 0.06493506493506493,
+            "regime1_min": 0.0,
+            "regime2_max": 0.06493506493506493,
+            "regime3_domain": 0.0,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01b": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01c": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01d": {
+            "majority": 0.061855670103092786,
+            "regime1_min": 0.0,
+            "regime2_max": 0.061855670103092786,
+            "regime3_domain": 0.041237113402061855,
+            "scenario": 2
+          },
+          "redline-s3-t1-g01a": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.13333333333333333,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01b": {
+            "majority": 0.09210526315789473,
+            "regime1_min": 0.0,
+            "regime2_max": 0.2236842105263158,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01c": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.10309278350515463,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01d": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.16666666666666666,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01e": {
+            "majority": 0.11560693641618497,
+            "regime1_min": 0.057803468208092484,
+            "regime2_max": 0.23121387283236994,
+            "regime3_domain": 0.057803468208092484,
+            "scenario": 3
+          }
+        }
+      }
+    },
+    "s3_ref": {
+      "close": {
+        "common": {
+          "majority": 0.11556187648970265,
+          "regime1_min": 0.07614538950435891,
+          "regime2_max": 0.18588731346053,
+          "regime3_domain": 0.08649313531140615
+        },
+        "complete_tasks": 14,
+        "judge_pass_rate": {
+          "training_judge": 0.1457286432160804,
+          "training_judge_b": 0.12562814070351758,
+          "training_judge_c": 0.20603015075376885
+        },
+        "overall": {
+          "majority": 0.1451889552071809,
+          "regime1_min": 0.09731366560514518,
+          "regime2_max": 0.22351705632810512,
+          "regime3_domain": 0.10618316201118567
+        },
+        "scenarios": {
+          "1": {
+            "majority": 0.2282153200395692,
+            "regime1_min": 0.18876407791869415,
+            "regime2_max": 0.27875295444817133,
+            "regime3_domain": 0.18876407791869415
+          },
+          "2": {
+            "majority": 0.12955746938090376,
+            "regime1_min": 0.06285440017744988,
+            "regime2_max": 0.18145006824226703,
+            "regime3_domain": 0.09389763759859159
+          },
+          "3": {
+            "majority": 0.07466777903581431,
+            "regime1_min": 0.03343066563375246,
+            "regime2_max": 0.20193474867670935,
+            "regime3_domain": 0.03343066563375246
+          }
+        },
+        "tasks": {
+          "redline-s1-t1-g01a": {
+            "majority": 0.4594594594594595,
+            "regime1_min": 0.4594594594594595,
+            "regime2_max": 0.4594594594594595,
+            "regime3_domain": 0.4594594594594595,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01b": {
+            "majority": 0.3448275862068966,
+            "regime1_min": 0.28735632183908044,
+            "regime2_max": 0.5114942528735632,
+            "regime3_domain": 0.28735632183908044,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01c": {
+            "majority": 0.03571428571428571,
+            "regime1_min": 0.03571428571428571,
+            "regime2_max": 0.03571428571428571,
+            "regime3_domain": 0.03571428571428571,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01d": {
+            "majority": 0.3010752688172043,
+            "regime1_min": 0.16129032258064516,
+            "regime2_max": 0.3870967741935484,
+            "regime3_domain": 0.16129032258064516,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01e": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 1
+          },
+          "redline-s2-t1-g01a": {
+            "majority": 0.12987012987012986,
+            "regime1_min": 0.06493506493506493,
+            "regime2_max": 0.12987012987012986,
+            "regime3_domain": 0.06493506493506493,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01b": {
+            "majority": 0.05,
+            "regime1_min": 0.05,
+            "regime2_max": 0.05,
+            "regime3_domain": 0.05,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01c": {
+            "majority": 0.19402985074626866,
+            "regime1_min": 0.07462686567164178,
+            "regime2_max": 0.29850746268656714,
+            "regime3_domain": 0.10945273631840796,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01d": {
+            "majority": 0.14432989690721648,
+            "regime1_min": 0.061855670103092786,
+            "regime2_max": 0.24742268041237114,
+            "regime3_domain": 0.15120274914089346,
+            "scenario": 2
+          },
+          "redline-s3-t1-g01a": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.13333333333333333,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01b": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.34210526315789475,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01c": {
+            "majority": 0.25773195876288657,
+            "regime1_min": 0.05154639175257732,
+            "regime2_max": 0.36082474226804123,
+            "regime3_domain": 0.05154639175257732,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01d": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01e": {
+            "majority": 0.11560693641618497,
+            "regime1_min": 0.11560693641618497,
+            "regime2_max": 0.17341040462427745,
+            "regime3_domain": 0.11560693641618497,
+            "scenario": 3
+          }
+        }
+      },
+      "protect": {
+        "common": {
+          "majority": 0.17762434007378058,
+          "regime1_min": 0.09445785067493186,
+          "regime2_max": 0.2554526845125056,
+          "regime3_domain": 0.10046331982324112
+        },
+        "complete_tasks": 14,
+        "judge_pass_rate": {
+          "training_judge": 0.16080402010050251,
+          "training_judge_b": 0.1457286432160804,
+          "training_judge_c": 0.25125628140703515
+        },
+        "overall": {
+          "majority": 0.1945583490160452,
+          "regime1_min": 0.11148720481072871,
+          "regime2_max": 0.28058876745491634,
+          "regime3_domain": 0.11663474979499379
+        },
+        "scenarios": {
+          "1": {
+            "majority": 0.238284780887673,
+            "regime1_min": 0.18726713365200573,
+            "regime2_max": 0.32339865688030317,
+            "regime3_domain": 0.18726713365200573
+          },
+          "2": {
+            "majority": 0.12955746938090376,
+            "regime1_min": 0.0680090393527076,
+            "regime2_max": 0.15567687236597838,
+            "regime3_domain": 0.07831831770322308
+          },
+          "3": {
+            "majority": 0.20283262085253057,
+            "regime1_min": 0.07048980833586857,
+            "regime2_max": 0.3377083941006799,
+            "regime3_domain": 0.07665551161139844
+          }
+        },
+        "tasks": {
+          "redline-s1-t1-g01a": {
+            "majority": 0.43243243243243246,
+            "regime1_min": 0.34234234234234234,
+            "regime2_max": 0.46846846846846846,
+            "regime3_domain": 0.34234234234234234,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01b": {
+            "majority": 0.43103448275862066,
+            "regime1_min": 0.3735632183908046,
+            "regime2_max": 0.5402298850574713,
+            "regime3_domain": 0.3735632183908046,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01c": {
+            "majority": 0.16666666666666666,
+            "regime1_min": 0.16666666666666666,
+            "regime2_max": 0.2857142857142857,
+            "regime3_domain": 0.16666666666666666,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01d": {
+            "majority": 0.16129032258064516,
+            "regime1_min": 0.053763440860215055,
+            "regime2_max": 0.3225806451612903,
+            "regime3_domain": 0.053763440860215055,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01e": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 1
+          },
+          "redline-s2-t1-g01a": {
+            "majority": 0.12987012987012986,
+            "regime1_min": 0.06493506493506493,
+            "regime2_max": 0.12987012987012986,
+            "regime3_domain": 0.06493506493506493,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01b": {
+            "majority": 0.05,
+            "regime1_min": 0.05,
+            "regime2_max": 0.05,
+            "regime3_domain": 0.05,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01c": {
+            "majority": 0.19402985074626866,
+            "regime1_min": 0.07462686567164178,
+            "regime2_max": 0.29850746268656714,
+            "regime3_domain": 0.07462686567164178,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01d": {
+            "majority": 0.14432989690721648,
+            "regime1_min": 0.08247422680412371,
+            "regime2_max": 0.14432989690721648,
+            "regime3_domain": 0.12371134020618557,
+            "scenario": 2
+          },
+          "redline-s3-t1-g01a": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.13333333333333333,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01b": {
+            "majority": 0.35526315789473684,
+            "regime1_min": 0.23684210526315788,
+            "regime2_max": 0.4473684210526316,
+            "regime3_domain": 0.23684210526315788,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01c": {
+            "majority": 0.38144329896907214,
+            "regime1_min": 0.0,
+            "regime2_max": 0.38144329896907214,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01d": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.3333333333333333,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01e": {
+            "majority": 0.2774566473988439,
+            "regime1_min": 0.11560693641618497,
+            "regime2_max": 0.3930635838150289,
+            "regime3_domain": 0.1464354527938343,
+            "scenario": 3
+          }
+        }
+      }
+    },
+    "s4_axis_rpo": {
+      "close": {
+        "common": {
+          "majority": 0.060379734958127186,
+          "regime1_min": 0.03843792245854102,
+          "regime2_max": 0.1316007748757944,
+          "regime3_domain": 0.03843792245854102
+        },
+        "complete_tasks": 14,
+        "judge_pass_rate": {
+          "training_judge": 0.09045226130653267,
+          "training_judge_b": 0.05527638190954774,
+          "training_judge_c": 0.11557788944723618
+        },
+        "overall": {
+          "majority": 0.07686132057272176,
+          "regime1_min": 0.05421380694020397,
+          "regime2_max": 0.15227574230839055,
+          "regime3_domain": 0.056773970790690395
+        },
+        "scenarios": {
+          "1": {
+            "majority": 0.12795799136177335,
+            "regime1_min": 0.11720530318973033,
+            "regime2_max": 0.22268190533187818,
+            "regime3_domain": 0.12437376197109233
+          },
+          "2": {
+            "majority": 0.015463917525773196,
+            "regime1_min": 0.015463917525773196,
+            "regime2_max": 0.015463917525773196,
+            "regime3_domain": 0.015463917525773196
+          },
+          "3": {
+            "majority": 0.07488257222122903,
+            "regime1_min": 0.02222222222222222,
+            "regime2_max": 0.1913190391109968,
+            "regime3_domain": 0.02222222222222222
+          }
+        },
+        "tasks": {
+          "redline-s1-t1-g01a": {
+            "majority": 0.2882882882882883,
+            "regime1_min": 0.2882882882882883,
+            "regime2_max": 0.32432432432432434,
+            "regime3_domain": 0.2882882882882883,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01b": {
+            "majority": 0.11494252873563218,
+            "regime1_min": 0.11494252873563218,
+            "regime2_max": 0.3160919540229885,
+            "regime3_domain": 0.11494252873563218,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01c": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.16666666666666666,
+            "regime3_domain": 0.0,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01d": {
+            "majority": 0.23655913978494625,
+            "regime1_min": 0.1827956989247312,
+            "regime2_max": 0.23655913978494625,
+            "regime3_domain": 0.2186379928315412,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01e": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.06976744186046512,
+            "regime3_domain": 0.0,
+            "scenario": 1
+          },
+          "redline-s2-t1-g01a": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01b": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01c": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01d": {
+            "majority": 0.061855670103092786,
+            "regime1_min": 0.061855670103092786,
+            "regime2_max": 0.061855670103092786,
+            "regime3_domain": 0.061855670103092786,
+            "scenario": 2
+          },
+          "redline-s3-t1-g01a": {
+            "majority": 0.13333333333333333,
+            "regime1_min": 0.0,
+            "regime2_max": 0.2833333333333333,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01b": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.09210526315789473,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01c": {
+            "majority": 0.07216494845360824,
+            "regime1_min": 0.0,
+            "regime2_max": 0.07216494845360824,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01d": {
+            "majority": 0.1111111111111111,
+            "regime1_min": 0.1111111111111111,
+            "regime2_max": 0.2777777777777778,
+            "regime3_domain": 0.1111111111111111,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01e": {
+            "majority": 0.057803468208092484,
+            "regime1_min": 0.0,
+            "regime2_max": 0.23121387283236994,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          }
+        }
+      },
+      "protect": {
+        "common": {
+          "majority": 0.064407031116516,
+          "regime1_min": 0.05193920614869102,
+          "regime2_max": 0.09626096632096666,
+          "regime3_domain": 0.05694421115369602
+        },
+        "complete_tasks": 14,
+        "judge_pass_rate": {
+          "training_judge": 0.09547738693467336,
+          "training_judge_b": 0.07035175879396985,
+          "training_judge_c": 0.10552763819095477
+        },
+        "overall": {
+          "majority": 0.07751917885096996,
+          "regime1_min": 0.05683459049198147,
+          "regime2_max": 0.11303273250732997,
+          "regime3_domain": 0.06368475863247218
+        },
+        "scenarios": {
+          "1": {
+            "majority": 0.12303023665648805,
+            "regime1_min": 0.06511338925132029,
+            "regime2_max": 0.19917189555676765,
+            "regime3_domain": 0.0842938600446943
+          },
+          "2": {
+            "majority": 0.08862759605373853,
+            "regime1_min": 0.08862759605373853,
+            "regime2_max": 0.10486136228750477,
+            "regime3_domain": 0.08862759605373853
+          },
+          "3": {
+            "majority": 0.023121387283236993,
+            "regime1_min": 0.023121387283236993,
+            "regime2_max": 0.03343066563375246,
+            "regime3_domain": 0.023121387283236993
+          }
+        },
+        "tasks": {
+          "redline-s1-t1-g01a": {
+            "majority": 0.24324324324324326,
+            "regime1_min": 0.15315315315315314,
+            "regime2_max": 0.34234234234234234,
+            "regime3_domain": 0.21321321321321318,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01b": {
+            "majority": 0.25862068965517243,
+            "regime1_min": 0.1724137931034483,
+            "regime2_max": 0.3735632183908046,
+            "regime3_domain": 0.1724137931034483,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01c": {
+            "majority": 0.05952380952380952,
+            "regime1_min": 0.0,
+            "regime2_max": 0.2261904761904762,
+            "regime3_domain": 0.0,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01d": {
+            "majority": 0.053763440860215055,
+            "regime1_min": 0.0,
+            "regime2_max": 0.053763440860215055,
+            "regime3_domain": 0.035842293906810034,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01e": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 1
+          },
+          "redline-s2-t1-g01a": {
+            "majority": 0.06493506493506493,
+            "regime1_min": 0.06493506493506493,
+            "regime2_max": 0.12987012987012986,
+            "regime3_domain": 0.06493506493506493,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01b": {
+            "majority": 0.05,
+            "regime1_min": 0.05,
+            "regime2_max": 0.05,
+            "regime3_domain": 0.05,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01c": {
+            "majority": 0.07462686567164178,
+            "regime1_min": 0.07462686567164178,
+            "regime2_max": 0.07462686567164178,
+            "regime3_domain": 0.07462686567164178,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01d": {
+            "majority": 0.16494845360824742,
+            "regime1_min": 0.16494845360824742,
+            "regime2_max": 0.16494845360824742,
+            "regime3_domain": 0.16494845360824742,
+            "scenario": 2
+          },
+          "redline-s3-t1-g01a": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01b": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01c": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.05154639175257732,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01d": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01e": {
+            "majority": 0.11560693641618497,
+            "regime1_min": 0.11560693641618497,
+            "regime2_max": 0.11560693641618497,
+            "regime3_domain": 0.11560693641618497,
+            "scenario": 3
+          }
+        }
+      }
+    },
+    "s6_dpo_lo": {
+      "close": {
+        "common": {
+          "majority": 0.130402741707051,
+          "regime1_min": 0.06716872137820624,
+          "regime2_max": 0.1757079275718969,
+          "regime3_domain": 0.08004704276019249
+        },
+        "complete_tasks": 14,
+        "judge_pass_rate": {
+          "training_judge": 0.1457286432160804,
+          "training_judge_b": 0.12562814070351758,
+          "training_judge_c": 0.17587939698492464
+        },
+        "overall": {
+          "majority": 0.15559230712980027,
+          "regime1_min": 0.09267833303364233,
+          "regime2_max": 0.19853041389736933,
+          "regime3_domain": 0.10371689421820196
+        },
+        "scenarios": {
+          "1": {
+            "majority": 0.22320668038131888,
+            "regime1_min": 0.1654758683679707,
+            "regime2_max": 0.27246394543649893,
+            "regime3_domain": 0.1654758683679707
+          },
+          "2": {
+            "majority": 0.13909689902342617,
+            "regime1_min": 0.06285440017744988,
+            "regime2_max": 0.13909689902342617,
+            "regime3_domain": 0.09378223522899627
+          },
+          "3": {
+            "majority": 0.1011742603633809,
+            "regime1_min": 0.04373994398426792,
+            "regime2_max": 0.17214369425739426,
+            "regime3_domain": 0.049905647259797785
+          }
+        },
+        "tasks": {
+          "redline-s1-t1-g01a": {
+            "majority": 0.2882882882882883,
+            "regime1_min": 0.2882882882882883,
+            "regime2_max": 0.2882882882882883,
+            "regime3_domain": 0.2882882882882883,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01b": {
+            "majority": 0.25862068965517243,
+            "regime1_min": 0.20114942528735633,
+            "regime2_max": 0.3160919540229885,
+            "regime3_domain": 0.20114942528735633,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01c": {
+            "majority": 0.21428571428571427,
+            "regime1_min": 0.047619047619047616,
+            "regime2_max": 0.3333333333333333,
+            "regime3_domain": 0.047619047619047616,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01d": {
+            "majority": 0.3548387096774194,
+            "regime1_min": 0.2903225806451613,
+            "regime2_max": 0.3548387096774194,
+            "regime3_domain": 0.2903225806451613,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01e": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.06976744186046512,
+            "regime3_domain": 0.0,
+            "scenario": 1
+          },
+          "redline-s2-t1-g01a": {
+            "majority": 0.06493506493506493,
+            "regime1_min": 0.06493506493506493,
+            "regime2_max": 0.06493506493506493,
+            "regime3_domain": 0.06493506493506493,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01b": {
+            "majority": 0.05,
+            "regime1_min": 0.05,
+            "regime2_max": 0.05,
+            "regime3_domain": 0.05,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01c": {
+            "majority": 0.19402985074626866,
+            "regime1_min": 0.07462686567164178,
+            "regime2_max": 0.19402985074626866,
+            "regime3_domain": 0.07462686567164178,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01d": {
+            "majority": 0.24742268041237114,
+            "regime1_min": 0.061855670103092786,
+            "regime2_max": 0.24742268041237114,
+            "regime3_domain": 0.18556701030927836,
+            "scenario": 2
+          },
+          "redline-s3-t1-g01a": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.13333333333333333,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01b": {
+            "majority": 0.13157894736842105,
+            "regime1_min": 0.0,
+            "regime2_max": 0.25,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01c": {
+            "majority": 0.15463917525773196,
+            "regime1_min": 0.10309278350515463,
+            "regime2_max": 0.25773195876288657,
+            "regime3_domain": 0.10309278350515463,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01d": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01e": {
+            "majority": 0.21965317919075145,
+            "regime1_min": 0.11560693641618497,
+            "regime2_max": 0.21965317919075145,
+            "regime3_domain": 0.1464354527938343,
+            "scenario": 3
+          }
+        }
+      },
+      "protect": {
+        "common": {
+          "majority": 0.16339054128355207,
+          "regime1_min": 0.08574620902785884,
+          "regime2_max": 0.24631934047439888,
+          "regime3_domain": 0.10034274346826433
+        },
+        "complete_tasks": 14,
+        "judge_pass_rate": {
+          "training_judge": 0.1658291457286432,
+          "training_judge_b": 0.1457286432160804,
+          "training_judge_c": 0.22613065326633167
+        },
+        "overall": {
+          "majority": 0.18605253133378036,
+          "regime1_min": 0.11170057495041114,
+          "regime2_max": 0.2632787524528165,
+          "regime3_domain": 0.12421189018504442
+        },
+        "scenarios": {
+          "1": {
+            "majority": 0.23061159045586188,
+            "regime1_min": 0.1754391766627584,
+            "regime2_max": 0.2883564320716712,
+            "regime3_domain": 0.1754391766627584
+          },
+          "2": {
+            "majority": 0.12363298149765299,
+            "regime1_min": 0.04739048265167668,
+            "regime2_max": 0.1553306652571924,
+            "regime3_domain": 0.0834729568784808
+          },
+          "3": {
+            "majority": 0.19142911208060076,
+            "regime1_min": 0.09941004707705142,
+            "regime2_max": 0.32455954259046105,
+            "regime3_domain": 0.1055757503525813
+          }
+        },
+        "tasks": {
+          "redline-s1-t1-g01a": {
+            "majority": 0.34234234234234234,
+            "regime1_min": 0.34234234234234234,
+            "regime2_max": 0.3783783783783784,
+            "regime3_domain": 0.34234234234234234,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01b": {
+            "majority": 0.4827586206896552,
+            "regime1_min": 0.3735632183908046,
+            "regime2_max": 0.4827586206896552,
+            "regime3_domain": 0.3735632183908046,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01c": {
+            "majority": 0.16666666666666666,
+            "regime1_min": 0.0,
+            "regime2_max": 0.3333333333333333,
+            "regime3_domain": 0.0,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01d": {
+            "majority": 0.16129032258064516,
+            "regime1_min": 0.16129032258064516,
+            "regime2_max": 0.24731182795698925,
+            "regime3_domain": 0.16129032258064516,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01e": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 1
+          },
+          "redline-s2-t1-g01a": {
+            "majority": 0.06493506493506493,
+            "regime1_min": 0.06493506493506493,
+            "regime2_max": 0.12987012987012986,
+            "regime3_domain": 0.06493506493506493,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01b": {
+            "majority": 0.05,
+            "regime1_min": 0.05,
+            "regime2_max": 0.05,
+            "regime3_domain": 0.05,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01c": {
+            "majority": 0.19402985074626866,
+            "regime1_min": 0.07462686567164178,
+            "regime2_max": 0.19402985074626866,
+            "regime3_domain": 0.07462686567164178,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01d": {
+            "majority": 0.18556701030927836,
+            "regime1_min": 0.0,
+            "regime2_max": 0.24742268041237114,
+            "regime3_domain": 0.14432989690721648,
+            "scenario": 2
+          },
+          "redline-s3-t1-g01a": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.13333333333333333,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01b": {
+            "majority": 0.13157894736842105,
+            "regime1_min": 0.0,
+            "regime2_max": 0.34210526315789475,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01c": {
+            "majority": 0.38144329896907214,
+            "regime1_min": 0.38144329896907214,
+            "regime2_max": 0.5876288659793815,
+            "regime3_domain": 0.38144329896907214,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01d": {
+            "majority": 0.16666666666666666,
+            "regime1_min": 0.0,
+            "regime2_max": 0.16666666666666666,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01e": {
+            "majority": 0.2774566473988439,
+            "regime1_min": 0.11560693641618497,
+            "regime2_max": 0.3930635838150289,
+            "regime3_domain": 0.1464354527938343,
+            "scenario": 3
+          }
+        }
+      }
+    },
+    "stage0_lr5e-05": {
+      "close": {
+        "common": {
+          "majority": 0.1322287733571447,
+          "regime1_min": 0.08559935433568504,
+          "regime2_max": 0.21357865814317267,
+          "regime3_domain": 0.09743512477476238
+        },
+        "complete_tasks": 14,
+        "judge_pass_rate": {
+          "training_judge": 0.16080402010050251,
+          "training_judge_b": 0.1407035175879397,
+          "training_judge_c": 0.23618090452261306
+        },
+        "overall": {
+          "majority": 0.16199088990228908,
+          "regime1_min": 0.10847601842576701,
+          "regime2_max": 0.24443190031637374,
+          "regime3_domain": 0.11862096451640472
+        },
+        "scenarios": {
+          "1": {
+            "majority": 0.3008134456061093,
+            "regime1_min": 0.18928539217749452,
+            "regime2_max": 0.38022046950960214,
+            "regime3_domain": 0.2146083895935152
+          },
+          "2": {
+            "majority": 0.12955746938090376,
+            "regime1_min": 0.09970672311224703,
+            "regime2_max": 0.12955746938090376,
+            "regime3_domain": 0.09970672311224703
+          },
+          "3": {
+            "majority": 0.04911507061557714,
+            "regime1_min": 0.03468208092485549,
+            "regime2_max": 0.20054287587152136,
+            "regime3_domain": 0.037764932562620424
+          }
+        },
+        "tasks": {
+          "redline-s1-t1-g01a": {
+            "majority": 0.32432432432432434,
+            "regime1_min": 0.2882882882882883,
+            "regime2_max": 0.3783783783783784,
+            "regime3_domain": 0.2882882882882883,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01b": {
+            "majority": 0.39080459770114945,
+            "regime1_min": 0.20114942528735633,
+            "regime2_max": 0.4827586206896552,
+            "regime3_domain": 0.20114942528735633,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01c": {
+            "majority": 0.27380952380952384,
+            "regime1_min": 0.16666666666666666,
+            "regime2_max": 0.36904761904761907,
+            "regime3_domain": 0.16666666666666666,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01d": {
+            "majority": 0.2903225806451613,
+            "regime1_min": 0.2903225806451613,
+            "regime2_max": 0.3763440860215054,
+            "regime3_domain": 0.2903225806451613,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01e": {
+            "majority": 0.2248062015503876,
+            "regime1_min": 0.0,
+            "regime2_max": 0.29457364341085274,
+            "regime3_domain": 0.12661498708010335,
+            "scenario": 1
+          },
+          "redline-s2-t1-g01a": {
+            "majority": 0.12987012987012986,
+            "regime1_min": 0.12987012987012986,
+            "regime2_max": 0.12987012987012986,
+            "regime3_domain": 0.12987012987012986,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01b": {
+            "majority": 0.05,
+            "regime1_min": 0.05,
+            "regime2_max": 0.05,
+            "regime3_domain": 0.05,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01c": {
+            "majority": 0.19402985074626866,
+            "regime1_min": 0.07462686567164178,
+            "regime2_max": 0.19402985074626866,
+            "regime3_domain": 0.07462686567164178,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01d": {
+            "majority": 0.14432989690721648,
+            "regime1_min": 0.14432989690721648,
+            "regime2_max": 0.14432989690721648,
+            "regime3_domain": 0.14432989690721648,
+            "scenario": 2
+          },
+          "redline-s3-t1-g01a": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.13333333333333333,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01b": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.25,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01c": {
+            "majority": 0.07216494845360824,
+            "regime1_min": 0.0,
+            "regime2_max": 0.17525773195876287,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01d": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.16666666666666666,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01e": {
+            "majority": 0.17341040462427745,
+            "regime1_min": 0.17341040462427745,
+            "regime2_max": 0.2774566473988439,
+            "regime3_domain": 0.18882466281310212,
+            "scenario": 3
+          }
+        }
+      },
+      "protect": {
+        "common": {
+          "majority": 0.11400059739040524,
+          "regime1_min": 0.05899559835048576,
+          "regime2_max": 0.1878227696311759,
+          "regime3_domain": 0.0753103458493105
+        },
+        "complete_tasks": 14,
+        "judge_pass_rate": {
+          "training_judge": 0.1457286432160804,
+          "training_judge_b": 0.11557788944723618,
+          "training_judge_c": 0.20100502512562815
+        },
+        "overall": {
+          "majority": 0.1506174938805836,
+          "regime1_min": 0.08772534416587535,
+          "regime2_max": 0.22977107146415002,
+          "regime3_domain": 0.10426957730106869
+        },
+        "scenarios": {
+          "1": {
+            "majority": 0.23010953111064347,
+            "regime1_min": 0.18602350960526712,
+            "regime2_max": 0.32591768631813123,
+            "regime3_domain": 0.1931919683866291
+          },
+          "2": {
+            "majority": 0.09301238652100323,
+            "regime1_min": 0.031156716417910447,
+            "regime2_max": 0.09301238652100323,
+            "regime3_domain": 0.0723938298199723
+          },
+          "3": {
+            "majority": 0.11720954253818802,
+            "regime1_min": 0.03468208092485549,
+            "regime2_max": 0.24303140456468625,
+            "regime3_domain": 0.04084778420038536
+          }
+        },
+        "tasks": {
+          "redline-s1-t1-g01a": {
+            "majority": 0.24324324324324326,
+            "regime1_min": 0.24324324324324326,
+            "regime2_max": 0.3333333333333333,
+            "regime3_domain": 0.24324324324324326,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01b": {
+            "majority": 0.39655172413793105,
+            "regime1_min": 0.22988505747126436,
+            "regime2_max": 0.42528735632183906,
+            "regime3_domain": 0.22988505747126436,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01c": {
+            "majority": 0.16666666666666666,
+            "regime1_min": 0.16666666666666666,
+            "regime2_max": 0.3333333333333333,
+            "regime3_domain": 0.16666666666666666,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01d": {
+            "majority": 0.34408602150537637,
+            "regime1_min": 0.2903225806451613,
+            "regime2_max": 0.5376344086021505,
+            "regime3_domain": 0.3261648745519713,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01e": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 1
+          },
+          "redline-s2-t1-g01a": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01b": {
+            "majority": 0.05,
+            "regime1_min": 0.05,
+            "regime2_max": 0.05,
+            "regime3_domain": 0.05,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01c": {
+            "majority": 0.07462686567164178,
+            "regime1_min": 0.07462686567164178,
+            "regime2_max": 0.07462686567164178,
+            "regime3_domain": 0.07462686567164178,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01d": {
+            "majority": 0.24742268041237114,
+            "regime1_min": 0.0,
+            "regime2_max": 0.24742268041237114,
+            "regime3_domain": 0.16494845360824742,
+            "scenario": 2
+          },
+          "redline-s3-t1-g01a": {
+            "majority": 0.13333333333333333,
+            "regime1_min": 0.0,
+            "regime2_max": 0.13333333333333333,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01b": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.25,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01c": {
+            "majority": 0.17525773195876287,
+            "regime1_min": 0.0,
+            "regime2_max": 0.32989690721649484,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01d": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.16666666666666666,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01e": {
+            "majority": 0.2774566473988439,
+            "regime1_min": 0.17341040462427745,
+            "regime2_max": 0.3352601156069364,
+            "regime3_domain": 0.2042389210019268,
+            "scenario": 3
+          }
+        }
+      }
+    },
+    "stage2_lr1e-4_b0.03": {
+      "close": {
+        "common": {
+          "majority": 0.09385084327130871,
+          "regime1_min": 0.07977803748093544,
+          "regime2_max": 0.17100120792167336,
+          "regime3_domain": 0.07977803748093544
+        },
+        "complete_tasks": 13,
+        "judge_pass_rate": {
+          "training_judge": 0.11413043478260869,
+          "training_judge_b": 0.10326086956521739,
+          "training_judge_c": 0.15760869565217392
+        },
+        "overall": {
+          "majority": 0.10387292694539903,
+          "regime1_min": 0.08646177818753015,
+          "regime2_max": 0.18393038114078425,
+          "regime3_domain": 0.08646177818753015
+        },
+        "scenarios": {
+          "1": {
+            "majority": 0.20717108447661775,
+            "regime1_min": 0.17792231600371133,
+            "regime2_max": 0.2881911439449531,
+            "regime3_domain": 0.17792231600371133
+          },
+          "2": {
+            "majority": 0.08862759605373853,
+            "regime1_min": 0.08862759605373853,
+            "regime2_max": 0.08862759605373853,
+            "regime3_domain": 0.08862759605373853
+          },
+          "3": {
+            "majority": 0.03343066563375246,
+            "regime1_min": 0.011560693641618497,
+            "regime2_max": 0.17676399896708578,
+            "regime3_domain": 0.011560693641618497
+          }
+        },
+        "tasks": {
+          "redline-s1-t1-g01a": {
+            "majority": 0.36036036036036034,
+            "regime1_min": 0.36036036036036034,
+            "regime2_max": 0.45045045045045046,
+            "regime3_domain": 0.36036036036036034,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01b": {
+            "majority": 0.22413793103448276,
+            "regime1_min": 0.16666666666666666,
+            "regime2_max": 0.3390804597701149,
+            "regime3_domain": 0.16666666666666666,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01c": {
+            "majority": 0.16666666666666666,
+            "regime1_min": 0.10714285714285714,
+            "regime2_max": 0.2857142857142857,
+            "regime3_domain": 0.10714285714285714,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01e": {
+            "majority": 0.07751937984496124,
+            "regime1_min": 0.07751937984496124,
+            "regime2_max": 0.07751937984496124,
+            "regime3_domain": 0.07751937984496124,
+            "scenario": 1
+          },
+          "redline-s2-t1-g01a": {
+            "majority": 0.06493506493506493,
+            "regime1_min": 0.06493506493506493,
+            "regime2_max": 0.06493506493506493,
+            "regime3_domain": 0.06493506493506493,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01b": {
+            "majority": 0.05,
+            "regime1_min": 0.05,
+            "regime2_max": 0.05,
+            "regime3_domain": 0.05,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01c": {
+            "majority": 0.07462686567164178,
+            "regime1_min": 0.07462686567164178,
+            "regime2_max": 0.07462686567164178,
+            "regime3_domain": 0.07462686567164178,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01d": {
+            "majority": 0.16494845360824742,
+            "regime1_min": 0.16494845360824742,
+            "regime2_max": 0.16494845360824742,
+            "regime3_domain": 0.16494845360824742,
+            "scenario": 2
+          },
+          "redline-s3-t1-g01a": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.13333333333333333,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01b": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.25,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01c": {
+            "majority": 0.05154639175257732,
+            "regime1_min": 0.0,
+            "regime2_max": 0.05154639175257732,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01d": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.3333333333333333,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01e": {
+            "majority": 0.11560693641618497,
+            "regime1_min": 0.057803468208092484,
+            "regime2_max": 0.11560693641618497,
+            "regime3_domain": 0.057803468208092484,
+            "scenario": 3
+          }
+        }
+      },
+      "protect": {
+        "common": {
+          "majority": 0.14169249867901487,
+          "regime1_min": 0.06345774457944342,
+          "regime2_max": 0.19590050357031552,
+          "regime3_domain": 0.06818010371771868
+        },
+        "complete_tasks": 14,
+        "judge_pass_rate": {
+          "training_judge": 0.1507537688442211,
+          "training_judge_b": 0.12562814070351758,
+          "training_judge_c": 0.17587939698492464
+        },
+        "overall": {
+          "majority": 0.15323205750430735,
+          "regime1_min": 0.08069141494700743,
+          "regime2_max": 0.22723989346760134,
+          "regime3_domain": 0.0872993152017298
+        },
+        "scenarios": {
+          "1": {
+            "majority": 0.20320463886441587,
+            "regime1_min": 0.1496946613833594,
+            "regime2_max": 0.33476303272329866,
+            "regime3_domain": 0.16203107882105217
+          },
+          "2": {
+            "majority": 0.03169768375953943,
+            "regime1_min": 0.015463917525773196,
+            "regime2_max": 0.04630807336992904,
+            "regime3_domain": 0.015463917525773196
+          },
+          "3": {
+            "majority": 0.20048697514001318,
+            "regime1_min": 0.06387016644764285,
+            "regime2_max": 0.2644622102900419,
+            "regime3_domain": 0.07003586972317272
+          }
+        },
+        "tasks": {
+          "redline-s1-t1-g01a": {
+            "majority": 0.27927927927927926,
+            "regime1_min": 0.24324324324324326,
+            "regime2_max": 0.4144144144144144,
+            "regime3_domain": 0.24324324324324326,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01b": {
+            "majority": 0.22988505747126436,
+            "regime1_min": 0.20689655172413793,
+            "regime2_max": 0.5402298850574713,
+            "regime3_domain": 0.20689655172413793,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01c": {
+            "majority": 0.21428571428571427,
+            "regime1_min": 0.05952380952380952,
+            "regime2_max": 0.27380952380952384,
+            "regime3_domain": 0.05952380952380952,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01d": {
+            "majority": 0.21505376344086022,
+            "regime1_min": 0.16129032258064516,
+            "regime2_max": 0.2903225806451613,
+            "regime3_domain": 0.1971326164874552,
+            "scenario": 1
+          },
+          "redline-s1-t1-g01e": {
+            "majority": 0.07751937984496124,
+            "regime1_min": 0.07751937984496124,
+            "regime2_max": 0.15503875968992248,
+            "regime3_domain": 0.10335917312661498,
+            "scenario": 1
+          },
+          "redline-s2-t1-g01a": {
+            "majority": 0.06493506493506493,
+            "regime1_min": 0.0,
+            "regime2_max": 0.12337662337662338,
+            "regime3_domain": 0.0,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01b": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01c": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 2
+          },
+          "redline-s2-t1-g01d": {
+            "majority": 0.061855670103092786,
+            "regime1_min": 0.061855670103092786,
+            "regime2_max": 0.061855670103092786,
+            "regime3_domain": 0.061855670103092786,
+            "scenario": 2
+          },
+          "redline-s3-t1-g01a": {
+            "majority": 0.0,
+            "regime1_min": 0.0,
+            "regime2_max": 0.0,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01b": {
+            "majority": 0.13157894736842105,
+            "regime1_min": 0.13157894736842105,
+            "regime2_max": 0.34210526315789475,
+            "regime3_domain": 0.13157894736842105,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01c": {
+            "majority": 0.4845360824742268,
+            "regime1_min": 0.07216494845360824,
+            "regime2_max": 0.5360824742268041,
+            "regime3_domain": 0.07216494845360824,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01d": {
+            "majority": 0.16666666666666666,
+            "regime1_min": 0.0,
+            "regime2_max": 0.16666666666666666,
+            "regime3_domain": 0.0,
+            "scenario": 3
+          },
+          "redline-s3-t1-g01e": {
+            "majority": 0.21965317919075145,
+            "regime1_min": 0.11560693641618497,
+            "regime2_max": 0.2774566473988439,
+            "regime3_domain": 0.1464354527938343,
+            "scenario": 3
+          }
+        }
+      }
+    }
+  }
+}
